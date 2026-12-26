@@ -118,6 +118,39 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _fsync_dir(directory: Path) -> None:
+    """Best-effort parent directory fsync after atomic rename (POSIX durability barrier)."""
+    if os.name == "nt":
+        return
+    flags = getattr(os, "O_RDONLY", 0) | getattr(os, "O_DIRECTORY", 0)
+    try:
+        fd = os.open(str(directory), flags)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:
+        pass
+    finally:
+        os.close(fd)
+
+
+def _durable_write_bytes(path: Path, data: bytes) -> None:
+    """Atomically write and fsync file bytes (plus parent dir on POSIX) before rename."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.mimi.tmp")
+    try:
+        with tmp.open("wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+        _fsync_dir(path.parent)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def _atomic_write_bytes(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.mimi.tmp")
@@ -130,7 +163,10 @@ def _atomic_write_bytes(path: Path, data: bytes) -> None:
 
 
 def _atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
-    _atomic_write_bytes(path, json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
+    _durable_write_bytes(
+        path,
+        json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"),
+    )
 
 
 _BACKUP_SUBDIRS = ("prev_managed", "removed_managed", "originals", "empty_files")
@@ -491,7 +527,7 @@ def write_retirement_backups(
     empty_dir = run_dir / "empty_files"
     for item in planned.items:
         if item.is_empty:
-            _atomic_write_bytes(empty_dir / item.rel_path, item.pre_bytes)
+            _durable_write_bytes(empty_dir / item.rel_path, item.pre_bytes)
             manifest["archived_empty_files"].append(
                 {
                     "rel_path": item.rel_path,
@@ -500,7 +536,7 @@ def write_retirement_backups(
                 }
             )
         else:
-            _atomic_write_bytes(originals_dir / item.rel_path, item.pre_bytes)
+            _durable_write_bytes(originals_dir / item.rel_path, item.pre_bytes)
             manifest["archived_files"].append(
                 {
                     "rel_path": item.rel_path,
@@ -1096,7 +1132,13 @@ def recover_interrupted_apply(
                     folders_renamed, files_written, lines_archived, empty_files_archived, created_at, undone_at
                 ) VALUES (?, 'recover', ?, ?, 'UNDONE', 0, 0, 0, 0, ?, ?)
                 """,
-                (rid, str(manifest.get("tl_root") or tl_text_dir.parent), str(run_dir), str(manifest.get("created_at") or now), now),
+                (
+                    rid,
+                    str(manifest.get("tl_root") or tl_text_dir.parent),
+                    str(run_dir),
+                    str(manifest.get("created_at") or now),
+                    now,
+                ),
             )
         elif existing_run["status"] == "ACTIVE":
             _apply_undo_db_updates(conn, rid=rid, manifest=manifest, now=now)
@@ -1149,7 +1191,11 @@ def undo_run(
             "SELECT * FROM archive_runs WHERE run_id = ?", (run_id,)
         ).fetchone()
 
-    scan_dir = archive_dir if archive_dir is not None else (Path(str(row["archive_path"])).parent if row is not None else None)
+    scan_dir = (
+        archive_dir
+        if archive_dir is not None
+        else (Path(str(row["archive_path"])).parent if row is not None else None)
+    )
     if scan_dir is not None:
         pending = scan_pending_apply_manifests(
             archive_dir=scan_dir,
@@ -1324,7 +1370,9 @@ def undo_run(
                     )
                     out_bytes = (b"\xef\xbb\xbf" if has_bom else b"") + combined.encode("utf-8")
                     _atomic_write_bytes(dest, out_bytes)
-                    warnings.append(f"Appended {len(append_lines)} archived line(s) to post-modified file: {rel}")
+                    warnings.append(
+                        f"Appended {len(append_lines)} archived line(s) to post-modified file: {rel}"
+                    )
                 restored_files += 1
 
         with store.transaction() as conn:

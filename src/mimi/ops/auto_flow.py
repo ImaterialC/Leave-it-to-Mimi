@@ -386,6 +386,7 @@ def auto_sync(
                     propagate_shared_keys=gm_cfg.propagate_shared_keys,
                     skip_semantic_drift=gm_cfg.skip_semantic_drift,
                     newline_strip=cfg.newline_strip,
+                    schema_path=cfg.extraction_schema_path,
                 )
                 if not is_global_import_current(store.conn, fp):
                     with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
@@ -408,7 +409,11 @@ def auto_sync(
                         )
                     global_import_summary = gm_res.to_dict()
             literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
-            materialization = {"names": mat.to_dict(), "shadows": shadow.to_dict(), "literals": literals.to_dict()}
+            materialization = {
+                "names": mat.to_dict(),
+                "shadows": shadow.to_dict(),
+                "literals": literals.to_dict(),
+            }
             del ctx
 
     rules = load_pattern_rules(cfg.pattern_rules_path)
@@ -605,7 +610,10 @@ def auto_start(
             sa_lit_filter = (
                 ""
                 if cfg.include_skill_action_literals
-                else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+                else (
+                    "AND NOT (e.source_table = 'skill_action' "
+                    "AND e.field_path IN ('description', 'level_up_disp'))"
+                )
             )
             with open_workspace_readonly(cfg.workspace_db_path) as ro:
                 for r in ro.execute(
@@ -661,7 +669,9 @@ def auto_start(
                 )
             deferred = split_res.deferred
             if split_res.workpacks_created > 0:
-                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(
+                    cfg.workspace_db_path
+                ) as conn:
                     conn.execute("BEGIN")
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, mode=mode,
@@ -674,7 +684,9 @@ def auto_start(
         if want_skills and sk_pending_count > 0:
             active_skill_state = skill_state
             if is_hybrid and target_batches is not None:
-                chosen_ord_units = sorted({int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None})
+                chosen_ord_units = sorted(
+                    {int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None}
+                )
                 skill_cap = (
                     target_batches * wave_cfg.max_skill_groups
                     if selected_packs
@@ -745,7 +757,9 @@ def auto_start(
                 )
             deferred = split_res.deferred
             if split_res.workpacks_created > 0:
-                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(cfg.workspace_db_path) as conn:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(
+                    cfg.workspace_db_path
+                ) as conn:
                     conn.execute("BEGIN")
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
                         conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
@@ -844,8 +858,9 @@ def auto_start(
                     )
                 warnings.append(
                     f"GitHub lane skipped for this run ({len(selected_packs)} packs / {seg_count} segments "
-                    f"exceed GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / {GITHUB_MAX_WALK_FILES}-file board limit). "
-                    "Agent and ZIP lanes published the full backlog; pass --batches N to include GitHub."
+                    f"exceed GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / {GITHUB_MAX_WALK_FILES}-file "
+                    "board limit). Agent and ZIP lanes published the full backlog; pass --batches N "
+                    "to include GitHub."
                 )
                 active_lanes = [item for item in active_lanes if item != "github"]
                 board = None
@@ -1067,6 +1082,14 @@ def auto_collect_apply(
                 raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
             if pointer.get("active"):
                 directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
+                is_scoped = worker_id is not None or lane is not None
+                is_multi_target = len(run.get("batches") or ()) > 1 or len(run["workers"]) > 1
+                if finalize_partial and is_scoped and is_multi_target:
+                    raise ValueError(
+                        "Cannot combine --finalize-partial with --worker/--lane on a multi-worker "
+                        "or multi-batch dispatch. Run scoped collect without --finalize-partial, "
+                        "or run unscoped --finalize-partial to close the full dispatch."
+                    )
                 wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
                 want_partial = finalize_partial
                 with prog.stage(f"Collecting {run['mode']} worker outputs"):
@@ -1083,10 +1106,15 @@ def auto_collect_apply(
                     )
                 has_parse_errors = bool(col_res.get("errors"))
                 total_packs = sum(len(w["packs"]) for w in run["workers"])
-                all_done = len(receipts) == total_packs and not col_res["cleanup_pending"] and not has_parse_errors
-                # Keep dispatch open (PARTIAL) until all packs collect or explicit --finalize-partial.
+                all_done = (
+                    len(receipts) == total_packs
+                    and not col_res["cleanup_pending"]
+                    and not has_parse_errors
+                )
+                # Keep dispatch open (PARTIAL) until all packs collect or unscoped --finalize-partial.
+                can_finalize_partial = want_partial and (not is_scoped or not is_multi_target)
                 should_close = all_done or (
-                    want_partial
+                    can_finalize_partial
                     and not has_parse_errors
                     and not col_res["cleanup_pending"]
                     and (
@@ -1102,7 +1130,13 @@ def auto_collect_apply(
                     wizard.release(cfg)
                     dispatch_closed = True
                 elif should_close:
-                    state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(), partial_recovered=True)
+                    state = wizard.save_state(
+                        directory,
+                        state,
+                        "CLOSED",
+                        closed_at=manifest.timestamp(),
+                        partial_recovered=True,
+                    )
                     wizard.release(cfg)
                     dispatch_closed = True
                 elif receipts:
@@ -1204,11 +1238,20 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     )
     literals = sync_info.get("materialization", {}).get("literals")
     if literals:
-        print(f"  Literals      :  {literals['materialized']:,} written, {literals['waiting_for_base']:,} waiting for a base")
+        print(
+            f"  Literals      :  {literals['materialized']:,} written, "
+            f"{literals['waiting_for_base']:,} waiting for a base"
+        )
     if ord_info.get("flagged") or sk_info.get("held"):
-        print(f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, {int(sk_info.get('held', 0)):,} held skills")
+        print(
+            f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, "
+            f"{int(sk_info.get('held', 0)):,} held skills"
+        )
     if ord_info.get("manual_review_deferred"):
-        print(f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review (won't block export)")
+        print(
+            f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review "
+            "(won't block export)"
+        )
     if sync_info.get("bootstrap"):
         b = sync_info["bootstrap"]
         if b["ordinary_restored"] or b["skills_verified"] or b["skills_stale"]:
@@ -1340,7 +1383,10 @@ def run_launcher(cfg: MimiConfig) -> int:
     try:
         if sync_info["pending_interrupted_runs"]:
             pending = sync_info["pending_interrupted_runs"]
-            print(f"\n[!] Detected {len(pending)} interrupted apply manifest(s) (latest: {pending[0].get('run_id')}).")
+            print(
+                f"\n[!] Detected {len(pending)} interrupted apply manifest(s) "
+                f"(latest: {pending[0].get('run_id')})."
+            )
             ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
             if ans in ("", "y"):
                 with WorkspaceStore(cfg.workspace_db_path) as store:

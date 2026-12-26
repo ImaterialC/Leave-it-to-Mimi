@@ -457,14 +457,17 @@ def compute_global_import_fingerprint(
     propagate_shared_keys: bool,
     skip_semantic_drift: bool,
     newline_strip: NewlineStripConfig,
+    schema_path: Path | None = None,
 ) -> dict[str, Any]:
     """Compute a deterministic fingerprint used by auto_sync() to skip redundant imports."""
     en_sha = sha256_file(en_db_path)
     jp_sha = sha256_file(jp_ref_db_path) if jp_ref_db_path is not None and jp_ref_db_path.is_file() else ""
+    schema_sha = sha256_file(schema_path) if schema_path is not None and schema_path.is_file() else ""
     glossary_sha = glossary.tree_sha256
     return {
         "en_db_sha256": en_sha,
         "jp_ref_db_sha256": jp_sha,
+        "extraction_schema_sha256": schema_sha,
         "source_tag": source_tag,
         "snapshot_id": snapshot_id,
         "glossary_sha256": glossary_sha,
@@ -673,6 +676,7 @@ def import_global_masterdb(
         propagate_shared_keys=propagate_shared_keys,
         skip_semantic_drift=skip_semantic_drift,
         newline_strip=nl_cfg,
+        schema_path=schema_path,
     )
 
     ctx = ctx or MaterializationContext(store, snap_info.preserved_optional_tables, nl_cfg)
@@ -914,12 +918,15 @@ def import_global_masterdb(
             divergent_prot = [
                 r
                 for r in siblings.values()
-                if (ctx.protected(r) or (
-                    r["entry_id"] not in target_ids
-                    and str(r["entry_id"]) not in stale_global_eids_to_clear
-                    and r["tl_status"] == "REVIEWED"
-                    and r["tl_source_sha256"] == r["source_sha256"]
-                ))
+                if (
+                    ctx.protected(r)
+                    or (
+                        r["entry_id"] not in target_ids
+                        and str(r["entry_id"]) not in stale_global_eids_to_clear
+                        and r["tl_status"] == "REVIEWED"
+                        and r["tl_source_sha256"] == r["source_sha256"]
+                    )
+                )
                 and str(r.get("en_text") or "").strip()
                 and (
                     format_boss_description_en(str(r.get("en_text") or "").strip())
@@ -1005,7 +1012,9 @@ def import_global_masterdb(
 
     now = utc_now_iso()
     staged_eids = {item[0] for item in staged_writes}
-    clear_eids = sorted(eid for eid in stale_global_eids_to_clear - staged_eids if not ctx.protected(ctx.by_id[eid]))
+    clear_eids = sorted(
+        eid for eid in stale_global_eids_to_clear - staged_eids if not ctx.protected(ctx.by_id[eid])
+    )
     result.reverted_stale_global = len(clear_eids)
 
     for _eid, _src_sha, _en, _ref, _val, is_pk, field_key in staged_writes:
@@ -1023,7 +1032,13 @@ def import_global_masterdb(
                     "DELETE FROM translations WHERE entry_id = ? AND origin = ? AND status != 'APPROVED'",
                     (eid, GLOBAL_MASTERDB_ORIGIN),
                 )
-                ctx.by_id[eid].update(tl_status=None, tl_origin=None, tl_origin_ref=None, tl_source_sha256=None, en_text=None)
+                ctx.by_id[eid].update(
+                    tl_status=None,
+                    tl_origin=None,
+                    tl_origin_ref=None,
+                    tl_source_sha256=None,
+                    en_text=None,
+                )
             for eid, live_src_sha, chosen_en, ref, val_meta, _is_pk, _fkey in staged_writes:
                 delete_warning_ack(conn, eid)
                 store.upsert_translation(
@@ -1038,8 +1053,13 @@ def import_global_masterdb(
                     commit=False,
                     allow_overwrite_protected=False,
                 )
-                ctx.by_id[eid].update(tl_status="REVIEWED", tl_origin=GLOBAL_MASTERDB_ORIGIN,
-                                      tl_origin_ref=ref, tl_source_sha256=live_src_sha, en_text=chosen_en)
+                ctx.by_id[eid].update(
+                    tl_status="REVIEWED",
+                    tl_origin=GLOBAL_MASTERDB_ORIGIN,
+                    tl_origin_ref=ref,
+                    tl_source_sha256=live_src_sha,
+                    en_text=chosen_en,
+                )
             meta_payload = {
                 "fingerprint": fingerprint,
                 "imported_at": now,
