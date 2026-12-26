@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import nullcontext
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from typing import Any
@@ -62,6 +63,7 @@ from .capacity import (
     partition_even_workers,
     partition_nested_hybrid,
 )
+from .isolation import ledger_available
 from .protocol import lock
 
 GITHUB_SAFE_MAX_PACKS = 1800
@@ -580,6 +582,7 @@ def auto_start(
     cfg: MimiConfig,
     *,
     mode: str,
+    _retry=None,
     only: str | None = None,  # None (unified) | "ordinary" | "skill"
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
@@ -672,7 +675,24 @@ def auto_start(
     want_skills = only in (None, "skill") and categories is None
 
     skill_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
-    sk_pending_count = int((skill_state.get("summary") or {}).get("pending", 0))
+    groups = skill_state["groups"]
+    if _retry is not None:
+        want_ordinary, want_skills = bool(_retry.ordinary), bool(_retry.skills)
+        groups = {gid: group for gid, group in groups.items() if gid in _retry.skills}
+        if any(g["group_content_sha256"] != _retry.skills[gid][-1]["source_sha256"]
+               for gid, g in groups.items()):
+            raise ValueError("Skill source changed during retry")
+    elif want_skills and groups:
+        with open_workspace_readonly(cfg.workspace_db_path) as conn:
+            if ledger_available(conn):
+                blocked = set(map(tuple, conn.execute("""
+                    SELECT target_id, source_sha256 FROM isolation_ledger
+                    WHERE target_type='skill_group' AND state!='RESOLVED'
+                """)))
+                groups = {gid: g for gid, g in groups.items()
+                          if (gid, g.get("group_content_sha256")) not in blocked}
+    skill_state = dict(skill_state, groups=groups)
+    sk_pending_count = sum(g.get("status") in ("PENDING", "STALE") and not g.get("removed") for g in groups.values())
 
     identity = manifest.current(cfg, glossary)
 
@@ -733,7 +753,9 @@ def auto_start(
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
                     split_config=initial_cap.split,
-                    statuses=AUTO_ORDINARY_STATUSES,
+                    statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
+                    entry_ids=list(_retry.ordinary) if _retry else None,
+                    include_isolated=_retry is not None,
                     categories=categories,
                     unit_ids=unit_ids,
                     limit=wave_ord_hard,
@@ -742,7 +764,7 @@ def auto_start(
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
-                    exclude_mimi_done=True,
+                    exclude_mimi_done=_retry is None,
                     unit_first=(categories is None),
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
@@ -814,7 +836,7 @@ def auto_start(
             skill_quota = 0
 
         ord_unit_ids: list[int] = []
-        if ord_quota > 0:
+        if want_ordinary and ord_quota > 0:
             entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 split_res = split_workpacks(
@@ -822,7 +844,9 @@ def auto_start(
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
                     split_config=initial_cap.split,
-                    statuses=AUTO_ORDINARY_STATUSES,
+                    statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
+                    entry_ids=list(_retry.ordinary) if _retry else None,
+                    include_isolated=_retry is not None,
                     categories=categories,
                     unit_ids=unit_ids,
                     limit=entry_limit,
@@ -830,7 +854,7 @@ def auto_start(
                     write_prompts=False,
                     pattern_rules_path=cfg.pattern_rules_path,
                     include_skill_action_literals=cfg.include_skill_action_literals,
-                    exclude_mimi_done=True,
+                    exclude_mimi_done=_retry is None,
                     unit_first=(categories is None),
                     priority_unit_ids=in_progress_units or None,
                     progress=progress,
@@ -911,6 +935,8 @@ def auto_start(
     if not selected_packs:
         return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
 
+    if _retry:
+        _retry.decorate(selected_packs, selected_packets)
     worker_groups = None
     nested_batches = None
     ws = hybrid_cfg.web_segment
@@ -1011,7 +1037,9 @@ def auto_start(
             )
         capacity = agent_capacity(initial_cap, selected_packs)
 
-    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+    with (nullcontext() if _retry else lock(manifest.operation_lock(cfg), wait_seconds=30.0)):
+        if manifest.get_pointer(cfg).get("active"):
+            raise ValueError("Another dispatch opened during planning")
         with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
             directory, run, _ = manifest.freeze(
                 cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
@@ -1020,7 +1048,8 @@ def auto_start(
                 nested_batches=nested_batches,
                 lanes=active_lanes,
             )
-            state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
+            with (_retry.reservation(cfg, run, selected_packs) if _retry else nullcontext()):
+                state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
             counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
             dash_path = dashboard.render(cfg, directory, run, state, {}, {}, counts)
 
@@ -1324,6 +1353,10 @@ def _collect_apply_locked(
         "collected": collect_summary,
         "applied": exp_res.to_dict(),
         "literals": literal_summary,
+        **({"next_action": "mimi retry-isolated"} if (
+            exp_res.outcome in ("partial_success", "all_isolated")
+            or (collect_summary and collect_summary.get("isolated"))
+        ) else {}),
     }
 
 
@@ -1425,6 +1458,9 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
     print("  3. Undo Last Apply              (safe LIFO rollback)")
     print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
+    print("  5. Retry Isolated Entries")
+    if sync_info.get("open_isolations", 0):
+        print(f"  Open Isolations: {sync_info['open_isolations']} (run Option 5 or 'mimi retry-isolated')")
     print("  0. Exit")
     print("=" * 68)
 
@@ -1464,6 +1500,8 @@ def _handle_active_resume(
 def _run_collect_ui(cfg: MimiConfig) -> None:
     prog = ProgressReporter()
     res = auto_collect_apply(cfg, progress=prog)
+    if res.get("next_action"):
+        print(res["next_action"])
     col = res.get("collected")
     app = res["applied"]
     print("")
@@ -1539,9 +1577,13 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                 print(f"Recovered run {rec.get('run_id', '?')}.")
 
         while True:
+            with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                sync_info["open_isolations"] = conn.execute(
+                    "SELECT count(*) FROM isolation_ledger WHERE state='OPEN'"
+                ).fetchone()[0] if ledger_available(conn) else 0
             _print_banner(sync_info, dashboard_url=dashboard_url)
             try:
-                choice = input("Select [0-4]: ").strip()
+                choice = input("Select [0-5]: ").strip()
             except EOFError:
                 return 0
 
@@ -1648,8 +1690,12 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                             return 0
                         if resync_ans != "y":
                             return 0
+                elif choice == "5":
+                    from .retry_isolated import retry_isolated
+
+                    print(retry_isolated(cfg, progress=ProgressReporter()))
                 else:
-                    print("Invalid choice. Enter 0, 1, 2, 3, or 4.")
+                    print("Invalid choice. Enter 0, 1, 2, 3, 4, or 5.")
                     continue
             except Exception as exc:
                 print(f"\n[ERROR] {exc}")

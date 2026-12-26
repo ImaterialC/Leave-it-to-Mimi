@@ -229,10 +229,10 @@ def test_live_worker_clause_persistence_and_commit(tmp_path):
     raw_packet = protocol.encode(packet)
     (source / "packs" / "wp_live_clause.workpack.json").write_bytes(raw_packet)
     assignment = {
-        "version": protocol.VERSION, "run_id": "run_live", "worker_id": "w01",
+        "version": 1, "run_id": "run_live", "worker_id": "w01",
         "assignment_id": "a_live", "profile": "v2", "rules_path": "README_WORKER.md",
         "rules_sha256": protocol.digest(rules),
-        "return": {"version": protocol.VERSION, "run_id": "run_live", "worker_id": "w01", "assignment_id": "a_live"},
+        "return": {"version": 1, "run_id": "run_live", "worker_id": "w01", "assignment_id": "a_live"},
         "packs": [{"workpack_id": packet["workpack_id"], "binding_sha256": packet["binding_sha256"],
                     "category": "Skill", "entry_ids": [gid, "sk_live_clause_02"], "jp_chars": 30, "bytes": len(raw_packet),
                     "packet_sha256": protocol.digest(raw_packet), "input_path": "packs/wp_live_clause.workpack.json",

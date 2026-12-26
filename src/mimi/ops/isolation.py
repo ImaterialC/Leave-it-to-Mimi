@@ -104,6 +104,20 @@ def record_isolation_case(conn, *, dispatch_id, workpack_id, target_id, source_s
     case_id = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
     excerpt = "".join(c for c in prior_attempt if c == "\n" or unicodedata.category(c) != "Cc")[:1024]
     now = datetime.now(UTC).isoformat()
+    retry_key = (target_type, target_id, source_sha256, dispatch_id)
+    retry_count, prior = conn.execute("""
+        SELECT max(retry_count), max(attempt_no) FROM isolation_ledger
+        WHERE target_type=? AND target_id=? AND source_sha256=?
+          AND reserved_dispatch_id=? AND state='RESERVED'
+    """, retry_key).fetchone()
+    if prior:
+        attempt_no = max(attempt_no, prior + 1, retry_count + 1)
+        conn.execute("""
+            UPDATE isolation_ledger SET state='RESOLVED', resolved_at=?, updated_at=?,
+                resolution_note='superseded_by_retry', reserved_dispatch_id=NULL
+            WHERE target_type=? AND target_id=? AND source_sha256=?
+              AND reserved_dispatch_id=? AND state='RESERVED'
+        """, (now, now, *retry_key))
     conn.execute("""
         INSERT INTO isolation_ledger (
           case_id,dispatch_id,workpack_id,target_type,target_id,source_sha256,submission_sha256,
@@ -113,6 +127,8 @@ def record_isolation_case(conn, *, dispatch_id, workpack_id, target_id, source_s
     """, (case_id, *identity, effective_key_sha, state, reason_code, reason_detail, excerpt,
           raw_sha, int(truncated or excerpt != prior_attempt), deps, json.dumps(provenance or {}, sort_keys=True),
           attempt_no, now, now, now if state == "RESOLVED" else None))
+    if retry_count:
+        conn.execute("UPDATE isolation_ledger SET retry_count=? WHERE case_id=?", (retry_count, case_id))
     return case_id
 
 

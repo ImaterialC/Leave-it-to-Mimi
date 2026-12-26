@@ -52,7 +52,8 @@ def test_wire_arrays_and_exact_exemptions():
 
 def evidence():
     return dict(code="WIRE_ECHO", reason="echo", prior_attempt='["ok"]',
-                prior_attempt_sha256=sha256(b'["ok"]').hexdigest(), truncated=False)
+                prior_attempt_sha256=sha256(b'["ok"]').hexdigest(), truncated=False,
+                window_token="0123abcd")
 
 
 @pytest.mark.parametrize("mode", ["agent", "hybrid"])
@@ -67,8 +68,6 @@ def test_v2_isolated_collection_and_health(request, monkeypatch, mode):
     source, job, packets = frozen(directory, worker)
     jobs = manifest.agent_jobs_run_dir(cfg, directory, run)
     folder = jobs / job["worker_id"]
-    with pytest.raises(ValueError, match="version"):
-        protocol.load_job(folder)
     spec = job["packs"][0]
     pid = spec["workpack_id"]
     for eid in spec["entry_ids"]:

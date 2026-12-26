@@ -490,6 +490,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Force Kyouka headless MasterDB update (--force) unless an active dispatch is open",
     )
 
+    retry = sub.add_parser("retry-isolated", help="Reconcile and retry open isolation cases")
+    retry.add_argument("--mode", choices=("agent", "zip", "github", "hybrid"), default="agent")
+    retry.add_argument("--category")
+    retry.add_argument("--max-packs", type=int)
+    retry.add_argument("--dry-run", action="store_true")
+    retry.add_argument("--no-open", action="store_true")
+
     p_astart = sub.add_parser("auto-start", help="Pack remaining unified delta (full backlog by default) and open HTML dashboard")
     p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github", "hybrid"])
     p_astart.add_argument("--only", choices=["ordinary", "skill"], default=None)
@@ -667,6 +674,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit(res, as_json=args.as_json)
             return 0
 
+        if cmd == "retry-isolated":
+            from mimi.ops.retry_isolated import retry_isolated
+
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            res = retry_isolated(
+                cfg, mode=args.mode, categories=_parse_csv(args.category), max_packs=args.max_packs,
+                dry_run=args.dry_run, open_browser=not args.no_open,
+                progress=ProgressReporter(enabled=not args.as_json),
+            )
+            _emit(res, as_json=args.as_json)
+            return 0
+
         if cmd == "auto-start":
             assert_workspace_not_aliasing_sources(
                 cfg.workspace_db_path,
@@ -752,6 +774,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 progress=prog,
             )
             _emit(res, as_json=args.as_json)
+            if res.get("next_action") and not args.as_json:
+                print(res["next_action"])
             app = res.get("applied") or {}
             if app and not args.as_json:
                 print(f"Exported {app['exported_entries']} | Auto-repaired {app['auto_repaired']} | "

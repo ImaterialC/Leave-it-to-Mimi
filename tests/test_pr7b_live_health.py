@@ -60,7 +60,8 @@ def live_cfg(synthetic_env, tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def dispatch(live_cfg):
+def dispatch(live_cfg, monkeypatch):
+    monkeypatch.setattr(manifest, "VERSION", 1)
     result = auto_flow.auto_start(live_cfg, mode="hybrid", batches=2, open_browser=False)
     assert result["packs"] > 0
     directory, run, _, state = manifest.load_run(live_cfg)
@@ -277,7 +278,7 @@ def test_a11_received_state(dispatch):
             for spec in worker["packs"]:
                 key = f"ops_receipt:v1:{run['run_id']}:{spec['workpack_id']}"
                 rec = {
-                    "version": protocol.VERSION,
+                    "version": 1,
                     "manifest_sha256": manifest_sha,
                     "binding_sha256": spec["binding_sha256"],
                     "linked_sha256": spec["linked_sha256"],

@@ -802,7 +802,7 @@ def build_view(
                 rules_name = "WORKER_RULES.md"
                 if has_agent and bid:
                     info["agentPrompt"] = agent_job.prompt(
-                        run, bid, job_dir=jobs_root / bid, pack_types=ptypes,
+                        run, bid, job_dir=jobs_root / bid, pack_types=ptypes, version=manifest.get("version", 1),
                         project_root=cfg.project_root, total_workers=total_batches,
                         hybrid_mode=True, segment_id=wid,
                     )
@@ -831,7 +831,7 @@ def build_view(
                 job_dir = jobs_root / wid
                 if observed.get("pending", 1):
                     info["prompt"] = agent_job.prompt(
-                        run, wid, job_dir=job_dir, pack_types=ptypes,
+                        run, wid, job_dir=job_dir, pack_types=ptypes, version=manifest.get("version", 1),
                         project_root=cfg.project_root, total_workers=len(manifest["workers"]),
                     )
                 info.update(path=str(job_dir), pathLabel="Copy job path")
@@ -904,7 +904,7 @@ def build_view(
                 job_dir = jobs_root / bid
                 b_info["path"] = str(job_dir)
                 b_info["prompt"] = agent_job.prompt(
-                    run, bid, job_dir=job_dir, pack_types=b_ptypes,
+                    run, bid, job_dir=job_dir, pack_types=b_ptypes, version=manifest.get("version", 1),
                     project_root=cfg.project_root, total_workers=total_batches,
                     hybrid_mode=True,
                 )

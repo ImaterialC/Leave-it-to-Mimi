@@ -19,7 +19,10 @@ from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
 
-VERSION = 1
+PROTOCOL_VERSION_V1 = 1
+PROTOCOL_VERSION_V2 = 2
+VERSION = PROTOCOL_VERSION_V2
+FROZEN_ASSIGNMENT_SHA256 = None
 MAX_RESPONSE = 16 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 MAX_MEMBERS = 500
@@ -388,7 +391,9 @@ def read(path, limit=MAX_RESPONSE):
 def atomic(path, raw, *, sync=True):
     path = safe_path(path.parent, path.name)
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent)
+    # A killed checkpoint write must never leave a foreign file in results/.
+    scratch = path.parent.parent if path.parent.name == "results" else path.parent
+    fd, tmp = tempfile.mkstemp(dir=scratch)
     try:
         with os.fdopen(fd, "wb") as output:
             output.write(raw)
@@ -823,6 +828,26 @@ def _mechanical_normalize(
     return text, (text != original)
 
 
+_WIRE_ECHO_RE = re.compile(
+    r'^\s*\[\s*(?:"(?:batch|rule|speakers|tok|glossary|section|sec|status|partial|ok|err|end|item)"'
+    r'\s*(?:,|\]|$)|[1-9]\d*\s*,\s*(?:"|\{))',
+    re.IGNORECASE,
+)
+
+
+def detect_wire_echo_leak(jp: str, en: str) -> str | None:
+    for line in en.splitlines():
+        raw = line.strip()
+        inner = re.sub(r"^\x60{3}(?:jsonl?|ndjson)?\s*", "", raw, flags=re.I)
+        inner = inner.lstrip("\x60'\"“‘ \t").rstrip("\x60'”’ \t")
+        if inner.endswith(']"'):
+            inner = inner[:-1]
+        for candidate in (raw, inner):
+            if _WIRE_ECHO_RE.match(candidate) and candidate not in jp:
+                return "Worker protocol wire array leaked into English translation"
+    return None
+
+
 def check_answer(
     entry,
     answer,
@@ -830,10 +855,13 @@ def check_answer(
     protected=False,
     adaptive_newlines=False,
     glossary=None,
+    wire_guard=True,
     rhs_newline_strip_fields=None,
 ):
     if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
         raise ValueError("Provide nonblank English without outer whitespace")
+    if wire_guard and (reason := detect_wire_echo_leak(entry.get("jp", ""), answer)):
+        raise ValueError(reason)
     _check_v4_tokens(entry, answer, protected=protected)
     if protected:
         placeholders = [item for item in PLACEHOLDER.findall(answer) if item != "%%"]
@@ -1030,9 +1058,11 @@ def sanitize_prior_en(prior_en):
     return "\n".join(cleaned_lines)
 
 
-def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
+def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None, wire_guard=True):
     if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
         raise ValueError("Provide nonblank English without outer whitespace")
+    if wire_guard and (reason := detect_wire_echo_leak(entry.get("jp_popup", ""), answer)):
+        raise ValueError(reason)
     if has_unexpected_brackets(entry.get("jp_popup", ""), answer):
         raise ValueError("Unexpected double brackets in skill translation")
     if not protected:
@@ -1112,13 +1142,19 @@ def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
     return cases
 
 
+class ValidatorUnavailableError(RuntimeError):
+    pass
+
+
 def _verify_skill_dotnet_cases(cases, *, slot_by_id=None):
-    """Run .NET regex batch verification if pwsh/powershell is available locally."""
     if not cases:
-        return []
-    host = shutil.which("pwsh") or shutil.which("powershell")
+        return {}
+    try:
+        host = shutil.which("pwsh") or shutil.which("powershell")
+    except OSError as exc:
+        raise ValidatorUnavailableError("VALIDATOR_UNAVAILABLE: PowerShell lookup failed") from exc
     if not host:
-        return []
+        raise ValidatorUnavailableError("VALIDATOR_UNAVAILABLE: PowerShell host (pwsh/powershell) not found")
     payload = {"cases": cases}
     cmd = base64.b64encode(_DOTNET_SCRIPT.encode("utf-16le")).decode("ascii")
     try:
@@ -1127,27 +1163,34 @@ def _verify_skill_dotnet_cases(cases, *, slot_by_id=None):
             input=base64.b64encode(json.dumps(payload, ensure_ascii=False).encode("utf-8")),
             capture_output=True, check=True, timeout=60,
         )
-        out = json.loads(base64.b64decode(proc.stdout.strip(), validate=True).decode("utf-8"))
-        rows = out.get("rows", [])
-    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
-        return ["Skill .NET regex verifier failed to execute"]
-    if len(rows) != len(cases):
-        return ["Skill .NET regex verifier returned incomplete results"]
-    errs = []
-    for c, row in zip(cases, rows, strict=True):
+        rows = decode(base64.b64decode(proc.stdout.strip(), validate=True))["rows"]
+        for row in rows:
+            if (type(row) is not dict or type(row["success"]) is not bool
+                    or type(row["index"]) is not int or type(row["length"]) is not int
+                    or type(row["groups"]) is not list or any(type(g) is not str for g in row["groups"])
+                    or (type(row["value"]) is not str if row["success"] else row["value"] is not None)):
+                raise ValueError("Malformed verifier row")
+        by_id = {row["id"]: row for row in rows}
+        if (type(rows) is not list or len(rows) != len(cases) or len(by_id) != len(rows)
+                or set(by_id) != {case["id"] for case in cases}):
+            raise ValueError("Incomplete or mismatched case IDs")
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        raise ValidatorUnavailableError("VALIDATOR_UNAVAILABLE: invalid .NET verifier response") from exc
+    errs = {}
+    for c in cases:
+        row = by_id[c["id"]]
         ok = (
             row.get("success") is True
-            and row.get("index") == 0
+            and type(row.get("index")) is int and row["index"] == 0
+            and type(row.get("length")) is int
             and row.get("length") == len(c["text"].encode("utf-16le")) // 2
             and row.get("groups") == c["groups"]
             and row.get("value") == c["expected"]
         )
         if not ok:
             iid = c["item_id"]
-            if slot_by_id and iid in slot_by_id:
-                errs.append(f"item #{slot_by_id[iid]} ({iid[:12]}): .NET regex match/replacement failed")
-            else:
-                errs.append(f"({iid[:12]}): .NET regex match/replacement failed")
+            label = f"#{slot_by_id[iid]}" if slot_by_id and iid in slot_by_id else iid
+            errs[iid] = f"{label}: VALIDATOR_REJECTED: .NET regex match/replacement failed"
     return errs
 
 
@@ -1217,7 +1260,7 @@ def check_response(raw, packet, *, protected=False, verify_dotnet=False):
     if protected and verify_dotnet and dotnet_cases:
         dn_errs = _verify_skill_dotnet_cases(dotnet_cases)
         if dn_errs:
-            raise ValueError("; ".join(dn_errs[:5]))
+            raise ValueError("; ".join(list(dn_errs.values())[:5]))
     return obj
 
 
@@ -1239,10 +1282,13 @@ def _read_child(parent, name, limit=MAX_RESPONSE):
 
 
 def _load_assignment(root, *, host=False):
-    job = decode(read(root / "ASSIGNMENT.json", MAX_TOTAL))
+    raw = read(root / "ASSIGNMENT.json", MAX_TOTAL)
+    if FROZEN_ASSIGNMENT_SHA256 and digest(raw) != FROZEN_ASSIGNMENT_SHA256:
+        raise ValueError("Frozen job assignment changed")
+    job = decode(raw)
     rules_name = job["rules_path"]
     if (
-        type(job["version"]) is not int or job["version"] not in ((1, 2) if host else (VERSION,)) or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
+        type(job["version"]) is not int or job["version"] not in (PROTOCOL_VERSION_V1, PROTOCOL_VERSION_V2) or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
         or digest(read(safe_path(root, rules_name))) != job["rules_sha256"]
     ):
         raise ValueError("Job rules or version changed")
@@ -1295,10 +1341,20 @@ def check_checkpoint(
     pack_type="ordinary",
     compile_meta=None,
     glossary=None,
+    wire_guard=True,
     rhs_newline_strip_fields=None,
 ):
     if type(record) is not dict or any(record.get(key) != value for key, value in bound.items()):
         raise ValueError("Checkpoint binding changed")
+    if set(record) == set(bound) | {"isolated"}:
+        evidence = record["isolated"]
+        validate_isolation(evidence, checkpoint=True)
+        if (set(evidence) != {"code", "reason", "prior_attempt", "prior_attempt_sha256", "truncated", "window_token"}
+                or len(evidence["prior_attempt"]) > 1024
+                or not isinstance(evidence["window_token"], str)
+                or not re.fullmatch("[0-9a-f]{8}", evidence["window_token"])):
+            raise ValueError("Invalid isolation checkpoint")
+        return None
     if set(record) == set(bound) | {"en"} or (
         pack_type == "skill_effects" and set(record) == set(bound) | {"en", "clause_en"}
     ):
@@ -1313,11 +1369,12 @@ def check_checkpoint(
                     )
                     if assembled != record["en"]:
                         raise ValueError("Skill checkpoint clause_en does not match assembled 'en'")
-            return check_skill_answer(entry, record["en"], compile_meta, protected=True, glossary=glossary)
+            return check_skill_answer(entry, record["en"], compile_meta, protected=True, glossary=glossary, wire_guard=wire_guard)
         check_answer(
             entry,
             record["en"],
             protected=True,
+            wire_guard=wire_guard,
             adaptive_newlines=adaptive_newlines,
             glossary=glossary,
             rhs_newline_strip_fields=rhs_newline_strip_fields,
@@ -1362,14 +1419,18 @@ def scan_job(root, job, packets, *, host=False):
                 continue
             files.remove(name)
             record = decode(_read_child(results, name, 512 * 1024))
-            if host and job.get("version") == 2 and isinstance(record, dict) and "isolated" in record:
+            if isinstance(record, dict) and "isolated" in record and job["version"] != 2:
+                raise ValueError("Isolation requires v2")
+            if (host and job.get("version") == 2 and isinstance(record, dict) and "isolated" in record
+                    and "finish" not in job and isinstance(record["isolated"], dict)
+                    and "window_token" not in record["isolated"]):
                 if set(record) != set(bound) | {"isolated"} or any(record[k] != v for k, v in bound.items()):
                     raise ValueError("Invalid isolation checkpoint binding or fields")
                 validate_isolation(record["isolated"], checkpoint=True)
                 completed[name] = record
                 continue
             check_checkpoint(
-                record, bound, entry, adaptive_newlines=True,
+                record, bound, entry, adaptive_newlines=True, wire_guard=job["version"] == 2,
                 pack_type=ptype, compile_meta=cmeta.get(iid), glossary=glossary,
                 rhs_newline_strip_fields=rhs_strip_fields,
             )
@@ -1990,13 +2051,16 @@ def _compact_skill_row(slot_idx, entry):
     return [slot_idx, obj]
 
 
-def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections, counts, canon_to_alias=None):
+def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections, counts, canon_to_alias=None, *, include_rule=True):
     total_items = sum(len(entries) for _, _, entries in sections)
     lines = [[
         "batch", token, ptype, total_items,
         {"saved": counts["saved"], "held": counts["held"], "rem": counts["remaining"]},
     ]]
-    lines.append(["rule", SKILL_BATCH_RULE if ptype == "skill_effects" else BATCH_RULE])
+    if "isolated" in counts:
+        lines[0][-1]["isolated"] = counts["isolated"]
+    if include_rule:
+        lines.append(["rule", SKILL_BATCH_RULE if ptype == "skill_effects" else BATCH_RULE])
     if speakers:
         lines.append(["speakers", speakers])
     if tok_legend:
@@ -2011,7 +2075,22 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
             rhs_strip = packet.get("rhs_newline_strip_fields") or ()
             defaults = _section_defaults(packet, entries, rhs_strip)
             label = _short_pack_label(spec["workpack_id"])
-            lines.append(["section", label, defaults] if defaults else ["section", label])
+            if "isolated" in counts:
+                category = str(spec.get("category") or packet.get("category", "")).casefold()
+                label = {
+                    "character": "char", "storytitles": "story", "quests": "quest",
+                    "items": "item", "skills": "skill", "events": "event", "systemui": "ui",
+                    "equipment": "gear", "exequipment": "exgear", "uniqueequipment": "unique",
+                    "enemies": "enemy", "homescreen": "home", "profiles": "profile",
+                    "missions": "mission", "locations": "place", "minigames_quiz": "quiz",
+                }.get(category, "text")
+                field = {"name": "name", "description": "desc", "title": "title",
+                         "text": "text", "comment": "msg"}.get(defaults.get("field"))
+                if field and field != label:
+                    label += "/" + field
+                lines.append(["sec", label, defaults])
+            else:
+                lines.append(["section", label, defaults] if defaults else ["section", label])
             win_sibs = {
                 (str(e.get("field_path") or ""), str(e["jp"])[:240])
                 for e in entries
@@ -2022,13 +2101,16 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
         else:
             for e in entries:
                 slot_idx += 1
-                lines.append(_compact_skill_row(slot_idx, e))
+                row = _compact_skill_row(slot_idx, e)
+                if "repair" in e:
+                    row[1]["repair"] = e["repair"]
+                lines.append(row)
     wire_bytes = sum(len(_jsonl_line_bytes(line)) for line in lines)
     return lines, wire_bytes
 
 
 def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, collected_pack_ids=None,
-                       packet_reader=None):
+                       packet_reader=None, include_rule=True):
     if packet_reader is None:
         packet_reader = _load_packet
     pack_list = job["packs"] if active_packs is None else active_packs
@@ -2133,7 +2215,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
     token_seed = [slot_pairs, alias_to_canon] if alias_to_canon else slot_pairs
     token = digest(encode(token_seed))[:8]
     lines, wire_bytes = _render_window_lines(
-        ptype, token, cur_speakers, tok_legend, cur_glossary, sections, counts, canon_to_alias,
+        ptype, token, cur_speakers, tok_legend, cur_glossary, sections, counts, canon_to_alias, include_rule=include_rule,
     )
     json_view = {
         "status": "Pending",
@@ -2141,6 +2223,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
         "pack_type": ptype,
         "count": len(slots),
         "wire_bytes": wire_bytes,
+        **({"isolated": counts["isolated"]} if "isolated" in counts else {}),
         "oversized": wire_bytes > WINDOW_MAX_WIRE_BYTES,
         "saved": counts["saved"],
         "held": counts["held"],
@@ -2174,6 +2257,9 @@ def _resolve_counts(
     collected_count=0,
     force_scan=False,
 ):
+    if job.get("version") == 2:
+        return _v2_counts(root, job, results, saved_items, pending_count, segment, collected_count,
+                          force_scan or first_pending is None)
     saved_names = {name for _, _, name in saved_items}
     holds = (
         None
@@ -2298,7 +2384,7 @@ def _validate_slot_map(mapping, n_slots, label):
     return out
 
 
-def _parse_block_payload(raw_text):
+def _parse_block_payload(raw_text, *, v2=False):
     """Parse fail-closed non-JSON block reply (@batch / @N / @N.K / @hold N / @end)."""
     text = raw_text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
     lines = text.split("\n")
@@ -2329,6 +2415,10 @@ def _parse_block_payload(raw_text):
             return
         if cur_kind == "hold":
             non_empty = [ln for ln in cur_lines if ln.strip()]
+            if v2 and len(non_empty) != 1:
+                raw_hold[cur_slot] = "\n".join(cur_lines)
+                cur_kind = None
+                return
             if len(non_empty) != 1:
                 raise ValueError(f"@hold {cur_slot}: Expected a single non-empty hold reason line")
             raw_hold[cur_slot] = non_empty[0].strip()
@@ -2437,7 +2527,7 @@ def _parse_block_payload(raw_text):
     return out
 
 
-def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_block_format, skip_slot_idxs=None):
+def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_block_format, skip_slot_idxs=None, replay=False):
     """Validate and assemble @N.K clause replies into raw_t BEFORE _validate_slot_map()."""
     if not raw_c:
         return dict(raw_t), {}, []
@@ -2508,6 +2598,10 @@ def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_bloc
         slot_failed = False
         for c_idx, (cm, raw_c_en) in enumerate(zip(clauses_meta, ordered_raw, strict=True), 1):
             c_jp = str(cm.get("jp") or "")
+            if not isinstance(raw_c_en, str):
+                errors.append(f"#{slot_idx}: Expected clause string")
+                slot_failed = True
+                continue
             if is_block_format and "\\n" in raw_c_en and "\\n" not in c_jp:
                 errors.append(
                     f"item #{slot_idx}.{c_idx} ({short_id}): Literal '\\n' found in block reply — use actual line breaks"
@@ -2527,8 +2621,15 @@ def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_bloc
                 continue
             norm_c = _PRIOR_CAST_LINE_RE.sub("", norm_c).strip()
             norm_c = _PRIOR_BULLET_PREFIX_RE.sub("", norm_c).strip()
+            if replay:
+                norm_clauses.append(norm_c)
+                continue
             if not norm_c or len(norm_c) > 16384:
                 errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Provide nonblank English clause translation")
+                slot_failed = True
+                continue
+            if reason := detect_wire_echo_leak(c_jp, norm_c):
+                errors.append(f"#{slot_idx}: {reason}")
                 slot_failed = True
                 continue
             if JP_CHAR.search(norm_c):
@@ -2632,6 +2733,387 @@ def _hydrate_slots_from_pairs(root, job, pairs, *, allowed_pack_ids=None):
     return slots, ptype
 
 
+def _valid_v2_receipt(rec, active=None):
+    if not _valid_batch_receipt(rec, require_slots=active is not None):
+        return False
+    if (rec["version"] != 2 or rec["ptype"] not in ("ordinary", "skill_effects")
+            or not re.fullmatch("[0-9a-f]{8}", rec["token"])
+            or not re.fullmatch("[0-9a-f]{64}", rec["payload_sha"])
+            or type(rec["wire_bytes_delta"]) is not int or rec["wire_bytes_delta"] < 0
+            or any(type(rec[k]) is not int or rec[k] < 0 or rec["ok"][k] != rec[k]
+                   for k in ("confirmed", "valid", "held", "isolated", "already_saved"))
+            or rec["valid"] + rec["held"] + rec["isolated"] + rec["already_saved"]
+               + rec.get("skipped_collected", 0) != rec["confirmed"]):
+        return False
+    if active is None:
+        return True
+    if (any(rec[k] != active[k] for k in ("token", "slots", "aliases"))
+            or rec["wire_bytes_delta"] != active["wire_bytes"]
+            or not isinstance(rec["collapse"], dict) or len(rec["verdicts"]) != rec["confirmed"]):
+        return False
+    kinds = Counter()
+    for idx, verdict in enumerate(rec["verdicts"], 1):
+        kind = verdict["kind"]
+        if verdict["slot"] != idx or kind not in ("en", "hold", "isolated", "saved", "collected"):
+            return False
+        if kind != "collected" and not re.fullmatch("[0-9a-f]{64}", verdict["sha256"]):
+            return False
+        if kind == "isolated" and not (verdict["code"].strip() and verdict["reason"].strip()):
+            return False
+        kinds[kind] += 1
+    return (kinds["en"] == rec["valid"] and kinds["hold"] == rec["held"]
+            and kinds["isolated"] == rec["isolated"] and kinds["saved"] == rec["already_saved"])
+
+
+def _read_cache_strict(root, job, segment=None):
+    try:
+        path = safe_path(root, _counts_cache_file(segment))
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return {}
+        doc = decode(read(path, 256 * 1024))
+        checksum = doc.pop("checksum")
+        if (checksum != digest(encode(doc)) or doc["assignment_id"] != job["assignment_id"]
+                or doc["segment"] != segment or doc["version"] != 2
+                or any(type(doc[k]) is not int or doc[k] < 0 for k in ("held", "isolated", "total", "wire_bytes"))
+                or doc["held"] + doc["isolated"] > doc["total"]
+                or (doc["active_window"] is not None and not _valid_active_window(doc["active_window"]))
+                or not re.fullmatch("[0-9a-f]{64}", doc["names_sha"])
+                or doc["last_ptype"] != (doc["last_batch"] or {}).get("ptype")
+                or (doc["last_batch"] is not None and not _valid_v2_receipt(doc["last_batch"]))
+                or (doc["pending_batch"] is not None and (not doc["active_window"]
+                    or not _valid_v2_receipt(doc["pending_batch"], doc["active_window"])))):
+            raise ValueError
+        return doc
+    except (KeyError, TypeError, AttributeError, ValueError, OSError, RecursionError) as exc:
+        raise ValueError("Corrupt worker state cache") from exc
+
+
+def guard_pending(root, job, *, segment=None, stepping=False):
+    if job["version"] != 2:
+        return
+    for scope in (None, *(job.get("segments") or ())):
+        if segment and scope and segment != scope:
+            continue
+        pending = _read_cache_strict(root, job, scope).get("pending_batch")
+        if pending and not (stepping and scope == segment):
+            suffix = f" --segment {scope}" if scope else ""
+            raise ValueError(f"Interrupted batch {pending['token']}: replay identical step payload{suffix}")
+
+
+def _store_v2(root, job, segment, doc):
+    doc.update(version=2, assignment_id=job["assignment_id"], segment=segment)
+    raw = encode(dict(doc, checksum=digest(encode(doc))))
+    if len(raw) > 256 * 1024:
+        raise ValueError("Worker intent exceeds 256 KiB")
+    atomic(safe_path(root, _counts_cache_file(segment)), raw)
+
+
+def _v2_counts(root, job, results, items, remaining, segment, collected, force_scan):
+    cache = _read_cache_strict(root, job, segment)
+    fp = _results_dir_fingerprint(results, allowed_names={name for _, _, name in items})
+    if not force_scan and cache.get("names_sha") == fp and cache["total"] == len(items):
+        holds, isolated = cache["held"], cache["isolated"]
+    else:
+        holds = isolated = 0
+        loaded = {}
+        for spec, eid, name in items:
+            pid = spec["workpack_id"]
+            if pid not in loaded:
+                packet = _load_packet(root, spec)
+                loaded[pid] = packet, {item_id_of(e, packet_type(packet)): e for e in packet["entries"]}
+            packet, entries = loaded[pid]
+            record = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(record, checkpoint_binding_for(job, spec, eid), entries[eid],
+                             adaptive_newlines=True, pack_type=packet_type(packet),
+                             compile_meta=(packet.get("compile_meta") or {}).get(eid),
+                             glossary=packet.get("glossary"), rhs_newline_strip_fields=packet.get("rhs_newline_strip_fields"))
+            holds += "hold" in record
+            isolated += "isolated" in record
+    return dict(saved=len(items) - holds - isolated, held=holds, isolated=isolated,
+                remaining=remaining, collected=collected)
+
+
+def _v2_view(root, job, segment, collected, *, receipt=None, recovery=False):
+    results, saved, items, first, remaining, _, packs, skipped = _scan_agent_index(
+        root, job, segment=segment, collected_pack_ids=collected)
+    cache = _read_cache_strict(root, job, segment)
+    # The intent already verified all new bytes. Reuse the previous counts only
+    # if no other writer changed the checkpoint set underneath the window.
+    prior = {name for _, _, name in items}
+    if receipt:
+        intent = cache["pending_batch"]
+        for (pid, eid), v in zip(intent["slots"], intent["verdicts"], strict=True):
+            if v["kind"] in ("en", "hold", "isolated"):
+                prior.discard(checkpoint_name_for(pid, eid))
+    if (receipt and len(prior) == cache["total"]
+            and cache["names_sha"] == _results_dir_fingerprint(results, allowed_names=prior)):
+        holds = cache["held"] + receipt["held"]
+        isolated = cache["isolated"] + receipt["isolated"]
+        counts = dict(saved=len(items) - holds - isolated, held=holds, isolated=isolated,
+                      remaining=remaining, collected=skipped)
+    else:
+        counts = _v2_counts(root, job, results, items, remaining, segment, skipped, not first)
+    active = None
+    if first:
+        include_rule = recovery or not receipt or receipt["ptype"] != packet_type(first[0])
+        win = _build_turn_window(root, job, saved, counts, active_packs=packs,
+                                 collected_pack_ids=collected, include_rule=include_rule)
+        active = dict(token=win["token"], aliases=win["aliases"], wire_bytes=win["wire_bytes"],
+                      slots=[[sp["workpack_id"], eid] for sp, _, _, eid in win["slots"]])
+        view = {"lines": win["lines"], "json": win["json"]}
+    else:
+        status = "Needs clarification" if counts["held"] else "Ready for collection"
+        meta = dict(counts, rem=0)
+        del meta["remaining"]
+        view = {"lines": [["status", status, meta]], "json": dict(counts, status=status)}
+    last = receipt or cache.get("last_batch")
+    doc = dict(names_sha=_results_dir_fingerprint(results, allowed_names={n for _, _, n in items}),
+               total=len(items), held=counts["held"], isolated=counts["isolated"],
+               last_batch=last, last_ptype=last["ptype"] if last else None,
+               pending_batch=None, active_window=active,
+               wire_bytes=cache.get("wire_bytes", 0) + (receipt["wire_bytes_delta"] if receipt else 0))
+    _store_v2(root, job, segment, doc)
+    return view
+
+
+def _attempt(payload, key):
+    for field in ("hold", "t", "c"):
+        if key in payload.get(field, {}):
+            value = payload[field][key]
+            return value if isinstance(value, str) else encode(value).decode()
+    raise ValueError("Missing slot")
+
+
+def _isolation(payload, slot, code, reason):
+    raw = _attempt(payload, str(slot))
+    excerpt = "".join(ch if ch.isprintable() or ch == "\n" else f"\\u{ord(ch):04x}" for ch in raw[:1024])[:1024]
+    return {"isolated": dict(code=code, reason=reason[:400], prior_attempt=excerpt,
+                             truncated=excerpt != raw, prior_attempt_sha256=digest(raw.encode()),
+                             window_token=payload["batch"])}
+
+
+def _slot_answer(payload, idx, slots, ptype, aliases, block, *, replay=False):
+    key = str(idx)
+    _, packet, entry, eid = slots[idx - 1]
+    if key in payload.get("hold", {}):
+        reason = payload["hold"][key]
+        if not isinstance(reason, str):
+            raise ValueError("Expected hold reason string")
+        if block and "\n" in reason:
+            raise ValueError("Use one hold reason line")
+        return {"hold": reason}
+    if key in payload.get("c", {}):
+        merged, clauses, errors = _merge_skill_clause_replies(
+            {}, {key: payload["c"][key]}, {}, slots, ptype, is_block_format=block, replay=replay)
+        if errors:
+            raise ValueError(errors[0].split(": ", 1)[-1])
+        return {"en": merged[key], "clause_en": clauses[idx]}
+    if (packet.get("compile_meta") or {}).get(eid, {}).get("assembly_mode") == "clause_v1":
+        raise ValueError("Use ordered @N.K clause replies")
+    raw = payload["t"][key]
+    if not isinstance(raw, str):
+        raise ValueError("Expected English string")
+    jp = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+    if block and "\\n" in raw and "\\n" not in jp:
+        raise ValueError("Use actual line breaks")
+    expected = {m.group() for m in CANONICAL_TOKEN_RE.finditer(jp)}
+    norm, _ = _mechanical_normalize(
+        jp, raw, context=str(entry.get("ctx") or ""), source_table=str(entry.get("source_table") or ""),
+        field_path=str(entry.get("field_path") or ""), is_skill=ptype == "skill_effects",
+        expected_aliases={k for k, v in aliases.items() if v in expected} or None,
+        glossary=packet.get("glossary") or [])
+    return {"en": _expand_aliases(norm, aliases, expected, jp) if aliases else norm}
+
+
+def _evaluate_window(job, slots, ptype, payload, aliases, block, skipped):
+    answers, failures, cases, pairs, by_pack = {}, {}, {}, [], {}
+    for idx, (spec, _packet, entry, _eid) in enumerate(slots, 1):
+        if idx in skipped:
+            continue
+        hold = str(idx) in payload.get("hold", {})
+        try:
+            answers[idx] = _slot_answer(payload, idx, slots, ptype, aliases, block)
+        except ValueError as exc:
+            failures[idx] = str(exc)
+        if not hold:
+            jp = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+            en = answers[idx]["en"] if idx in answers else _attempt(payload, str(idx))
+            pairs.append((idx, jp, en))
+            by_pack.setdefault(spec["workpack_id"], []).append(pairs[-1])
+
+    implicated = detect_batch_collapse(pairs) if len(pairs) >= 3 else set()
+    for group in by_pack.values():
+        if len(group) >= 3:
+            implicated.update(detect_batch_collapse(group))
+    collapse = dict(eligible=sum(len(_strip_markup(jp or "")) >= 6 for _, jp, _ in pairs),
+                    implicated_slots=sorted(implicated),
+                    packs={pid: [slots[i-1][3] for i, _, _ in group if i in implicated]
+                           for pid, group in by_pack.items()})
+    for idx, (spec, packet, entry, eid) in enumerate(slots, 1):
+        if idx in skipped:
+            continue
+        if idx in implicated:
+            failures[idx] = "Suspected duplicate collapse"
+        if idx not in failures:
+            bound = checkpoint_binding_for(job, spec, eid)
+            try:
+                cases[idx] = check_checkpoint(
+                    bound | answers[idx], bound, entry, adaptive_newlines=True, pack_type=ptype,
+                    compile_meta=(packet.get("compile_meta") or {}).get(eid),
+                    glossary=packet.get("glossary"), rhs_newline_strip_fields=packet.get("rhs_newline_strip_fields"))
+            except ValueError as exc:
+                failures[idx] = str(exc)
+        if idx in failures:
+            reason = failures[idx] or "Invalid translation"
+            code = "INVALID_TRANSLATION"
+            if idx in implicated:
+                code = "SUSPECT_DUPLICATE_COLLAPSE"
+            elif str(idx) in payload.get("hold", {}):
+                code = "INVALID_HOLD_REASON"
+            elif "wire array" in reason:
+                code = "WIRE_ECHO_LEAK"
+            answers[idx] = _isolation(payload, idx, code, reason)
+    slot_by_id = {slots[i-1][3]: i for i in cases}
+    rejected = _verify_skill_dotnet_cases([c for group in cases.values() for c in group or ()],
+                                          slot_by_id=slot_by_id)
+    for eid in rejected:
+        idx = slot_by_id[eid]
+        answers[idx] = _isolation(payload, idx, "DOTNET_REGEX_MISMATCH", "VALIDATOR_REJECTED: .NET regex mismatch")
+    return answers, collapse
+
+
+def _step_v2(root, job, segment, collected, payload, sha, block):
+    cache = _read_cache_strict(root, job, segment)
+    token = payload["batch"]
+    intent = cache.get("pending_batch")
+    recovery = intent is not None
+    last = cache.get("last_batch")
+    if recovery:
+        if token != intent["token"]:
+            raise ValueError(f"Replay interrupted batch {intent['token']} first")
+        if sha != intent["payload_sha"]:
+            raise ValueError(f"Conflicting payload for interrupted batch {token}")
+    elif last and token == last["token"] and token != (cache.get("active_window") or {}).get("token"):
+        if sha != last["payload_sha"]:
+            raise ValueError(f"Conflicting saved result for batch {token}")
+        return {"ok": dict(last["ok"], already_saved=last["confirmed"]),
+                "next": _v2_view(root, job, segment, collected, recovery=True)}
+    window = intent or cache.get("active_window")
+    if not window or token != window["token"]:
+        raise ValueError("Stale batch token. Run worker.py batch")
+    pairs, aliases = window["slots"], window["aliases"]
+    if digest(encode([pairs, aliases] if aliases else pairs))[:8] != token:
+        raise ValueError("Corrupt worker state cache")
+    keys = [k for field in ("t", "c", "hold") for k in payload.get(field, {})]
+    if sorted(keys) != sorted(str(i) for i in range(1, len(pairs) + 1)):
+        raise ValueError("Cover each slot exactly once across t, c and hold")
+    results, saved, _, _, _, _, packs, _ = _scan_agent_index(
+        root, job, segment=segment, collected_pack_ids=collected)
+    slots, ptype = _hydrate_slots_from_pairs(root, job, pairs,
+                                            allowed_pack_ids={p["workpack_id"] for p in packs})
+    if recovery and ptype != intent["ptype"]:
+        raise ValueError("Interrupted batch packet type changed")
+    if not recovery:
+        skipped = {i for i, (pid, eid) in enumerate(pairs, 1) if pid in collected or (pid, eid) in saved}
+        answers, collapse = _evaluate_window(job, slots, ptype, payload, aliases, block, skipped)
+        verdicts = []
+        for idx, (spec, _, _, eid) in enumerate(slots, 1):
+            pid = spec["workpack_id"]
+            if pid in collected:
+                verdicts.append(dict(slot=idx, kind="collected", code="", sha256=None))
+                continue
+            if idx in skipped:
+                raw = _read_child(results, checkpoint_name_for(pid, eid), 512 * 1024)
+                kind, evidence = "saved", {}
+            else:
+                answer = answers[idx]
+                kind = next(k for k in ("en", "hold", "isolated") if k in answer)
+                evidence = answer.get("isolated", {})
+                raw = encode(checkpoint_binding_for(job, spec, eid) | answer)
+                if len(raw) > 512 * 1024:
+                    raise ValueError(f"#{idx}: checkpoint exceeds 512 KiB")
+            verdicts.append(dict(slot=idx, kind=kind, code=evidence.get("code", ""),
+                                 reason=evidence.get("reason", ""), sha256=digest(raw)))
+        kinds = Counter(v["kind"] for v in verdicts)
+        ok = dict(confirmed=len(slots), valid=kinds["en"], isolated=kinds["isolated"],
+                  held=kinds["hold"], already_saved=kinds["saved"])
+        if kinds["collected"]:
+            ok["skipped_collected"] = kinds["collected"]
+        intent = dict(version=2, token=token, payload_sha=sha, ptype=ptype, slots=pairs,
+                      aliases=aliases, verdicts=verdicts, collapse=collapse, ok=ok,
+                      wire_bytes_delta=window["wire_bytes"], **ok)
+        _store_v2(root, job, segment, dict(cache, pending_batch=intent))
+
+    # Replay only the deterministic rendering of accepted text and recorded reasons.
+    writes, expected = {}, {}
+    for idx, (slot, verdict) in enumerate(zip(slots, intent["verdicts"], strict=True), 1):
+        spec, _, _, eid = slot
+        pid, kind = spec["workpack_id"], verdict["kind"]
+        if kind == "collected":
+            if pid not in collected:
+                raise ValueError("Collected pack state changed")
+            continue
+        name = checkpoint_name_for(pid, eid)
+        expected[name] = verdict["sha256"]
+        if (results / name).exists():
+            raw = _read_child(results, name, 512 * 1024)
+        elif kind == "saved":
+            raise ValueError(f"#{idx}: missing prior checkpoint")
+        else:
+            if not recovery:
+                answer = answers[idx]
+            elif kind == "isolated":
+                answer = _isolation(payload, idx, verdict["code"], verdict["reason"])
+            else:
+                answer = _slot_answer(payload, idx, slots, ptype, aliases, block, replay=True)
+            raw = encode(checkpoint_binding_for(job, spec, eid) | answer)
+            writes[name] = raw
+        if digest(raw) != expected[name]:
+            raise ValueError(f"#{idx}: conflicting checkpoint for interrupted batch {token}")
+    for name, raw in writes.items():
+        atomic(results / name, raw)
+    if any(digest(_read_child(results, name, 512 * 1024)) != sha256_hex for name, sha256_hex in expected.items()):
+        raise ValueError(f"Checkpoint verification failed for interrupted batch {token}")
+    receipt = {k: v for k, v in intent.items() if k not in ("verdicts", "aliases", "slots", "collapse")}
+    view = _v2_view(root, job, segment, collected, receipt=receipt, recovery=recovery)
+    for verdict in intent["verdicts"]:
+        if verdict["kind"] == "isolated":
+            reason = ANY_GLOSSARY_BRACKET_RE.sub("<token>", verdict["reason"])
+            print(f"#{verdict['slot']}: {' '.join(reason.split())}", file=sys.stderr)
+    return {"ok": receipt["ok"], "next": view}
+
+
+def _finish(root, segment):
+    with lock(root / ".worker.lock", wait_seconds=10.0):
+        job = _load_assignment(root)
+        meta = job.get("finish")
+        if (job["version"] != 2 or not isinstance(meta, dict) or meta["lane"] != "agent"
+                or meta["mode"] not in ("agent", "hybrid")
+                or any(meta[k] != identifier(job[k]) for k in ("run_id", "worker_id"))
+                or not Path(meta["project_root"]).is_absolute()):
+            raise ValueError("Invalid finish binding")
+        if any(job["return"][k] != job[k] for k in ("run_id", "worker_id", "assignment_id", "version")):
+            raise ValueError("Finish envelope mismatch")
+        segment, _ = _resolve_segment_packs(job, segment)
+        guard_pending(root, job, segment=segment)
+        check_job_hygiene(root)
+        collected = read_collected_pack_ids(root, valid_pack_ids={p["workpack_id"] for p in job["packs"]})
+        results, _, items, _, remaining, _, _, skipped = _scan_agent_index(
+            root, job, segment=segment, collected_pack_ids=collected)
+        if remaining or _v2_counts(root, job, results, items, remaining, segment, skipped, True)["held"]:
+            raise ValueError("Cannot finish with pending slots or explicit holds")
+        project = Path(meta["project_root"])
+        cmd = [sys.executable, "-P", "-m", "mimi", "auto-collect-apply", "--dispatch-id", job["run_id"]]
+        if meta["mode"] == "hybrid" or job.get("total_workers", 1) > 1:
+            cmd.extend(["--worker", segment or job["worker_id"]])
+        if meta["mode"] == "hybrid":
+            cmd.extend(["--lane", "agent"])
+    env = dict(os.environ, PYTHONPATH=str(project / "src"), PYTHONUTF8="1")
+    return subprocess.run(cmd, cwd=project, env=env, shell=False, check=False).returncode
+
+
 def _step_agent(
     root,
     job,
@@ -2662,7 +3144,7 @@ def _step_agent(
     )
     is_block_format = first_nonempty.startswith("@")
     if is_block_format:
-        payload = _parse_block_payload(decoded_text)
+        payload = _parse_block_payload(decoded_text, v2=job["version"] == 2)
     else:
         try:
             payload = decode(decoded_text.encode("utf-8"))
@@ -2684,6 +3166,8 @@ def _step_agent(
     raw_hold = payload.get("hold", {})
     if type(raw_t) is not dict or type(raw_c) is not dict or type(raw_hold) is not dict:
         raise ValueError("Expected JSON objects for 't', 'c', and 'hold'")
+    if job["version"] == 2:
+        return _step_v2(root, job, segment, collected, payload, digest(raw), is_block_format)
     if any(type(v) is not str for v in raw_t.values()) or any(type(v) is not str for v in raw_hold.values()):
         raise ValueError("All translation and hold values must be strings")
     sha_obj = {"batch": batch_tok, "t": raw_t, "hold": raw_hold}
@@ -2931,7 +3415,7 @@ def _step_agent(
             )
 
     if not errors and dotnet_cases:
-        errors.extend(_verify_skill_dotnet_cases(dotnet_cases, slot_by_id=slot_by_id))
+        errors.extend(_verify_skill_dotnet_cases(dotnet_cases, slot_by_id=slot_by_id).values())
 
     if errors:
         detail = "; ".join(errors[:15])
@@ -3176,7 +3660,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
             )
 
     if not errors and dotnet_cases:
-        errors.extend(_verify_skill_dotnet_cases(dotnet_cases))
+        errors.extend(_verify_skill_dotnet_cases(dotnet_cases).values())
 
     if errors:
         detail = "; ".join(errors[:5])
@@ -3194,7 +3678,7 @@ def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *,
     # Validate the entire request first. Each write remains independently resumable.
     for name, record in writes:
         atomic(results / name, encode(record))
-    if writes and prior_holds is not None:
+    if job["version"] == 1 and writes and prior_holds is not None:
         new_holds = prior_holds + sum("hold" in record for _, record in writes)
         new_names = prior_names | {name for name, _ in writes}
         existing_cache = _read_raw_cache_doc(root, segment=segment)
@@ -3229,6 +3713,9 @@ def agent(root, args):
         results, saved_by_eid, saved_items, first_pending, pending_count, segment, active_packs, collected_count = (
             _scan_agent_index(root, job, segment=seg_arg, collected_pack_ids=collected_pack_ids)
         )
+        guard_pending(root, job, segment=segment, stepping=args.command == "step")
+        if args.command == "batch" and job["version"] == 2:
+            return _v2_view(root, job, segment, collected_pack_ids)
         if args.command == "batch":
             return _render_batch_view(
                 root, job, results, saved_by_eid, saved_items, first_pending, pending_count,
@@ -3327,8 +3814,12 @@ def build_return(root, directory, output):
 
 
 def main():
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser()
     subs = parser.add_subparsers(dest="command", required=True)
+    for name in ("finish", "status"):
+        subs.add_parser(name).add_argument("--segment", default=None)
     batch_parser = subs.add_parser("batch")
     batch_parser.add_argument("--segment", default=None)
     batch_parser.add_argument("--json", action="store_true", dest="as_json")
@@ -3353,6 +3844,8 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     try:
+        if args.command == "finish":
+            return _finish(root, args.segment)
         if args.command == "responses":
             build_return(root, Path(args.directory), args.out)
         elif args.command == "batch":
@@ -3374,7 +3867,7 @@ def main():
                 sys.stdout.buffer.write(out)
         else:
             sys.stdout.buffer.write(encode(agent(root, args)) + b"\n")
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (ValidatorUnavailableError, OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
         message = str(exc)
         if args.command == "step":
             # Malformed payload fields can be echoed before a window's aliases are known.
