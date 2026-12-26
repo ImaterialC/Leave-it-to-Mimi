@@ -1111,7 +1111,7 @@ def auto_collect_apply(
                     and not col_res["cleanup_pending"]
                     and not has_parse_errors
                 )
-                # Keep dispatch open (PARTIAL) until all packs collect or explicit unscoped --finalize-partial.
+                # Keep dispatch open (PARTIAL) until all packs collect or unscoped --finalize-partial.
                 can_finalize_partial = want_partial and (not is_scoped or not is_multi_target)
                 should_close = all_done or (
                     can_finalize_partial

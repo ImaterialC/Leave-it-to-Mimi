@@ -135,30 +135,37 @@ def _fsync_dir(directory: Path) -> None:
         os.close(fd)
 
 
-def _atomic_write_bytes(path: Path, data: bytes, *, sync: bool = False) -> None:
+def _durable_write_bytes(path: Path, data: bytes) -> None:
+    """Atomically write and fsync file bytes (plus parent dir on POSIX) before rename."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.mimi.tmp")
     try:
-        if sync:
-            with tmp.open("wb") as handle:
-                handle.write(data)
-                handle.flush()
-                os.fsync(handle.fileno())
-        else:
-            tmp.write_bytes(data)
+        with tmp.open("wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
         os.replace(tmp, path)
-        if sync:
-            _fsync_dir(path.parent)
+        _fsync_dir(path.parent)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.mimi.tmp")
+    try:
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
 
 
 def _atomic_write_json(path: Path, payload: Mapping[str, Any]) -> None:
-    _atomic_write_bytes(
+    _durable_write_bytes(
         path,
         json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"),
-        sync=True,
     )
 
 
@@ -520,7 +527,7 @@ def write_retirement_backups(
     empty_dir = run_dir / "empty_files"
     for item in planned.items:
         if item.is_empty:
-            _atomic_write_bytes(empty_dir / item.rel_path, item.pre_bytes, sync=True)
+            _durable_write_bytes(empty_dir / item.rel_path, item.pre_bytes)
             manifest["archived_empty_files"].append(
                 {
                     "rel_path": item.rel_path,
@@ -529,7 +536,7 @@ def write_retirement_backups(
                 }
             )
         else:
-            _atomic_write_bytes(originals_dir / item.rel_path, item.pre_bytes, sync=True)
+            _durable_write_bytes(originals_dir / item.rel_path, item.pre_bytes)
             manifest["archived_files"].append(
                 {
                     "rel_path": item.rel_path,
@@ -1016,8 +1023,6 @@ def _apply_undo_db_updates(
                     rel_path, category, unit_id, file_sha256, entry_count, last_run_id, updated_at, min_status
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(rel_path) DO UPDATE SET
-                    category = excluded.category,
-                    unit_id = excluded.unit_id,
                     file_sha256 = excluded.file_sha256,
                     entry_count = excluded.entry_count,
                     last_run_id = excluded.last_run_id,
