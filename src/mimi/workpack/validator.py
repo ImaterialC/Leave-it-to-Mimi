@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -40,6 +41,20 @@ from mimi.xuat.rhs_scanner import (
 )
 
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
+_WIRE_ECHO_RE = re.compile(
+    r'^\s*\[\s*"(?:tok|rule|batch|speakers|section|ok|err|end|item)"\s*,',
+    re.IGNORECASE,
+)
+
+
+def _detect_wire_echo_leak(jp: str, en: str) -> str | None:
+    """Reject worker protocol JSONL wire arrays echoed as translations."""
+    stripped_en = en.strip()
+    if not stripped_en:
+        return None
+    if _WIRE_ECHO_RE.match(stripped_en) and not jp.strip().startswith("["):
+        return "Worker protocol wire array leaked into English translation"
+    return None
 
 
 @dataclass(slots=True)
@@ -303,6 +318,11 @@ def validate_translation(
         errors.append(
             ValidationFinding(4, "SUSPECT_DUMMY_TRANSLATION", "ERROR", dummy_reason)
         )
+    wire_reason = _detect_wire_echo_leak(jp, cleaned_en)
+    if wire_reason is not None:
+        errors.append(
+            ValidationFinding(4, "WIRE_ECHO_LEAK", "ERROR", wire_reason)
+        )
 
     # Gate 5: Glossary v4 & Guardrail Compliance
     _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
@@ -531,6 +551,11 @@ def _validate_glossary_free_row(
     if dummy_reason is not None:
         errors.append(
             ValidationFinding(4, "SUSPECT_DUMMY_TRANSLATION", "ERROR", dummy_reason)
+        )
+    wire_reason = _detect_wire_echo_leak(jp, cleaned_en)
+    if wire_reason is not None:
+        errors.append(
+            ValidationFinding(4, "WIRE_ECHO_LEAK", "ERROR", wire_reason)
         )
     return errors
 
