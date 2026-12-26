@@ -265,7 +265,7 @@ def observe(
         if not folder.is_dir():
             if tolerate_live_writes:
                 summary[worker] = {
-                    "saved": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
+                    "saved": 0, "isolated": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
                     "complete_packs": 0, "missing_folder": True,
                 }
                 continue
@@ -297,8 +297,8 @@ def observe(
         attempts = 3 if tolerate_live_writes else 1
         for attempt in range(attempts):
             try:
-                first_scan = scan_job(folder, job, packets)
-                second_scan = scan_job(folder, job, packets)
+                first_scan = scan_job(folder, job, packets, host=True)
+                second_scan = scan_job(folder, job, packets, host=True)
             except (OSError, ValueError):
                 if attempt + 1 < attempts:
                     time.sleep(0.15)
@@ -315,7 +315,7 @@ def observe(
         if saved is None:
             if tolerate_live_writes:
                 busy_info = {
-                    "saved": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
+                    "saved": 0, "isolated": 0, "held": {}, "pending": sum(len(p["entries"]) for p in packets),
                     "complete_packs": 0, "busy": True, "running": True,
                     "delivery": "Running (writing checkpoints)",
                 }
@@ -328,7 +328,7 @@ def observe(
                             if (spec_by_pid.get(p["workpack_id"], {}).get("segment_id") or worker) == seg_id
                         )
                         summary[seg_id] = {
-                            "saved": 0, "held": {}, "pending": seg_total,
+                            "saved": 0, "isolated": 0, "held": {}, "pending": seg_total,
                             "complete_packs": 0, "busy": True, "running": True,
                             "batch_id": worker, "delivery": "Running (writing checkpoints)",
                         }
@@ -346,11 +346,14 @@ def observe(
             collected_elsewhere = set()
 
         holds = {}
+        isolated_by_pack = {}
         answers_by_pack = {}
         clause_answers_by_pack = {}
         saved_count = 0
         for record in saved.values():
-            if "hold" in record:
+            if "isolated" in record:
+                isolated_by_pack.setdefault(record["workpack_id"], {})[record["entry_id"]] = record["isolated"]
+            elif "hold" in record:
                 holds.setdefault(record["workpack_id"], {})[record["entry_id"]] = (
                     record["hold"] if details else None
                 )
@@ -373,7 +376,7 @@ def observe(
             seg_id = (spec_by_pid.get(pid, {}).get("segment_id") or worker) if is_hybrid_batches else worker
             st = seg_stats.setdefault(
                 seg_id,
-                {"saved": 0, "held": {}, "pending": 0, "complete_packs": 0, "collected_elsewhere": 0},
+                {"saved": 0, "isolated": 0, "held": {}, "pending": 0, "complete_packs": 0, "collected_elsewhere": 0},
             )
 
             answers = answers_by_pack.get(pid, {})
@@ -386,8 +389,10 @@ def observe(
                 continue
 
             p_saved = len(answers)
+            isolated = isolated_by_pack.get(pid, {})
+            st["isolated"] += len(isolated)
             p_held = len(pack_holds)
-            p_pend = max(0, len(entry_ids) - p_saved - p_held)
+            p_pend = max(0, len(entry_ids) - p_saved - p_held - len(isolated))
             st["saved"] += p_saved
             st["pending"] += p_pend
             if pack_holds:
@@ -404,7 +409,10 @@ def observe(
                     obj["clause_en"] = _clause_map[iid]
                 return obj
 
-            if len(answers) != len(packet["entries"]):
+            if pack_holds or len(answers) + len(isolated) != len(packet["entries"]):
+                if job.get("version") == 2:
+                    # No v2 provisional writes before exhaustive accounting.
+                    continue
                 if emit_candidate and include_partial and answers:
                     partial_reply = {
                         "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
@@ -434,8 +442,12 @@ def observe(
                 continue
             reply = {
                 "workpack_id": pid, "binding_sha256": packet["binding_sha256"],
-                "translations": [_item_obj(iid) for iid in entry_ids],
+                "translations": [_item_obj(iid) for iid in entry_ids if iid in answers],
             }
+            if job.get("version") == 2:
+                reply.update(protocol_version=2, isolated=[
+                    {id_key: iid, **isolated[iid]} for iid in entry_ids if iid in isolated
+                ])
             provenance = {"worker_id": seg_id, "assignment_id": job["assignment_id"]}
             if is_hybrid_batches:
                 provenance["batch_id"] = worker
@@ -443,6 +455,7 @@ def observe(
             candidates[pid] = [(encode(reply), reply, provenance)]
 
         batch_summary = {
+            "isolated": sum(seg["isolated"] for seg in seg_stats.values()),
             "saved": batch_saved_count if is_hybrid_batches else saved_count,
             "held": batch_holds if is_hybrid_batches else holds,
             "pending": batch_pending_count if is_hybrid_batches else len(pending),
@@ -475,7 +488,7 @@ def reopen(directory, assignments, entry_id, *, jobs_dir=None, is_hybrid_batches
                 directory, [(source, job, packets)],
                 jobs_dir=jobs_base, is_hybrid_batches=is_hybrid_batches,
             )
-            saved, _pending = scan_job(folder, job, packets)
+            saved, _pending = scan_job(folder, job, packets, host=True)
             for name, result in saved.items():
                 if result["entry_id"] != entry_id:
                     continue

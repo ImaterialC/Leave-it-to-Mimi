@@ -34,7 +34,11 @@ class WorkspaceStore:
         self._conn.execute("PRAGMA journal_mode = WAL;")
         self._conn.execute("PRAGMA foreign_keys = ON;")
         self._conn.execute("PRAGMA synchronous = NORMAL;")
-        self._init_schema()
+        try:
+            self._init_schema()
+        except Exception:
+            self._conn.close()
+            raise
 
     def _init_schema(self) -> None:
         schema_sql = (Path(__file__).resolve().parent / "schema.sql").read_text(encoding="utf-8")
@@ -47,6 +51,9 @@ class WorkspaceStore:
     def _migrate_schema(self) -> None:
         """Transactional idempotent v1 -> v2 migration with post-backfill index creation."""
         with self.transaction() as conn:
+            from mimi.ops.isolation import ledger_available
+
+            ledger_available(conn, install=True)
             # 1. glossary_terms columns
             g_cols = self._table_columns("glossary_terms")
             if "enforce" not in g_cols:
@@ -405,6 +412,9 @@ def compute_ordinary_mimi_delta(
         """
     ).fetchall()
 
+    from mimi.ops.isolation import isolated_entries
+
+    isolated = isolated_entries(conn)
     covered_set = covered_entry_ids or set()
     done_by_mimi = 0
     pattern_covered = 0
@@ -449,6 +459,8 @@ def compute_ordinary_mimi_delta(
             done_by_mimi += 1
             continue
 
+        if r["entry_id"] in isolated:
+            continue
         pending += 1
         cat = str(r["category"])
         pending_by_category[cat] = pending_by_category.get(cat, 0) + 1
@@ -462,7 +474,8 @@ def compute_ordinary_mimi_delta(
             seeded_ignored += 1
 
     return {
-        "total_ordinary": done_by_mimi + pending + pattern_covered,
+        "total_ordinary": len(rows) - manual_review_deferred,
+        "open_isolations": len(isolated),
         "done_by_mimi": done_by_mimi,
         "pattern_covered": pattern_covered,
         "pending": pending,

@@ -155,6 +155,9 @@ def open_workspace_readonly(db_path: Path) -> Iterator[sqlite3.Connection]:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON;")
         conn.execute("PRAGMA trusted_schema = OFF;")
+        from mimi.ops.isolation import ledger_available
+
+        ledger_available(conn)
         yield conn
     finally:
         conn.close()

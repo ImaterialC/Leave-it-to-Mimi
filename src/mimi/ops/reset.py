@@ -679,8 +679,10 @@ def _clear_jobs_in_db(db_path: Path) -> dict[str, int]:
                     cleared["workpack_bindings"] += bcur.rowcount
             lcur = conn.execute("DELETE FROM meta WHERE key = 'workpack_latest_generation'")
             cleared["latest_generation_cleared"] = lcur.rowcount
+            conn.execute("UPDATE isolation_ledger SET state='OPEN', reserved_dispatch_id=NULL "
+                         "WHERE state='RESERVED' AND reserved_dispatch_id IS NOT NULL")
             rcur = conn.execute(
-                "DELETE FROM meta WHERE key LIKE 'ops_receipt:v1:%' OR key LIKE 'ops_partial_receipt:v1:%'"
+                "DELETE FROM meta WHERE key GLOB 'ops_receipt:v[12]:*' OR key GLOB 'ops_partial_receipt:v[12]:*'"
             )
             cleared["ops_receipts"] = rcur.rowcount
     return cleared
@@ -757,6 +759,14 @@ def execute_reset(
     try:
         lock_cm = ops_lock(manifest.operation_lock(cfg))
         with lock_cm:
+            if scope == "jobs" and db_path.is_file():
+                from .collector import reconcile_skill_journal
+
+                try:
+                    reconcile_skill_journal(cfg)
+                except (ValueError, KeyError, sqlite3.Error, OSError) as exc:
+                    result.errors.append(f"Cannot reset jobs with an unreconciled skill journal: {exc}")
+                    return result
             # If deleting mimi.db, delete the main DB file FIRST before WAL/SHM/journal sidecars
             # so a Windows lock on mimi.db never leaves a live WAL DB missing its sidecars.
             ordered_targets = list(plan.targets)

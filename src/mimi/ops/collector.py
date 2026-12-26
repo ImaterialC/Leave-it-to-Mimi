@@ -10,12 +10,13 @@ from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.progress import ProgressReporter
 from mimi.skill.assembly import assemble_popup_v2
-from mimi.skill.state import load_skill_state, skill_state_path
-from mimi.skill.workflow import commit_skill_answers
+from mimi.skill.state import load_skill_state, save_skill_state, skill_state_path
+from mimi.skill.workflow import _digest, commit_skill_answers
 from mimi.workpack.binding import compute_binding_sha256
 from mimi.workpack.importer import import_responses
 
 from . import agent_job, github, zip_bundle
+from .isolation import record_isolation_case
 from .manifest import (
     agent_jobs_run_dir,
     binding,
@@ -23,11 +24,13 @@ from .manifest import (
     frozen_batch,
     frozen_worker,
     partial_receipt_key,
+    receipt_key,
     root,
     target_state,
+    valid_dispositions,
     validate_partial_receipt,
 )
-from .protocol import COLLECTED_PACKS_FILE, VERSION, decode, digest, packet_type, response_digest
+from .protocol import COLLECTED_PACKS_FILE, decode, digest, packet_type, response_digest, validate_isolation
 
 
 def assignments(directory, manifest, *, worker_ids=None):
@@ -285,15 +288,38 @@ def observe(
 
 
 def inventory(conn, manifest, manifest_sha, candidates):
+    version = manifest.get("version", 1)
     receipts, ready = {}, {}
     packs = {
         spec["workpack_id"]: (worker["worker_id"], spec)
         for worker in manifest["workers"] for spec in worker["packs"]
     }
     for pid, (worker, pack) in packs.items():
-        key = f"ops_receipt:v1:{manifest['run_id']}:{pid}"
+        key = receipt_key(manifest["run_id"], pid, version=version)
         saved = conn.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
         replies = candidates.get(pid, [])
+        if version == 2:
+            for raw, reply, origin in replies:
+                agent = (origin.get("lane") or manifest["mode"]) == "agent"
+                if (decode(raw) != reply or origin["worker_id"] != worker
+                        or reply.get("binding_sha256") != pack["binding_sha256"]
+                        or reply.get("workpack_id") != pid
+                        or not isinstance(reply.get("translations"), list)
+                        or (agent and (reply.get("protocol_version") != 2 or not isinstance(reply.get("isolated"), list)))
+                        or (not agent and "isolated" in reply)):
+                    raise ValueError(f"{pid}: invalid response binding")
+                field = "id" if packet_type(pack) == "skill_effects" else "entry_id"
+                if any(not isinstance(r, dict) or field not in r or {"isolated", "hold"} & r.keys()
+                       for r in reply["translations"]):
+                    raise ValueError(f"{pid}: invalid translation disposition")
+                ids = [r[field] for r in reply["translations"]]
+                for item in reply.get("isolated", []):
+                    validate_isolation(item)
+                    if field not in item or ({"entry_id", "id", "en", "hold", "clause_en", "isolated"} - {field}) & item.keys():
+                        raise ValueError(f"{pid}: overlapping dispositions")
+                    ids.append(item[field])
+                if sorted(ids) != sorted(pack["entry_ids"]) or len(ids) != len(set(ids)):
+                    raise ValueError(f"{pid}: missing or duplicate representatives")
         canonical = {response_digest(reply) for _, reply, _ in replies}
         if len(canonical) > 1:
             raise ValueError(f"{pid}: conflicting versions were delivered")
@@ -304,6 +330,8 @@ def inventory(conn, manifest, manifest_sha, candidates):
                 raise ValueError(f"{pid}: committed receipt is corrupt ({exc})") from exc
             if (
                 not isinstance(receipt, dict)
+                or not valid_dispositions(receipt, version)
+                or (version == 2 and receipt.get("linked_sha256") != pack["linked_sha256"])
                 or receipt.get("manifest_sha256") != manifest_sha
                 or receipt.get("binding_sha256") != pack["binding_sha256"]
                 or receipt.get("worker_id") != worker
@@ -328,7 +356,7 @@ def inventory(conn, manifest, manifest_sha, candidates):
                 raise ValueError(f"{pid}: wrong worker")
             lane = provenance.get("lane") or manifest["mode"]
             ready[pid] = (raw, {
-                "key": key, "version": VERSION, "manifest_sha256": manifest_sha,
+                "key": key, "version": version, "manifest_sha256": manifest_sha,
                 "binding_sha256": pack["binding_sha256"], "linked_sha256": pack["linked_sha256"],
                 "raw_sha256": digest(raw),
                 "canonical_sha256": response_digest(reply),
@@ -338,7 +366,7 @@ def inventory(conn, manifest, manifest_sha, candidates):
 
 
 def review(conn, receipts, *, details=False):
-    counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
+    counts = {"isolated": 0, "drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
     rows = []
     for pid, receipt in receipts.items():
         groups = {
@@ -346,6 +374,9 @@ def review(conn, receipts, *, details=False):
             for representative, ids in receipt.get("linked_groups", {}).items() for eid in ids
         } if details else {}
         for eid in receipt["targets"]:
+            if isinstance(receipt["targets"], dict) and receipt["targets"][eid] == "ISOLATED":
+                counts["isolated"] += 1
+                continue
             row = conn.execute(
                 """
                 SELECT e.entry_id, e.decoded_jp, e.field_path, t.en_text, t.status, t.validation_json
@@ -383,13 +414,13 @@ def load_partial_receipts(conn, manifest, manifest_sha, packs, receipts):
     for pid, (wid, spec) in packs.items():
         if pid in receipts or packet_type(spec) == "skill_effects":
             continue
-        p_key = partial_receipt_key(run_id, pid)
+        p_key = partial_receipt_key(run_id, pid, version=manifest.get("version", 1))
         saved = conn.execute("SELECT value FROM meta WHERE key = ?", (p_key,)).fetchone()
         if saved is None:
             continue
         try:
             partial_receipts[pid] = validate_partial_receipt(
-                saved["value"], manifest_sha=manifest_sha, spec=spec, worker_id=wid,
+                saved["value"], manifest_sha=manifest_sha, spec=spec, worker_id=wid, version=manifest.get("version", 1),
             )
         except ValueError as exc:
             raise ValueError(f"{pid}: {exc}") from exc
@@ -443,6 +474,40 @@ def _resolve_skill_item_en(item, skill_state):
     return assembled, list(clause_en)
 
 
+_SKILL_JOURNAL = "ops_skill_journal:v2"
+
+
+def reconcile_skill_journal(cfg):
+    """Roll forward the exact state bytes committed with a v2 receipt set."""
+    from mimi.xuat.archiver import _durable_write_bytes
+
+    if not cfg.workspace_db_path.is_file():
+        return
+    with open_workspace_readonly(cfg.workspace_db_path) as db:
+        if not db.execute("SELECT 1 FROM meta WHERE key=?", (_SKILL_JOURNAL,)).fetchone():
+            return
+    with WorkspaceStore(cfg.workspace_db_path) as store, store.transaction() as conn:
+        saved = conn.execute("SELECT value FROM meta WHERE key=?", (_SKILL_JOURNAL,)).fetchone()
+        if not saved:
+            return
+        job = json.loads(saved[0])
+        path = skill_state_path(cfg)
+        after = job["state"].encode()
+        if (not job["receipts"] or digest(after) != job["after_sha256"]
+                or str(path.resolve()) != job["path"]):
+            raise ValueError("Invalid skill journal")
+        for key, sha in job["receipts"].items():
+            row = conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+            if not key.startswith("ops_receipt:v2:") or not row or digest(row[0].encode()) != sha:
+                raise ValueError("Skill journal receipt mismatch")
+        current_sha = digest(path.read_bytes())
+        if current_sha == job["before_sha256"]:
+            _durable_write_bytes(path, after)
+        if digest(path.read_bytes()) != job["after_sha256"]:
+            raise ValueError("Skill state drift during journal reconciliation")
+        conn.execute("DELETE FROM meta WHERE key=?", (_SKILL_JOURNAL,))
+
+
 def collect(
     cfg,
     glossary,
@@ -461,6 +526,9 @@ def collect(
     tolerate_live_writes=False,
     progress: ProgressReporter | None = None,
 ):
+    version = manifest.get("version", 1)
+    if not dry_run:
+        reconcile_skill_journal(cfg)
     if not state.get("published") or state["status"] == "CLOSED":
         raise ValueError("Only a published dispatch can be collected")
     identity = current(cfg, glossary)
@@ -567,7 +635,7 @@ def collect(
                         ops_receipts={
                             pid: {
                                 **ctx,
-                                "partial_key": partial_receipt_key(manifest["run_id"], pid),
+                                "partial_key": partial_receipt_key(manifest["run_id"], pid, version=version),
                                 **(
                                     {"assignment_sha256": packs[pid][1]["assignment_sha256"]}
                                     if packs[pid][1].get("assignment_sha256")
@@ -605,9 +673,9 @@ def collect(
             for pid, (info, p_canonical) in to_import_partial.items():
                 wid, spec = packs[pid]
                 partial_contexts[pid] = {
-                    "key": partial_receipt_key(manifest["run_id"], pid),
-                    "full_key": f"ops_receipt:v1:{manifest['run_id']}:{pid}",
-                    "version": VERSION,
+                    "key": partial_receipt_key(manifest["run_id"], pid, version=version),
+                    "full_key": receipt_key(manifest["run_id"], pid, version=version),
+                    "version": version,
                     "manifest_sha256": manifest_sha,
                     "binding_sha256": spec["binding_sha256"],
                     "linked_sha256": spec["linked_sha256"],
@@ -647,10 +715,27 @@ def collect(
 
     if ready_skill or partial_skill:
         s_path = skill_state_path(cfg)
+        before_sha = digest(s_path.read_bytes()) if version == 2 and s_path.is_file() else None
         s_state = load_skill_state(s_path)
         if s_state is None:
             return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
                            next_action="Run auto-sync before collecting skill effects"), receipts
+
+        skill_cases = {}
+        if version == 2:
+            if partial_skill:
+                raise ValueError("Incomplete v2 skill disposition set")
+            for pid, (raw, ctx) in ready_skill.items():
+                ids = packs[pid][1]["entry_ids"]
+                groups = s_state["groups"]
+                if any(gid not in groups or groups[gid].get("removed")
+                       or groups[gid]["status"] not in ("PENDING", "STALE") for gid in ids):
+                    raise ValueError(f"{pid}: skill target no longer pending")
+                live_sha = _digest(dict(pack_type="skill_effects", db_sha256=s_state.get("last_synced_db_sha256", ""),
+                                        items=[(gid, groups[gid]["group_content_sha256"]) for gid in ids]))
+                if live_sha != ctx["binding_sha256"] or live_sha != ctx["linked_sha256"]:
+                    raise ValueError(f"{pid}: skill group binding drift")
+                skill_cases[pid] = {item["id"]: item for item in decode(raw).get("isolated", [])}
 
         def _commit_skill_batch(batch_ready, batch_partial, lane_origin):
             skill_answers = {}
@@ -675,8 +760,10 @@ def collect(
                         skill_clause_answers[item["id"]] = c_val
                 for gid, reason in info["holds"].items():
                     skill_holds[gid] = reason or "Held by worker"
+            if not skill_answers and not skill_holds:
+                return {"verified": [], "held": [], "errors": {}}, pack_item_ids
             sk_res = commit_skill_answers(
-                state_path=s_path,
+                state_path=s_path if version == 1 else None,
                 skill_state=s_state,
                 answers=skill_answers,
                 clause_answers=skill_clause_answers or None,
@@ -710,13 +797,14 @@ def collect(
             skill_errors.update(sk_res["errors"])
             for pid, (_, ctx) in r_map.items():
                 ids = pack_item_ids.get(pid, [])
-                if ids and all(iid in verified_set for iid in ids):
+                isolated = skill_cases.get(pid, {})
+                if (ids or isolated) and all(iid in verified_set for iid in ids):
                     rec = {k: v for k, v in ctx.items() if k != "key"}
                     rec.update(
                         collected_at=now,
                         pack_status="VALIDATED",
                         pack_type="skill_effects",
-                        targets={iid: "VERIFIED" for iid in ids},
+                        targets={iid: "VERIFIED" for iid in ids} | dict.fromkeys(isolated, "ISOLATED"),
                     )
                     skill_receipts_to_write.append(
                         (ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True))
@@ -726,16 +814,43 @@ def collect(
         result["skill_verified"] = total_verified
         result["skill_held"] = total_held
         result["skill_errors"] = skill_errors
+        if version == 2 and (skill_errors or len(skill_receipts_to_write) != len(ready_skill)):
+            return 5, dict(result, skill_verified=0, errors=["Skill verification failed"],
+                           next_action="Repair rejected skill responses"), receipts
         if total_verified or total_held:
             result["committed"] = True
 
         if skill_receipts_to_write:
             with WorkspaceStore(cfg.workspace_db_path) as store:
                 with store.transaction() as conn:
+                    if version == 2:
+                        if digest(s_path.read_bytes()) != before_sha:
+                            raise ValueError("Skill state changed during verification")
+                        for pid, cases in skill_cases.items():
+                            for gid, evidence in cases.items():
+                                record_isolation_case(
+                                    conn, dispatch_id=manifest["run_id"], workpack_id=pid,
+                                    target_type="skill_group", target_id=gid,
+                                    source_sha256=s_state["groups"][gid]["group_content_sha256"],
+                                    submission_sha256=ready_skill[pid][1]["canonical_sha256"],
+                                    reason_code=evidence["code"], reason_detail=evidence["reason"],
+                                    prior_attempt=evidence["prior_attempt"], truncated=evidence["truncated"],
+                                    prior_attempt_sha256=evidence["prior_attempt_sha256"])
+                        if total_verified:
+                            with TemporaryDirectory(dir=directory) as stage:
+                                staged = Path(stage) / "state.json"
+                                save_skill_state(staged, s_state)
+                                after = staged.read_bytes()
+                            job = dict(path=str(s_path.resolve()), before_sha256=before_sha,
+                                       after_sha256=digest(after), state=after.decode(),
+                                       receipts={k: digest(v.encode()) for k, v in skill_receipts_to_write})
+                            conn.execute("INSERT INTO meta(key,value) VALUES (?,?)", (_SKILL_JOURNAL, json.dumps(job)))
                     conn.executemany(
-                        "INSERT OR IGNORE INTO meta(key, value) VALUES (?, ?)",
+                        "INSERT INTO meta(key, value) VALUES (?, ?)",
                         skill_receipts_to_write,
                     )
+            if version == 2 and total_verified:
+                reconcile_skill_journal(cfg)
 
     if committed_packs:
         result.update(committed=True, new_packs=sorted(set(committed_packs)))

@@ -32,7 +32,6 @@ from mimi.workpack.binding import (
     WORKPACK_BINDING_META_PREFIX,
     compute_binding_sha256,
     compute_prior_en_sha256,
-    is_protected_translation,
 )
 
 from . import github, manifest, zip_bundle
@@ -512,7 +511,12 @@ def _inspect_db_readonly(
                         "Workspace snapshot, DB hash, or glossary changed since dispatch freeze."
                     )
 
-            prefix = f"ops_receipt:v1:{run_id}:"
+            from .isolation import effective_key_rank, open_isolations
+
+            version = run.get("version", 1)
+            out["open_isolations"] = open_isolations(conn)
+            out["review"].update(open_isolations=out["open_isolations"], isolated=0)
+            prefix = manifest.receipt_key(run_id, "", version=version)
             rows = conn.execute(
                 "SELECT key, value FROM meta WHERE key LIKE ? ESCAPE '\\'",
                 (_escape_like_prefix(prefix),),
@@ -534,6 +538,8 @@ def _inspect_db_readonly(
                     continue
                 if (
                     not isinstance(rec, dict)
+                    or not manifest.valid_dispositions(rec, version)
+                    or (version == 2 and rec.get("linked_sha256") != spec["linked_sha256"])
                     or rec.get("manifest_sha256") != manifest_sha
                     or rec.get("binding_sha256") != spec["binding_sha256"]
                     or rec.get("worker_id") != wid
@@ -551,6 +557,9 @@ def _inspect_db_readonly(
             for pid, rec in receipts.items():
                 wid = packs_by_id[pid][0]
                 for eid in rec.get("targets") or ():
+                    if isinstance(rec["targets"], dict) and rec["targets"][eid] == "ISOLATED":
+                        out["review"]["isolated"] += 1
+                        continue
                     target_to_worker[str(eid)] = wid
             if target_to_worker:
                 rev = out["review"]
@@ -588,7 +597,7 @@ def _inspect_db_readonly(
                 out["worker_flags"] = w_flags
 
             # Load committed partial ops receipts for pending ordinary packs (if any).
-            partial_prefix = f"{manifest.PARTIAL_RECEIPT_PREFIX}{run_id}:"
+            partial_prefix = manifest.partial_receipt_key(run_id, "", version=version)
             p_rows = conn.execute(
                 "SELECT key, value FROM meta WHERE key LIKE ? ESCAPE '\\'",
                 (_escape_like_prefix(partial_prefix),),
@@ -604,7 +613,7 @@ def _inspect_db_readonly(
                 wid, spec = packs_by_id[pid]
                 try:
                     partial_receipts[pid] = manifest.validate_partial_receipt(
-                        p_row["value"],
+                        p_row["value"], version=version,
                         manifest_sha=manifest_sha,
                         spec=spec,
                         worker_id=wid,
@@ -765,15 +774,9 @@ def _inspect_db_readonly(
                                     or live["source_sha256"] != item["source_sha256"]
                                     or live["last_snapshot_id"] != item["last_snapshot_id"]
                                     or sha256_text(live["context_json"]) != item["context_sha256"]
-                                    or live["status"] != expected_status
-                                    or live["origin"] != expected_origin
-                                    or compute_prior_en_sha256(live["en_text"]) != expected_en_sha
-                                    or is_protected_translation(
-                                        live["status"],
-                                        live["origin"],
-                                        source_sha256=live["tl_source_sha256"],
-                                        entry_source_sha256=live["source_sha256"],
-                                    )
+                                    or ((live["status"] != expected_status or live["origin"] != expected_origin
+                                         or compute_prior_en_sha256(live["en_text"]) != expected_en_sha)
+                                        and effective_key_rank(dict(live)) > 4)
                                 ):
                                     reason = f"Linked target drift on {tid}."
                                     break
@@ -860,6 +863,7 @@ def _validate_checkpoint_light(
     spec: dict[str, Any],
     entry_id: str,
     ptype: str,
+    version: int = 1,
 ) -> tuple[str, Any, Any]:
     """Lightweight structural & binding check for live health scans."""
     rec = _loads_strict(raw)
@@ -876,6 +880,10 @@ def _validate_checkpoint_light(
     if assignment_id is not None and rec.get("assignment_id") != assignment_id:
         raise ValueError("assignment_id mismatch")
     keys = set(rec)
+    if version == 2 and keys == _CHECKPOINT_BOUND_KEYS | {"isolated"}:
+        from .protocol import validate_isolation
+        validate_isolation(rec["isolated"], checkpoint=True)
+        return "isolated", rec["isolated"], None
     if keys == _CHECKPOINT_BOUND_KEYS | {"en"}:
         if type(rec["en"]) is not str:
             raise ValueError("'en' must be str")
@@ -925,7 +933,7 @@ def _inspect_agent_unit(
         "last_checkpoint_mtime": None,
         "last_activity_age_seconds": None,
         "running": False,
-        "saved": 0,
+        "saved": 0, "isolated": 0,
         "pending": 0,
         "held": [],
         "complete_packs": 0,
@@ -936,7 +944,7 @@ def _inspect_agent_unit(
         "collected_elsewhere": set(),
         "segments": {
             sid: {
-                "saved": 0,
+                "saved": 0, "isolated": 0,
                 "pending": 0,
                 "held": [],
                 "complete_packs": 0,
@@ -959,6 +967,7 @@ def _inspect_agent_unit(
     # 1. Verify frozen out/<id>/ contract and load rules_path/assignment_id.
     rules_name: str | None = None
     rules_sha: str | None = None
+    version = 1
     assignment_id: str | None = None
     try:
         out_dir = safe_path(directory, "out", unit_id)
@@ -971,6 +980,9 @@ def _inspect_agent_unit(
             else:
                 job_doc = json.loads(assn_raw.decode("utf-8"))
                 if isinstance(job_doc, dict):
+                    version = job_doc.get("version", 1)
+                    if type(version) is not int or version not in (1, 2):
+                        raise ValueError("Invalid frozen job version")
                     if type(job_doc.get("rules_path")) is str:
                         rules_name = job_doc["rules_path"]
                     if type(job_doc.get("rules_sha256")) is str:
@@ -1158,6 +1170,7 @@ def _inspect_agent_unit(
 
     answers_by_pack: dict[str, dict[str, Any]] = {}
     clauses_by_pack: dict[str, dict[str, Any]] = {}
+    isolated_by_pack = {}
     holds_by_pack: dict[str, dict[str, str]] = {}
     corrupt_by_pack: set[str] = set()
 
@@ -1179,6 +1192,7 @@ def _inspect_agent_unit(
                 if st.st_size > 512 * 1024:
                     raise ValueError(f"Oversized file: {cpath.name}")
                 ckpt_sig = (
+                    version,
                     st.st_size,
                     st.st_mtime_ns,
                     st.st_ino,
@@ -1200,7 +1214,7 @@ def _inspect_agent_unit(
                 if len(raw) > 512 * 1024:
                     raise ValueError(f"Oversized file: {cpath.name}")
                 parsed = _validate_checkpoint_light(
-                    raw,
+                    raw, version=version,
                     assignment_id=assignment_id,
                     workpack_id=pid,
                     spec=spec,
@@ -1227,7 +1241,9 @@ def _inspect_agent_unit(
                 st["corrupt_checkpoints"].append(msg)
             continue
         kind, val, clauses = parsed
-        if kind == "hold":
+        if kind == "isolated":
+            isolated_by_pack.setdefault(pid, {})[eid] = val
+        elif kind == "hold":
             holds_by_pack.setdefault(pid, {})[eid] = str(val)
         else:
             answers_by_pack.setdefault(pid, {})[eid] = val
@@ -1244,27 +1260,31 @@ def _inspect_agent_unit(
         clauses_map = clauses_by_pack.get(pid, {})
         p_holds = holds_by_pack.get(pid, {})
 
+        isolated = isolated_by_pack.get(pid, {})
+        complete = pid not in corrupt_by_pack and len(answers) + len(isolated) == len(eids) and not p_holds
+        if complete:
+            field = id_field_for(ptype)
+            items = []
+            for eid in eids:
+                if eid in isolated:
+                    continue
+                item = {field: eid, "en": answers[eid]}
+                if ptype == "skill_effects" and eid in clauses_map:
+                    item["clause_en"] = clauses_map[eid]
+                items.append(item)
+            reply = dict(workpack_id=pid, binding_sha256=spec["binding_sha256"], translations=items)
+            if version == 2:
+                reply.update(protocol_version=2, isolated=[
+                    {field: eid, **isolated[eid]} for eid in eids if eid in isolated])
+            info["agent_digests"][pid] = response_digest(reply)
         if pid in receipts:
-            if pid not in corrupt_by_pack and len(answers) == len(eids) and not p_holds:
-                id_key = id_field_for(ptype)
-                items = []
-                for eid in eids:
-                    item: dict[str, Any] = {id_key: eid, "en": answers[eid]}
-                    if ptype == "skill_effects" and eid in clauses_map:
-                        item["clause_en"] = clauses_map[eid]
-                    items.append(item)
-                reply_obj = {
-                    "workpack_id": pid,
-                    "binding_sha256": spec["binding_sha256"],
-                    "translations": items,
-                }
-                info["agent_digests"][pid] = response_digest(reply_obj)
             continue
-
+        info["isolated"] += len(isolated)
+        st["isolated"] += len(isolated)
         # Count saved/held/pending on uncollected packs.
         p_saved = len(answers)
         p_held = len(p_holds)
-        p_pend = max(0, len(eids) - p_saved - p_held)
+        p_pend = max(0, len(eids) - p_saved - p_held - len(isolated))
         info["saved"] += p_saved
         info["pending"] += p_pend
         st["saved"] += p_saved
@@ -1274,22 +1294,9 @@ def _inspect_agent_unit(
             info["held"].append(ref)
             st["held"].append(ref)
 
-        if pid not in corrupt_by_pack and len(answers) == len(eids) and not p_holds:
+        if complete:
             info["complete_packs"] += 1
             st["complete_packs"] += 1
-            id_key = id_field_for(ptype)
-            items = []
-            for eid in eids:
-                item = {id_key: eid, "en": answers[eid]}
-                if ptype == "skill_effects" and eid in clauses_map:
-                    item["clause_en"] = clauses_map[eid]
-                items.append(item)
-            reply_obj = {
-                "workpack_id": pid,
-                "binding_sha256": spec["binding_sha256"],
-                "translations": items,
-            }
-            info["agent_digests"][pid] = response_digest(reply_obj)
 
     age = info["last_activity_age_seconds"]
     info["running"] = bool(
@@ -1493,7 +1500,20 @@ def inspect_dispatch_health_with_context(
         return rep, None
 
     if not pointer.get("run_id"):
-        return _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep), None
+        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep)
+        rep["open_isolations"] = 0
+        if getattr(cfg, "workspace_db_path", None) and cfg.workspace_db_path.is_file():
+            from .isolation import open_isolations
+
+            try:
+                with open_workspace_readonly(cfg.workspace_db_path) as db:
+                    rep["open_isolations"] = open_isolations(db)
+            except (OSError, sqlite3.Error, ValueError, RuntimeError) as exc:
+                rep["db"]["ok"] = False
+                rep["overall"] = "error"
+                rep["global_issues"] = [f"Unreadable isolation ledger: {exc}"]
+        rep["review"].update(isolated=0, open_isolations=rep["open_isolations"])
+        return rep, None
 
     try:
         directory, run, manifest_sha, state = _load_run_cached(cfg, pointer, deep=deep)
@@ -1688,7 +1708,7 @@ def inspect_dispatch_health_with_context(
 
         running = False
         active_in_agent = False
-        saved = 0
+        saved = isolated = 0
         pending = max(
             0,
             entries_n - sum(len(p["entry_ids"]) for p in packs if p["workpack_id"] in receipts),
@@ -1702,6 +1722,7 @@ def inspect_dispatch_health_with_context(
         if is_hybrid and wid in agent_seg_view:
             st = agent_seg_view[wid]
             saved = int(st["saved"])
+            isolated = int(st.get("isolated", 0))
             pending = int(st["pending"])
             held = list(st["held"])
             complete_packs = int(st["complete_packs"])
@@ -1716,6 +1737,7 @@ def inspect_dispatch_health_with_context(
         elif not is_hybrid and wid in agent_units:
             u = agent_units[wid]
             saved = int(u["saved"])
+            isolated = int(u.get("isolated", 0))
             pending = int(u["pending"])
             held = list(u["held"])
             complete_packs = int(u["complete_packs"])
@@ -1741,7 +1763,7 @@ def inspect_dispatch_health_with_context(
         # Cross-lane overlap detection for uncollected Hybrid segments.
         overlap = False
         if is_hybrid and received_n < len(packs):
-            has_agent_activity = (saved > 0) or active_in_agent
+            has_agent_activity = (saved + isolated > 0) or active_in_agent
             has_other_delivery = (zip_ready > 0) or bool(
                 gh_pr or (gh_delivery and gh_delivery != "Awaiting verified delivery")
             )
@@ -1783,7 +1805,7 @@ def inspect_dispatch_health_with_context(
         elif is_hybrid:
             parts: list[str] = []
             if wid in agent_seg_view:
-                parts.append(f"Agent: {saved}/{entries_n} saved · {len(held)} held · {pending} pending")
+                parts.append(f"Agent: {saved}/{entries_n} saved · {isolated} isolated · {len(held)} held · {pending} pending")
             if has_zip and zip_delivery:
                 parts.append(f"ZIP: {zip_delivery}")
             if gh_delivery:
@@ -1795,7 +1817,7 @@ def inspect_dispatch_health_with_context(
             status_text = " · ".join(parts) if parts else str(state.get("status") or "PUBLISHED")
         elif mode == "agent" and wid in agent_units:
             status_text = (
-                f"{saved}/{entries_n} saved · {len(held)} held · {pending} unprocessed · "
+                f"{saved}/{entries_n} saved · {isolated} isolated · {len(held)} held · {pending} unprocessed · "
                 f"{complete_packs}/{len(packs)} packs complete"
             )
             if lock_active:
@@ -1821,7 +1843,7 @@ def inspect_dispatch_health_with_context(
             "active_in_agent": active_in_agent,
             "overlap": overlap,
             "collected_via": collected_via,
-            "saved": saved,
+            "saved": saved, "isolated": isolated,
             "pending": pending,
             "held": held,
             "complete_packs": max(complete_packs, zip_ready, int(gp.get("complete_packs") or 0)),
@@ -1849,7 +1871,7 @@ def inspect_dispatch_health_with_context(
 
             hygiene_errors: list[str] = []
             integrity_errors: list[str] = []
-            saved = 0
+            saved = isolated = 0
             pending = 0
             held: list[str] = []
             complete_packs = 0
@@ -1866,6 +1888,7 @@ def inspect_dispatch_health_with_context(
                 b_err.extend(b_unit["corrupt_checkpoints"])
                 b_attn.extend(b_unit["collected_sync_issues"])
                 saved = int(b_unit["saved"])
+                isolated = int(b_unit.get("isolated", 0))
                 pending = int(b_unit["pending"])
                 held = list(b_unit["held"])
                 complete_packs = int(b_unit["complete_packs"])
@@ -1916,7 +1939,7 @@ def inspect_dispatch_health_with_context(
                 b_status = "Collected"
             elif b_unit is not None:
                 b_status = (
-                    f"{saved}/{b_entries} saved · {len(held)} held · {pending} pending · "
+                    f"{saved}/{b_entries} saved · {isolated} isolated · {len(held)} held · {pending} pending · "
                     f"{complete_packs}/{len(b_packs)} packs complete · {b_rec}/{len(b_packs)} collected"
                 )
                 if lock_active:
@@ -1935,7 +1958,7 @@ def inspect_dispatch_health_with_context(
                 "lock_active": lock_active,
                 "last_checkpoint_mtime": last_mtime_iso,
                 "last_activity_age_seconds": age_s,
-                "saved": saved,
+                "saved": saved, "isolated": isolated,
                 "pending": pending,
                 "held": held,
                 "complete_packs": complete_packs,
@@ -1990,6 +2013,7 @@ def inspect_dispatch_health_with_context(
         "summary": summary,
         "packs": {"received": len(receipts), "total": total_packs},
         "review": db_info["review"],
+        "open_isolations": db_info.get("open_isolations", 0),
         "db": {
             "ok": bool(db_info["ok"]),
             "snapshot_drift": bool(db_info["snapshot_drift"]),

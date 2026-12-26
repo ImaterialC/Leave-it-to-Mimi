@@ -6,7 +6,7 @@ import argparse
 import json
 import re
 import sqlite3
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,13 +15,12 @@ from typing import Any
 from mimi.config import MimiConfig, NewlineStripConfig, load_config, strip_lhs_newlines
 from mimi.db.readonly_snapshot import inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore, utc_now_iso
-from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, validate_global_translation
+from mimi.extract.global_masterdb import validate_global_translation
 from mimi.ops import manifest, wizard
+from mimi.ops.isolation import effective_key_rank
 from mimi.ops.protocol import lock
 from mimi.skill.state import skill_state_path
 from mimi.workpack.materialize import (
-    MIMI_DETERMINISTIC_LITERAL_ORIGIN,
-    V4_AUTHORITATIVE_ORIGINS,
     MaterializationContext,
     materialize_literals,
     materialize_v4_shadow_names,
@@ -34,7 +33,6 @@ from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.exporter import build_export_plans, export_translations
 from mimi.xuat.lookup_forms import compute_four_forms
-from mimi.xuat.ownership import _row_authority_rank
 from mimi.xuat.patterns import load_pattern_rules
 
 RESCUE_SHARED_SYNC_ORIGIN = "mimi_shared_key_sync"
@@ -64,22 +62,6 @@ def _is_protected(row: dict[str, Any]) -> bool:
     if st == "APPROVED":
         return True
     return str(row.get("tl_origin") or "") == "human" and st in ("REVIEWED", "DRAFT")
-
-
-def _origin_priority(origin: str) -> int:
-    if origin == "human":
-        return 0
-    if origin in V4_AUTHORITATIVE_ORIGINS:
-        return 1
-    if origin == GLOBAL_MASTERDB_ORIGIN:
-        return 2
-    if origin == MIMI_DETERMINISTIC_LITERAL_ORIGIN:
-        return 3
-    if origin == RESCUE_SHARED_SYNC_ORIGIN:
-        return 4
-    if origin.startswith("worker_"):
-        return 5
-    return 6
 
 
 def _is_clean_candidate(row: dict[str, Any], en: str) -> bool:
@@ -149,7 +131,7 @@ def _pick_group_winner(
         text = val.strip()
         return format_boss_description_en(text) if is_boss_grp else text
 
-    protected_rows = [r for r in full_grp if _is_protected(r)]
+    protected_rows = [r for r in full_grp if _is_protected(r) and _is_clean_candidate(r, str(r["en_text"]))]
     if protected_rows:
         prot_vals = sorted({_norm(str(r["en_text"])) for r in protected_rows})
         if len(prot_vals) == 1:
@@ -164,17 +146,13 @@ def _pick_group_winner(
     if not clean_rows:
         return None, "all_candidates_invalid", "All eligible translations failed wire/codec hygiene"
 
-    votes = Counter(_norm(str(r["en_text"])) for r in clean_rows)
-    best_row = min(
-        clean_rows,
-        key=lambda r: (
-            _origin_priority(str(r.get("tl_origin") or "")),
-            _row_authority_rank(r),
-            -votes[_norm(str(r["en_text"]))],
-            str(r["entry_id"]),
-        ),
-    )
-    winner = _norm(str(best_row["en_text"]))
+    rank = min(map(effective_key_rank, clean_rows))
+    peers = [r for r in clean_rows if effective_key_rank(r) == rank]
+    values = {_norm(str(r["en_text"])) for r in peers}
+    if len(values) != 1 or len(nc.reserved_candidates) > 1:
+        return None, "unresolvable_peer_conflict", "Winning authority translations disagree"
+    winner = values.pop()
+    best_row = peers[0]
     origin = str(best_row.get("tl_origin") or "unknown")
     field = f"{best_row['source_table']}.{best_row['field_path']}"
     return winner, f"authority:{origin}@{field}", None

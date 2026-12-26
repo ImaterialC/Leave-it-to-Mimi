@@ -352,6 +352,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--apply", action="store_true", help="Write full Text/0_MasterDB/ tree into PriconneRe-TL/Text/")
     p_exp.add_argument("--stage", action="store_true", help="Write staged Text/0_MasterDB/ tree into out/xuat/")
     p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing any files")
+    p_exp.add_argument("--isolate-defects", action="store_true", help="Omit defective keys and report isolations")
     p_exp.add_argument("--force", action="store_true", help="Overwrite Mimi-managed files even if manually edited")
     p_exp.add_argument(
         "--reconcile-missing",
@@ -751,6 +752,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 progress=prog,
             )
             _emit(res, as_json=args.as_json)
+            app = res.get("applied") or {}
+            if app and not args.as_json:
+                print(f"Exported {app['exported_entries']} | Auto-repaired {app['auto_repaired']} | "
+                      f"Isolated/Skipped {app['isolated_count']}")
+            if app.get("outcome") == "blocked":
+                return 5
             col = res.get("collected")
             if col is not None and (
                 col.get("exit_code", 0) != 0
@@ -1299,6 +1306,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if cmd == "export":
                 sk_path = skill_state_path(cfg)
                 res = export_translations(
+                    isolate_defects=args.isolate_defects,
                     store=store,
                     tl_root=cfg.priconne_tl_root,
                     tl_text_dir=cfg.tl_text_dir,
@@ -1322,7 +1330,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     skill_state_path=sk_path if sk_path.is_file() else None,
                 )
                 _emit(res.to_dict(), as_json=args.as_json)
-                return 0
+                if args.isolate_defects and not args.as_json:
+                    print(f"Exported {res.entries_exported} | Auto-repaired {res.auto_repaired} | "
+                          f"Isolated/Skipped {res.isolated_count}")
+                return 5 if res.outcome == "blocked" else 0
 
             if cmd == "effective-map":
                 before = simulate_xuat_load(cfg.tl_text_dir)

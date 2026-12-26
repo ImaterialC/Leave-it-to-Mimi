@@ -41,6 +41,7 @@ from mimi.workpack.materialize import (
 )
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
+    InterruptedApplyError,
     list_archive_runs,
     recover_interrupted_apply,
     scan_pending_apply_manifests,
@@ -1146,6 +1147,30 @@ def auto_collect_apply(
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
+    manifest.root(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            pending = scan_pending_apply_manifests(
+                archive_dir=cfg.archive_dir, store=store, tl_root=cfg.priconne_tl_root,
+                tl_text_dir=cfg.tl_text_dir)
+            if pending:
+                raise InterruptedApplyError(pending)
+        collector.reconcile_skill_journal(cfg)
+        return _collect_apply_locked(
+            cfg, dispatch_id=dispatch_id, worker_id=worker_id, lane=lane,
+            finalize_partial=finalize_partial, reconcile_missing=reconcile_missing, progress=progress)
+
+
+def _collect_apply_locked(
+    cfg: MimiConfig,
+    *,
+    dispatch_id: str | None = None,
+    worker_id: str | None = None,
+    lane: str | None = None,
+    finalize_partial: bool = False,
+    reconcile_missing: bool = False,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
     prog = get_progress(progress)
     manifest.root(cfg)
     glossary = _load_active_glossary(cfg)
@@ -1153,104 +1178,96 @@ def auto_collect_apply(
 
     collect_summary: dict[str, Any] | None = None
     dispatch_closed = False
+    should_close = False
 
     if dispatch_id is not None or pointer.get("active"):
-        with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
-            pointer = manifest.get_pointer(cfg)
-            if dispatch_id is not None and not pointer.get("active"):
-                raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
-            if pointer.get("active"):
-                directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
-                is_scoped = worker_id is not None or lane is not None
-                is_multi_target = len(run.get("batches") or ()) > 1 or len(run["workers"]) > 1
-                if finalize_partial and is_scoped and is_multi_target:
-                    raise ValueError(
-                        "Cannot combine --finalize-partial with --worker/--lane on a multi-worker "
-                        "or multi-batch dispatch. Run scoped collect without --finalize-partial, "
-                        "or run unscoped --finalize-partial to close the full dispatch."
-                    )
-                wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
-                want_partial = finalize_partial
-                with prog.stage(f"Collecting {run['mode']} worker outputs"):
-                    code, col_res, receipts = collector.collect(
-                        cfg, glossary, directory, run, sha, state,
-                        dry_run=False, require_all=False,
-                        promote_clean=True,
-                        include_partial=want_partial,
-                        reconcile_missing=reconcile_missing,
-                        worker_ids=[worker_id] if worker_id else None,
-                        lanes=[lane] if lane else None,
-                        tolerate_live_writes=(worker_id is None and not finalize_partial),
-                        progress=progress,
-                    )
-                has_parse_errors = bool(col_res.get("errors"))
-                total_packs = sum(len(w["packs"]) for w in run["workers"])
-                all_done = (
-                    len(receipts) == total_packs
-                    and not col_res["cleanup_pending"]
-                    and not has_parse_errors
+        pointer = manifest.get_pointer(cfg)
+        if dispatch_id is not None and not pointer.get("active"):
+            raise ValueError(f"No active dispatch matching --dispatch-id {dispatch_id!r}")
+        if pointer.get("active"):
+            directory, run, sha, state = manifest.load_run(cfg, dispatch_id)
+            is_scoped = worker_id is not None or lane is not None
+            is_multi_target = len(run.get("batches") or ()) > 1 or len(run["workers"]) > 1
+            if finalize_partial and is_scoped and is_multi_target:
+                raise ValueError(
+                    "Cannot combine --finalize-partial with --worker/--lane on a multi-worker "
+                    "or multi-batch dispatch. Run scoped collect without --finalize-partial, "
+                    "or run unscoped --finalize-partial to close the full dispatch."
                 )
-                # Keep dispatch open (PARTIAL) until all packs collect or unscoped --finalize-partial.
-                can_finalize_partial = want_partial and (not is_scoped or not is_multi_target)
-                should_close = all_done or (
-                    can_finalize_partial
-                    and not has_parse_errors
-                    and not col_res["cleanup_pending"]
-                    and (
-                        bool(receipts)
-                        or col_res["committed"]
-                        or col_res["partial_ordinary_committed"]
-                        or col_res["skill_verified"]
-                        or col_res["skill_held"]
-                    )
+            wizard.record_event(directory, "auto_collect_apply", worker=worker_id, lane=lane)
+            want_partial = finalize_partial
+            with prog.stage(f"Collecting {run['mode']} worker outputs"):
+                code, col_res, receipts = collector.collect(
+                    cfg, glossary, directory, run, sha, state,
+                    dry_run=False, require_all=False,
+                    promote_clean=True,
+                    include_partial=want_partial,
+                    reconcile_missing=reconcile_missing,
+                    worker_ids=[worker_id] if worker_id else None,
+                    lanes=[lane] if lane else None,
+                    tolerate_live_writes=(worker_id is None and not finalize_partial),
+                    progress=progress,
                 )
-                if all_done:
-                    state = wizard.save_state(directory, state, "RECEIVED")
-                    wizard.release(cfg)
-                    dispatch_closed = True
-                elif should_close:
-                    state = wizard.save_state(
-                        directory,
-                        state,
-                        "CLOSED",
-                        closed_at=manifest.timestamp(),
-                        partial_recovered=True,
-                    )
-                    wizard.release(cfg)
-                    dispatch_closed = True
-                elif receipts:
-                    state = wizard.save_state(directory, state, "PARTIAL")
-                # Refresh full-dispatch dashboard without re-decoding every worker pack on scoped collect.
-                dash_health = None
-                dash_progress = col_res["workers"]
-                if worker_id is not None or lane is not None:
-                    try:
-                        dash_health = health.inspect_dispatch_health(cfg, check_github=False)
-                        dash_progress = {}
-                    except (OSError, ValueError, KeyError):
-                        pass
-                dashboard.render(
-                    cfg, directory, run, state, dash_progress, receipts, col_res,
-                    health_report=dash_health,
+            has_parse_errors = bool(col_res.get("errors"))
+            total_packs = sum(len(w["packs"]) for w in run["workers"])
+            all_done = (
+                len(receipts) == total_packs
+                and not col_res["cleanup_pending"]
+                and not has_parse_errors
+            )
+            # Keep dispatch open (PARTIAL) until all packs collect or unscoped --finalize-partial.
+            can_finalize_partial = want_partial and (not is_scoped or not is_multi_target)
+            should_close = all_done or (
+                can_finalize_partial
+                and not has_parse_errors
+                and not col_res["cleanup_pending"]
+                and (
+                    bool(receipts)
+                    or col_res["committed"]
+                    or col_res["partial_ordinary_committed"]
+                    or col_res["skill_verified"]
+                    or col_res["skill_held"]
                 )
-                collect_summary = {
-                    "dispatch_id": run["run_id"],
-                    "mode": run["mode"],
-                    "exit_code": code,
-                    "committed": col_res["committed"],
-                    "new_packs": col_res["new_packs"],
-                    "partial_ordinary_committed": col_res["partial_ordinary_committed"],
-                    "skill_verified": col_res["skill_verified"],
-                    "skill_held": col_res["skill_held"],
-                    "skill_errors": col_res["skill_errors"],
-                    "hard_flags": col_res["hard_flags"],
-                    "soft_flags": col_res["soft_flags"],
-                    "pending_packs": col_res["pending"],
-                    "diagnostics": col_res.get("diagnostics", []),
-                    "dispatch_closed": dispatch_closed,
-                    "errors": col_res.get("errors", []),
-                }
-
+            )
+            holds = len({
+                (pid, eid) for worker in col_res["workers"].values()
+                for pid, entries in (worker.get("held") or {}).items() for eid in entries
+            })
+            should_close = should_close and not (holds or col_res["skill_held"] or col_res["skill_errors"])
+            if receipts:
+                state = wizard.save_state(directory, state, "PARTIAL")
+            # Refresh full-dispatch dashboard without re-decoding every worker pack on scoped collect.
+            dash_health = None
+            dash_progress = col_res["workers"]
+            if worker_id is not None or lane is not None:
+                try:
+                    dash_health = health.inspect_dispatch_health(cfg, check_github=False)
+                    dash_progress = {}
+                except (OSError, ValueError, KeyError):
+                    pass
+            dashboard.render(
+                cfg, directory, run, state, dash_progress, receipts, col_res,
+                health_report=dash_health,
+            )
+            collect_summary = {
+                "dispatch_id": run["run_id"],
+                "mode": run["mode"],
+                "exit_code": code,
+                "committed": col_res["committed"],
+                "new_packs": col_res["new_packs"],
+                "partial_ordinary_committed": col_res["partial_ordinary_committed"],
+                "skill_verified": col_res["skill_verified"],
+                "skill_held": col_res["skill_held"],
+                "skill_errors": col_res["skill_errors"],
+                "hard_flags": col_res["hard_flags"],
+                "soft_flags": col_res["soft_flags"],
+                "pending_packs": col_res["pending"],
+                "diagnostics": col_res.get("diagnostics", []),
+                "dispatch_closed": dispatch_closed,
+                "isolated": col_res.get("isolated", 0),
+                "held_count": holds,
+                "errors": col_res.get("errors", []),
+            }
     # Fail closed before exporting if strict import/parse errors blocked collection.
     if collect_summary is not None and collect_summary.get("errors"):
         return {
@@ -1261,15 +1278,16 @@ def auto_collect_apply(
     # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
     sk_path = skill_state_path(cfg)
-    with lock(manifest.operation_lock(cfg), wait_seconds=30.0), WorkspaceStore(cfg.workspace_db_path) as store:
+    with WorkspaceStore(cfg.workspace_db_path) as store:
         literal_summary = None
-        if dispatch_closed and not manifest.get_pointer(cfg).get("active"):
+        if should_close:
             ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
             literal_summary = materialize_literals(
                 store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
             ).to_dict()
             del ctx
         exp_res = export_translations(
+            isolate_defects=True,
             store=store,
             tl_root=cfg.priconne_tl_root,
             tl_text_dir=cfg.tl_text_dir,
@@ -1289,6 +1307,19 @@ def auto_collect_apply(
             progress=progress,
         )
 
+    if collect_summary is not None:
+        exp_res.held_count = collect_summary["held_count"]
+    if should_close and not exp_res.blocked_paths and (
+        exp_res.applied or exp_res.outcome in ("clean_empty", "all_isolated")
+    ):
+        if all_done:
+            state = wizard.save_state(directory, state, "RECEIVED")
+        else:
+            state = wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp(),
+                                      partial_recovered=True)
+        wizard.release(cfg)
+        collect_summary["dispatch_closed"] = True
+        dashboard.render(cfg, directory, run, state, dash_progress, receipts, col_res)
     return {
         "collected": collect_summary,
         "applied": exp_res.to_dict(),
@@ -1352,6 +1383,8 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
             f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, "
             f"{int(sk_info.get('held', 0)):,} held skills"
         )
+    if ord_info.get("open_isolations"):
+        print(f"  Open isolations   {ord_info['open_isolations']:,}")
     if ord_info.get("manual_review_deferred"):
         print(
             f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review "
@@ -1457,11 +1490,13 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
                 "Use 'mimi auto-collect-apply --finalize-partial' or Option 1 -> X to close early."
             )
     if app is not None:
-        print(
-            f"Applied to {app['output_root']}: "
-            f"{app['files_planned']:,} file(s), {app['entries_exported']:,} entries/rules "
-            f"(Run ID: {app['run_id']}; use Option 3 to Undo)."
-        )
+        print(f"Exported {app['exported_entries']:,} | Auto-repaired {app['auto_repaired']:,} | "
+              f"Isolated/Skipped {app['isolated_count']:,} ({app['outcome']})")
+        if app["applied"]:
+            print(f"Applied {app['files_planned']:,} files to {app['output_root']} (run {app['run_id']}).")
+        else:
+            for warning in app["warnings"][-3:]:
+                print(warning)
     else:
         print("Apply skipped due to collection errors. Resolve errors and retry.")
 

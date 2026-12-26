@@ -591,6 +591,11 @@ class OwnershipPlan:
     file_meta: dict[str, tuple[str, int | None]] = field(default_factory=dict)
     covered_entry_ids: dict[str, str] = field(default_factory=dict)
     all_active_target_files: set[str] = field(default_factory=set)
+    isolated_items: list[dict[str, Any]] = field(default_factory=list)
+    auto_repaired: int = 0
+    skill_sources: dict[str, str] = field(default_factory=dict)
+    ranks: dict[str, int] = field(default_factory=dict)
+    effective_keys: dict[str, str] = field(default_factory=dict)
     drifted_entries: list[DriftedEntry] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
@@ -856,6 +861,8 @@ def resolve_corpus_ownership(
     snapshot_info: WorkspaceSnapshotInfo | None = None,
     defer_manual_review_names: bool = False,
     populated_skill_units: set[int] | None = None,
+    isolate_defects: bool = False,
+    candidate_error=None,
 ) -> OwnershipPlan:
     """Compute corpus-wide key-level routing over ALL active DB entries + hard-fail conflict gate."""
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
@@ -892,7 +899,7 @@ def resolve_corpus_ownership(
                 e.folder_name, e.file_stem_hint, e.export_mode, e.owner_scope,
                 e.primary_unit_id, e.decoded_jp, e.record_group_key, e.field_order,
                 e.key_collapsed_sha, e.source_sha256, e.context_json, e.last_snapshot_id,
-                t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
+                t.validation_json, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
                 t.origin AS tl_origin, t.origin_ref AS tl_origin_ref
             FROM entries e
             LEFT JOIN translations t ON t.entry_id = e.entry_id
@@ -935,6 +942,61 @@ def resolve_corpus_ownership(
         newline_strip=nl_cfg,
     )
 
+    from mimi.ops.isolation import effective_key_rank
+
+    plan = OwnershipPlan()
+    paths = {}
+    rejected = set()
+
+    def omit(ids, path, code, detail, preview=""):
+        plan.isolated_items.append(dict(
+            entry_ids=ids, rel_path=path, reason_code=code, reason_detail=detail,
+            key_preview=preview, effective_ksha=plan.effective_keys.get(ids[0], ""),
+        ))
+
+    def partition(rows, path, boss=False):
+        if not isolate_defects:
+            return rows
+        valid = []
+        for row in rows:
+            eid = row["entry_id"]
+            paths[eid] = path
+            error = candidate_error(path, row, None) if candidate_error else None
+            if error or plan.ranks[eid] == 6:
+                rejected.add(eid)
+                omit([eid], path, *(error or ("UNVERIFIED", "Requires independent promotion")))
+                continue
+            valid.append(row)
+        if not valid:
+            return []
+        best = min(plan.ranks[r["entry_id"]] for r in valid)
+        winners = [r for r in valid if plan.ranks[r["entry_id"]] == best]
+        def normalized(row):
+            en = row["en_text"].strip()
+            return format_boss_description_en(en) if boss else en
+        values = {normalized(r) for r in winners}
+        if len(values) > 1:
+            return valid
+        losers = [r["entry_id"] for r in valid if normalized(r) not in values]
+        if losers:
+            omit(losers, path, "CONFLICT_UNRESOLVABLE", "Higher precedence translation retained")
+            plan.auto_repaired += 1
+        return winners
+
+    if isolate_defects:
+        for row in all_rows:
+            eid = row["entry_id"]
+            plan.effective_keys[eid] = _effective_ksha(row)
+            plan.ranks[eid] = effective_key_rank(row)
+        rules = []
+        for rule in pattern_rules or []:
+            error = candidate_error(SHARED_REL_PATH, None, rule) if candidate_error else None
+            if error:
+                omit([rule.rule_id], SHARED_REL_PATH, *error)
+            else:
+                rules.append(rule)
+        pattern_rules = rules
+
     pf: PatternPreflightResult = preflight_pattern_rules(
         store=store,
         rules=pattern_rules or [],
@@ -942,10 +1004,8 @@ def resolve_corpus_ownership(
         verify_dotnet=verify_dotnet,
     )
 
-    plan = OwnershipPlan(
-        covered_entry_ids=dict(pf.covered_entry_ids),
-        warnings=list(pf.warnings),
-    )
+    plan.covered_entry_ids = dict(pf.covered_entry_ids)
+    plan.warnings.extend(pf.warnings)
 
     # Build FULL active literal groups BEFORE pattern-rule or status filtering so siblings remain visible
     all_literal_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -1006,6 +1066,8 @@ def resolve_corpus_ownership(
             )
 
     def _is_protected_human(row: dict[str, Any]) -> bool:
+        if row["entry_id"] in rejected:
+            return False
         en_val = str(row.get("en_text") or "").strip()
         if not en_val or _is_drifted(row):
             return False
@@ -1048,6 +1110,9 @@ def resolve_corpus_ownership(
             continue
 
         is_boss_grp = is_boss_description_group(full_grp, newline_strip=nl_cfg)
+        eligible = partition(eligible, rel_path, is_boss_grp)
+        if not eligible:
+            continue
         if is_boss_grp:
             distinct_ens = sorted(
                 {format_boss_description_en(str(r["en_text"]).strip()) for r in eligible}
@@ -1226,6 +1291,7 @@ def resolve_corpus_ownership(
                 continue
             eligible.append(r)
 
+        eligible = partition(eligible, rel_path)
         if not eligible:
             continue
         distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
@@ -1323,6 +1389,7 @@ def resolve_corpus_ownership(
                 continue
             eligible.append(r)
 
+        eligible = partition(eligible, rel_path)
         if not eligible:
             continue
         distinct_ens = sorted({str(r["en_text"]).strip() for r in eligible})
@@ -1366,7 +1433,14 @@ def resolve_corpus_ownership(
             )
         )
 
-    if conflicts:
+    if isolate_defects:
+        for conflict in conflicts:
+            omit(conflict.entry_ids, next((paths[e] for e in conflict.entry_ids if e in paths), ""),
+                 "CONFLICT_UNRESOLVABLE", conflict.kind, conflict.key_preview)
+        for drift in plan.drifted_entries:
+            omit([drift.entry_id], drift.rel_path, "SOURCE_DRIFT", drift.reason)
+        plan.drifted_entries.clear()
+    elif conflicts:
         raise ExportConflictError(conflicts)
 
     # Canonical playable units permanently retain their own Units/<Unit>_<ID>.txt file

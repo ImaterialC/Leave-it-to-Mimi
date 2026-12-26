@@ -393,6 +393,8 @@ def plan_workpacks(
     priority_unit_ids: Sequence[int] | None = None,
     soft_entry_limit: int | None = None,
     dispatch_limit: int | None = None,
+    entry_ids: Sequence[str] | None = None,
+    include_isolated: bool = False,
 ) -> WorkpackPlan:
     """Select, group and defer entries without allocating a generation or writing packs."""
     if not isinstance(glossary, ActiveGlossaryV4):
@@ -459,6 +461,12 @@ def plan_workpacks(
     sql += " ORDER BY e.category, e.primary_unit_id, e.record_group_key, e.field_order, e.entry_id"
 
     rows = [dict(r) for r in store.conn.execute(sql, params).fetchall()]
+    from mimi.ops.isolation import isolated_entries
+
+    excluded = set() if include_isolated else isolated_entries(store.conn)
+    selected = set(entry_ids) if entry_ids is not None else None
+    rows = [r for r in rows if r["entry_id"] not in excluded
+            and (selected is None or r["entry_id"] in selected)]
     preserved_optional = set(snap_info.preserved_optional_tables)
     preserved_optional_fields = set(snap_info.preserved_optional_fields)
     skipped_preserved_entries = 0
@@ -869,6 +877,8 @@ def split_workpacks(
     priority_unit_ids: Sequence[int] | None = None,
     soft_entry_limit: int | None = None,
     dispatch_limit: int | None = None,
+    entry_ids: Sequence[str] | None = None,
+    include_isolated: bool = False,
     write_prompts: bool = True,
     progress: ProgressReporter | None = None,
 ) -> SplitResult:
@@ -890,6 +900,8 @@ def split_workpacks(
         priority_unit_ids=priority_unit_ids,
         soft_entry_limit=soft_entry_limit,
         dispatch_limit=dispatch_limit,
+        entry_ids=entry_ids,
+        include_isolated=include_isolated,
     )
     planned_batches = plan.batches
     snap_info = plan.snapshot
