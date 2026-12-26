@@ -2008,7 +2008,10 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
     return lines, wire_bytes
 
 
-def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, collected_pack_ids=None):
+def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, collected_pack_ids=None,
+                       packet_reader=None):
+    if packet_reader is None:
+        packet_reader = _load_packet
     pack_list = job["packs"] if active_packs is None else active_packs
     collected = set(collected_pack_ids or ())
     pending_specs = []
@@ -2022,7 +2025,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
         return None
 
     first_spec = pending_specs[0]
-    first_packet = _load_packet(root, first_spec)
+    first_packet = packet_reader(root, first_spec)
     ptype = packet_type(first_packet)
     max_e = WINDOW_SKILL_MAX_ENTRIES if ptype == "skill_effects" else WINDOW_ORD_MAX_ENTRIES
     max_c = WINDOW_SKILL_MAX_JP_CHARS if ptype == "skill_effects" else WINDOW_ORD_MAX_JP_CHARS
@@ -2070,7 +2073,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
         for next_spec in pending_specs[1:]:
             if packet_type(next_spec) != ptype:
                 break
-            next_packet = _load_packet(root, next_spec)
+            next_packet = packet_reader(root, next_spec)
             next_pid = next_spec["workpack_id"]
             next_pending = [
                 e for e in next_packet["entries"] if (next_pid, item_id_of(e, ptype)) not in saved_by_eid

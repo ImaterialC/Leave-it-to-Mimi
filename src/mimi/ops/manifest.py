@@ -315,6 +315,46 @@ def _load_confirmed_mentions(cfg):
     return out
 
 
+def packet_assignment(pack, glossary, confirmed_mentions_map):
+    batch = Assignment(
+        glossary.active_dir,
+        snapshot=glossary.resolved_units,
+        rule_view_data=glossary.rule_view_data,
+    )
+    for entry in pack["entries"]:
+        eid = entry["entry_id"]
+        src_table = entry["source_table"]
+        fld = entry["field_path"]
+        ctx_obj = entry.get("context") if isinstance(entry.get("context"), dict) else {}
+        ctx_name = resolve_entry_context(src_table, fld, pack["category"])
+        unit_arg = None
+        target_arg = None
+        if (
+            src_table in ("unit_comments", "room_unit_comments")
+            and fld == "description"
+            and not ctx_obj.get("_multi_speaker_shared")
+        ):
+            raw_uid = ctx_obj.get("unit_id")
+            if type(raw_uid) is int and raw_uid > 0:
+                unit_arg = raw_uid
+            if src_table == "unit_comments":
+                raw_tgt = ctx_obj.get("target_unit_id")
+                if type(raw_tgt) is int and raw_tgt > 0:
+                    target_arg = raw_tgt
+        mentions = confirmed_mentions_map.get(f"{eid}:{entry['source_sha256']}", ())
+        xuat_key = escape_xuat_field(entry["jp"], is_key=True)
+        batch.add(
+            eid,
+            xuat_key,
+            unit=unit_arg,
+            comment_target=target_arg,
+            confirmed_mentions=mentions,
+            context=ctx_name,
+        )
+
+    return batch
+
+
 def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=(), swap_index=None):
     rhs_strip_set = set(rhs_newline_strip_fields or ())
     payload = batch.payload_dict()
@@ -584,42 +624,7 @@ def verify_generation(
         if compute_binding_sha256(calculated) != record.binding_sha256:
             raise ValueError(f"{pid}: altered workpack payload")
 
-        batch = Assignment(
-            glossary.active_dir,
-            snapshot=glossary.resolved_units,
-            rule_view_data=glossary.rule_view_data,
-        )
-        for entry in pack["entries"]:
-            eid = entry["entry_id"]
-            src_table = entry["source_table"]
-            fld = entry["field_path"]
-            ctx_obj = entry.get("context") if isinstance(entry.get("context"), dict) else {}
-            ctx_name = resolve_entry_context(src_table, fld, pack["category"])
-            unit_arg = None
-            target_arg = None
-            if (
-                src_table in ("unit_comments", "room_unit_comments")
-                and fld == "description"
-                and not ctx_obj.get("_multi_speaker_shared")
-            ):
-                raw_uid = ctx_obj.get("unit_id")
-                if type(raw_uid) is int and raw_uid > 0:
-                    unit_arg = raw_uid
-                if src_table == "unit_comments":
-                    raw_tgt = ctx_obj.get("target_unit_id")
-                    if type(raw_tgt) is int and raw_tgt > 0:
-                        target_arg = raw_tgt
-            mentions = confirmed_mentions_map.get(f"{eid}:{entry['source_sha256']}", ())
-            xuat_key = escape_xuat_field(entry["jp"], is_key=True)
-            batch.add(
-                eid,
-                xuat_key,
-                unit=unit_arg,
-                comment_target=target_arg,
-                confirmed_mentions=mentions,
-                context=ctx_name,
-            )
-
+        batch = packet_assignment(pack, glossary, confirmed_mentions_map)
         rhs_strip = cfg.newline_strip.rhs_fields if cfg.newline_strip.enabled else ()
         raw = encode(
             project_packet(
