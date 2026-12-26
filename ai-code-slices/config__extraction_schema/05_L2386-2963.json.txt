@@ -1,0 +1,578 @@
+      "record_group_column": "mission_id",
+      "table_order": 30,
+      "fields": {
+        "description": {
+          "category": "Dome",
+          "folder": "Dome",
+          "file_stem": "Dome",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "trial_battle_category": {
+      "required": false,
+      "pk_columns": ["category_id"],
+      "record_group_column": "category_id",
+      "table_order": 10,
+      "fields": {
+        "category_name": {
+          "category": "TrialBattle",
+          "folder": "TrialBattle",
+          "file_stem": "TrialBattle",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["category_id"]
+        },
+        "description": {
+          "category": "TrialBattle",
+          "folder": "TrialBattle",
+          "file_stem": "TrialBattle",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["category_id", "category_name"]
+        },
+        "description_detail": {
+          "category": "TrialBattle",
+          "folder": "TrialBattle",
+          "file_stem": "TrialBattle",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["category_id", "category_name"]
+        }
+      }
+    },
+    "trial_battle_mission_data": {
+      "required": false,
+      "pk_columns": ["trial_mission_id"],
+      "record_group_column": "trial_mission_id",
+      "table_order": 20,
+      "fields": {
+        "description": {
+          "category": "TrialBattle",
+          "folder": "TrialBattle",
+          "file_stem": "TrialBattle",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["trial_mission_id"]
+        }
+      }
+    },
+    "byway_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 10,
+      "fields": {
+        "quest_name": {
+          "category": "Byway",
+          "folder": "Byway",
+          "file_stem": "Byway",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        },
+        "detail": {
+          "category": "Byway",
+          "folder": "Byway",
+          "file_stem": "Byway",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["quest_id", "quest_name"]
+        }
+      }
+    },
+    "byway_story_detail": {
+      "required": false,
+      "pk_columns": ["story_id"],
+      "record_group_column": "story_id",
+      "table_order": 20,
+      "fields": {
+        "title": {
+          "category": "Byway",
+          "folder": "Byway",
+          "file_stem": "Byway",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_id"]
+        },
+        "sub_title": {
+          "category": "Byway",
+          "folder": "Byway",
+          "file_stem": "Byway",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["story_id", "title"]
+        }
+      }
+    },
+    "dungeon_area_data": {
+      "required": false,
+      "pk_columns": ["dungeon_area_id"],
+      "record_group_column": "dungeon_area_id",
+      "table_order": 10,
+      "fields": {
+        "dungeon_name": {
+          "category": "Dungeon",
+          "folder": "Dungeon",
+          "file_stem": "Dungeon",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["dungeon_area_id"]
+        },
+        "description": {
+          "category": "Dungeon",
+          "folder": "Dungeon",
+          "file_stem": "Dungeon",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["dungeon_area_id", "dungeon_name"]
+        }
+      }
+    },
+    "dungeon_area": {
+      "required": false,
+      "pk_columns": ["dungeon_area_id"],
+      "record_group_column": "dungeon_area_id",
+      "table_order": 20,
+      "fields": {
+        "dungeon_name": {
+          "category": "Dungeon",
+          "folder": "Dungeon",
+          "file_stem": "Dungeon",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["dungeon_area_id"]
+        },
+        "description": {
+          "category": "Dungeon",
+          "folder": "Dungeon",
+          "file_stem": "Dungeon",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["dungeon_area_id", "dungeon_name"]
+        }
+      }
+    },
+    "secret_dungeon_emblem_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 30,
+      "fields": {
+        "mission_description": {
+          "category": "Dungeon",
+          "folder": "Dungeon",
+          "file_stem": "Dungeon",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "clan_battle_period": {
+      "required": false,
+      "pk_columns": ["period", "clan_battle_id"],
+      "table_order": 10,
+      "fields": {
+        "period_detail": {
+          "category": "ClanBattle",
+          "folder": "ClanBattle",
+          "file_stem": "ClanBattle",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["period", "clan_battle_id"]
+        },
+        "period_detail_s": {
+          "category": "ClanBattle",
+          "folder": "ClanBattle",
+          "file_stem": "ClanBattle",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["period", "clan_battle_id"]
+        }
+      }
+    },
+    "colosseum_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 10,
+      "fields": {
+        "description": {
+          "category": "Colosseum",
+          "folder": "Colosseum",
+          "file_stem": "Colosseum",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "training_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 30,
+      "fields": {
+        "quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        }
+      }
+    },
+    "rarity_6_quest_data": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "record_group_column": "unit_id",
+      "table_order": 40,
+      "fields": {
+        "quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_id"]
+        }
+      }
+    },
+    "cooperation_quest_data": {
+      "required": false,
+      "pk_columns": ["quest_id"],
+      "record_group_column": "quest_id",
+      "table_order": 50,
+      "fields": {
+        "quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["quest_id"]
+        },
+        "quest_comment": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["quest_id", "quest_name"]
+        }
+      }
+    },
+    "story_quest_data": {
+      "required": false,
+      "pk_columns": ["story_quest_id"],
+      "record_group_column": "story_quest_id",
+      "table_order": 60,
+      "fields": {
+        "quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["story_quest_id"]
+        }
+      }
+    },
+    "travel_area_data": {
+      "required": false,
+      "pk_columns": ["travel_area_id"],
+      "record_group_column": "travel_area_id",
+      "table_order": 70,
+      "fields": {
+        "travel_area_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["travel_area_id"]
+        }
+      }
+    },
+    "travel_quest_data": {
+      "required": false,
+      "pk_columns": ["travel_quest_id"],
+      "record_group_column": "travel_quest_id",
+      "table_order": 80,
+      "fields": {
+        "travel_quest_name": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["travel_quest_id"]
+        }
+      }
+    },
+    "travel_ex_event_data": {
+      "required": false,
+      "pk_columns": ["still_id"],
+      "record_group_column": "still_id",
+      "table_order": 90,
+      "fields": {
+        "title": {
+          "category": "Quests",
+          "folder": "Quests",
+          "file_stem": "Quests",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["still_id"]
+        }
+      }
+    },
+    "stationary_mission_data": {
+      "required": false,
+      "pk_columns": ["stationary_mission_id"],
+      "record_group_column": "stationary_mission_id",
+      "table_order": 20,
+      "fields": {
+        "description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["stationary_mission_id"]
+        }
+      }
+    },
+    "campaign_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 30,
+      "fields": {
+        "description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "emblem_mission_data": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 40,
+      "fields": {
+        "description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "emblem_condition_description": {
+      "required": false,
+      "pk_columns": ["emblem_id"],
+      "record_group_column": "emblem_id",
+      "table_order": 50,
+      "fields": {
+        "condition_description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["emblem_id"]
+        }
+      }
+    },
+    "limited_mission_category": {
+      "required": false,
+      "pk_columns": ["category_id"],
+      "record_group_column": "category_id",
+      "table_order": 60,
+      "fields": {
+        "name": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["category_id"]
+        },
+        "short_name": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["category_id", "name"]
+        },
+        "unknown_14": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["category_id", "name"]
+        }
+      }
+    },
+    "limited_mission_group": {
+      "required": false,
+      "pk_columns": ["group_id"],
+      "record_group_column": "group_id",
+      "table_order": 70,
+      "fields": {
+        "name": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["group_id"]
+        },
+        "notification": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["group_id", "name"]
+        }
+      }
+    },
+    "limited_mission_step": {
+      "required": false,
+      "pk_columns": ["step_id"],
+      "record_group_column": "step_id",
+      "table_order": 80,
+      "fields": {
+        "name": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["step_id"]
+        }
+      }
+    },
+    "limited_mission_detail": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 90,
+      "fields": {
+        "description": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "limited_mission_label_setting": {
+      "required": false,
+      "pk_columns": ["label_type"],
+      "record_group_column": "label_type",
+      "table_order": 100,
+      "fields": {
+        "label": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["label_type"]
+        }
+      }
+    },
+    "limited_mission_move_view": {
+      "required": false,
+      "pk_columns": ["mission_condition"],
+      "record_group_column": "mission_condition",

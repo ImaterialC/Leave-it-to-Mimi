@@ -1,0 +1,457 @@
+def bootstrap_from_managed_tree(
+    *,
+    cfg: MimiConfig,
+    store: WorkspaceStore,
+    glossary: ActiveGlossaryV4,
+    skill_state: dict[str, Any],
+    bootstrap_ordinary: bool = True,
+    bootstrap_skills: bool = True,
+    progress: ProgressReporter | None = None,
+) -> dict[str, int]:
+    """Cold-reset continuity: restore Mimi translations strictly from Text/0_MasterDB/ ONLY.
+
+    Never reads any file outside 0_MasterDB/. Only accepts files bearing a verified Mimi header.
+    Skill rules with a matching // mimi:sk=<group_id>:<sha16> stamp restore as VERIFIED;
+    rules whose stamp is missing or mismatched restore as STALE with prior_en preserved.
+    """
+    managed_dir = cfg.tl_text_dir / MANAGED_ROOT
+    counts = {
+        "files_scanned": 0,
+        "ordinary_restored": 0,
+        "ordinary_skipped": 0,
+        "skills_verified": 0,
+        "skills_stale": 0,
+        "skills_skipped": 0,
+        "managed_files_registered": 0,
+    }
+    if not managed_dir.is_dir():
+        return counts
+
+    txt_files: list[Path] = []
+    for root, dirs, files in os.walk(managed_dir):
+        dirs[:] = sorted(d for d in dirs if not d.startswith("."))
+        for fname in sorted(files):
+            if fname.lower().endswith(".txt"):
+                txt_files.append(Path(root) / fname)
+    if not txt_files:
+        return counts
+
+    prog = get_progress(progress)
+
+    # Index active ordinary entries by key_collapsed_sha (plus LHS-stripped sha when configured),
+    # and template_regex entries by // mimi:tr= stamp and compiled (kind, pattern).
+    entries_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    tr_by_stamp: dict[tuple[str, str], list[tuple[dict[str, Any], list[str]]]] = defaultdict(list)
+    tr_by_pattern: dict[tuple[str, str], list[tuple[dict[str, Any], list[str]]]] = defaultdict(list)
+    if bootstrap_ordinary:
+        tr_field_specs = load_template_regex_field_specs(cfg.extraction_schema_path)
+        sa_lit_filter = (
+            ""
+            if cfg.include_skill_action_literals
+            else "AND NOT (e.source_table = 'skill_action' AND e.field_path IN ('description', 'level_up_disp'))"
+        )
+        for r in store.conn.execute(
+            f"""
+            SELECT e.*, COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
+                   COALESCE(t.origin, '') AS tl_origin,
+                   COALESCE(t.source_sha256, '') AS tl_source_sha256
+            FROM entries e
+            LEFT JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE' AND e.export_mode != 'skill_action_regex'
+              {sa_lit_filter}
+            """
+        ).fetchall():
+            row = dict(r)
+            raw_jp = str(row["decoded_jp"])
+            if str(row.get("export_mode") or "literal") == "template_regex":
+                tr_kind, tr_cap = tr_field_specs.get(
+                    (str(row["source_table"]), str(row["field_path"])), ("r", "auto")
+                )
+                compiled_tr = compile_template_regex_pattern(raw_jp, capture_mode=tr_cap)
+                if compiled_tr is not None:
+                    tr_pat, tr_slots, _ = compiled_tr
+                    tr_by_pattern[(tr_kind, tr_pat)].append((row, tr_slots))
+                    stamp_key = (str(row["entry_id"])[:16], str(row["source_sha256"])[:16])
+                    tr_by_stamp[stamp_key].append((row, tr_slots))
+                continue
+            ksha = str(row["key_collapsed_sha"]) or compute_four_forms(raw_jp).trimmed_collapsed_sha
+            entries_by_ksha[ksha].append(row)
+            if cfg.newline_strip.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
+                stripped_jp = strip_lhs_newlines(raw_jp)
+                if stripped_jp != raw_jp:
+                    stripped_ksha = compute_four_forms(stripped_jp).trimmed_collapsed_sha
+                    if stripped_ksha != ksha:
+                        entries_by_ksha[stripped_ksha].append(row)
+
+    # Index active skill groups by compiled regex pattern
+    groups_by_pattern: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if bootstrap_skills:
+        for g in skill_state.get("groups", {}).values():
+            if g.get("removed") or g.get("status") == "VERIFIED":
+                continue
+            for pspec in g.get("compile_patterns", ()):
+                lits = tuple(str(x) for x in pspec.get("literals", ()))
+                grps = tuple(int(x) for x in pspec.get("groups", ()))
+                if lits:
+                    max_g = max(grps, default=0)
+                    pat = Shape(lits, grps, tuple(range(1, max_g + 1))).pattern()
+                else:
+                    pat = str(pspec["pattern"])
+                groups_by_pattern[pat].append(g)
+
+    v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+
+    now = utc_now_iso()
+    ordinary_writes: list[tuple[dict[str, Any], str, dict[str, Any], str, str, str]] = []
+    managed_meta_rows: list[tuple[str, str, int | None, str, int, str, str, str]] = []
+    candidate_skills: dict[str, tuple[dict[str, Any], str, bool]] = {}  # gid -> (group, en_text, stamp_matches)
+
+    with prog.bar("Bootstrapping from 0_MasterDB", len(txt_files), unit="files") as bar:
+        for full in txt_files:
+            bar.update(1)
+            rel = full.relative_to(cfg.tl_text_dir).as_posix()
+            raw_bytes = full.read_bytes()
+            try:
+                text = raw_bytes.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                continue
+            lines = split_xuat_lines(text)
+            if not lines:
+                continue
+            header = parse_mimi_header(lines[0])
+            if header is None:
+                continue
+            counts["files_scanned"] += 1
+            file_sha = hashlib.sha256(raw_bytes).hexdigest()
+            active_entries_in_file = 0
+            pending_stamp: tuple[str, str] | None = None
+            pending_tr_stamp: tuple[str, str] | None = None
+            pending_tr_global_tag = ""
+            active_global_tag = ""
+
+            for idx, line in enumerate(lines, start=1):
+                stripped = line.strip()
+                if SECTION_HEADER_RE.match(stripped):
+                    active_global_tag = ""
+                    pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+                    continue
+                m_global = GLOBAL_ATTR_RE.match(stripped)
+                if m_global:
+                    active_global_tag = m_global.group(1)
+                    pending_tr_global_tag = active_global_tag
+                    pending_stamp = None
+                    continue
+                m_stamp = SKILL_STAMP_RE.match(stripped)
+                if m_stamp:
+                    pending_stamp = (m_stamp.group(1), m_stamp.group(2))
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+                    continue
+                m_tr_stamp = TEMPLATE_STAMP_RE.match(stripped)
+                if m_tr_stamp:
+                    pending_tr_stamp = (m_tr_stamp.group(1), m_tr_stamp.group(2))
+                    pending_stamp = None
+                    continue
+                parsed = parse_xuat_line(line, idx)
+                if parsed.kind == "entry":
+                    pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+                    active_entries_in_file += 1
+                    if not bootstrap_ordinary:
+                        continue
+                    en_val = parsed.decoded_value.strip()
+                    if not en_val:
+                        continue
+                    ksha = compute_four_forms(parsed.decoded_key).trimmed_collapsed_sha
+                    matched_entries = entries_by_ksha.get(ksha, ())
+                    if matched_entries and is_boss_description_group(
+                        matched_entries, newline_strip=cfg.newline_strip
+                    ):
+                        en_val = format_boss_description_en(en_val)
+                    for entry in matched_entries:
+                        tl_st = str(entry["tl_status"])
+                        tl_or = str(entry["tl_origin"])
+                        if is_protected_translation(
+                            tl_st,
+                            tl_or,
+                            source_sha256=str(entry["tl_source_sha256"]),
+                            entry_source_sha256=str(entry["source_sha256"]),
+                        ):
+                            continue
+                        if (
+                            tl_st in ("REVIEWED", "APPROVED")
+                            and tl_or not in ("seed", "")
+                            and str(entry["tl_source_sha256"]) == str(entry["source_sha256"])
+                        ):
+                            continue
+                        if active_global_tag:
+                            g_ok, _g_errs = validate_global_translation(
+                                entry,
+                                en_val,
+                                expected_source_sha=str(entry["source_sha256"]),
+                            )
+                            if g_ok:
+                                val_meta: dict[str, Any] = {
+                                    "ok": True,
+                                    "source": GLOBAL_MASTERDB_ORIGIN,
+                                    "source_tag": active_global_tag,
+                                    "gate5_status": "skipped_global",
+                                    "bootstrapped": True,
+                                }
+                                ordinary_writes.append(
+                                    (
+                                        entry,
+                                        en_val,
+                                        val_meta,
+                                        GLOBAL_MASTERDB_ORIGIN,
+                                        f"{active_global_tag}:bootstrap:{rel}",
+                                        rel,
+                                    )
+                                )
+                            else:
+                                counts["ordinary_skipped"] += 1
+                        else:
+                            vres = validate_translation(
+                                entry=entry,
+                                en_text=en_val,
+                                glossary=glossary,
+                                val_config=cfg.validation,
+                                newline_strip=cfg.newline_strip,
+                                store=store,
+                                expected_source_sha=str(entry["source_sha256"]),
+                                engine=v4_engine,
+                                ack_warnings=False,
+                            )
+                            if vres.ok and not vres.soft_flags:
+                                ordinary_writes.append(
+                                    (entry, en_val, vres.to_dict(), BOOTSTRAP_ORIGIN, rel, rel)
+                                )
+                            else:
+                                counts["ordinary_skipped"] += 1
+                elif parsed.kind == "regex":
+                    active_entries_in_file += 1
+                    stamp_used = pending_stamp
+                    tr_stamp_used = pending_tr_stamp
+                    tr_global_used = pending_tr_global_tag
+                    pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+
+                    matched_tr: list[tuple[dict[str, Any], list[str]]] = []
+                    if bootstrap_ordinary:
+                        if tr_stamp_used is not None and tr_stamp_used in tr_by_stamp:
+                            matched_tr = tr_by_stamp[tr_stamp_used]
+                        elif (parsed.regex_kind, parsed.decoded_key) in tr_by_pattern:
+                            matched_tr = tr_by_pattern[(parsed.regex_kind, parsed.decoded_key)]
+                    if matched_tr:
+                        for entry, slot_order in matched_tr:
+                            en_val = template_regex_replacement_to_en(parsed.decoded_value, slot_order).strip()
+                            if not en_val:
+                                continue
+                            tl_st = str(entry["tl_status"])
+                            tl_or = str(entry["tl_origin"])
+                            if is_protected_translation(
+                                tl_st,
+                                tl_or,
+                                source_sha256=str(entry["tl_source_sha256"]),
+                                entry_source_sha256=str(entry["source_sha256"]),
+                            ):
+                                continue
+                            if (
+                                tl_st in ("REVIEWED", "APPROVED")
+                                and tl_or not in ("seed", "")
+                                and str(entry["tl_source_sha256"]) == str(entry["source_sha256"])
+                            ):
+                                continue
+                            if tr_global_used:
+                                g_ok, _g_errs = validate_global_translation(
+                                    entry,
+                                    en_val,
+                                    expected_source_sha=str(entry["source_sha256"]),
+                                )
+                                if g_ok:
+                                    val_meta = {
+                                        "ok": True,
+                                        "source": GLOBAL_MASTERDB_ORIGIN,
+                                        "source_tag": tr_global_used,
+                                        "gate5_status": "skipped_global",
+                                        "bootstrapped": True,
+                                    }
+                                    ordinary_writes.append(
+                                        (
+                                            entry,
+                                            en_val,
+                                            val_meta,
+                                            GLOBAL_MASTERDB_ORIGIN,
+                                            f"{tr_global_used}:bootstrap:{rel}",
+                                            rel,
+                                        )
+                                    )
+                                else:
+                                    counts["ordinary_skipped"] += 1
+                            else:
+                                vres = validate_translation(
+                                    entry=entry,
+                                    en_text=en_val,
+                                    glossary=glossary,
+                                    val_config=cfg.validation,
+                                    newline_strip=cfg.newline_strip,
+                                    store=store,
+                                    expected_source_sha=str(entry["source_sha256"]),
+                                    engine=v4_engine,
+                                    ack_warnings=False,
+                                )
+                                if vres.ok and not vres.soft_flags:
+                                    ordinary_writes.append(
+                                        (entry, en_val, vres.to_dict(), BOOTSTRAP_ORIGIN, rel, rel)
+                                    )
+                                else:
+                                    counts["ordinary_skipped"] += 1
+                        continue
+
+                    if not bootstrap_skills or parsed.regex_kind != "r":
+                        continue
+                    matched_groups = groups_by_pattern.get(parsed.decoded_key, [])
+                    if not matched_groups:
+                        continue
+                    en_candidate = dotnet_replacement_to_en(parsed.decoded_value)
+                    for g in matched_groups:
+                        gid = str(g["group_id"])
+                        stamp_ok = (
+                            stamp_used is not None
+                            and stamp_used[0] == gid
+                            and stamp_used[1] == str(g["group_content_sha256"])[:16]
+                        )
+                        if gid not in candidate_skills or (stamp_ok and not candidate_skills[gid][2]):
+                            candidate_skills[gid] = (g, en_candidate, stamp_ok)
+                elif stripped and not stripped.startswith("//"):
+                    pending_stamp = None
+                    pending_tr_stamp = None
+                    pending_tr_global_tag = ""
+
+            # Register verified Mimi-header file in managed_files if table currently lacks it
+            cat = str(header.get("category") or "Managed")
+            raw_uid = header.get("unit_id")
+            uid = int(raw_uid) if raw_uid and str(raw_uid).isdigit() else None
+            managed_meta_rows.append(
+                (rel, cat, uid, file_sha, active_entries_in_file, "bootstrap", now, "REVIEWED")
+            )
+
+    # Commit ordinary restorations & managed_files registrations
+    if ordinary_writes or managed_meta_rows:
+        seen_eids: set[str] = set()
+        with store.transaction() as conn:
+            for entry, en_val, val_dict, origin_val, origin_ref_val, _rel in ordinary_writes:
+                eid = str(entry["entry_id"])
+                if eid in seen_eids:
+                    continue
+                seen_eids.add(eid)
+                store.upsert_translation(
+                    entry_id=eid,
+                    source_sha256=str(entry["source_sha256"]),
+                    en_text=en_val,
+                    status="REVIEWED",
+                    origin=origin_val,
+                    origin_ref=origin_ref_val,
+                    validation=val_dict,
+                    now_iso=now,
+                    allow_overwrite_protected=False,
+                )
+                counts["ordinary_restored"] += 1
+            for row_tuple in managed_meta_rows:
+                exists = conn.execute(
+                    "SELECT 1 FROM managed_files WHERE rel_path = ?", (row_tuple[0],)
+                ).fetchone()
+                if exists is None:
+                    conn.execute(
+                        """
+                        INSERT INTO managed_files(
+                            rel_path, category, unit_id, file_sha256, entry_count,
+                            last_run_id, updated_at, min_status
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        row_tuple,
+                    )
+                    counts["managed_files_registered"] += 1
+
+    # Re-compile and .NET-verify candidate skill restorations
+    if candidate_skills:
+        from .workflow import compile_group_en_from_state_record
+
+        compiled_ok: dict[str, tuple[dict[str, Any], str, bool, list[str], list[dict[str, Any]]]] = {}
+        all_cases: list[dict[str, Any]] = []
+        for gid, (g, en_text, stamp_ok) in candidate_skills.items():
+            try:
+                comp = compile_group_en_from_state_record(g, en_text)
+            except ValueError:
+                counts["skills_skipped"] += 1
+                continue
+            compiled_ok[gid] = (g, en_text, stamp_ok, comp["compiled_rules"], comp["cases"])
+            all_cases.extend(comp["cases"])
+
+        dotnet_passed_ids: set[str] = set()
+        if all_cases:
+            try:
+                batch = dotnet.run_batch(all_cases, progress=progress)
+                for c, row in zip(all_cases, batch["rows"], strict=True):
+                    ok = bool(c["python_ok"])
+                    if c["groups"] is None:
+                        ok = ok and (not row["success"])
+                    else:
+                        ok = (
+                            ok
+                            and row["success"]
+                            and row["index"] == 0
+                            and row["length"] == len(c["text"].encode("utf-16le")) // 2
+                            and row["groups"] == c["groups"]
+                            and row["value"] == c["expected"]
+                        )
+                    if ok:
+                        dotnet_passed_ids.add(str(c["id"]))
+            except (ValueError, OSError, Exception):
+                # Fallback: if .NET host unavailable, mark restored skills STALE so local collect verifies later
+                dotnet_passed_ids = set()
+
+        changed_skill_state = False
+        for gid, (_g, en_text, stamp_ok, rules, cases) in compiled_ok.items():
+            all_ok = bool(cases) and all(str(c["id"]) in dotnet_passed_ids for c in cases)
+            target = skill_state["groups"].get(gid)
+            if target is None:
+                continue
+            if stamp_ok and all_ok:
+                target["status"] = "VERIFIED"
+                target["assembly_mode"] = "legacy_whole"
+                target["assembly_version"] = 0
+                target["en_text"] = en_text
+                target.pop("clause_en", None)
+                target["compiled_rules"] = rules
+                target["origin"] = BOOTSTRAP_ORIGIN
+                target["hold_reason"] = ""
+                target["updated_at"] = now
+                counts["skills_verified"] += 1
+                changed_skill_state = True
+            else:
+                target["status"] = "STALE"
+                target["assembly_mode"] = "legacy_whole"
+                target["assembly_version"] = 0
+                target["en_text"] = ""
+                target.pop("clause_en", None)
+                target.pop("reassembly_pending", None)
+                target.pop("reassembly_error", None)
+                target["prior_en"] = en_text
+                target["compiled_rules"] = []
+                target["origin"] = BOOTSTRAP_ORIGIN
+                target["updated_at"] = now
+                counts["skills_stale"] += 1
+                changed_skill_state = True
+
+        if changed_skill_state:
+            recompute_skill_summary(skill_state)
+            save_skill_state(skill_state_path(cfg), skill_state)
+
+    return counts
+
+

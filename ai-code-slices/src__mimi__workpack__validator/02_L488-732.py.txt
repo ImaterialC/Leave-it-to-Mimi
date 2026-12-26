@@ -1,0 +1,245 @@
+def _validate_glossary_free_row(
+    entry: dict[str, Any],
+    *,
+    en_text: str,
+    expected_source_sha: str,
+) -> list[ValidationFinding]:
+    """Run glossary-free safety gates for v2 approve when no glossary file is loaded."""
+    errors: list[ValidationFinding] = []
+    jp = str(entry["decoded_jp"])
+    source_sha = str(entry["source_sha256"])
+    cleaned_en = en_text.strip()
+
+    if expected_source_sha != source_sha:
+        errors.append(
+            ValidationFinding(1, "SOURCE_DRIFT", "ERROR", "JP source hash changed since translation was saved")
+        )
+    if not cleaned_en:
+        errors.append(ValidationFinding(1, "EMPTY_TRANSLATION", "ERROR", "Translation text is empty"))
+        return errors
+
+    escaped_rhs: str | None = None
+    try:
+        ek = escape_xuat_field(jp, is_key=True)
+        ev = escape_xuat_field(cleaned_en, is_key=False)
+        parsed = parse_xuat_line(f"{ek}={ev}", 1)
+        if parsed.kind != "entry" or parsed.decoded_value != cleaned_en:
+            errors.append(
+                ValidationFinding(2, "CODEC_ROUNDTRIP_FAIL", "ERROR", "XUAT round-trip mismatch")
+            )
+        else:
+            escaped_rhs = ev
+    except XuatCodecError as exc:
+        errors.append(ValidationFinding(2, "CODEC_ERROR", "ERROR", str(exc)))
+
+    expected_ph = Counter(json.loads(str(entry.get("placeholders_json", "[]"))))
+    actual_ph = Counter(extract_placeholders(cleaned_en))
+    if expected_ph != actual_ph:
+        errors.append(
+            ValidationFinding(
+                3,
+                "PLACEHOLDER_MISMATCH",
+                "ERROR",
+                f"Placeholder mismatch: expected {dict(expected_ph)}, got {dict(actual_ph)}",
+            )
+        )
+
+    expected_tags = Counter(json.loads(str(entry.get("tags_json", "[]"))))
+    actual_tags = Counter(extract_rich_tags(cleaned_en))
+    if expected_tags != actual_tags:
+        errors.append(
+            ValidationFinding(
+                3,
+                "TAG_MISMATCH",
+                "ERROR",
+                f"Rich-text tag mismatch: expected {dict(expected_tags)}, got {dict(actual_tags)}",
+            )
+        )
+
+    _check_nesting(jp, cleaned_en, errors)
+    _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
+    if contains_japanese(cleaned_en):
+        errors.append(
+            ValidationFinding(
+                4,
+                "JP_LEAK",
+                "ERROR",
+                "Japanese kana/kanji characters remain in English translation",
+            )
+        )
+    dummy_reason = detect_dummy_translation(jp, cleaned_en)
+    if dummy_reason is not None:
+        errors.append(
+            ValidationFinding(4, "SUSPECT_DUMMY_TRANSLATION", "ERROR", dummy_reason)
+        )
+    wire_reason = _detect_wire_echo_leak(jp, cleaned_en)
+    if wire_reason is not None:
+        errors.append(
+            ValidationFinding(4, "WIRE_ECHO_LEAK", "ERROR", wire_reason)
+        )
+    return errors
+
+
+def approve_translations(
+    *,
+    store: WorkspaceStore,
+    categories: list[str] | None = None,
+    entry_ids: list[str] | None = None,
+    include_draft: bool = False,
+    ack_warnings: bool = False,
+    ack_reason: str = _DEFAULT_ACK_REASON,
+    glossary: ActiveGlossaryV4 | None = None,
+    val_config: ValidationConfig | None = None,
+    newline_strip: NewlineStripConfig | None = None,
+) -> dict[str, Any]:
+    """Validate and promote eligible REVIEWED (or DRAFT) translations to APPROVED atomically."""
+    if glossary is not None and not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4 or None, got {type(glossary).__name__}")
+    if ack_warnings and glossary is None:
+        raise WarningAckError("Warning acknowledgement (--ack-warnings) requires an ActiveGlossaryV4")
+
+    allowed = ["REVIEWED", "DRAFT"] if include_draft else ["REVIEWED"]
+    ph = ",".join("?" for _ in allowed)
+    sql = f"""
+        SELECT
+            e.*,
+            t.source_sha256 AS tl_source_sha256,
+            t.en_text,
+            t.status AS tl_status,
+            t.origin,
+            t.origin_ref,
+            t.validation_json
+        FROM entries e
+        JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+          AND t.status IN ({ph})
+    """
+    params: list[Any] = list(allowed)
+    if categories:
+        cph = ",".join("?" for _ in categories)
+        sql += f" AND e.category IN ({cph})"
+        params.extend(categories)
+    if entry_ids:
+        eph = ",".join("?" for _ in entry_ids)
+        sql += f" AND e.entry_id IN ({eph})"
+        params.extend(entry_ids)
+    sql += " ORDER BY e.entry_id"
+
+    now = utc_now_iso()
+    active_val_cfg = val_config if val_config is not None else ValidationConfig()
+    v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data) if glossary is not None else None
+    clean_reason = ack_reason.strip() or _DEFAULT_ACK_REASON
+
+    to_approve: list[tuple[dict[str, Any], dict[str, Any], WarningAck | None, bool]] = []
+    blocked_details: list[dict[str, Any]] = []
+
+    with store.transaction() as conn:
+        rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+
+        # Phase 1: Preflight ALL candidate rows before any write.
+        for r in rows:
+            eid = str(r["entry_id"])
+            tl_sha = str(r["tl_source_sha256"])
+            en_text = str(r["en_text"])
+
+            if glossary is None:
+                err_list = _validate_glossary_free_row(r, en_text=en_text, expected_source_sha=tl_sha)
+                if err_list:
+                    blocked_details.append(
+                        {
+                            "entry_id": eid,
+                            "reasons": [f"{e.code}: {e.message}" for e in err_list],
+                        }
+                    )
+                    continue
+                try:
+                    existing_val = json.loads(str(r.get("validation_json") or "{}"))
+                    if not isinstance(existing_val, dict):
+                        existing_val = {}
+                except ValueError:
+                    existing_val = {}
+                to_approve.append((r, existing_val, None, False))
+                continue
+
+            vres = validate_translation(
+                entry=r,
+                en_text=en_text,
+                glossary=glossary,
+                val_config=active_val_cfg,
+                newline_strip=newline_strip,
+                store=store,
+                expected_source_sha=tl_sha,
+                engine=v4_engine,
+                ack_warnings=ack_warnings,
+            )
+            if not vres.ok:
+                blocked_details.append(
+                    {
+                        "entry_id": eid,
+                        "reasons": [f"{e.code}: {e.message}" for e in vres.errors],
+                    }
+                )
+                continue
+            if vres.soft_flags:
+                blocked_details.append(
+                    {
+                        "entry_id": eid,
+                        "reasons": [f"{s.code}: {s.message}" for s in vres.soft_flags],
+                        "warning_fingerprint": (
+                            vres.warning_review.get("fingerprint") if vres.warning_review else None
+                        ),
+                    }
+                )
+                continue
+
+            new_ack: WarningAck | None = None
+            clear_stale_ack = False
+            val_dict = vres.to_dict()
+            if glossary is not None:
+                wr = vres.warning_review
+                if wr is None:
+                    clear_stale_ack = True
+                elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
+                    new_ack = materialize_warning_ack_from_validation(
+                        snapshot=glossary,
+                        entry_id=eid,
+                        source_sha256=str(r["source_sha256"]),
+                        cleaned_en=en_text.strip(),
+                        warning_review=wr,
+                        reason=clean_reason,
+                        acked_at=now,
+                    )
+                    val_dict["warning_review"]["acked_at"] = new_ack.acked_at
+                    val_dict["warning_review"]["reason"] = new_ack.reason
+
+            to_approve.append((r, val_dict, new_ack, clear_stale_ack))
+
+        # Phase 2: Atomic apply reusing store.upsert_translation for history logging.
+        warnings_acked = 0
+        for r, val_dict, new_ack, clear_stale_ack in to_approve:
+            eid = str(r["entry_id"])
+            if new_ack is not None:
+                save_warning_ack(conn, new_ack)
+                warnings_acked += 1
+            elif clear_stale_ack:
+                delete_warning_ack(conn, eid)
+
+            store.upsert_translation(
+                entry_id=eid,
+                source_sha256=str(r["tl_source_sha256"]),
+                en_text=str(r["en_text"]),
+                status="APPROVED",
+                origin=str(r["origin"]),
+                origin_ref=str(r["origin_ref"]),
+                validation=val_dict,
+                now_iso=now,
+                commit=False,
+                allow_overwrite_protected=True,
+            )
+
+    return {
+        "approved": len(to_approve),
+        "blocked": len(blocked_details),
+        "warnings_acked": warnings_acked,
+        "blocked_details": blocked_details,
+    }

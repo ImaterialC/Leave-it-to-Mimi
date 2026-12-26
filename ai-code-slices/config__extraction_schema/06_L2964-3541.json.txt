@@ -1,0 +1,578 @@
+      "table_order": 110,
+      "fields": {
+        "notification": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_condition"]
+        }
+      }
+    },
+    "limited_mission_reminder_unit": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 120,
+      "fields": {
+        "unknown_2": {
+          "category": "Missions",
+          "folder": "Missions",
+          "file_stem": "Missions",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "battlepass_season": {
+      "required": false,
+      "pk_columns": ["season_id"],
+      "record_group_column": "season_id",
+      "table_order": 10,
+      "fields": {
+        "name": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["season_id"]
+        }
+      }
+    },
+    "battlepass_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 20,
+      "fields": {
+        "description": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "battlepass_limited_mission": {
+      "required": false,
+      "pk_columns": ["mission_id"],
+      "record_group_column": "mission_id",
+      "table_order": 30,
+      "fields": {
+        "description": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["mission_id"]
+        }
+      }
+    },
+    "season_pack": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 40,
+      "fields": {
+        "receive_text": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "template_regex",
+          "template_regex_kind": "r",
+          "template_regex_capture": "number",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "after_text": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "season_pack_overwrite": {
+      "required": false,
+      "pk_columns": ["season_pack_id"],
+      "record_group_column": "season_pack_id",
+      "table_order": 50,
+      "fields": {
+        "name": {
+          "category": "BattlePass",
+          "folder": "BattlePass",
+          "file_stem": "BattlePass",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["season_pack_id"]
+        }
+      }
+    },
+    "gacha_data": {
+      "required": false,
+      "pk_columns": ["gacha_id"],
+      "record_group_column": "gacha_id",
+      "table_order": 10,
+      "fields": {
+        "gacha_name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["gacha_id"]
+        },
+        "tab_name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["gacha_id", "gacha_name"]
+        },
+        "pick_up_chara_text": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["gacha_id", "gacha_name"]
+        },
+        "description": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["gacha_id", "gacha_name"]
+        },
+        "description_2": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 50,
+          "context_columns": ["gacha_id", "gacha_name"]
+        },
+        "description_sp": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 60,
+          "context_columns": ["gacha_id", "gacha_name"]
+        }
+      }
+    },
+    "gacha_pickup": {
+      "required": false,
+      "pk_columns": ["id", "priority"],
+      "table_order": 20,
+      "fields": {
+        "name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id", "priority"]
+        }
+      }
+    },
+    "ticket_gacha_data": {
+      "required": false,
+      "pk_columns": ["gacha_id"],
+      "record_group_column": "gacha_id",
+      "table_order": 30,
+      "fields": {
+        "gacha_name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["gacha_id"]
+        }
+      }
+    },
+    "event_gacha_data": {
+      "required": false,
+      "pk_columns": ["gacha_id"],
+      "record_group_column": "gacha_id",
+      "table_order": 40,
+      "fields": {
+        "gacha_name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["gacha_id"]
+        }
+      }
+    },
+    "prizegacha_sp_detail": {
+      "required": false,
+      "pk_columns": ["disp_rarity"],
+      "record_group_column": "disp_rarity",
+      "table_order": 50,
+      "fields": {
+        "name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["disp_rarity"]
+        }
+      }
+    },
+    "odds_name_data": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 60,
+      "fields": {
+        "name": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        },
+        "description": {
+          "category": "Gacha",
+          "folder": "Gacha",
+          "file_stem": "Gacha",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["id", "name"]
+        }
+      }
+    },
+    "worldmap": {
+      "required": false,
+      "pk_columns": ["course_id"],
+      "record_group_column": "course_id",
+      "table_order": 40,
+      "fields": {
+        "name": {
+          "category": "Locations",
+          "folder": "Locations",
+          "file_stem": "Locations",
+          "context": "ui",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["course_id"]
+        }
+      }
+    },
+    "content_map_data": {
+      "required": false,
+      "pk_columns": ["content_map_id"],
+      "record_group_column": "content_map_id",
+      "table_order": 50,
+      "fields": {
+        "name": {
+          "category": "Locations",
+          "folder": "Locations",
+          "file_stem": "Locations",
+          "context": "ui",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["content_map_id"]
+        }
+      }
+    },
+    "guild": {
+      "required": false,
+      "pk_columns": ["guild_id"],
+      "record_group_column": "guild_id",
+      "table_order": 40,
+      "fields": {
+        "guild_name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["guild_id"]
+        },
+        "description": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["guild_id", "guild_name"]
+        }
+      }
+    },
+    "actual_unit_background": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "record_group_column": "unit_id",
+      "table_order": 50,
+      "fields": {
+        "unit_name_jp": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "unit_name",
+          "global_column": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_id"]
+        }
+      }
+    },
+    "unlock_unit_condition": {
+      "required": false,
+      "pk_columns": ["unit_id"],
+      "record_group_column": "unit_id",
+      "table_order": 60,
+      "fields": {
+        "unit_name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unit_id"]
+        }
+      }
+    },
+    "unit_profile_display_override": {
+      "required": false,
+      "pk_columns": ["unknown_1", "unit_id"],
+      "table_order": 70,
+      "fields": {
+        "unknown_3": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["unknown_1", "unit_id"]
+        },
+        "unknown_4": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["unknown_1", "unit_id", "unknown_3"]
+        }
+      }
+    },
+    "character_love_rankup_text": {
+      "required": false,
+      "pk_columns": ["chara_id"],
+      "record_group_column": "chara_id",
+      "table_order": 80,
+      "fields": {
+        "name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "unit_name",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["chara_id"]
+        },
+        "serif_1": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 20,
+          "context_columns": ["chara_id", "name"]
+        },
+        "serif_2": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 30,
+          "context_columns": ["chara_id", "name"]
+        },
+        "serif_3": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "dialogue",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 40,
+          "context_columns": ["chara_id", "name"]
+        }
+      }
+    },
+    "clanprofile_content": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 90,
+      "fields": {
+        "name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": true,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "myprofile_content": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 100,
+      "fields": {
+        "name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "profile_frame": {
+      "required": false,
+      "pk_columns": ["id"],
+      "record_group_column": "id",
+      "table_order": 110,
+      "fields": {
+        "name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["id"]
+        }
+      }
+    },
+    "custom_mypage_group": {
+      "required": false,
+      "pk_columns": ["group_id"],
+      "record_group_column": "group_id",
+      "table_order": 120,
+      "fields": {
+        "group_name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["group_id"]
+        }
+      }
+    },
+    "custom_mypage": {
+      "required": false,
+      "pk_columns": ["still_id"],
+      "record_group_column": "still_id",
+      "table_order": 130,
+      "fields": {
+        "still_name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",
+          "decode_literal_newline": false,
+          "export_mode": "literal",
+          "field_order": 10,
+          "context_columns": ["still_id"]
+        }
+      }
+    },
+    "mypage_frame": {
+      "required": false,
+      "pk_columns": ["frame_id"],
+      "record_group_column": "frame_id",
+      "table_order": 140,
+      "fields": {
+        "frame_name": {
+          "category": "Profiles",
+          "folder": "Profiles",
+          "file_stem": "Profiles",
+          "context": "profile",

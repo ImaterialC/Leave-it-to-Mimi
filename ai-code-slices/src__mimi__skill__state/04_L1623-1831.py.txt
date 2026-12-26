@@ -1,0 +1,209 @@
+_SKILL_ENUM_LEAK_RE = re.compile(
+    r"(?:(?:AoE\s+)?(?:radius|range)(?:\s+of)?\s*:?|(?:target[_\s]+)?area\s*:?|AoE\s*:?)\s*[123]\b"
+    r"(?!\.\d)(?!\s*(?:enemies|enemy|allies|ally|targets?|hits?|times?|stacks?|s\b|sec|secs|second|seconds|%|％))"
+    r"|\(\s*(?:AoE\s+[123]|[123]\s*(?:range|radius))\s*\)",
+    re.IGNORECASE,
+)
+_SKILL_EN_SEC_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(?:s|sec|secs|second|seconds)\b", re.IGNORECASE)
+_SKILL_NON_DUR_SEC_PREFIX_RE = re.compile(
+    r"(?:\bevery|\bper|\bafter|\bdelay(?:ed)?(?:\s+(?:of|by))?|\bcooldown(?:\s+of)?)\s+$",
+    re.IGNORECASE,
+)
+_SKILL_CAST_LINE_RE = re.compile(r"^Cast time:\s*[0-9.]+s\.?", re.IGNORECASE | re.MULTILINE)
+_SKILL_VAGUE_TIME_RE = re.compile(
+    r"\bfor\s+a\s+(?:set\s+|short\s+|certain\s+)?(?:time|duration|period)\b",
+    re.IGNORECASE,
+)
+_SKILL_VAGUE_RANGE_RE = re.compile(
+    r"\b(?:(?:with)?in\s+(?:(?:a|an|the)\s+)?(?:(?:certain|set|short|wide|front|local)\s+)?(?:range|area)|nearby)\b",
+    re.IGNORECASE,
+)
+
+
+def audit_skill_state(state: dict[str, Any]) -> dict[str, Any]:
+    """Read-only audit of active VERIFIED skill groups for historical corruption.
+
+    Classifies every active VERIFIED group into:
+    - CONFIRMED_BAD: enum leak (radius of / AoE range: / area / (AoE [123]) / (1-3 range|radius)) or
+      visible-action duration divided by 10 (excluding cast time, interval/delay wording, and
+      cross-action exact durations).
+    - SUSPECTED: vague timing/range phrasing when agreed DB metrics are absent from EN,
+      or ambiguous dual-duration overlap (reported only; never auto-reset).
+    - UNVERIFIABLE: no visible duration/radius/range in DB and no enum leak.
+    - CLEAN: verifiable DB metrics present and no findings.
+    """
+    groups = state.get("groups") or {}
+    confirmed_bad: list[dict[str, Any]] = []
+    suspected: list[dict[str, Any]] = []
+    unverifiable: list[str] = []
+    clean: list[str] = []
+    div10_count = 0
+    enum_count = 0
+
+    for gid in sorted(groups):
+        g = groups[gid]
+        if g.get("removed") or g.get("status") != "VERIFIED":
+            continue
+        en = str(g.get("en_text") or "")
+        en_no_cast = _SKILL_CAST_LINE_RE.sub("", en)
+        en_secs = [
+            float(m.group(1))
+            for m in _SKILL_EN_SEC_RE.finditer(en_no_cast)
+            if not _SKILL_NON_DUR_SEC_PREFIX_RE.search(en_no_cast[: m.start()])
+        ]
+        acts = g.get("actions") or []
+
+        all_durs = [
+            float(a["duration"])
+            for a in acts
+            if isinstance(a.get("duration"), (int, float)) and a["duration"] > 0
+        ]
+        vis_durs = [
+            float(a["duration"])
+            for a in acts
+            if not a.get("hidden") and isinstance(a.get("duration"), (int, float)) and a["duration"] > 0
+        ]
+        vis_spatial = [
+            format_skill_number(v)
+            for a in acts
+            if not a.get("hidden")
+            for v in (a.get("radius"), a.get("range"))
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+        ]
+
+        reasons: list[str] = []
+        enum_matches = [m.group(0) for m in _SKILL_ENUM_LEAK_RE.finditer(en)]
+        if enum_matches:
+            reasons.append(f"enum_leak:{','.join(sorted(set(enum_matches)))}")
+            enum_count += 1
+
+        div10_hits: list[float] = []
+        ambiguous_div10 = False
+        for d in sorted(set(vis_durs)):
+            tenth = round(d / 10.0, 4)
+            has_true = any(abs(s - d) < 1e-3 for s in en_secs)
+            has_tenth = any(abs(s - tenth) < 1e-3 for s in en_secs)
+            if has_tenth and not has_true:
+                if any(abs(other - tenth) < 1e-3 for other in all_durs):
+                    # Only treat non-mark visible actions as ambiguous; mark/seal (type 35) 180s is omitted by design.
+                    if any(
+                        not a.get("hidden")
+                        and a.get("type") != 35
+                        and isinstance(a.get("duration"), (int, float))
+                        and abs(float(a["duration"]) - d) < 1e-3
+                        for a in acts
+                    ):
+                        ambiguous_div10 = True
+                else:
+                    div10_hits.append(d)
+        if div10_hits:
+            reasons.append(
+                "div10_duration:"
+                + ",".join(
+                    f"{format_skill_number(d)}->{format_skill_number(round(d / 10.0, 4))}s"
+                    for d in div10_hits
+                )
+            )
+            div10_count += 1
+
+        if reasons:
+            confirmed_bad.append(
+                {
+                    "group_id": gid,
+                    "reasons": reasons,
+                    "en_preview": en[:160],
+                }
+            )
+            continue
+
+        has_metric = bool(vis_durs or vis_spatial)
+        if not has_metric:
+            unverifiable.append(gid)
+            continue
+
+        susp_reasons: list[str] = []
+        if ambiguous_div10:
+            susp_reasons.append("ambiguous_dual_duration")
+        if vis_durs and _SKILL_VAGUE_TIME_RE.search(en):
+            if any(not any(abs(s - d) < 1e-3 for s in en_secs) for d in set(vis_durs)):
+                susp_reasons.append("vague_duration")
+        if vis_spatial and _SKILL_VAGUE_RANGE_RE.search(en):
+            en_plain_nums = en.replace(",", "")
+            if any(
+                not re.search(rf"(?<![\d.]){re.escape(val)}(?![\d.])", en_plain_nums)
+                for val in set(vis_spatial)
+            ):
+                susp_reasons.append("vague_range")
+
+        if susp_reasons:
+            suspected.append(
+                {
+                    "group_id": gid,
+                    "reasons": susp_reasons,
+                    "en_preview": en[:160],
+                }
+            )
+        else:
+            clean.append(gid)
+
+    return {
+        "verified_scanned": len(confirmed_bad) + len(suspected) + len(unverifiable) + len(clean),
+        "counts": {
+            "CONFIRMED_BAD": len(confirmed_bad),
+            "SUSPECTED": len(suspected),
+            "UNVERIFIABLE": len(unverifiable),
+            "CLEAN": len(clean),
+            "confirmed_bad_div10": div10_count,
+            "confirmed_bad_enum_leak": enum_count,
+        },
+        "confirmed_bad": confirmed_bad,
+        "suspected": suspected,
+    }
+
+
+def reset_bad_skill_groups(state_path: Path, state: dict[str, Any]) -> dict[str, Any]:
+    """Back up state.json and idempotently reset ONLY CONFIRMED_BAD VERIFIED groups to STALE."""
+    report = audit_skill_state(state)
+    bad_ids = [item["group_id"] for item in report["confirmed_bad"]]
+    if not bad_ids:
+        return {
+            **report,
+            "reset_count": 0,
+            "reset_group_ids": [],
+            "backup_path": None,
+        }
+
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    backup_path = state_path.with_name(f"{state_path.name}.bak.{stamp}.json")
+    if state_path.is_file():
+        backup_path.write_bytes(state_path.read_bytes())
+    else:
+        write_json_atomic(backup_path, state)
+
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    groups = state.get("groups") or {}
+    for gid in bad_ids:
+        g = groups[gid]
+        prior = str(g.get("en_text") or "").strip()
+        g["status"] = "STALE"
+        g["assembly_mode"] = "legacy_whole"
+        g["assembly_version"] = 0
+        g.pop("clause_en", None)
+        g.pop("reassembly_pending", None)
+        g.pop("reassembly_error", None)
+        if prior:
+            g["prior_en"] = prior
+        g["en_text"] = ""
+        g["compiled_rules"] = []
+        g["hold_reason"] = ""
+        g["updated_at"] = now
+
+    recompute_skill_summary(state)
+    save_skill_state(state_path, state)
+    return {
+        **report,
+        "reset_count": len(bad_ids),
+        "reset_group_ids": bad_ids,
+        "backup_path": str(backup_path),
+        "summary": state.get("summary", {}),
+    }

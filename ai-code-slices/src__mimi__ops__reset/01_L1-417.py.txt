@@ -1,0 +1,417 @@
+"""Safe Hard Delete / Reset engine for Leave-it-to-Mimi local testing."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sqlite3
+import sys
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mimi.config import MimiConfig
+from mimi.db.store import WorkspaceStore
+from mimi.extract.readonly import assert_workspace_not_aliasing_sources
+from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.xuat.archiver import assert_archive_outside_tl_root
+from mimi.xuat.ownership import MANAGED_ROOT
+
+from . import manifest
+from .protocol import lock as ops_lock
+
+RESET_SCOPES: tuple[str, ...] = ("db", "jobs", "masterdb", "all")
+DESTRUCTIVE_CONFIRM_SCOPES: frozenset[str] = frozenset({"masterdb", "all"})
+
+_RUN_ID_DIR_RE = re.compile(r"^\d{8}T\d{6}Z_[0-9a-f]{12}$")
+_WORKER_DIR_RE = re.compile(r"^[wb]\d{2,}$")
+_WORKER_MARKER_FILES: tuple[str, ...] = ("ASSIGNMENT.json", "worker.py", "PROMPT.txt", "README_WORKER.md")
+_SQLITE_SIDECAR_SUFFIXES: tuple[str, ...] = ("-wal", "-shm", "-journal")
+_WORKPACK_ARTIFACT_CHILDREN: tuple[tuple[str, str], ...] = (
+    ("dispatch", "dir"),
+    ("workpacks", "dir"),
+    ("responses", "dir"),
+    ("inbox", "dir"),
+    ("worker_dashboard.html", "file"),
+)
+_STAGING_ARTIFACT_CHILDREN: tuple[tuple[str, str], ...] = (
+    (MANAGED_ROOT, "dir"),
+    ("stage_manifest.json", "file"),
+)
+
+
+class ResetSafetyError(ValueError):
+    """Raised when a reset target fails path confinement or anti-catastrophe validation."""
+
+
+class ResetConfirmationError(RuntimeError):
+    """Raised when a destructive reset scope is invoked non-interactively without --yes."""
+
+
+@dataclass(slots=True)
+class ResetTarget:
+    kind: str  # "file" | "dir"
+    label: str
+    path: Path
+    exists: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "label": self.label,
+            "path": str(self.path),
+            "exists": self.exists,
+        }
+
+
+@dataclass(slots=True)
+class ResetPlan:
+    scope: str
+    requires_confirmation: bool
+    include_skill_state: bool
+    targets: list[ResetTarget] = field(default_factory=list)
+    db_actions: list[str] = field(default_factory=list)
+    archive_run_ids_to_prune: list[str] = field(default_factory=list)
+    preserved: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "scope": self.scope,
+            "requires_confirmation": self.requires_confirmation,
+            "include_skill_state": self.include_skill_state,
+            "targets": [t.to_dict() for t in self.targets],
+            "db_actions": list(self.db_actions),
+            "preserved": list(self.preserved),
+            "notes": list(self.notes),
+            "warnings": list(self.warnings),
+        }
+
+
+@dataclass(slots=True)
+class ResetResult:
+    scope: str
+    dry_run: bool
+    cancelled: bool = False
+    removed: list[str] = field(default_factory=list)
+    already_absent: list[str] = field(default_factory=list)
+    db_cleared: dict[str, int] = field(default_factory=dict)
+    preserved: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    planned_targets: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors and not self.cancelled
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "scope": self.scope,
+            "dry_run": self.dry_run,
+            "cancelled": self.cancelled,
+            "ok": self.ok,
+            "removed": list(self.removed),
+            "already_absent": list(self.already_absent),
+            "db_cleared": dict(self.db_cleared),
+            "preserved": list(self.preserved),
+            "notes": list(self.notes),
+            "warnings": list(self.warnings),
+            "errors": list(self.errors),
+        }
+        if self.dry_run:
+            payload["planned_targets"] = list(self.planned_targets)
+        return payload
+
+
+def _is_dangerous_root(path: Path) -> bool:
+    """Return True if path is a filesystem/drive root or the user's home directory."""
+    resolved = path.resolve()
+    if resolved == resolved.parent or len(resolved.parts) <= 1:
+        return True
+    try:
+        if resolved == Path.home().resolve():
+            return True
+    except RuntimeError:
+        pass
+    return False
+
+
+def _paths_overlap(a: Path, b: Path) -> bool:
+    ra = a.resolve()
+    rb = b.resolve()
+    return ra == rb or ra.is_relative_to(rb) or rb.is_relative_to(ra)
+
+
+def _protected_never_delete_paths(cfg: MimiConfig) -> list[tuple[str, Path]]:
+    root = cfg.project_root.resolve()
+    items: list[tuple[str, Path]] = [
+        ("local_config.json", root / "local_config.json"),
+        ("GlobalMasterData/", root / "GlobalMasterData"),
+        ("config/", root / "config"),
+        ("src/", root / "src"),
+        ("tests/", root / "tests"),
+        ("docs/", root / "docs"),
+        (".git/", root / ".git"),
+        ("derived DB", cfg.derived_db_path),
+        ("glossary dir", cfg.resolved_glossary_dir),
+    ]
+    if cfg.ref_master_db_path is not None:
+        items.append(("ref_master DB", cfg.ref_master_db_path))
+    if cfg.global_masterdb.en_db_path is not None:
+        items.append(("Global EN DB", cfg.global_masterdb.en_db_path))
+    if cfg.global_masterdb.jp_ref_db_path is not None:
+        items.append(("Global JP ref DB", cfg.global_masterdb.jp_ref_db_path))
+    return items
+
+
+def _assert_safe_delete_target(target: Path, cfg: MimiConfig, *, label: str) -> Path:
+    """Reject symlinks, filesystem roots, home directory, project root, or any protected asset."""
+    if target.is_symlink():
+        raise ResetSafetyError(f"Refusing to delete symlink for {label}: {target}")
+    resolved = target.resolve()
+    if _is_dangerous_root(resolved):
+        raise ResetSafetyError(f"Refusing to delete root/home path for {label}: {resolved}")
+    root = cfg.project_root.resolve()
+    if resolved == root or root.is_relative_to(resolved):
+        raise ResetSafetyError(f"Refusing to delete project root or ancestor for {label}: {resolved}")
+    for prot_label, prot_path in _protected_never_delete_paths(cfg):
+        if _paths_overlap(resolved, prot_path):
+            raise ResetSafetyError(
+                f"Refusing to delete {label} ({resolved}): overlaps protected {prot_label} ({prot_path.resolve()})."
+            )
+    return resolved
+
+
+def _resolve_managed_masterdb_dir(cfg: MimiConfig) -> Path:
+    """Strictly resolve <priconne_tl_root>/src/BepInEx/Translation/en/Text/0_MasterDB ONLY."""
+    tl_root = cfg.priconne_tl_root
+    if tl_root.is_symlink():
+        raise ResetSafetyError(f"Refusing to reset 0_MasterDB under symlinked priconne_tl_root: {tl_root}")
+    tl_root_res = tl_root.resolve()
+    if _is_dangerous_root(tl_root_res):
+        raise ResetSafetyError(f"Refusing to reset 0_MasterDB under root/home priconne_tl_root: {tl_root_res}")
+
+    tl_text = cfg.tl_text_dir
+    if tl_text.is_symlink():
+        raise ResetSafetyError(f"Refusing to reset 0_MasterDB under symlinked Text dir: {tl_text}")
+    tl_text_res = tl_text.resolve()
+    if not tl_text_res.is_relative_to(tl_root_res):
+        raise ResetSafetyError(
+            f"Refusing to reset 0_MasterDB: Text dir {tl_text_res} is outside priconne_tl_root {tl_root_res}."
+        )
+
+    target = tl_text / MANAGED_ROOT
+    if target.is_symlink():
+        raise ResetSafetyError(f"Refusing to delete symlinked 0_MasterDB target: {target}")
+    target_res = target.resolve()
+    if (
+        target.name != MANAGED_ROOT
+        or target_res.name != MANAGED_ROOT
+        or target_res.parent != tl_text_res
+        or not target_res.is_relative_to(tl_root_res)
+        or target_res == tl_text_res
+        or target_res == tl_root_res
+    ):
+        raise ResetSafetyError(
+            f"Refusing to delete {target_res}: must resolve to exact managed {MANAGED_ROOT} under {tl_text_res}."
+        )
+    if target_res.exists() and not target_res.is_dir():
+        raise ResetSafetyError(f"Refusing to delete {target_res}: expected a directory, found non-directory.")
+    _assert_safe_delete_target(target_res, cfg, label=MANAGED_ROOT)
+    return target_res
+
+
+def _discover_dispatch_records(cfg: MimiConfig) -> tuple[set[str], set[Path]]:
+    """Collect known dispatch run_ids and any recorded external agent_jobs_dir roots."""
+    run_ids: set[str] = set()
+    extra_job_roots: set[Path] = set()
+    dispatch_dir = cfg.workpack_dir.resolve() / "dispatch"
+    if not dispatch_dir.is_dir() or dispatch_dir.is_symlink():
+        return run_ids, extra_job_roots
+    for child in sorted(dispatch_dir.iterdir(), key=lambda p: p.name):
+        if not child.is_dir() or child.is_symlink():
+            continue
+        run_ids.add(child.name)
+        mpath = child / "manifest.json"
+        if mpath.is_file() and not mpath.is_symlink():
+            try:
+                doc = json.loads(mpath.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(doc, dict):
+                rid = doc.get("run_id")
+                if isinstance(rid, str) and rid:
+                    run_ids.add(rid)
+                raw_jobs = doc.get("agent_jobs_dir")
+                if isinstance(raw_jobs, str) and raw_jobs.strip():
+                    extra_job_roots.add(Path(raw_jobs.strip()))
+    return run_ids, extra_job_roots
+
+
+def _is_verified_mimi_job_run_dir(child: Path, known_run_ids: set[str]) -> bool:
+    """Return True only if child is a verified Mimi agent job run directory."""
+    if not child.is_dir() or child.is_symlink():
+        return False
+    if child.name in known_run_ids:
+        return True
+    if not _RUN_ID_DIR_RE.fullmatch(child.name):
+        return False
+    try:
+        entries = list(child.iterdir())
+    except OSError:
+        return False
+    if not entries:
+        return True
+    for sub in entries:
+        if sub.is_dir() and not sub.is_symlink() and _WORKER_DIR_RE.fullmatch(sub.name):
+            if any((sub / marker).is_file() for marker in _WORKER_MARKER_FILES):
+                return True
+    return False
+
+
+def _collect_agent_job_targets(
+    cfg: MimiConfig,
+    known_run_ids: set[str],
+    extra_job_roots: set[Path],
+) -> tuple[list[ResetTarget], list[str]]:
+    """Find verified Mimi job run folders under ops.agent_jobs_dir without wiping unrelated files."""
+    targets: list[ResetTarget] = []
+    preserved: list[str] = []
+    roots_to_scan: list[Path] = []
+    seen_roots: set[Path] = set()
+
+    candidates: list[Path | None] = [cfg.ops.agent_jobs_dir, *sorted(extra_job_roots)]
+    for raw_root in candidates:
+        if raw_root is None:
+            continue
+        validated = manifest.agent_jobs_root(cfg, raw_root)
+        if validated is None:
+            continue
+        res = validated.resolve()
+        if _is_dangerous_root(res) or res == cfg.project_root.resolve():
+            raise ResetSafetyError(f"Refusing to scan dangerous agent_jobs_dir: {res}")
+        if res not in seen_roots:
+            seen_roots.add(res)
+            roots_to_scan.append(res)
+
+    for job_root in roots_to_scan:
+        if not job_root.is_dir():
+            continue
+        for child in sorted(job_root.iterdir(), key=lambda p: p.name):
+            if _is_verified_mimi_job_run_dir(child, known_run_ids):
+                safe_child = _assert_safe_delete_target(child, cfg, label=f"agent job {child.name}")
+                targets.append(
+                    ResetTarget(
+                        kind="dir",
+                        label=f"Agent job folder ({child.name})",
+                        path=safe_child,
+                        exists=True,
+                    )
+                )
+            else:
+                preserved.append(f"Non-Mimi item in agent_jobs_dir (preserved): {child}")
+    return targets, preserved
+
+
+def _classify_archive_runs(
+    cfg: MimiConfig,
+    *,
+    include_unmanaged_retirements: bool,
+) -> tuple[list[ResetTarget], list[str], list[str], list[str]]:
+    """Inspect archive_dir run directories and separate safe-to-prune runs from unmanaged backups."""
+    archive_dir = cfg.archive_dir
+    assert_archive_outside_tl_root(archive_dir, cfg.priconne_tl_root)
+    if archive_dir.is_symlink():
+        raise ResetSafetyError(f"Refusing to inspect symlinked archive_dir: {archive_dir}")
+    archive_res = archive_dir.resolve()
+    if _is_dangerous_root(archive_res):
+        raise ResetSafetyError(f"Refusing to operate on dangerous archive_dir: {archive_res}")
+
+    targets: list[ResetTarget] = []
+    run_ids: list[str] = []
+    preserved: list[str] = []
+    warnings: list[str] = []
+
+    if not archive_res.is_dir():
+        return targets, run_ids, preserved, warnings
+
+    tl_text_res = cfg.tl_text_dir.resolve()
+    tl_root_res = cfg.priconne_tl_root.resolve()
+
+    for child in sorted(archive_res.iterdir(), key=lambda p: p.name):
+        if child.name == ".gitkeep":
+            continue
+        if child.is_symlink():
+            preserved.append(f"Symlink in archive_dir (preserved): {child}")
+            continue
+        if include_unmanaged_retirements:
+            safe_child = _assert_safe_delete_target(child, cfg, label=f"archive entry {child.name}")
+            targets.append(
+                ResetTarget(
+                    kind="dir" if child.is_dir() else "file",
+                    label=f"Archive entry ({child.name})",
+                    path=safe_child,
+                    exists=True,
+                )
+            )
+            if child.is_dir():
+                run_ids.append(child.name)
+            continue
+
+        if not child.is_dir():
+            continue
+        mp = child / "manifest.json"
+        has_unmanaged_backups = False
+        matches_tl = True
+        rid = child.name
+        if mp.is_file() and not mp.is_symlink():
+            try:
+                data = json.loads(mp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                data = None
+            if isinstance(data, dict):
+                rid = str(data.get("run_id") or child.name)
+                rec_text = data.get("tl_text_dir")
+                rec_root = data.get("tl_root")
+                if rec_text:
+                    matches_tl = Path(str(rec_text)).resolve() == tl_text_res
+                elif rec_root:
+                    matches_tl = tl_text_res.is_relative_to(Path(str(rec_root)).resolve()) or (
+                        Path(str(rec_root)).resolve() == tl_root_res
+                    )
+                if data.get("archived_files") or data.get("archived_empty_files"):
+                    has_unmanaged_backups = True
+        if (child / "originals").is_dir() and any((child / "originals").iterdir()):
+            has_unmanaged_backups = True
+        if (child / "empty_files").is_dir() and any((child / "empty_files").iterdir()):
+            has_unmanaged_backups = True
+
+        if not matches_tl:
+            continue
+        if has_unmanaged_backups:
+            preserved.append(f"Archive with unmanaged retirement backups (preserved): {child}")
+            warnings.append(
+                f"Preserved archive run {rid} because it contains unmanaged duplicate-retirement backups. "
+                "Use '--scope all' to clear all archives."
+            )
+            continue
+
+        safe_child = _assert_safe_delete_target(child, cfg, label=f"archive manifest {rid}")
+        targets.append(
+            ResetTarget(
+                kind="dir",
+                label=f"0_MasterDB apply archive ({rid})",
+                path=safe_child,
+                exists=True,
+            )
+        )
+        run_ids.append(rid)
+
+    return targets, run_ids, preserved, warnings
+
+

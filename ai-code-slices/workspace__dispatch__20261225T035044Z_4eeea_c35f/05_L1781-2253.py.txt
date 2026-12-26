@@ -1,0 +1,473 @@
+def _build_turn_window(root, job, saved_by_eid, counts):
+    pending_specs = []
+    for spec in job["packs"]:
+        if any(eid not in saved_by_eid for eid in spec["entry_ids"]):
+            pending_specs.append(spec)
+    if not pending_specs:
+        return None
+
+    first_spec = pending_specs[0]
+    first_packet = _load_packet(root, first_spec)
+    ptype = packet_type(first_packet)
+    max_e = WINDOW_SKILL_MAX_ENTRIES if ptype == "skill_effects" else WINDOW_ORD_MAX_ENTRIES
+    max_c = WINDOW_SKILL_MAX_JP_CHARS if ptype == "skill_effects" else WINDOW_ORD_MAX_JP_CHARS
+
+    def _jp_len(entry):
+        return len(str(entry.get("jp_popup") or "")) if ptype == "skill_effects" else len(str(entry["jp"]))
+
+    first_pending_entries = [
+        e for e in first_packet["entries"] if item_id_of(e, ptype) not in saved_by_eid
+    ]
+    admitted_first = [first_pending_entries[0]]
+    cur_chars = _jp_len(first_pending_entries[0])
+    first_sec = [(first_spec, first_packet, admitted_first)]
+    first_glossary = _merge_window_glossary([first_packet], sections=first_sec, ptype=ptype)
+    first_speakers = _collect_window_speakers(first_sec) if ptype == "ordinary" else {}
+    for entry in first_pending_entries[1:]:
+        elen = _jp_len(entry)
+        if len(admitted_first) + 1 > max_e or cur_chars + elen > max_c:
+            break
+        cand_entries = [*admitted_first, entry]
+        cand_sec = [(first_spec, first_packet, cand_entries)]
+        cand_speakers = _collect_window_speakers(cand_sec) if ptype == "ordinary" else {}
+        if len(cand_speakers) > WINDOW_MAX_SPEAKERS:
+            break
+        cand_gloss = _merge_window_glossary([first_packet], sections=cand_sec, ptype=ptype)
+        c2a, _a2c, leg = _build_window_aliases(cand_sec, ptype)
+        _, cand_bytes = _render_window_lines(
+            ptype, "00000000", cand_speakers, leg, cand_gloss, cand_sec, counts, c2a,
+        )
+        if cand_bytes > WINDOW_MAX_WIRE_BYTES:
+            break
+        admitted_first = cand_entries
+        first_speakers = cand_speakers
+        first_glossary = cand_gloss
+        cur_chars += elen
+
+    sections = [(first_spec, first_packet, admitted_first)]
+    cur_entries = len(admitted_first)
+    cur_glossary = first_glossary
+    cur_speakers = first_speakers
+    sliced_first = len(admitted_first) < len(first_pending_entries)
+
+    if not sliced_first:
+        for next_spec in pending_specs[1:]:
+            if packet_type(next_spec) != ptype:
+                break
+            next_packet = _load_packet(root, next_spec)
+            next_pending = [
+                e for e in next_packet["entries"] if item_id_of(e, ptype) not in saved_by_eid
+            ]
+            if not next_pending:
+                continue
+            next_chars = sum(_jp_len(e) for e in next_pending)
+            if cur_entries + len(next_pending) > max_e or cur_chars + next_chars > max_c:
+                break
+            cand_sections = [*sections, (next_spec, next_packet, next_pending)]
+            cand_speakers = _collect_window_speakers(cand_sections) if ptype == "ordinary" else {}
+            if len(cand_speakers) > WINDOW_MAX_SPEAKERS:
+                break
+            cand_glossary = _merge_window_glossary(
+                [pkt for _, pkt, _ in cand_sections], sections=cand_sections, ptype=ptype,
+            )
+            if len(cand_glossary) > WINDOW_MAX_GLOSSARY:
+                break
+            c2a, _a2c, leg = _build_window_aliases(cand_sections, ptype)
+            _, cand_bytes = _render_window_lines(
+                ptype, "00000000", cand_speakers, leg, cand_glossary, cand_sections, counts, c2a,
+            )
+            if cand_bytes > WINDOW_MAX_WIRE_BYTES:
+                break
+            sections = cand_sections
+            cur_speakers = cand_speakers
+            cur_entries += len(next_pending)
+            cur_chars += next_chars
+            cur_glossary = cand_glossary
+
+    slots = [
+        (spec, packet, entry, item_id_of(entry, ptype))
+        for spec, packet, entries in sections
+        for entry in entries
+    ]
+    canon_to_alias, alias_to_canon, tok_legend = _build_window_aliases(sections, ptype)
+    slot_pairs = [[spec["workpack_id"], eid] for spec, _, _, eid in slots]
+    token_seed = [slot_pairs, alias_to_canon] if alias_to_canon else slot_pairs
+    token = digest(encode(token_seed))[:8]
+    lines, wire_bytes = _render_window_lines(
+        ptype, token, cur_speakers, tok_legend, cur_glossary, sections, counts, canon_to_alias,
+    )
+    json_view = {
+        "status": "Pending",
+        "batch": token,
+        "pack_type": ptype,
+        "count": len(slots),
+        "wire_bytes": wire_bytes,
+        "oversized": wire_bytes > WINDOW_MAX_WIRE_BYTES,
+        "saved": counts["saved"],
+        "held": counts["held"],
+        "remaining": counts["remaining"],
+        "lines": lines,
+    }
+    return {
+        "token": token,
+        "pack_type": ptype,
+        "speakers": cur_speakers,
+        "aliases": alias_to_canon,
+        "tok_legend": tok_legend,
+        "glossary": cur_glossary,
+        "sections": sections,
+        "slots": slots,
+        "lines": lines,
+        "wire_bytes": wire_bytes,
+        "json": json_view,
+    }
+
+
+def _resolve_counts(root, job, results, saved_items, first_pending, pending_count, *, force_scan=False):
+    holds = (
+        None
+        if (force_scan or first_pending is None)
+        else _read_counts_cache(root, results, len(saved_items))
+    )
+    if holds is None:
+        holds = 0
+        for spec, eid, name in saved_items:
+            bound = checkpoint_binding_for(job, spec, eid)
+            record = decode(_read_child(results, name, 512 * 1024))
+            if type(record) is not dict or any(record.get(k) != v for k, v in bound.items()):
+                raise ValueError("Checkpoint binding changed")
+            keys = set(record)
+            bound_keys = set(bound)
+            if keys == bound_keys | {"hold"}:
+                holds += 1
+            elif keys not in (bound_keys | {"en"}, bound_keys | {"en", "clause_en"}):
+                raise ValueError("Unexpected checkpoint fields")
+        existing = _read_cache_doc(root, results, len(saved_items))
+        _write_cache_doc(
+            root, results, len(saved_items), holds,
+            last_batch=existing.get("last_batch") if existing else None,
+            wire_bytes=existing.get("wire_bytes") if existing else None,
+        )
+    return {"saved": len(saved_items) - holds, "held": holds, "remaining": pending_count}
+
+
+def _render_batch_view(root, job, results, saved_by_eid, saved_items, first_pending, pending_count, *, counts=None):
+    if counts is None:
+        counts = _resolve_counts(root, job, results, saved_items, first_pending, pending_count)
+    if first_pending is None:
+        status = "Needs clarification" if counts["held"] else "Ready for collection"
+        line = ["status", status, {"saved": counts["saved"], "held": counts["held"], "rem": 0}]
+        return {"lines": [line], "json": dict(counts, status=status)}
+    window = _build_turn_window(root, job, saved_by_eid, counts)
+    return {"lines": window["lines"], "json": window["json"]}
+
+
+def _validate_slot_map(mapping, n_slots, label):
+    if type(mapping) is not dict:
+        raise ValueError(f"Expected JSON object for {label!r}")
+    out = {}
+    for k, v in mapping.items():
+        if (
+            type(k) is not str
+            or not k.isascii()
+            or not k.isdigit()
+            or str(int(k)) != k
+        ):
+            raise ValueError(f"Invalid slot key {k!r} in {label!r} (use canonical '1'..'{n_slots}')")
+        idx = int(k)
+        if idx < 1 or idx > n_slots:
+            raise ValueError(f"Slot key {k!r} in {label!r} out of range 1..{n_slots}")
+        if type(v) is not str:
+            raise ValueError(f"item #{idx}: Expected string value in {label!r}")
+        out[idx] = v
+    return out
+
+
+def _parse_block_payload(raw_text):
+    """Parse fail-closed non-JSON block reply (@batch / @N / @N.K / @hold N / @end)."""
+    text = raw_text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    lines = text.split("\n")
+    idx = 0
+    n_lines = len(lines)
+    while idx < n_lines and not lines[idx].strip():
+        idx += 1
+    if idx >= n_lines:
+        raise ValueError("Empty block reply")
+    m_batch = _BLOCK_BATCH_RE.fullmatch(lines[idx])
+    if not m_batch:
+        raise ValueError(f"Line {idx + 1}: Block reply must start with '@batch <8-lowercase-hex>'")
+    batch_tok = m_batch.group(1)
+    idx += 1
+
+    raw_t = {}
+    raw_c = {}
+    raw_hold = {}
+    cur_kind = None  # "t" | "c" | "hold"
+    cur_slot = None
+    cur_clause = None
+    cur_lines = []
+    seen_end = False
+
+    def _flush():
+        nonlocal cur_kind, cur_slot, cur_clause, cur_lines
+        if cur_kind is None:
+            return
+        if cur_kind == "hold":
+            non_empty = [ln for ln in cur_lines if ln.strip()]
+            if len(non_empty) != 1:
+                raise ValueError(f"@hold {cur_slot}: Expected a single non-empty hold reason line")
+            raw_hold[cur_slot] = non_empty[0].strip()
+        elif cur_kind == "c":
+            raw_c.setdefault(cur_slot, {})[cur_clause] = "\n".join(cur_lines)
+        else:
+            raw_t[cur_slot] = "\n".join(cur_lines)
+        cur_kind = None
+        cur_slot = None
+        cur_clause = None
+        cur_lines = []
+
+    while idx < n_lines:
+        line = lines[idx]
+        lineno = idx + 1
+        idx += 1
+
+        if seen_end:
+            if line.strip():
+                raise ValueError(f"Line {lineno}: Unexpected content after '@end'")
+            continue
+
+        if _BLOCK_END_RE.fullmatch(line):
+            _flush()
+            seen_end = True
+            continue
+
+        if _BLOCK_BATCH_RE.fullmatch(line):
+            raise ValueError(f"Line {lineno}: Duplicate '@batch' marker")
+
+        m_chold = _BLOCK_CLAUSE_HOLD_RE.fullmatch(line)
+        if m_chold:
+            raise ValueError(
+                f"Line {lineno}: Clause-level '@hold {m_chold.group(1)}.{m_chold.group(2)}' is not allowed; "
+                f"use group-level '@hold {m_chold.group(1)}'"
+            )
+
+        m_cslot = _BLOCK_CLAUSE_SLOT_RE.fullmatch(line)
+        if m_cslot:
+            _flush()
+            slot_key, clause_key = m_cslot.group(1), m_cslot.group(2)
+            if slot_key in raw_t:
+                raise ValueError(
+                    f"Line {lineno}: Cannot mix '@{slot_key}' and '@{slot_key}.{clause_key}' for the same slot"
+                )
+            if clause_key in raw_c.get(slot_key, ()):
+                raise ValueError(f"Line {lineno}: Duplicate clause marker '@{slot_key}.{clause_key}'")
+            cur_kind = "c"
+            cur_slot = slot_key
+            cur_clause = clause_key
+            cur_lines = []
+            continue
+
+        m_slot = _BLOCK_SLOT_RE.fullmatch(line)
+        if m_slot:
+            _flush()
+            slot_key = m_slot.group(1)
+            if slot_key in raw_c:
+                raise ValueError(
+                    f"Line {lineno}: Cannot mix '@{slot_key}' and '@{slot_key}.k' for the same slot"
+                )
+            if slot_key in raw_t:
+                raise ValueError(f"Line {lineno}: Duplicate slot marker '@{slot_key}'")
+            cur_kind = "t"
+            cur_slot = slot_key
+            cur_clause = None
+            cur_lines = []
+            continue
+
+        m_hold = _BLOCK_HOLD_RE.fullmatch(line)
+        if m_hold:
+            _flush()
+            slot_key = m_hold.group(1)
+            if slot_key in raw_hold:
+                raise ValueError(f"Line {lineno}: Duplicate hold marker '@hold {slot_key}'")
+            cur_kind = "hold"
+            cur_slot = slot_key
+            cur_clause = None
+            cur_lines = []
+            continue
+
+        if cur_kind is None:
+            if not line.strip():
+                continue
+            raise ValueError(f"Line {lineno}: Expected '@<slot>' or '@hold <slot>' marker before body text")
+
+        if line.startswith("@@"):
+            cur_lines.append(line[1:])
+        elif line.startswith("@"):
+            raise ValueError(
+                f"Line {lineno}: Unrecognized or malformed '@' marker {line[:32]!r} "
+                "(escape literal leading '@' in translations as '@@')"
+            )
+        else:
+            cur_lines.append(line)
+
+    if not seen_end:
+        raise ValueError("Missing closing '@end' marker in block reply")
+    out = {"batch": batch_tok}
+    if raw_t:
+        out["t"] = raw_t
+    if raw_c:
+        out["c"] = raw_c
+    if raw_hold:
+        out["hold"] = raw_hold
+    return out
+
+
+def _merge_skill_clause_replies(raw_t, raw_c, raw_hold, slots, ptype, *, is_block_format):
+    """Validate and assemble @N.K clause replies into raw_t BEFORE _validate_slot_map()."""
+    if not raw_c:
+        return dict(raw_t), {}, []
+    if ptype != "skill_effects":
+        raise ValueError("Clause markers '@N.K' are only valid for skill_effects batches")
+
+    n_slots = len(slots)
+    merged_t = dict(raw_t)
+    clause_en_by_slot = {}
+    errors = []
+
+    for slot_key, clause_payload in raw_c.items():
+        if (
+            type(slot_key) is not str
+            or not slot_key.isascii()
+            or not slot_key.isdigit()
+            or str(int(slot_key)) != slot_key
+        ):
+            raise ValueError(f"Invalid slot key {slot_key!r} in 'c' (use canonical '1'..'{n_slots}')")
+        slot_idx = int(slot_key)
+        if slot_idx < 1 or slot_idx > n_slots:
+            raise ValueError(f"Slot key {slot_key!r} in 'c' out of range 1..{n_slots}")
+        if slot_key in merged_t:
+            raise ValueError(f"item #{slot_idx}: Cannot mix '@{slot_idx}' and '@{slot_idx}.k' for the same slot")
+        if slot_key in raw_hold:
+            raise ValueError(f"item #{slot_idx}: Slot cannot appear in both clauses and '@hold {slot_idx}'")
+
+        _spec, packet, entry, eid = slots[slot_idx - 1]
+        short_id = eid[:12]
+        cmeta = (packet.get("compile_meta") or {}).get(eid) or {}
+        clauses_meta = cmeta.get("clauses")
+        if cmeta.get("assembly_mode") != "clause_v1" or not clauses_meta:
+            errors.append(f"item #{slot_idx} ({short_id}): Slot does not support clause_v1 '@{slot_idx}.k' replies")
+            continue
+
+        m_clauses = len(clauses_meta)
+        if type(clause_payload) is list:
+            if len(clause_payload) != m_clauses or any(type(x) is not str for x in clause_payload):
+                errors.append(
+                    f"item #{slot_idx} ({short_id}): Expected exactly {m_clauses} clause strings (got "
+                    f"{len(clause_payload)})"
+                )
+                continue
+            ordered_raw = list(clause_payload)
+        elif type(clause_payload) is dict:
+            try:
+                cmap = _validate_slot_map(clause_payload, m_clauses, f"@{slot_idx}.k")
+            except ValueError as exc:
+                errors.append(f"item #{slot_idx} ({short_id}): {exc}")
+                continue
+            missing_c = sorted(set(range(1, m_clauses + 1)) - set(cmap))
+            if missing_c:
+                errors.append(
+                    f"item #{slot_idx} ({short_id}): Missing clause(s): "
+                    f"{', '.join(f'@{slot_idx}.{c}' for c in missing_c[:5])} (expected 1..{m_clauses})"
+                )
+                continue
+            ordered_raw = [cmap[c] for c in range(1, m_clauses + 1)]
+        else:
+            errors.append(f"item #{slot_idx} ({short_id}): Expected clause map or list for '@{slot_idx}.k'")
+            continue
+
+        glossary = packet.get("glossary") or []
+        norm_clauses = []
+        slot_failed = False
+        for c_idx, (cm, raw_c_en) in enumerate(zip(clauses_meta, ordered_raw, strict=True), 1):
+            c_jp = str(cm.get("jp") or "")
+            if is_block_format and "\\n" in raw_c_en and "\\n" not in c_jp:
+                errors.append(
+                    f"item #{slot_idx}.{c_idx} ({short_id}): Literal '\\n' found in block reply — use actual line breaks"
+                )
+                slot_failed = True
+                continue
+            norm_c, _changed = _mechanical_normalize(
+                c_jp,
+                raw_c_en,
+                is_skill=True,
+                glossary=glossary,
+            )
+            norm_c = _PRIOR_CAST_LINE_RE.sub("", norm_c).strip()
+            norm_c = _PRIOR_BULLET_PREFIX_RE.sub("", norm_c).strip()
+            if not norm_c or len(norm_c) > 16384:
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Provide nonblank English clause translation")
+                slot_failed = True
+                continue
+            if JP_CHAR.search(norm_c):
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Japanese characters remain in clause")
+                slot_failed = True
+                continue
+            if RAW_DOTNET_CAPTURE_RE.search(norm_c):
+                errors.append(
+                    f"item #{slot_idx}.{c_idx} ({short_id}): Use {{1}}, {{2}} placeholders instead of raw $1/${{1}}"
+                )
+                slot_failed = True
+                continue
+            if TL_NOTE_RE.search(norm_c):
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Translator note ('TL Note:') is forbidden")
+                slot_failed = True
+                continue
+            if XU003_RE.search(norm_c):
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Forbidden XU003/template token leak")
+                slot_failed = True
+                continue
+            if has_unexpected_brackets(c_jp, norm_c):
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): Unexpected double brackets in clause")
+                slot_failed = True
+                continue
+            dummy_reason = detect_dummy_translation(c_jp, norm_c)
+            if dummy_reason is not None:
+                errors.append(f"item #{slot_idx}.{c_idx} ({short_id}): {dummy_reason}")
+                slot_failed = True
+                continue
+            exp_ph = {
+                int(m.group(1))
+                for tok in (cm.get("placeholders") or ())
+                for m in SKILL_CAPTURE_RE.finditer(str(tok))
+            }
+            found_ph = {int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(norm_c)}
+            if found_ph != exp_ph:
+                missing_p = sorted(exp_ph - found_ph)
+                extra_p = sorted(found_ph - exp_ph)
+                parts = []
+                if missing_p:
+                    parts.append("missing: " + ", ".join(f"{{{i}}}" for i in missing_p))
+                if extra_p:
+                    parts.append("unexpected: " + ", ".join(f"{{{i}}}" for i in extra_p))
+                exp_s = ", ".join(f"{{{i}}}" for i in sorted(exp_ph)) if exp_ph else "none"
+                parts.append(f"expected: {exp_s}")
+                errors.append(
+                    f"item #{slot_idx}.{c_idx} ({short_id}): Clause placeholders mismatch ({'; '.join(parts)})"
+                )
+                slot_failed = True
+                continue
+            norm_clauses.append(norm_c)
+
+        if slot_failed:
+            continue
+        try:
+            assembled = assemble_popup_v2(cmeta.get("cast_time"), clauses_meta, norm_clauses)
+        except ValueError as exc:
+            errors.append(f"item #{slot_idx} ({short_id}): {exc}")
+            continue
+        merged_t[slot_key] = assembled
+        clause_en_by_slot[slot_idx] = norm_clauses
+
+    return merged_t, clause_en_by_slot, errors
+
+
