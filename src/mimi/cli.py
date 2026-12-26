@@ -252,6 +252,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
+    mine = sub.add_parser("mine-patterns", help="Read-only physical census, pattern families and agent windows")
+    mine.add_argument("--json", dest="as_json", action="store_true", default=argparse.SUPPRESS)
+    mine.add_argument("--workers", type=int, default=1, help="Contiguous workers per control lane")
+    mine.add_argument("--limit", type=int, help="Optional ordinary splitter limit before deferral")
+
     p_ext = sub.add_parser("extract", help="Extract translatable text from master_cdb_derived.db into mimi.db")
     p_ext.add_argument("--copy-snapshot", action="store_true", help="Copy DB to temp dir before reading")
 
@@ -592,6 +597,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         cfg = _load_cfg_from_args(args)
         cmd = args.command
+
+        if cmd == "mine-patterns":
+            from mimi.ops.mine_patterns import markdown, mine_patterns
+
+            report = mine_patterns(cfg, workers=args.workers, limit=args.limit)
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8")
+            if args.as_json:
+                json.dump(report, sys.stdout, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                print()
+            else:
+                for line in markdown(report):
+                    print(line)
+            return 0
 
         if cmd == "launcher":
             assert_workspace_not_aliasing_sources(

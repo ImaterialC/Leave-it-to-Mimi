@@ -303,7 +303,14 @@ def resolve(
     """Resolve units, seasonal variants, group members, and comment_sources against read-only DB."""
     with closing(_open_readonly_db(db_path)) as conn:
         conn.execute("BEGIN")
-        raw = _resolve_conn(conn, Path(root))
+        return resolve_snapshot(conn, root, glossary_sha256=glossary_sha256, db_sha256=db_sha256)
+
+
+def resolve_snapshot(
+    conn: sqlite3.Connection, root: Path, *, glossary_sha256: str, db_sha256: str
+) -> ResolvedUnitsSnapshot:
+    """Reuse the caller's pinned read transaction without a cache or another database open."""
+    raw = _resolve_conn(conn, Path(root))
     snap_sha = _compute_snapshot_sha256(raw)
     return ResolvedUnitsSnapshot(
         units=raw["units"],

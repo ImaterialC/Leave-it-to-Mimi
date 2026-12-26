@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from mimi.config import SplitConfig
-from mimi.db.readonly_snapshot import require_workspace_snapshot_profile
+from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, require_workspace_snapshot_profile
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.text_utils import sanitize_filename, sha256_text
 from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, GlossaryV4Error
@@ -363,10 +363,21 @@ def _defer_derivatives(batches: list[dict[str, Any]], eligible_rows: list[dict[s
     return len(deferred)
 
 
-def split_workpacks(
+@dataclass(slots=True)
+class WorkpackPlan:
+    batches: list[dict[str, Any]]
+    snapshot: WorkspaceSnapshotInfo
+    statuses: list[str]
+    warnings: list[str]
+    skipped_skill_action_regex: int
+    skipped_reserved_name_entries: int
+    skipped_protected_entries: int
+    deferred: int
+
+
+def plan_workpacks(
     *,
     store: WorkspaceStore,
-    workpack_dir: Path,
     glossary: ActiveGlossaryV4,
     split_config: SplitConfig,
     statuses: list[str] | None = None,
@@ -374,20 +385,16 @@ def split_workpacks(
     unit_ids: list[int] | None = None,
     limit: int | None = None,
     pattern_rules_path: Path | None = None,
-    clean_stale: bool = False,
     include_skill_action_regex: bool = False,
     include_skill_action_literals: bool = False,
-    parent_workpack_ids: Sequence[str] | None = None,
     fail_on_v2_term_overflow: bool = False,
     exclude_mimi_done: bool = False,
     unit_first: bool = False,
     priority_unit_ids: Sequence[int] | None = None,
     soft_entry_limit: int | None = None,
     dispatch_limit: int | None = None,
-    write_prompts: bool = True,
-    progress: ProgressReporter | None = None,
-) -> SplitResult:
-    """Split target DB entries into immutable, v4-snapshot-bound workpacks."""
+) -> WorkpackPlan:
+    """Select, group and defer entries without allocating a generation or writing packs."""
     if not isinstance(glossary, ActiveGlossaryV4):
         raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
     if glossary.resolved_units is None:
@@ -409,11 +416,6 @@ def split_workpacks(
         require_snapshot=True,
     )
     assert snap_info is not None
-    active_profile = GLOSSARY_PROFILE_V4
-    contract_revision = CONTRACT_REVISION_V4
-    matcher_version = MATCHER_VERSION_V4
-    active_glossary_sha256 = glossary.tree_sha256
-    resolved_units_sha256 = glossary.resolved_units.snapshot_sha256
     resolved_raw = glossary.resolved_units.to_raw_dict()
 
     target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
@@ -833,6 +835,75 @@ def split_workpacks(
         if dispatch_limit > 0:
             planned_batches = planned_batches[:dispatch_limit]
         deferred = _defer_derivatives(planned_batches, eligible_rows)
+
+    return WorkpackPlan(
+        batches=planned_batches,
+        snapshot=snap_info,
+        statuses=target_statuses,
+        warnings=warnings,
+        skipped_skill_action_regex=skipped_skill_action_regex,
+        skipped_reserved_name_entries=skipped_reserved_name_entries,
+        skipped_protected_entries=skipped_protected_entries,
+        deferred=deferred,
+    )
+
+
+def split_workpacks(
+    *,
+    store: WorkspaceStore,
+    workpack_dir: Path,
+    glossary: ActiveGlossaryV4,
+    split_config: SplitConfig,
+    statuses: list[str] | None = None,
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    limit: int | None = None,
+    pattern_rules_path: Path | None = None,
+    clean_stale: bool = False,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    parent_workpack_ids: Sequence[str] | None = None,
+    fail_on_v2_term_overflow: bool = False,
+    exclude_mimi_done: bool = False,
+    unit_first: bool = False,
+    priority_unit_ids: Sequence[int] | None = None,
+    soft_entry_limit: int | None = None,
+    dispatch_limit: int | None = None,
+    write_prompts: bool = True,
+    progress: ProgressReporter | None = None,
+) -> SplitResult:
+    """Split target DB entries into immutable, v4-snapshot-bound workpacks."""
+    plan = plan_workpacks(
+        store=store,
+        glossary=glossary,
+        split_config=split_config,
+        statuses=statuses,
+        categories=categories,
+        unit_ids=unit_ids,
+        limit=limit,
+        pattern_rules_path=pattern_rules_path,
+        include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        fail_on_v2_term_overflow=fail_on_v2_term_overflow,
+        exclude_mimi_done=exclude_mimi_done,
+        unit_first=unit_first,
+        priority_unit_ids=priority_unit_ids,
+        soft_entry_limit=soft_entry_limit,
+        dispatch_limit=dispatch_limit,
+    )
+    planned_batches = plan.batches
+    snap_info = plan.snapshot
+    target_statuses = plan.statuses
+    warnings = plan.warnings
+    skipped_skill_action_regex = plan.skipped_skill_action_regex
+    skipped_reserved_name_entries = plan.skipped_reserved_name_entries
+    skipped_protected_entries = plan.skipped_protected_entries
+    deferred = plan.deferred
+    active_profile = GLOSSARY_PROFILE_V4
+    contract_revision = CONTRACT_REVISION_V4
+    matcher_version = MATCHER_VERSION_V4
+    active_glossary_sha256 = glossary.tree_sha256
+    resolved_units_sha256 = glossary.resolved_units.snapshot_sha256
 
     wp_root = workpack_dir / "workpacks"
     generations_dir = wp_root / "generations"
