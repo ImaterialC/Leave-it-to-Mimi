@@ -1,0 +1,357 @@
+"""Slice 3 regression contracts: five-class literals, shadow chains, lexicon, codec/preflight."""
+
+import hashlib
+import json
+import shutil
+import subprocess
+from contextlib import closing
+
+import pytest
+
+from mimi.config import NewlineStripConfig, load_lexicon, repo_root, strip_lhs_newlines
+from mimi.db.store import WorkspaceStore
+from mimi.workpack.deterministic_rules import match_literal
+from mimi.workpack.materialize import (
+    MIMI_DETERMINISTIC_LITERAL_ORIGIN,
+    MaterializationContext,
+    materialize_literals,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+    rejected_generated,
+)
+from mimi.workpack.splitter import _defer_derivatives
+from mimi.xuat.codec import escape_xuat_field, parse_xuat_line, verify_dotnet_regex
+from mimi.xuat.lookup_forms import compute_four_forms, effective_ksha, effective_lhs
+from mimi.xuat.patterns import (
+    PatternRule,
+    compute_pattern_known_literal_shas,
+    preflight_pattern_rules,
+)
+
+LEXICON_PATH = repo_root() / "config" / "mimi_lexicon.json"
+LEXICON_DATA = json.loads(LEXICON_PATH.read_text(encoding="utf-8"))
+LEXICON = load_lexicon()
+NAMES = {"アリス": "Alice", "ボブ": "Bob", "カリン": "Karin", "レイン": "Rain",
+         "ノゾミ": "Nozomi", "ミサキ": "Misaki", "ヒヨリ": "Hiyori"}
+
+
+def _sha(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _entry(store, eid, table, field, jp, record_key=None, context=None, mode="literal"):
+    store.conn.execute(
+        """INSERT INTO entries(entry_id,source_table,record_key,field_path,category,folder_name,
+        file_stem_hint,raw_jp,decoded_jp,source_sha256,first_snapshot_id,last_snapshot_id,
+        export_mode,context_json) VALUES (?,?,?,?,?,?,?,?,?,?,1,1,?,?)""",
+        (eid, table, record_key or eid, field, "Items", "", "Items", jp, jp, _sha(jp),
+         mode, json.dumps(context or {})),
+    )
+
+
+def _translation(store, eid, jp, en, origin, status="REVIEWED", source_sha=None, ref=""):
+    store.upsert_translation(
+        entry_id=eid, source_sha256=source_sha or _sha(jp), en_text=en, status=status,
+        origin=origin, origin_ref=ref, validation={}, now_iso="now",
+    )
+
+
+@pytest.fixture
+def store(tmp_path):
+    with closing(WorkspaceStore(tmp_path / "slice3.db")) as db:
+        db.conn.execute(
+            "INSERT INTO snapshots(provider,db_path,db_sha256,provenance_json,created_at) "
+            "VALUES ('test','test','test','{}','now')"
+        )
+        db.conn.commit()
+        yield db
+
+
+@pytest.fixture
+def snap_store(tmp_path):
+    from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, SCHEMA_VERSION_V4
+
+    with closing(WorkspaceStore(tmp_path / "slice3_snap.db")) as db:
+        meta = {"glossary_v4": {
+            "profile": GLOSSARY_PROFILE_V4,
+            "tree_sha256": "a" * 64,
+            "contract_revision": CONTRACT_REVISION_V4,
+            "schema_version": SCHEMA_VERSION_V4,
+        }}
+        db.conn.execute(
+            "INSERT INTO snapshots(provider,db_path,db_sha256,provenance_json,created_at) "
+            "VALUES ('test','test','test',?,'now')",
+            (json.dumps(meta),),
+        )
+        yield db
+
+
+def _batch_item(eid, table, field, record_key, jp, links=None):
+    return {
+        "entry_id": eid, "source_table": table, "field_path": field,
+        "record_key": record_key, "jp": jp,
+        "_linked_entries": links if links is not None else [{"entry_id": eid}],
+    }
+
+
+def _fragment_setup(store):
+    _entry(store, "base", "item_data", "item_name", "プリン")
+    _entry(store, "derived", "item_data", "item_name", "プリン（欠片）")
+
+
+# ---------------------------------------------------------------- lexicon --
+
+def test_shipped_lexicon_loads_with_expected_digest_and_scope():
+    assert LEXICON.error == ""
+    assert LEXICON.digest == "39212227cfaee42bce01ced1ce7dd6b6b4f168c27e4121ed488b554d7ad26380"
+    assert len(LEXICON_DATA["entries"]) == 29
+    assert len(LEXICON.forms) == 96
+    for entry in LEXICON_DATA["entries"]:
+        expected = entry["v4_id"] if entry["id"] == "heading.union_burst" else entry["en"]
+        for field_name in entry["contexts"]:
+            assert LEXICON.lookup(field_name, entry["type"], entry["jp"]) == expected
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda d: d.update(schema_version=2),
+        lambda d: d["entries"].pop(),
+        lambda d: d["entries"][0].update(contexts=["item_data.nope"]),
+        lambda d: d["entries"][0].update(en="bad!!"),
+        lambda d: d["entries"][1].update(jp=d["entries"][0]["jp"]),
+        lambda d: d["entries"][0].update(aliases=[" "]),
+    ],
+    ids=["schema", "missing", "context", "english", "overlap", "alias"],
+)
+def test_malformed_lexicon_disables_atoms(tmp_path, mutate):
+    data = json.loads(LEXICON_PATH.read_text(encoding="utf-8"))
+    mutate(data)
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    lex = load_lexicon(path)
+    assert lex.forms == {} and lex.error
+    assert match_literal(
+        "knight_mission_data.description",
+        "アタッカーのマスタリー3ヵ所をレベル5以上にしよう", lexicon=lex,
+    ) is None
+
+
+def test_missing_lexicon_file_disables_atoms(tmp_path):
+    lex = load_lexicon(tmp_path / "absent.json")
+    assert lex.forms == {} and lex.error
+
+
+def test_lexicon_duplicate_json_key_rejected(tmp_path):
+    raw = LEXICON_PATH.read_text(encoding="utf-8")
+    raw = raw.replace('"schema_version": 1', '"schema_version": 1, "schema_version": 1', 1)
+    path = tmp_path / "dup.json"
+    path.write_text(raw, encoding="utf-8")
+    lex = load_lexicon(path)
+    assert lex.forms == {} and lex.error
+
+
+def test_lexicon_scoped_blocks_atoms_reserved_by_v4_terms():
+    entries = [
+        {"id": 1, "status": "active", "jp": "アタッカー", "en": "Striker", "aliases_jp": []},
+    ]
+    scoped = LEXICON.scoped(entries)
+    assert scoped.lookup("item_data.item_name", "role", "アタッカー") is None
+    assert scoped.lookup("knight_mission_data.description", "role", "アタッカー") is None
+    assert scoped.lookup("item_data.item_name", "role", "ブレイカー") == "Breaker"
+
+
+def test_lexicon_scoped_resolves_v4_reference_and_blocks_orphans():
+    resolved = LEXICON.scoped([
+        {"id": 4007, "status": "active", "jp": "ユニオンバースト", "en": "Union Burst", "aliases_jp": []},
+    ])
+    assert resolved.lookup("unit_enemy_data.comment", "heading", "ユニオンバースト") == "Union Burst"
+    orphan = LEXICON.scoped([])
+    assert orphan.lookup("unit_enemy_data.comment", "heading", "ユニオンバースト") is None
+    wrong_id = LEXICON.scoped([
+        {"id": 1, "status": "active", "jp": "ユニオンバースト", "en": "Nope", "aliases_jp": []},
+    ])
+    assert wrong_id.lookup("unit_enemy_data.comment", "heading", "ユニオンバースト") is None
+
+
+def _near_miss(jp):
+    return jp[:-1] + ("・" if jp[-1] != "・" else "x")
+
+
+@pytest.mark.parametrize("entry", LEXICON_DATA["entries"], ids=lambda e: e["id"])
+def test_lexicon_atom_positive_and_near_miss(entry):
+    kind, jp = entry["type"], entry["jp"]
+    bad = _near_miss(jp)
+    if kind == "heading":
+        expected = entry["v4_id"] if entry["id"] == "heading.union_burst" else entry["en"]
+        assert LEXICON.lookup("unit_enemy_data.comment", "heading", jp) == expected
+        assert LEXICON.lookup("unit_enemy_data.comment", "heading", bad) is None
+        assert LEXICON.lookup("enemy_comment_override.comment", "heading", jp) == expected
+        # Headings are scoped to boss comment fields only.
+        assert LEXICON.lookup("item_data.item_name", "heading", jp) is None
+    elif kind == "role":
+        field = "knight_mission_data.description"
+        jp_text = f"{jp}のマスタリー3ヵ所をレベル5以上にしよう"
+        hit = match_literal(field, jp_text)
+        assert hit is not None and hit.atom and hit.rule_class == 3 and hit.family == "mastery_mission"
+        assert entry["en"] in hit.text
+        assert match_literal(field, f"{bad}のマスタリー3ヵ所をレベル5以上にしよう") is None
+        # Role atoms are scoped; unrelated fields do not resolve them.
+        assert LEXICON.lookup("equipment_data.equipment_name", "role", jp) is None
+    else:
+        field = "item_data.item_name"
+        jp_text = f"【アタッカー】{jp}マスタリーLv5"
+        hit = match_literal(field, jp_text)
+        assert hit is not None and hit.atom and hit.rule_class == 3 and hit.family == "mastery_item"
+        assert entry["en"] in hit.text
+        assert "Attacker" in hit.text
+        assert match_literal(field, f"【アタッカー】{bad}マスタリーLv5") is None
+        # Effect atoms are mastery-scoped only.
+        assert LEXICON.lookup("knight_mission_data.description", "effect", jp) is None
+
+
+# ------------------------------------------------------- five-class rules --
+
+def test_class1_counts_and_dates_validate_bounds():
+    hit = match_literal("stationary_mission_data.description", "クリアランクの☆を2個集めよう")
+    assert hit is not None and hit.rule_class == 1
+    assert hit.text == "Gather 2 clear rank stars"
+    assert match_literal("stationary_mission_data.description", "クリアランクの☆を1個集めよう") is None
+    hit = match_literal("story_detail.sub_title", "12月3日のストーリー")
+    assert hit is not None and hit.text == "12/3 Story"
+    assert match_literal("story_detail.sub_title", "13月1日のストーリー") is None
+    assert match_literal("story_detail.sub_title", "2月30日のストーリー") is None
+    hit = match_literal(
+        "hatsune_stationary_mission_data.description",
+        "討伐証交換の報酬ラインナップを1回リセットしよう",
+    )
+    assert hit is not None and hit.text == "Reset the Victory Medal reward lineup 1 time"
+    hit = match_literal(
+        "hatsune_stationary_mission_data.description",
+        "討伐証交換の報酬ラインナップを2回リセットしよう",
+    )
+    assert hit is not None and hit.text == "Reset the Victory Medal reward lineup 2 times"
+
+
+def test_shadow_effect_segmentation_and_resolution():
+    field = "tdf_battle_effect.description"
+
+    def render(jp, names=NAMES):
+        hit = match_literal(field, jp)
+        assert hit is not None and hit.family == "shadow_effect" and hit.rule_class == 4
+        return hit.resolve(names, {})
+
+    assert render("アリスのシャドウが追加される。") == "Add the Shadow of Alice."
+    assert render("アリス、ボブのシャドウが追加される。") == "Add the Shadows of Alice and Bob."
+    assert render("アリスのシャドウとボブのシャドウが追加される。") == (
+        "Add the Shadows of Alice and Bob."
+    )
+    assert render("アリスのシャドウ、ボブのシャドウ、カリンのシャドウが追加される。") == (
+        "Add the Shadows of Alice, Bob and Karin."
+    )
+    # Six subjects is the inclusive bound; seven must fail closed.
+    six = "、".join(NAMES[k] and k for k in ("アリス", "ボブ", "カリン", "レイン", "ノゾミ", "ミサキ"))
+    assert render(f"{six}のシャドウが追加される。") is not None
+    seven = six + "、ヒヨリ"
+    assert match_literal(field, f"{seven}のシャドウが追加される。") is None
+
+    # 6-star promotion, including the internal 'な\nる' wrap and full-width digit.
+    assert render("アリスのシャドウが★６にな\nる。") == "Raise the Shadow of Alice to 6★."
+    assert render("アリスのシャドウが★6になる。") == "Raise the Shadow of Alice to 6★."
+    # Dedicated equipment, numbered and unnumbered.
+    assert render("アリスのシャドウに専用装備が追加される。") == (
+        "Give Unique Equipment to the Shadow of Alice."
+    )
+    assert render("アリスのシャドウに専用装備２が追加される。") == (
+        "Give Unique Equipment 2 to the Shadow of Alice."
+    )
+    # Multi-clause chains preserve the LF wrap and space separation.
+    assert render("アリスのシャドウが追加される。\nボブのシャドウが★6になる。") == (
+        "Add the Shadow of Alice.\nRaise the Shadow of Bob to 6★."
+    )
+    assert render("アリスのシャドウが追加される。ボブのシャドウが★6になる。") == (
+        "Add the Shadow of Alice. Raise the Shadow of Bob to 6★."
+    )
+    # Chain defers resolution when names are not yet known.
+    deferred = match_literal(field, "アリスのシャドウが追加される。")
+    assert deferred.chain and deferred.resolve({}, {}) is None
+    assert match_literal(field, "未知の影のシャドウが追加される。", names=NAMES) is None
+
+
+def test_shadow_effect_adversarial_rejections():
+    field = "tdf_battle_effect.description"
+    bad = [
+        "リン、、リノのシャドウが追加される。。",
+        "リンとのシャドウが追加される。",
+        "アリスのシャドウが追加される。。",
+        "アリスのシャドウが追加され、ボブのシャドウが★6になる。",
+        "アリスのシャドウが追加される。\r\nボブのシャドウが追加される。",
+        "アリスのシャドウが追加される" + "あ" * 3000 + "。",
+        "、アリスのシャドウが追加される。",
+        "アリス、、のシャドウが追加される。",
+        "アリスのシャドウが消える。",
+        "",
+    ]
+    for jp in bad:
+        assert match_literal(field, jp) is None, jp[:40]
+
+
+def test_shadow_effect_ambiguous_segmentation_rejected():
+    # 'と' inside a name forces the parser to prove uniqueness; an ambiguous
+    # split ('AとB' vs 'A'+'B') must fail closed rather than guess.
+    field = "tdf_battle_effect.description"
+    names = {"AとB": "AB", "A": "A", "B": "B"}
+    assert match_literal(field, "AとBのシャドウが追加される。", names=names) is None
+
+
+# ------------------------------------------------ materialize / ownership --
+
+def test_literal_v2_binding_intact_idempotent_and_tamper_rejected(store):
+    _fragment_setup(store)
+    _translation(store, "base", "プリン", "Pudding", "global_masterdb")
+    store.conn.commit()
+
+    result = materialize_literals(store, snapshot_id=1)
+    assert result.materialized == 1
+    row = store.conn.execute(
+        "SELECT en_text,status,origin,origin_ref FROM translations WHERE entry_id='derived'"
+    ).fetchone()
+    assert row["en_text"] == "Pudding (Fragment)"
+    assert row["origin"] == MIMI_DETERMINISTIC_LITERAL_ORIGIN
+    assert row["origin_ref"].startswith("literal:v2:")
+
+    ctx = MaterializationContext(store)
+    assert "derived" not in rejected_generated(ctx)
+
+    history = store.conn.execute("SELECT COUNT(*) c FROM translation_history").fetchone()["c"]
+    second = materialize_literals(store, snapshot_id=1)
+    assert second.materialized == 0 and second.already_current == 1
+    assert store.conn.execute("SELECT COUNT(*) c FROM translation_history").fetchone()["c"] == history
+
+    # A manual edit breaks the literal:v2 hash binding and must be withheld.
+    store.conn.execute(
+        "UPDATE translations SET en_text='Pudding (Fragment) EDITED' WHERE entry_id='derived'"
+    )
+    store.conn.commit()
+    ctx2 = MaterializationContext(store)
+    assert "derived" in rejected_generated(ctx2)
+
+
+def test_literal_v1_legacy_ref_still_accepted_until_drift(store):
+    _fragment_setup(store)
+    _translation(store, "base", "プリン", "Pudding", "global_masterdb")
+    _translation(
+        store, "derived", "プリン（欠片）", "Pudding (Fragment)",
+        MIMI_DETERMINISTIC_LITERAL_ORIGIN, ref="literal:v1",
+    )
+    store.conn.commit()
+    ctx = MaterializationContext(store)
+    assert "derived" not in rejected_generated(ctx)
+    _translation(
+        store, "derived", "プリン（欠片）", "Pudding (Fragment) EDITED",
+        MIMI_DETERMINISTIC_LITERAL_ORIGIN, ref="literal:v1",
+    )
+    ctx2 = MaterializationContext(store)
+    assert "derived" in rejected_generated(ctx2)
+
+

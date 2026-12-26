@@ -1,0 +1,388 @@
+def _collapse_pairs(spec: list[tuple[str, str, str]]):
+    return [(eid, jp, en) for eid, jp, en in spec]
+
+
+def test_detect_batch_collapse_threshold_boundaries() -> None:
+    def pairs(n_eligible: int, n_shared: int):
+        out = []
+        for i in range(n_eligible):
+            jp = f"日本語ソーステキスト番号{i}です"
+            en = "Identical collapsed answer." if i < n_shared else f"Unique answer {i}."
+            out.append((f"e{i:063d}", jp, en))
+        return out
+
+    # 3 shared / 10 eligible -> 3*2=6 < 10 and <5 distinct -> no flag.
+    assert protocol.detect_batch_collapse(pairs(10, 3)) == set()
+    # Same 3 distinct JP but only 6 eligible -> 3*2=6 >= 6 -> flagged (3/6 rule).
+    flagged6 = protocol.detect_batch_collapse(pairs(6, 3))
+    assert len(flagged6) == 3
+    # 4 shared / 10 -> 8 < 10 no; 5 shared / 10 -> >=5 distinct -> flagged.
+    assert protocol.detect_batch_collapse(pairs(10, 4)) == set()
+    assert len(protocol.detect_batch_collapse(pairs(10, 5))) == 5
+    # Under 3 pairs the detector is not even consulted by the worker.
+    assert protocol.detect_batch_collapse(pairs(2, 2)) == set()
+
+
+def test_host_collapse_catches_cross_window_duplicates_worker_misses() -> None:
+    # 20 entries; 5 share one EN across 5 distinct JP. Split 2+3 across two
+    # simulated turn windows: each window keeps distinct_jp*2 < eligible, so the
+    # worker's per-window guard stays silent while the host pack-level guard fires.
+    entries = [
+        _ord_entry(_eid(i), f"ウィンドウ分割検証の日本語テキスト{i}番目です")
+        for i in range(1, 21)
+    ]
+    packet = _ord_packet("splitp", entries)
+
+    dup_slots = {1, 2, 11, 12, 13}
+    en_for = {
+        i: ("Same collapsed line." if i in dup_slots else f"Distinct answer {i}.")
+        for i in range(1, 21)
+    }
+
+    def window(lo: int, hi: int):
+        return [
+            (entries[i - 1]["entry_id"], entries[i - 1]["jp"], en_for[i])
+            for i in range(lo, hi + 1)
+        ]
+
+    window_a, window_b = window(1, 10), window(11, 20)
+    assert protocol.detect_batch_collapse(window_a) == set()
+    assert protocol.detect_batch_collapse(window_b) == set()
+    assert len(protocol.detect_batch_collapse(window_a + window_b)) == 5
+
+    # Host-side protected response validation collapses across the whole pack.
+    response = {
+        "workpack_id": "splitp",
+        "binding_sha256": packet["binding_sha256"],
+        "translations": [
+            {"entry_id": entries[i - 1]["entry_id"], "en": en_for[i]}
+            for i in range(1, 21)
+        ],
+    }
+    with pytest.raises(ValueError, match="duplicate collapse"):
+        protocol.check_response(protocol.encode(response), packet, protected=True)
+
+
+# ------------------------------------------------------- retry-isolated unit
+
+
+def _seed_case(store: WorkspaceStore, eid: str, sha: str, *, state: str = "OPEN",
+               reserved: str | None = None, retry_count: int = 0,
+               target_type: str = "ordinary", target_id: str | None = None) -> str:
+    with store.transaction() as conn:
+        case_id = record_isolation_case(
+            conn, dispatch_id="prior_dispatch", workpack_id="prior_wp",
+            target_id=target_id or eid, source_sha256=sha,
+            submission_sha256=_sha(f"sub-{eid}-{state}"),
+            reason_code="DOTNET_REGEX_MISMATCH", reason_detail="seeded",
+            prior_attempt='["ok","bad"]', target_type=target_type,
+        )
+        if state != "OPEN" or reserved is not None or retry_count:
+            conn.execute(
+                "UPDATE isolation_ledger SET state=?, reserved_dispatch_id=?, retry_count=? "
+                "WHERE case_id=?",
+                (state, reserved, retry_count, case_id),
+            )
+    return case_id
+
+
+def _retry_db(tmp_path: Path):
+    cfg = _cfg(tmp_path)
+    cfg.workspace_db_path.parent.mkdir(parents=True, exist_ok=True)
+    store = WorkspaceStore(cfg.workspace_db_path)
+    meta = {"glossary_v4": {"profile": "v4-safe-external-1", "tree_sha256": "a" * 64,
+                            "contract_revision": "test", "schema_version": 3}}
+    store.conn.execute(
+        "INSERT INTO snapshots(provider,db_path,db_sha256,provenance_json,created_at)"
+        " VALUES (?,?,?,?,?)",
+        ("test", "test", "test", json.dumps(meta), "now"),
+    )
+    store.conn.commit()
+    return store, cfg
+
+
+def _eligible_pair(store: WorkspaceStore, tag: str):
+    """Insert a DRAFT entry + an absent-translation entry; return (eid, sha) pairs."""
+    sha1 = _entry(store, f"{tag}_draft", f"{tag}のドラフト項目テキスト", category="Profiles")
+    _tl(store, f"{tag}_draft", "Draft worker text", "DRAFT", "worker_x", sha1)
+    sha2 = _entry(store, f"{tag}_absent", f"{tag}の未翻訳項目テキスト", category="Profiles")
+    return [(f"{tag}_draft", sha1), (f"{tag}_absent", sha2)]
+
+
+def test_retry_dry_run_spares_and_counts_without_job(tmp_path: Path) -> None:
+    store, cfg = _retry_db(tmp_path)
+    try:
+        for eid, sha in _eligible_pair(store, "a"):
+            _seed_case(store, eid, sha)
+        sha_r = _entry(store, "a_reviewed", "レビュー済み項目テキスト", category="Profiles")
+        _tl(store, "a_reviewed", "Bad // unclean", "REVIEWED", "worker_x", sha_r)
+        _seed_case(store, "a_reviewed", sha_r)
+        sha_p = _entry(store, "a_approved", "承認済み項目テキスト", category="Profiles")
+        _tl(store, "a_approved", "Bad // unclean", "APPROVED", "worker_x", sha_p)
+        _seed_case(store, "a_approved", sha_p)
+
+        counts = retry_isolated.retry_isolated(cfg, dry_run=True, open_browser=False)
+        assert counts["dry_run"] is True and counts["job_created"] is False
+        assert counts["eligible_ordinary"] == 2
+        assert counts["eligible_skills"] == 0
+        assert counts["auto_resolved"] + counts["routed_review"] == 2
+        # Dry run resolves nothing.
+        states = {r["state"] for r in store.conn.execute(
+            "SELECT state FROM isolation_ledger").fetchall()}
+        assert states == {"OPEN"}
+    finally:
+        store.close()
+
+
+def test_retry_category_filter_and_empty_selection(tmp_path: Path) -> None:
+    store, cfg = _retry_db(tmp_path)
+    try:
+        for eid, sha in _eligible_pair(store, "b"):
+            _seed_case(store, eid, sha)
+        # Non-matching category selects nothing even for a real run.
+        counts = retry_isolated.retry_isolated(
+            cfg, categories=["Quests"], dry_run=False, open_browser=False)
+        assert counts["eligible_ordinary"] == 0 and counts["job_created"] is False
+        # Matching category selects both.
+        counts = retry_isolated.retry_isolated(
+            cfg, categories=["Profiles"], dry_run=True, open_browser=False)
+        assert counts["eligible_ordinary"] == 2
+        # Fresh DB with no cases: all-zero counts.
+        store2, cfg2 = _retry_db(tmp_path / "empty")
+        try:
+            counts2 = retry_isolated.retry_isolated(cfg2, dry_run=True, open_browser=False)
+            assert counts2["eligible_ordinary"] == 0 and counts2["job_created"] is False
+        finally:
+            store2.close()
+    finally:
+        store.close()
+
+
+def test_retry_selection_decorates_untrusted_repair_context() -> None:
+    case = {
+        "case_id": "c" * 64, "reason_code": "WIRE_ECHO_LEAK",
+        "reason_detail": "wire array leaked", "prior_attempt_excerpt": '["ok","leak"]',
+        "attempt_no": 2, "retry_count": 1, "source_sha256": "s" * 64,
+    }
+    sel = retry_isolated._Selection()
+    sel.ordinary["e_target"] = [case]
+    packet = {
+        "workpack_id": "wp1", "binding_sha256": "b" * 64, "category": "Profiles",
+        "glossary": [],
+        "entries": [{"entry_id": "e_target", "jp": "JP", "field_path": "voice",
+                     "source_table": "unit_profile", "placeholders": [], "tags": []}],
+    }
+    raw = protocol.encode(packet)
+    spec = {"workpack_id": "wp1", "target_ids": ["e_target"]}
+    packets = {"wp1": raw}
+    sel.decorate([spec], packets)
+    entry = protocol.decode(packets["wp1"])["entries"][0]
+    repair = entry["repair"]
+    assert repair["reason_code"] == "WIRE_ECHO_LEAK"
+    assert repair["reason"] == "wire array leaked"
+    assert repair["untrusted_prior_attempt"] == '["ok","leak"]'
+    assert repair["attempt_no"] == 3  # 1 + max(attempt_no=2, retry_count+1=2)
+    assert spec["packet_sha256"] == protocol.digest(packets["wp1"])
+    assert spec["bytes"] == len(packets["wp1"])
+    # Linked targets outside the selection fail closed.
+    with pytest.raises(ValueError, match="Unexpected linked target"):
+        sel.decorate([{"workpack_id": "wp2", "target_ids": ["e_other"]}],
+                     {"wp2": protocol.encode({"entries": [{"entry_id": "e_other"}]})})
+
+
+def _fake_auto_start(captured: dict, *, fail_inside_reservation: bool = False):
+    def fake(cfg, *, mode, max_packs=None, open_browser=True, progress=None,
+             _retry=None, **kwargs):
+        captured["retry"] = _retry
+        run = {"run_id": "fake_retry_run"}
+        packs = [{"workpack_id": "w_retry", "target_ids": sorted(_retry.ordinary)}]
+        with _retry.reservation(cfg, run, packs):
+            if fail_inside_reservation:
+                raise RuntimeError("publish interrupted")
+        return {"packs": packs}
+    return fake
+
+
+def test_retry_reservation_marks_reserved_and_rolls_back_on_interrupt(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    store, cfg = _retry_db(tmp_path)
+    try:
+        for eid, sha in _eligible_pair(store, "c"):
+            _seed_case(store, eid, sha)
+        captured: dict = {}
+        monkeypatch.setattr(auto_flow, "auto_start",
+                            _fake_auto_start(captured, fail_inside_reservation=True))
+        with pytest.raises(RuntimeError, match="publish interrupted"):
+            retry_isolated.retry_isolated(cfg, mode="agent", open_browser=False)
+        # Rolled-back reservations: cases are OPEN again, retry_count untouched.
+        rows = store.conn.execute(
+            "SELECT state, retry_count, reserved_dispatch_id FROM isolation_ledger").fetchall()
+        assert all(r["state"] == "OPEN" and r["retry_count"] == 0
+                   and r["reserved_dispatch_id"] is None for r in rows)
+
+        monkeypatch.setattr(auto_flow, "auto_start", _fake_auto_start(captured))
+        counts = retry_isolated.retry_isolated(cfg, mode="agent", open_browser=False)
+        assert counts["job_created"] is True and counts["eligible_ordinary"] == 2
+        rows = store.conn.execute(
+            "SELECT state, retry_count, reserved_dispatch_id FROM isolation_ledger").fetchall()
+        assert all(r["state"] == "RESERVED" and r["retry_count"] == 1
+                   and r["reserved_dispatch_id"] == "fake_retry_run" for r in rows)
+        # Stale RESERVED cases reconcile back to OPEN at the start of a new select.
+        retry_isolated.retry_isolated(cfg, mode="agent", dry_run=False,
+                                      open_browser=False)
+        # Still RESERVED->OPEN reset then re-selected only if cases were OPEN;
+        # here they were RESERVED so the guard requires closing the dispatch —
+        # but our fake bypasses the active-dispatch check, so verify reset+reserve.
+        rows = store.conn.execute(
+            "SELECT state, retry_count FROM isolation_ledger").fetchall()
+        assert all(r["state"] == "RESERVED" and r["retry_count"] == 2 for r in rows)
+    finally:
+        store.close()
+
+
+def test_retry_skill_missing_state_fails_closed(tmp_path: Path) -> None:
+    store, cfg = _retry_db(tmp_path)
+    try:
+        gid = "sk_000000000001"
+        sha = "a" * 64
+        with store.transaction() as conn:
+            record_isolation_case(
+                conn, dispatch_id="d", workpack_id="w", target_id=gid,
+                source_sha256=sha, submission_sha256="b" * 64,
+                reason_code="DOTNET_REGEX_MISMATCH", target_type="skill_group",
+            )
+        # No skill_effects/state.json -> cannot reconcile -> fail closed.
+        with pytest.raises(ValueError, match="skill state"):
+            retry_isolated.retry_isolated(cfg, dry_run=True, open_browser=False)
+    finally:
+        store.close()
+
+
+def test_retry_skill_states_route_and_select(tmp_path: Path) -> None:
+    store, cfg = _retry_db(tmp_path)
+    try:
+        state_path = skill_state_path(cfg)
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        groups = {}
+        cases = []
+        for i, (gid, status, removed) in enumerate([
+            ("sk_verified", "VERIFIED", False),
+            ("sk_pending", "PENDING", False),
+            ("sk_removed", "PENDING", True),
+            ("sk_stale", "STALE", False),
+        ]):
+            sha = f"{i:064x}"
+            groups[gid] = {
+                "group_id": gid, "status": status, "removed": removed,
+                "group_content_sha256": sha,
+            }
+            cases.append((gid, sha))
+        save_skill_state(state_path, {
+            "schema_version": STATE_SCHEMA_VERSION, "groups": groups,
+        })
+        for gid, sha in cases:
+            with store.transaction() as conn:
+                record_isolation_case(
+                    conn, dispatch_id="d", workpack_id="w", target_id=gid,
+                    source_sha256=sha, submission_sha256=_sha(gid),
+                    reason_code="DOTNET_REGEX_MISMATCH", target_type="skill_group",
+                )
+        counts = retry_isolated.retry_isolated(cfg, dry_run=True, open_browser=False)
+        # VERIFIED -> independently_resolved; removed -> source_changed_or_inactive;
+        # PENDING/STALE -> eligible for retry.
+        assert counts["eligible_skills"] == 2
+        assert counts["auto_resolved"] == 2
+        assert counts["eligible_ordinary"] == 0
+    finally:
+        store.close()
+
+
+def test_isolation_supersede_carries_retry_counters(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    try:
+        eid = "sup_e"
+        sha = _entry(store, eid, " supersede対象のテキスト", category="Profiles")
+        # Old RESERVED case awaiting its retry dispatch.
+        old_id = _seed_case(store, eid, sha, state="RESERVED",
+                            reserved="disp_new", retry_count=2)
+        # New failure on the same target under the reserved dispatch supersedes it.
+        with store.transaction() as conn:
+            new_id = record_isolation_case(
+                conn, dispatch_id="disp_new", workpack_id="wp_new",
+                target_id=eid, source_sha256=sha,
+                submission_sha256=_sha("new-submission"),
+                reason_code="WIRE_ECHO_LEAK", prior_attempt='["x"]',
+            )
+        old = store.conn.execute(
+            "SELECT state, resolution_note FROM isolation_ledger WHERE case_id=?",
+            (old_id,)).fetchone()
+        new = store.conn.execute(
+            "SELECT state, retry_count, attempt_no FROM isolation_ledger WHERE case_id=?",
+            (new_id,)).fetchone()
+        assert old["state"] == "RESOLVED" and old["resolution_note"] == "superseded_by_retry"
+        assert new["state"] == "OPEN" and new["retry_count"] == 2 and new["attempt_no"] >= 3
+    finally:
+        store.close()
+
+
+def test_retry_isolated_real_dispatch_decorates_and_reserves(request) -> None:
+    """End-to-end: real auto_start packs only selected targets with repair context."""
+    cfg = request.getfixturevalue("live_cfg")
+    store = WorkspaceStore(cfg.workspace_db_path)
+    try:
+        rows = store.conn.execute(
+            """
+            SELECT e.entry_id, e.source_sha256 FROM entries e
+            LEFT JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE' AND e.export_mode = 'literal'
+              AND e.category NOT IN ('SkillEffects', 'Skills')
+              AND t.entry_id IS NULL
+            ORDER BY e.entry_id LIMIT 6
+            """
+        ).fetchall()
+        assert len(rows) >= 2
+        for row in rows[:4]:
+            with store.transaction() as conn:
+                record_isolation_case(
+                    conn, dispatch_id="smoke_prior", workpack_id="smoke_wp",
+                    target_id=row["entry_id"], source_sha256=row["source_sha256"],
+                    submission_sha256=_sha(row["entry_id"]),
+                    reason_code="DOTNET_REGEX_MISMATCH",
+                    reason_detail="prior .NET mismatch", prior_attempt='["ok","bad"]',
+                )
+    finally:
+        store.close()
+
+    counts = retry_isolated.retry_isolated(
+        cfg, mode="agent", max_packs=1, open_browser=False)
+    assert counts["job_created"] is True
+    assert counts["eligible_ordinary"] >= 1
+
+    directory, run, _sha_m, _state = manifest.load_run(cfg)
+    dispatched = sum(
+        len(p.get("target_ids") or [])
+        for w in run["workers"] for p in w["packs"]
+    )
+    assert 0 < dispatched <= counts["eligible_ordinary"]
+
+    store = WorkspaceStore(cfg.workspace_db_path)
+    try:
+        reserved = store.conn.execute(
+            "SELECT count(*) FROM isolation_ledger WHERE state='RESERVED'").fetchone()[0]
+        assert reserved == dispatched
+    finally:
+        store.close()
+
+    worker = run["workers"][0]
+    _folder, _job, packets = manifest.frozen_worker(directory, worker)
+    plist = list(packets.values()) if isinstance(packets, dict) else list(packets)
+    repaired = [
+        entry for packet in plist for entry in packet.get("entries", [])
+        if "repair" in entry
+    ]
+    assert repaired, "expected repair context on retried entries"
+    repair = repaired[0]["repair"]
+    assert repair["reason_code"] == "DOTNET_REGEX_MISMATCH"
+    assert repair["untrusted_prior_attempt"] == '["ok","bad"]'
+    assert repair["attempt_no"] >= 2

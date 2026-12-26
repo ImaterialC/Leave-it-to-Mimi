@@ -1,0 +1,396 @@
+class MaterializationContext:
+    """One active-row scan. All passes share row objects, including Global clears."""
+
+    def __init__(
+        self,
+        store: WorkspaceStore,
+        preserved_optional_tables=None,
+        newline_strip=None,
+        preserved_optional_fields=None,
+        glossary=None,
+    ):
+        self.data_version = store.conn.execute("PRAGMA data_version").fetchone()[0]
+        self.preserved, self.preserved_fields = _resolve_preserved_guards(
+            store, preserved_optional_tables, preserved_optional_fields
+        )
+        self.nl = newline_strip or NewlineStripConfig()
+        try:
+            snap = inspect_latest_workspace_snapshot(store)
+        except ValueError:
+            # Empty provenance is supported for standalone, unbound workspaces only.
+            if (store.latest_snapshot() or {}).get("provenance_json") != "{}":
+                raise
+            snap = None
+        self.snapshot = snap
+        self.binding = (snap.glossary_sha256, snap.resolved_units_sha256) if snap else ()
+        terms = _catalog(snap, glossary)
+        self.catalog_available = terms is not None
+        self.lexicon = load_lexicon().scoped(terms or ())
+        self.reserved = defaultdict(set)
+        self.terms = set()
+        for term in terms or ():
+            if term.get("status", "active") != "active":
+                continue
+            for surface in (term["jp"], *(term.get("aliases_jp") or ())):
+                self.reserved[atom_view(surface)].add(term["en"])
+            tid = term["id"]
+            if _TERMS.get(tid) == (term["jp"], term["en"]):
+                if tid != 4011 or _TERMS[4012][0] in (term.get("jp_exclude") or ()):
+                    self.terms.add(tid)
+        self.terms = {tid for tid in self.terms if len(self.reserved[atom_view(_TERMS[tid][0])]) == 1}
+        self.by_id: dict[str, Row] = {}
+        self.by_ksha = defaultdict(list)
+        self.by_export = defaultdict(list)
+        self.expanded = set()
+        self.by_jp = defaultdict(list)
+        self.by_field = defaultdict(list)
+        self.meta = {}
+        self._trusted: dict[str, bool] = {}
+        candidates = defaultdict(set)
+        spellings = set()
+        self.areas = {}
+        for raw in store.conn.execute("""
+            SELECT e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
+                   e.decoded_jp, e.source_sha256, e.key_collapsed_sha, e.context_json,
+                   e.last_snapshot_id, e.placeholders_json, e.tags_json, e.export_mode,
+                   t.en_text, t.status AS tl_status, t.origin AS tl_origin,
+                   t.origin_ref AS tl_origin_ref, t.source_sha256 AS tl_source_sha256
+            FROM entries e LEFT JOIN translations t USING(entry_id)
+            WHERE e.presence_status = 'ACTIVE'
+            ORDER BY e.source_table, e.field_path, e.record_key, e.entry_id
+        """):
+            row = dict(raw)
+            eid, table, field = row["entry_id"], row["source_table"], row["field_path"]
+            jp = row["decoded_jp"]
+            key = row["key_collapsed_sha"] or compute_four_forms(jp).trimmed_collapsed_sha
+            row["key_collapsed_sha"] = key
+            row["export_key"] = effective_ksha(row, self.nl)
+            if table == "skill_data" and field == "description" and "{0}" in jp:
+                for digit in "１２３４":
+                    self.expanded.add(compute_four_forms(jp.replace("{0}", digit)).trimmed_collapsed_sha)
+            self.by_id[eid] = row
+            self.by_ksha[key].append(row)
+            self.by_export[row["export_key"]].append(row)
+            meta = parse_v4_name_entry_meta(row)
+            self.meta[eid] = meta
+            if row["export_mode"] != "literal" or self.is_preserved(table, field):
+                continue
+            self.by_field[f"{table}.{field}"].append(row)
+            self.by_jp[jp.strip()].append(row)
+            if table == "quest_area_data" and field == "area_name":
+                self.areas[row["record_key"]] = row
+            if (field == "unit_name" and table in ("unit_data", "unit_profile", "unit_background")
+                    and meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)):
+                spellings.add(jp.strip())
+                valid = (not meta.requires_manual_review and meta.candidate_en
+                         and (not snap or row["last_snapshot_id"] == snap.snapshot_id)
+                         and (not row["en_text"] or (_accepted(row) and row["en_text"] == meta.candidate_en)))
+                candidates[atom_view(jp)].add(meta.candidate_en if valid else None)
+        # Connect raw and delivered aliases transitively. Most keys have no edge.
+        self.aliases = {}
+        for row in self.by_id.values():
+            raw, delivered = row["key_collapsed_sha"], row["export_key"]
+            if raw != delivered:
+                keys = self.aliases.get(raw, {raw}) | self.aliases.get(delivered, {delivered})
+                for k in keys:
+                    self.aliases[k] = keys
+        self.avatars = {}
+        for jp in sorted(spellings):
+            values = candidates[atom_view(jp)]
+            if None not in values and len(values) == 1 and not self.reserved.get(atom_view(jp), set()) - values:
+                self.avatars[jp] = next(iter(values))
+
+    def is_preserved(self, table: str, field_name: str) -> bool:
+        return table in self.preserved or (table, field_name) in self.preserved_fields
+
+    def protected(self, row: Row) -> bool:
+        origin = row["tl_origin"] or ""
+        return (
+            self.is_preserved(row["source_table"], row["field_path"])
+            or row["tl_status"] == "APPROVED" or origin == "human"
+            or (_current(row) and (origin.startswith("worker_") or origin in V4_AUTHORITATIVE_ORIGINS))
+        )
+
+    def siblings(self, row: Row):
+        raw = row["key_collapsed_sha"]
+        for key in self.aliases.get(raw, (raw,)):
+            yield from self.by_ksha[key]
+
+    def trusted(self, row: Row) -> bool:
+        if not _accepted(row) or row["tl_origin"] in ("seed", "", None, MIMI_DETERMINISTIC_LITERAL_ORIGIN):
+            return False
+        eid = row["entry_id"]
+        if eid not in self._trusted:
+            self._trusted[eid] = (
+                literal_error(row, row["en_text"], self.nl) is None
+                and all(
+                    other["export_mode"] == "literal"
+                    and (not self.snapshot or other["last_snapshot_id"] == self.snapshot.snapshot_id)
+                    and not self.is_preserved(other["source_table"], other["field_path"])
+                    and not (self.meta[other["entry_id"]] and self.meta[other["entry_id"]].requires_manual_review)
+                    and (not other["en_text"] or (_accepted(other) and other["en_text"] == row["en_text"]))
+                    for other in self.siblings(row)
+                )
+            )
+        return self._trusted[eid]
+
+    def base(self, jp: str, target: Row) -> str | None:
+        values = set()
+        for row in self.by_jp.get(jp, ()):
+            if target["source_table"] == "bsm_parts_bonus" and (
+                row["source_table"], row["field_path"]
+            ) != ("bsm_parts", "name"):
+                continue
+            if row is not target and self.trusted(row):
+                values.add(row["en_text"].strip())
+        if target["source_table"] == "quest_data":
+            key = re.fullmatch(r"quest_id=(\d+)", target["record_key"])
+            stage = re.fullmatch(r"(.+) ([0-9０-９]+)-[0-9０-９]+", target["decoded_jp"].strip())
+            if not key or not stage:
+                return None
+            area = self.areas.get(f"area_id={int(key[1]) // 1000}")
+            prefix = stage[2].translate(_FULLWIDTH_TO_ASCII_DIGITS) + "."
+            if not area or area["decoded_jp"] != prefix + jp:
+                return None
+            if not self.trusted(area) or not area["en_text"].startswith(prefix):
+                return None
+            name = area["en_text"][len(prefix):].strip()
+            if not name or re.match(r"\d+\.", name) or re.search(r"\d+-\d+$", name):
+                return None
+            values.add(name)
+        if self.reserved.get(atom_view(jp), set()) - values:
+            return None
+        return next(iter(values)) if len(values) == 1 else None
+
+
+@dataclass(frozen=True, slots=True)
+class Decision:
+    family: str
+    en: str | None
+    reason: str | None = None
+    reference: str | None = None
+
+
+def _check(ctx, row, family, en):
+    if not en:
+        return Decision(family, None, family if family in ("rule_defect", "no_longer_matched") else "unresolved")
+    if ctx.nl.should_strip_rhs(row["source_table"], row["field_path"]):
+        en = collapse_rhs_newlines(en)
+    error = literal_error(row, en, ctx.nl)
+    if error:
+        return Decision(family, None, error)
+    jp = row["decoded_jp"]
+    if ctx.reserved.get(atom_view(jp), set()) - {en}:
+        return Decision(family, None, "reserved_alias")
+    if ctx.snapshot:
+        if row["last_snapshot_id"] != ctx.snapshot.snapshot_id:
+            return Decision(family, None, "stale_owner")
+        if not ctx.catalog_available:
+            return Decision(family, None, "catalog_unavailable")
+        for tid, (term, _) in _TERMS.items():
+            if tid == 4011 and _TERMS[4012][0] in jp:
+                continue
+            if term in jp and tid not in ctx.terms:
+                return Decision(family, None, "v4_term_drift")
+    atom = family in {"mastery_slot", "mastery_item", "mastery_desc", "mastery_mission", "role_sign"}
+    identity = (RULE_VERSION, RULE_DIGEST, family, row["source_sha256"], ctx.binding, ctx.lexicon.digest if atom else None)
+    ref = f"{RULE_VERSION}:{sha256_text(json.dumps(identity))}:{sha256_text(en)}"
+    return Decision(family, en, reference=ref)
+
+
+def _proofs(ctx, origin, candidates):
+    """Prepare every candidate before deciding any owner or mutating the workspace."""
+    proposals = {row["entry_id"]: _check(ctx, row, family, en) for row, family, en in candidates}
+    for eid, decision in proposals.items():
+        row = ctx.by_id[eid]
+        if not decision.en:
+            yield row, decision
+            continue
+        for other in ctx.siblings(row):
+            oid = other["entry_id"]
+            peer = proposals.get(oid)
+            meta = ctx.meta[oid]
+            if (peer is None or peer.en != decision.en or other["export_key"] in ctx.expanded
+                    or other["key_collapsed_sha"] in ctx.expanded
+                    or (meta and (meta.requires_manual_review or
+                                  (meta.reserved_from_llm_workpack and meta.candidate_en != decision.en)))):
+                yield row, Decision(decision.family, None, "owner_scope")
+                break
+            refreshable = (origin == MIMI_DETERMINISTIC_LITERAL_ORIGIN and other["tl_origin"] == origin
+                           and _intact(other) and other["tl_status"] in ("REVIEWED", "STALE"))
+            if (not refreshable and
+                    (ctx.protected(other) or _accepted(other) or other["tl_status"] == "FLAGGED"
+                     or (other["tl_origin"] or "").startswith("worker_"))
+                    and (not _current(other) or other["en_text"] != decision.en)):
+                yield row, Decision(decision.family, None, "owner_conflict")
+                break
+        else:
+            yield row, decision
+
+
+def _apply(store, snapshot_id, ctx, origin, candidates):
+    if ctx.snapshot and ctx.snapshot.snapshot_id != snapshot_id:
+        raise ValueError("Deterministic snapshot mismatch")
+    result = MaterializeResult(snapshot_id)
+    finite = origin == MIMI_DETERMINISTIC_LITERAL_ORIGIN
+    decisions = list(_proofs(ctx, origin, candidates))
+    manual = set()
+    now = utc_now_iso()
+    with store.transaction() as conn:
+        if conn.execute("PRAGMA data_version").fetchone()[0] != ctx.data_version:
+            raise ValueError("Workspace changed during deterministic validation")
+        for row, decision in decisions:
+            counts = result.families.setdefault(decision.family, dict.fromkeys((
+                "matched", "materialized", "already_current", "waiting_for_base",
+                "skipped_existing_or_protected", "skipped_conflict", "invalid", "stale",
+            ), 0))
+            counts["matched"] += 1
+            eid = row["entry_id"]
+            meta = ctx.meta[eid]
+            if meta and meta.requires_manual_review and not (_accepted(row) and row["tl_status"] == "APPROVED"):
+                manual.add(row["export_key"])
+                result.deferred_manual_review_entries.append(eid)
+            en = decision.en
+            reason = decision.reason
+            own = row["tl_origin"] == origin
+            ref = decision.reference if finite else f"snapshot:{snapshot_id}"
+            if reason:
+                result.reasons[reason] = result.reasons.get(reason, 0) + 1
+                if reason == "unresolved":
+                    counts["waiting_for_base"] += 1
+                elif reason.startswith("owner_"):
+                    counts["skipped_conflict"] += 1
+                else:
+                    counts["invalid"] += 1
+            if (en and own and _accepted(row) and row["en_text"] == en
+                    and (not finite or row["tl_origin_ref"] in (ref, "literal:v1"))):
+                counts["already_current"] += 1
+                result.already_current += 1
+                continue
+            if (ctx.protected(row) or (row["tl_origin"] or "").startswith("worker_")
+                    or (finite and own and (not _intact(row) or row["tl_status"] not in ("REVIEWED", "STALE")))
+                    or (not own and
+                        (_accepted(row) or row["tl_status"] == "FLAGGED" or row["tl_origin"] == "global_masterdb"))):
+                counts["skipped_existing_or_protected"] += 1
+                if (row["tl_origin"] or "").startswith("worker_"):
+                    result.skipped_worker_owned += 1
+                else:
+                    result.skipped_protected += 1
+                continue
+            if not en:
+                if not (finite and own and row["tl_status"] == "REVIEWED"):
+                    continue
+                counts["stale"] += 1
+                status, en, ref = "STALE", row["en_text"], row["tl_origin_ref"]
+            else:
+                status = "REVIEWED"
+                result.materialized += 1
+                counts["materialized"] += 1
+            delete_warning_ack(conn, eid)
+            store.upsert_translation(
+                entry_id=eid, source_sha256=row["source_sha256"], en_text=en, status=status,
+                origin=origin, origin_ref=ref, validation={"ok": status == "REVIEWED", "source": origin},
+                now_iso=now, commit=False,
+            )
+            row.update(tl_status=status, tl_origin=origin, tl_origin_ref=ref,
+                       tl_source_sha256=row["source_sha256"], en_text=en)
+    result.deferred_manual_review_keys = len(manual)
+    result.deferred_manual_review_entries.sort()
+    return result
+
+
+def materialize_v4_unit_names(
+    store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
+    candidates = (
+        (ctx.by_id[eid], "unit_name", meta.candidate_en if not meta.requires_manual_review else None)
+        for eid, meta in ctx.meta.items()
+        if meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)
+        and not ctx.is_preserved(ctx.by_id[eid]["source_table"], ctx.by_id[eid]["field_path"])
+        and ctx.by_id[eid]["export_mode"] == "literal"
+    )
+    return _apply(store, snapshot_id, ctx, V4_DETERMINISTIC_ORIGIN, candidates)
+
+
+def _shadow_candidates(ctx):
+    for table, field_name in sorted(_SHADOW_NAME_FIELDS | {("unit_enemy_data", "comment"), ("emblem_data", "emblem_name")}):
+        for row in ctx.by_field[f"{table}.{field_name}"]:
+            jp = row["decoded_jp"].strip()
+            family = "shadow_name"
+            en = _match_shadow_enemy_en(jp, ctx.avatars)
+            if field_name == "comment":
+                family = "shadow_comment"
+                if jp.endswith("の姿をした特殊な魔物"):
+                    name = ctx.avatars.get(jp.removesuffix("の姿をした特殊な魔物"))
+                    en = f"A peculiar monster bearing a striking resemblance to {name}." if name else None
+                elif not jp.endswith("のシャドウ"):
+                    continue
+            elif field_name == "emblem_name":
+                if not jp.endswith("の絆"):
+                    continue
+                family = "bond_emblem"
+                name = ctx.avatars.get(jp.removesuffix("の絆"))
+                en = f"{name} Fan" if name else None
+            elif not (_SHADOW_PLAIN_RE.fullmatch(jp) or _SHADOW_MODE_RE.fullmatch(jp)):
+                continue
+            yield row, family, en
+
+
+def materialize_v4_shadow_names(
+    store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
+    return _apply(store, snapshot_id, ctx, V4_SHADOW_DETERMINISTIC_ORIGIN, _shadow_candidates(ctx))
+
+
+def _finite_candidates(ctx):
+    for field_name in sorted(TARGET_FIELDS):
+        for row in ctx.by_field[field_name]:
+            try:
+                rule = match_literal(field_name, row["decoded_jp"], names=ctx.avatars, lexicon=ctx.lexicon)
+                if rule is None:
+                    if row["tl_origin"] == MIMI_DETERMINISTIC_LITERAL_ORIGIN:
+                        yield row, "no_longer_matched", None
+                    continue
+                bases = {}
+                if rule.base and not rule.unit:
+                    base = ctx.base(rule.base, row)
+                    if base:
+                        bases[rule.base] = base
+                yield row, rule.family, rule.resolve(ctx.avatars, bases)
+            except (TypeError, ValueError, IndexError, KeyError, AttributeError, OverflowError, RecursionError):
+                yield row, "rule_defect", None
+
+
+def rejected_generated(ctx):
+    """Replay proofs on reads too. Never reclassify an approval as machine-owned."""
+    rejected = {
+        eid for eid, row in ctx.by_id.items()
+        if row["tl_origin"] in (MIMI_DETERMINISTIC_LITERAL_ORIGIN, V4_SHADOW_DETERMINISTIC_ORIGIN)
+        and row["tl_status"] == "REVIEWED" and not ctx.is_preserved(row["source_table"], row["field_path"])
+    }
+    if not rejected:
+        return rejected
+    for origin, candidates in ((MIMI_DETERMINISTIC_LITERAL_ORIGIN, _finite_candidates(ctx)),
+                               (V4_SHADOW_DETERMINISTIC_ORIGIN, _shadow_candidates(ctx))):
+        for row, decision in _proofs(ctx, origin, candidates):
+            if (row["tl_origin"] == origin and _accepted(row) and decision.en == row["en_text"]
+                    and (origin != MIMI_DETERMINISTIC_LITERAL_ORIGIN
+                         or row["tl_origin_ref"] in ("literal:v1", decision.reference))):
+                rejected.discard(row["entry_id"])
+    return rejected
+
+
+def materialize_literals(
+    store, *, snapshot_id, ctx=None, preserved_optional_tables=None, preserved_optional_fields=None
+):
+    ctx = ctx or MaterializationContext(
+        store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
+    )
+    ctx._trusted.clear()
+    return _apply(store, snapshot_id, ctx, MIMI_DETERMINISTIC_LITERAL_ORIGIN, _finite_candidates(ctx))

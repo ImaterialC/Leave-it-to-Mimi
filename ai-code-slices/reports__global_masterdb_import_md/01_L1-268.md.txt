@@ -1,0 +1,268 @@
+# Global MasterDB Import Report
+
+- **Source Tag:** `global_master.db_20230330`
+- **Dry Run:** `False`
+- **Snapshot ID:** `1`
+- **Global EN DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230330\redive_en_mask.db`
+- **Archive JP Ref DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230220\redive_jp_mask10025900_CB36.db`
+
+## Summary
+
+| Metric | Count |
+|---|---:|
+| PK-matched eligible candidates | 34,464 |
+| Imported / updated (PK) | 30,158 |
+| Propagated to `key_collapsed_sha` siblings | 28,510 |
+| Overrode existing AI/seed/draft rows | 0 |
+| Already current (idempotent skip) | 0 |
+| Entries normalized by glossary swap | 272 (276 replacement(s)) |
+| Kept Global wording after failed swap | 3 |
+| Cosmetic JP drift allowed | 202 |
+| Skipped: semantic JP-revamp drift | 220 |
+| Skipped: confirmed Global quality exclusions | 145 |
+| Reverted prior excluded `global_masterdb` rows | 0 |
+| Skipped: internal Global shared-key conflict | 117 |
+| Skipped: protected APPROVED/human conflict | 3,411 |
+| Skipped: v4 reserved/manual-review name constraint | 0 |
+| Skipped: technical validation error | 54 |
+
+## Written Entries by Field
+
+| Field | Count |
+|---|---:|
+| `enemy_parameter.name_jp` | 14,281 |
+| `room_unit_comments.description` | 3,615 |
+| `album_production_list.title` | 3,224 |
+| `album_voice_list.title` | 3,182 |
+| `hatsune_stationary_mission_data.description` | 2,739 |
+| `tower_enemy_parameter.name` | 1,700 |
+| `hatsune_quest.quest_name` | 1,622 |
+| `shiori_stationary_mission_data.description` | 1,615 |
+| `unit_comments.description` | 1,383 |
+| `gacha_data.gacha_name` | 1,360 |
+| `labyrinth_enemy_parameter.name` | 1,286 |
+| `story_detail.sub_title` | 1,016 |
+| `gacha_data.description` | 1,002 |
+| `story_detail.title` | 999 |
+| `talent_quest_enemy_parameter.name` | 935 |
+| `hatsune_description.description` | 896 |
+| `stationary_mission_data.description` | 874 |
+| `unit_enemy_data.unit_name` | 816 |
+| `shiori_quest.quest_name` | 729 |
+| `skill_data.name` | 682 |
+| `notif_data.comment` | 665 |
+| `chara_story_status.unlock_story_name` | 625 |
+| `quest_data.quest_name` | 617 |
+| `room_item_detail.item_detail` | 568 |
+| `item_data.description` | 555 |
+| `hatsune_boss.quest_name` | 528 |
+| `equipment_data.description` | 521 |
+| `equipment_data.equipment_name` | 521 |
+| `item_data.item_name` | 473 |
+| `unit_enemy_data.comment` | 456 |
+| `hatsune_special_mission_data.description` | 407 |
+| `room_item.name` | 407 |
+| `emblem_mission_data.description` | 386 |
+| `abyss_enemy_parameter.name` | 335 |
+| `emblem_data.emblem_name` | 332 |
+| `odds_name_data.name` | 291 |
+| `unit_profile.race` | 271 |
+| `unit_profile.voice` | 271 |
+| `enemy_m_parts.name` | 269 |
+| `unit_profile.favorite` | 264 |
+| `unit_profile.catch_copy` | 262 |
+| `dear_story_detail.title` | 260 |
+| `shiori_boss.quest_name` | 249 |
+| `unit_profile.guild` | 234 |
+| `hatsune_daily_mission_data.description` | 213 |
+| `event_story_detail.sub_title` | 210 |
+| `dear_story_detail.sub_title` | 208 |
+| `hatsune_quest_area.area_name` | 205 |
+| `seven_enemy_parameter.name` | 179 |
+| `hatsune_diary_script.diary_text` | 172 |
+| `story_data.title` | 154 |
+| `unit_background.bg_name` | 153 |
+| `invasion_enemy_parameter.name` | 126 |
+| `gacha_data.description_2` | 125 |
+| `music_content.detail` | 120 |
+| `unit_profile.self_text` | 120 |
+| `music_content.name` | 113 |
+| `music_list.list_name` | 113 |
+| `clan_battle_period.period_detail` | 106 |
+| `unit_data.comment` | 105 |
+| `shiori_quest_area.area_name` | 92 |
+| `gift_message.discription` | 88 |
+| `quest_area_data.area_display_name` | 86 |
+| `quest_area_data.area_name` | 86 |
+| `glossary_detail.description` | 81 |
+| `unique_equipment_data.equipment_name` | 80 |
+| `glossary_detail.title` | 78 |
+| `unique_equipment_data.description` | 77 |
+| `tips.title` | 72 |
+| `tower_story_detail.sub_title` | 66 |
+| `tower_story_detail.title` | 66 |
+| `hunt_enemy_parameter.name` | 59 |
+| `limited_mission_detail.description` | 58 |
+| `hatsune_emblem_mission.description` | 55 |
+| `navi_comment.description` | 55 |
+| `secret_dungeon_enemy_info.enemy_name` | 53 |
+| `event_gacha_data.gacha_name` | 52 |
+| `srt_top_talk.talk_text` | 45 |
+| `zodiac_enemy_parameter.name` | 43 |
+| `character_love_rankup_text.serif_2` | 42 |
+| `character_love_rankup_text.serif_3` | 42 |
+| `character_love_rankup_text.serif_1` | 41 |
+| `shiori_description.description` | 41 |
+| `login_bonus_message_data.message` | 39 |
+| `ailment_data.unknown_3` | 36 |
+| `sre_enemy_parameter.name` | 36 |
+| `odds_name_data.description` | 33 |
+| `stamp.description` | 32 |
+| `srt_action.talk_text` | 30 |
+| `sfc_group_name.group_name` | 28 |
+| `clanprofile_content.name` | 26 |
+| `event_story_data.title` | 25 |
+| `asm_4_choice_data.choice_1` | 23 |
+| `asm_4_choice_data.choice_3` | 23 |
+| `content_release_data.dialog` | 23 |
+| `login_bonus_data.name` | 22 |
+| `sekai_top_data.name` | 22 |
+| `asm_4_choice_data.choice_4` | 21 |
+| `mirage_enemy_parameter.name` | 21 |
+| `asm_4_choice_data.choice_2` | 20 |
+| `fke_happening_list.happening_name` | 20 |
+| `training_quest_data.quest_name` | 18 |
+| `guild.description` | 17 |
+| `myprofile_content.name` | 17 |
+| `asm_many_answers_data.choice_1` | 16 |
+| `asm_many_answers_data.choice_4` | 16 |
+| `birthday_login_bonus_data.name` | 16 |
+| `campaign_mission_data.description` | 16 |
+| `daily_mission_data.description` | 16 |
+| `guild.guild_name` | 16 |
+| `uek_mission.description` | 16 |
+| `asm_many_answers_data.choice_3` | 14 |
+| `hatsune_diary_data.sub_title` | 14 |
+| `hatsune_map.name` | 14 |
+| `omp_story_data.sub_title` | 14 |
+| `story_quest_data.quest_name` | 14 |
+| `asm_many_answers_data.choice_2` | 13 |
+| `labyrinth_enter_guild.guild_name` | 13 |
+| `rarity_6_quest_data.quest_name` | 12 |
+| `kmk_navi_comment.description` | 11 |
+| `nyx_story_data.sub_title` | 11 |
+| `nyx_story_data.title` | 11 |
+| `tower_story_data.title` | 11 |
+| `login_bonus_detail.description` | 10 |
+| `nyx_drama_data.sub_title` | 10 |
+| `nyx_drama_data.title` | 10 |
+| `profile_frame.name` | 10 |
+| `sekai_top_data.description` | 10 |
+| `bsm_parts.name` | 9 |
+| `arcade_story_list.sub_title` | 8 |
+| `dear_story_data.title` | 8 |
+| `hatsune_quiz.choice_1` | 8 |
+| `hatsune_quiz.choice_2` | 8 |
+| `hatsune_quiz.choice_3` | 8 |
+| `hatsune_quiz.choice_4` | 8 |
+| `hatsune_quiz.hint` | 8 |
+| `hatsune_quiz.question_title` | 8 |
+| `hatsune_quiz.quiz_point_name` | 8 |
+| `space_top_data.name` | 8 |
+| `sjr_name_later.name` | 7 |
+| `dungeon_area.description` | 6 |
+| `dungeon_area.dungeon_name` | 6 |
+| `dungeon_area_data.description` | 6 |
+| `dungeon_area_data.dungeon_name` | 6 |
+| `enemy_tag_setting.name` | 6 |
+| `gacha_data.pick_up_chara_text` | 6 |
+| `hatsune_present.dialog_text` | 6 |
+| `hatsune_present.dialog_title` | 6 |
+| `season_pack.receive_text` | 6 |
+| `sekai_enemy_parameter.name` | 6 |
+| `kaiser_quest_data.name` | 5 |
+| `arcade_list.title` | 4 |
+| `chara_fortune_schedule.name` | 4 |
+| `content_map_data.name` | 4 |
+| `gacha_data.description_sp` | 3 |
+| `nyx_phase_data.phase_title` | 3 |
+| `sd_navi_comment.description` | 3 |
+| `season_pack.after_text` | 3 |
+| `sre_boss_data.name` | 3 |
+| `uek_boss.quest_name` | 3 |
+| `worldmap.name` | 3 |
+| `arcade_list.description` | 2 |
+| `fpc_story_data.title` | 2 |
+| `hatsune_unlock_unit_condition.description_1` | 2 |
+| `hatsune_unlock_unit_condition.description_2` | 2 |
+| `hatsune_unlock_unit_condition.top_description` | 2 |
+| `acn_enemy_parameter.name` | 1 |
+| `dvs_story_data.detail_title` | 1 |
+| `fke_reward.mission_detail` | 1 |
+| `kmk_reward.mission_detail` | 1 |
+| `labyrinth_relic.name` | 1 |
+| `obtent_object_list.object_caption` | 1 |
+| `pct_reward.mission_detail` | 1 |
+| `psy_drama.title` | 1 |
+| `room_item_announcement.announcement_text` | 1 |
+| `seven_story_data.sub_title` | 1 |
+| `sjr_reward.mission_detail` | 1 |
+| `space_battle_data.quest_name` | 1 |
+| `srt_reward.mission_detail` | 1 |
+| `ticket_gacha_data.gacha_name` | 1 |
+| `trial_battle_category.category_name` | 1 |
+
+## Semantic JP Drift Skipped (220)
+
+- `unit_enemy_data.comment` `unit_id=301802`: OLD='【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n・ユニオ' vs LIVE='【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効'
+- `unit_enemy_data.comment` `unit_id=307404`: OLD='【ＭＯＤＥ１】レムとラムのシャドウを召喚。\n大罪司教の狂気に呑まれた双子の影は、\n魔女教の手となり、' vs LIVE='【ＭＯＤＥ１】レムとラムのシャドウを召喚。\n大罪司教の狂気に呑まれた双子の影は、\n魔女教の手となり、'
+- `hatsune_emblem_mission.description` `mission_id=99001041`: OLD='しりとりドラゴンズのワード図鑑コンプリート率100％達成' vs LIVE='しりとりドラゴンズのワード図鑑で505ワード集める'
+- `unit_enemy_data.comment` `unit_id=310303`: OLD='【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユ' vs LIVE='【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユ'
+- `unit_enemy_data.unit_name` `unit_id=205802`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205805`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205808`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205811`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205801`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205804`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205807`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205810`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.comment` `unit_id=300302`: OLD='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n・敵全体に' vs LIVE='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果'
+- `unit_enemy_data.comment` `unit_id=308101`: OLD='【物理】海辺に君臨する巨大な軟体魔獣。\n強靭な触手と鋼鉄の大銛で全てを破壊しつくす。\n\n・敵全体にキ' vs LIVE='【物理】海辺に君臨する巨大な軟体魔獣。\n強靭な触手と鋼鉄の大銛で全てを破壊しつくす。\n\n・敵全体にキ'
+- `stationary_mission_data.description` `stationary_mission_id=28006001`: OLD='データ連携、またはアカウント連携を設定しよう' vs LIVE='アカウント連携を設定しよう'
+- `unit_background.bg_name` `unit_id=111501`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_background.bg_name` `unit_id=111601`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_background.bg_name` `unit_id=111701`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_enemy_data.comment` `unit_id=300301`: OLD='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n・敵全体に' vs LIVE='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果'
+- `unit_enemy_data.comment` `unit_id=310606`: OLD='【MODE２】冒険者の抵抗に怯んだか、両葉と\nその巨躯を晒しつつ佇む。だが、その表情は相も\n変わらず' vs LIVE='【ＭＯＤＥ２】冒険者の抵抗に怯んだか、両葉と\nその巨躯を晒しつつ佇む。だが、その表情は相も\n変わらず'
+- `unit_comments.description` `id=1051011`: OLD='キミ、今日が誕生日でしょう？\nはいこれ。私からのプレゼント\n特別に調合した薬なの。効能？\n…飲んでか' vs LIVE='君、今日が誕生日でしょう？\nはいこれ。私からのプレゼント\n特別に調合した薬なの。効能？\n…飲んでから'
+- `unit_enemy_data.comment` `unit_id=300202`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `unit_enemy_data.comment` `unit_id=300204`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `unit_comments.description` `id=1051010`: OLD='キミといると、不思議だけど…\n鼓動がぐっと早まるの\n…確かめてみる？' vs LIVE='君といると、不思議だけど…\n鼓動がぐっと早まるの\n…確かめてみる？'
+- `unit_enemy_data.comment` `unit_id=300401`: OLD='【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n・ユ' vs LIVE='【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特'
+- `unit_enemy_data.comment` `unit_id=310603`: OLD='【魔法】魔物かはたまた精霊なのか、謎多き巨躯\nのいきもの。如何ともし難いその表情のまま謎の\n花粉を噴' vs LIVE='【物理】魔物かはたまた精霊なのか、謎多き巨躯\nのいきもの。如何ともし難いその表情のまま謎の\n花粉を噴'
+- `unit_enemy_data.comment` `unit_id=302000`: OLD='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n・前から３キ' vs LIVE='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n【特殊効果】'
+- `unit_enemy_data.comment` `unit_id=307802`: OLD='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて' vs LIVE='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて'
+- `unit_enemy_data.comment` `unit_id=307803`: OLD='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて' vs LIVE='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて'
+- `unit_enemy_data.comment` `unit_id=309201`: OLD='【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・ユニオンバー' vs LIVE='【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・バトル開始時'
+- `enemy_parameter.name_jp` `enemy_id=220005802`: OLD='シャドウサーヴァントB1' vs LIVE='アタック・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005803`: OLD='シャドウサーヴァントB2' vs LIVE='アタック・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006003`: OLD='シャドウサーヴァントB1' vs LIVE='アタック・レリック'
+- `unit_enemy_data.comment` `unit_id=305900`: OLD='【物理】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n・ユ' vs LIVE='【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特'
+- `unit_enemy_data.comment` `unit_id=307701`: OLD='【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体' vs LIVE='【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体'
+- `skill_data.name` `skill_id=1093012`: OLD='オメメチャン出番ですぅ！+' vs LIVE='オメメちゃん出番ですぅ！+'
+- `unit_enemy_data.comment` `unit_id=302002`: OLD='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n・前から３キ' vs LIVE='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n【特殊効果】'
+- `unit_enemy_data.comment` `unit_id=310607`: OLD='【MODE３】その変わらぬ表情は、終にも\n変わらず冒険者は、そのいきものの狂気と畏怖に\n慄く。果たし' vs LIVE='【ＭＯＤＥ３】その変わらぬ表情は、終にも\n変わらず冒険者は、そのいきものの狂気と畏怖に\n慄く。果たし'
+- `enemy_parameter.name_jp` `enemy_id=220005901`: OLD='シャドウサーヴァントA1' vs LIVE='シールド・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006001`: OLD='シャドウサーヴァントA1' vs LIVE='シールド・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006002`: OLD='シャドウサーヴァントA2' vs LIVE='シールド・レリック'
+- `unit_enemy_data.comment` `unit_id=304601`: OLD='【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n・敵全' vs LIVE='【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n【特殊'
+- `unit_enemy_data.comment` `unit_id=310001`: OLD='【物理】駆走る神と伝承される山の土着神。\n太古より好敵手を求め大地を雄々しく競奔する。\n\n・ユニオン' vs LIVE='【物理】駆走る神と伝承される山の土着神。\n太古より好敵手を求め大地を雄々しく競奔する。\n\n・ユニオン'
+- `unit_enemy_data.comment` `unit_id=300203`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `navi_comment.description` `comment_id=16003`: OLD='クランに加入してみませんか？\nみんなといっしょに冒険した方が、\n楽しいですよ！' vs LIVE='クランに入れるらしいわよ\nせっかくだから入ってみたら？\nけっこう楽しいみたいよ♪'
+- `unit_comments.description` `id=1057003`: OLD='私たちの騎空艇が出来たら\nまずはアストライア大陸を\n一周したいな' vs LIVE='私たちの騎空艇ができたら\nまずはアストライア大陸を\n一周したいな'
+- `enemy_parameter.name_jp` `enemy_id=220005804`: OLD='シャドウサーヴァントC1' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005805`: OLD='シャドウサーヴァントC2' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005905`: OLD='シャドウサーヴァントC1' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006004`: OLD='シャドウサーヴァントC2' vs LIVE='ヒール・レリック'
+- ... (170 more in `global_masterdb_import.json`)
+

@@ -1,0 +1,385 @@
+def sync_manual_edits(
+    *,
+    store: WorkspaceStore,
+    tl_text_dir: Path,
+    glossary: ActiveGlossaryV4 | None = None,
+    val_config: ValidationConfig | None = None,
+    ack_warnings: bool = False,
+    ack_reason: str = "Acknowledged via sync-edits --ack-warnings",
+    archive_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db."""
+    is_v4_glossary = isinstance(glossary, ActiveGlossaryV4)
+    if ack_warnings and not is_v4_glossary:
+        raise WarningAckError(
+            "Warning acknowledgement (--ack-warnings) requires an ActiveGlossaryV4"
+        )
+    if glossary is not None and not is_v4_glossary:
+        raise TypeError(f"glossary must be ActiveGlossaryV4 or None, got {type(glossary).__name__}")
+
+    if archive_dir is not None:
+        from .archiver import InterruptedApplyError, scan_pending_apply_manifests
+
+        pending = scan_pending_apply_manifests(
+            archive_dir=archive_dir,
+            store=store,
+            tl_text_dir=tl_text_dir,
+        )
+        if pending:
+            raise InterruptedApplyError(pending)
+
+    snap_info = inspect_latest_workspace_snapshot(store)
+    is_v4_workspace = snap_info is not None and snap_info.profile == GLOSSARY_PROFILE_V4
+    v4_engine: GlossaryPlaceholderEngine | None = None
+    if is_v4_glossary:
+        assert isinstance(glossary, ActiveGlossaryV4)
+        snap_info = require_workspace_snapshot_profile(
+            store,
+            expected_profile=GLOSSARY_PROFILE_V4,
+            operation="sync_manual_edits",
+            expected_glossary_sha256=glossary.tree_sha256,
+            require_snapshot=True,
+        )
+        v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+    elif is_v4_workspace:
+        raise GlossaryProfileError(
+            "sync_manual_edits on a v4-safe-external-1 workspace requires a matching ActiveGlossaryV4"
+        )
+
+    managed_rows = store.conn.execute(
+        "SELECT rel_path, file_sha256, entry_count, last_run_id FROM managed_files"
+    ).fetchall()
+    if not managed_rows:
+        return {
+            "files_checked": 0,
+            "files_synced": 0,
+            "files_blocked": 0,
+            "entries_updated": 0,
+            "warnings_acked": 0,
+            "validation_errors": [],
+            "blocked_reasons": [],
+        }
+
+    # Build lookup from collapsed_sha -> FULL list of active entries
+    entry_lookup: dict[str, list[dict[str, Any]]] = {}
+    v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
+    for r in store.conn.execute(
+        """
+        SELECT e.*, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256
+        FROM entries e
+        LEFT JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+        """
+    ).fetchall():
+        rd = dict(r)
+        if is_v4_glossary:
+            v4_meta_by_eid[str(rd["entry_id"])] = parse_v4_name_entry_meta(rd)
+        ksha = str(rd["key_collapsed_sha"] or "") or compute_four_forms(str(rd["decoded_jp"])).trimmed_collapsed_sha
+        entry_lookup.setdefault(ksha, []).append(rd)
+
+    # Load last-indexed corpus snapshot for managed files to detect regex edits & deletions
+    prev_corpus_by_file: dict[str, tuple[set[str], set[str]]] = {}
+    for cf in store.conn.execute(
+        "SELECT file_id, rel_path FROM tl_corpus_files WHERE ownership = 'MANAGED'"
+    ).fetchall():
+        fid = int(cf["file_id"])
+        rel_p = str(cf["rel_path"])
+        prev_keys = {
+            str(r["form_trim_collapsed_sha"])
+            for r in store.conn.execute(
+                "SELECT form_trim_collapsed_sha FROM tl_corpus_entries WHERE file_id = ?", (fid,)
+            ).fetchall()
+        }
+        prev_regexes = {
+            f"{r['kind']}:{r['pattern']}={r['replacement']}"
+            for r in store.conn.execute(
+                "SELECT kind, pattern, replacement FROM tl_corpus_regexes WHERE file_id = ?", (fid,)
+            ).fetchall()
+        }
+        prev_corpus_by_file[rel_p] = (prev_keys, prev_regexes)
+
+    active_val_cfg = val_config if val_config is not None else ValidationConfig()
+    clean_reason = ack_reason.strip() or "Acknowledged via sync-edits --ack-warnings"
+
+    files_synced = 0
+    files_blocked = 0
+    entries_updated = 0
+    warnings_acked = 0
+    validation_errors: list[str] = []
+    blocked_reasons: list[str] = []
+    now = utc_now_iso()
+
+    with store.transaction() as conn:
+        for mr in managed_rows:
+            rel = str(mr["rel_path"])
+            full = tl_text_dir / rel
+            if not full.is_file():
+                files_blocked += 1
+                blocked_reasons.append(f"{rel}: managed file deleted on disk")
+                continue
+            raw_bytes = full.read_bytes()
+            new_sha = hashlib.sha256(raw_bytes).hexdigest()
+            if new_sha == str(mr["file_sha256"]):
+                continue
+
+            try:
+                text = raw_bytes.decode("utf-8-sig")
+            except UnicodeDecodeError as exc:
+                files_blocked += 1
+                blocked_reasons.append(f"{rel}: invalid UTF-8 encoding ({exc})")
+                continue
+            cur_keys: set[str] = set()
+            cur_regexes: set[str] = set()
+            parsed_entries: list[tuple[int, str, str, str]] = []
+            seen_key_values: dict[str, str] = {}
+            file_blocked = False
+            file_errors: list[str] = []
+
+            for idx, raw_line in enumerate(split_xuat_lines(text), start=1):
+                raw_scan = scan_raw_xuat_line_rhs(raw_line)
+                if raw_scan.has_xu003:
+                    file_blocked = True
+                    file_errors.append(
+                        f"{rel}:{idx}: XU003_TOKEN_LEAK detected in raw RHS ({', '.join(raw_scan.xu003_matches)})"
+                    )
+                if raw_scan.has_tl_note:
+                    file_blocked = True
+                    file_errors.append(
+                        f"{rel}:{idx}: TL_NOTE_LEAK detected in raw RHS ({', '.join(raw_scan.tl_note_matches)})"
+                    )
+                parsed = parse_xuat_line(raw_line, idx)
+                if parsed.kind == "malformed":
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: malformed XUAT line ({parsed.error})")
+                    continue
+                if parsed.kind == "regex":
+                    cur_regexes.add(f"{parsed.regex_kind}:{parsed.decoded_key}={parsed.decoded_value}")
+                    continue
+                if parsed.kind != "entry":
+                    continue
+                forms = compute_four_forms(parsed.decoded_key)
+                ksha = forms.trimmed_collapsed_sha
+                cur_keys.add(ksha)
+                cleaned_val = parsed.decoded_value.strip()
+                if not cleaned_val:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: EMPTY_TRANSLATION (empty RHS in managed file)")
+                    continue
+                if ksha in seen_key_values and seen_key_values[ksha] != cleaned_val:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: DUPLICATE_KEY_CONFLICT (conflicting values for same key in file)")
+                    continue
+                seen_key_values[ksha] = cleaned_val
+                if ksha not in entry_lookup:
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: UNKNOWN_MANAGED_KEY (key not found in active workspace entries)")
+                    continue
+                parsed_entries.append((idx, parsed.decoded_key, ksha, cleaned_val))
+
+            # Detect manual regex edits/additions or deleted literal lines against previous corpus baseline
+            prev_snap = prev_corpus_by_file.get(rel)
+            if prev_snap is not None:
+                prev_keys, prev_regexes = prev_snap
+                if cur_regexes != prev_regexes:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: manual regex edit/addition/deletion detected (regex sync is blocked; "
+                        f"update skill_action/pattern_rules in DB or re-export)"
+                    )
+                deleted_keys = prev_keys - cur_keys
+                if deleted_keys:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: {len(deleted_keys)} managed literal line(s) deleted on disk "
+                        f"(deletion sync is blocked to prevent silent resurrection on re-export)"
+                    )
+            else:
+                expected_count = int(mr["entry_count"] or 0)
+                if expected_count > 0 and (len(cur_keys) + len(cur_regexes)) < expected_count:
+                    file_blocked = True
+                    blocked_reasons.append(
+                        f"{rel}: entry count dropped from {expected_count} to {len(cur_keys) + len(cur_regexes)} "
+                        f"(possible manual deletion)"
+                    )
+
+            # Validate modified literal lines through shared-key constraints, RHS/nesting guards & 7 gates
+            staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any], WarningAck | None, bool]] = []
+            seen_validated_kshas: set[str] = set()
+            for idx, _dec_k, ksha, cleaned_val in parsed_entries:
+                if ksha in seen_validated_kshas:
+                    continue
+                seen_validated_kshas.add(ksha)
+                candidates = entry_lookup.get(ksha, ())
+                if not candidates:
+                    continue
+
+                if is_v4_glossary:
+                    nc = summarize_v4_key_name_constraints(candidates, v4_meta_by_eid)
+                    if nc.reserved_candidates and (
+                        len(nc.reserved_candidates) > 1 or cleaned_val not in nc.reserved_candidates
+                    ):
+                        file_blocked = True
+                        file_errors.append(
+                            f"{rel}:{idx}: V4_RESERVED_NAME_CONFLICT "
+                            f"(value {cleaned_val!r} disagrees with reserved candidate_en {list(nc.reserved_candidates)})"
+                        )
+                        continue
+                    if nc.manual_review_entry_ids:
+                        by_eid = {str(c["entry_id"]): c for c in candidates}
+                        unapproved_ids = [
+                            eid for eid in nc.manual_review_entry_ids if by_eid[eid]["tl_status"] != "APPROVED"
+                        ]
+                        if unapproved_ids:
+                            file_blocked = True
+                            file_errors.append(
+                                f"{rel}:{idx}: V4_MANUAL_REVIEW_NAME_BLOCK "
+                                f"(approve manual-review entry_id(s) first: {', '.join(unapproved_ids[:5])})"
+                            )
+                            continue
+
+                is_boss_grp = is_boss_description_group(candidates)
+                effective_val = format_boss_description_en(cleaned_val) if is_boss_grp else cleaned_val
+
+                # Determine whether this key was actually edited on disk relative to existing translations.
+                translated_candidates = [
+                    c for c in candidates if str(c.get("en_text") or "").strip()
+                ]
+                has_matching_existing = any(
+                    (
+                        format_boss_description_en(str(c.get("en_text") or "").strip())
+                        if is_boss_grp
+                        else str(c.get("en_text") or "").strip()
+                    )
+                    == effective_val
+                    for c in translated_candidates
+                )
+                has_divergent_existing = any(
+                    (
+                        format_boss_description_en(str(c.get("en_text") or "").strip())
+                        if is_boss_grp
+                        else str(c.get("en_text") or "").strip()
+                    )
+                    != effective_val
+                    for c in translated_candidates
+                )
+                if translated_candidates and has_matching_existing and not has_divergent_existing:
+                    # Key value matches all translated siblings; do not spuriously promote untouched rows.
+                    continue
+
+                for candidate in candidates:
+                    cand_eid = str(candidate["entry_id"])
+                    cand_en = str(candidate.get("en_text") or "").strip()
+                    cand_cmp = (
+                        format_boss_description_en(cand_en) if (is_boss_grp and cand_en) else cand_en
+                    )
+                    if cand_cmp == effective_val:
+                        continue
+                    if is_v4_glossary and not cand_en:
+                        meta = v4_meta_by_eid.get(cand_eid)
+                        if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == effective_val:
+                            continue
+
+                    val_dict: dict[str, Any] = {}
+                    new_ack: WarningAck | None = None
+                    clear_stale_ack = False
+                    if glossary is not None:
+                        vres = validate_translation(
+                            entry=candidate,
+                            en_text=effective_val,
+                            glossary=glossary,
+                            val_config=active_val_cfg,
+                            store=store,
+                            engine=v4_engine,
+                            ack_warnings=ack_warnings,
+                        )
+                        val_dict = vres.to_dict()
+                        if not vres.ok:
+                            file_blocked = True
+                            msgs = "; ".join(e.message for e in vres.errors)
+                            file_errors.append(f"{rel}:{idx}: 7-gate validation failed ({msgs})")
+                            continue
+                        if vres.soft_flags:
+                            file_blocked = True
+                            fp = vres.warning_review.get("fingerprint") if vres.warning_review else None
+                            msgs = "; ".join(s.message for s in vres.soft_flags)
+                            file_errors.append(
+                                f"{rel}:{idx}: unacknowledged v4 Gate 5 warning ({msgs}) "
+                                f"[fingerprint={fp}; re-run with 'sync-edits --ack-warnings']"
+                            )
+                            continue
+                        wr = vres.warning_review
+                        if wr is None:
+                            clear_stale_ack = True
+                        elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
+                            new_ack = materialize_warning_ack_from_validation(
+                                snapshot=glossary,
+                                entry_id=cand_eid,
+                                source_sha256=str(candidate["source_sha256"]),
+                                cleaned_en=effective_val,
+                                warning_review=wr,
+                                reason=clean_reason,
+                                acked_at=now,
+                            )
+                            val_dict["warning_review"]["acked_at"] = new_ack.acked_at
+                            val_dict["warning_review"]["reason"] = new_ack.reason
+                    else:
+                        rhs_res = scan_translation_rhs(effective_val)
+                        if rhs_res.has_tl_note:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: TL_NOTE_LEAK detected in translation value")
+                            continue
+                        if rhs_res.has_xu003:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: XU003_TOKEN_LEAK detected in translation value")
+                            continue
+                        nest_res = validate_rich_tag_nesting(effective_val, source_text=str(candidate["decoded_jp"]))
+                        if not nest_res.ok:
+                            file_blocked = True
+                            file_errors.append(f"{rel}:{idx}: TAG_NESTING_ERROR ({nest_res.reason})")
+                            continue
+                    staged_updates.append((candidate, effective_val, idx, val_dict, new_ack, clear_stale_ack))
+
+            if file_errors:
+                validation_errors.extend(file_errors)
+
+            if file_blocked:
+                files_blocked += 1
+                if file_errors:
+                    blocked_reasons.append(f"{rel}: blocked due to {len(file_errors)} validation/syntax error(s)")
+                continue
+
+            for candidate, cleaned_val, idx, val_dict, new_ack, clear_stale_ack in staged_updates:
+                cand_eid = str(candidate["entry_id"])
+                if new_ack is not None:
+                    save_warning_ack(conn, new_ack)
+                    warnings_acked += 1
+                elif clear_stale_ack:
+                    delete_warning_ack(conn, cand_eid)
+                store.upsert_translation(
+                    entry_id=cand_eid,
+                    source_sha256=str(candidate["source_sha256"]),
+                    en_text=cleaned_val,
+                    status="APPROVED",
+                    origin="human",
+                    origin_ref=f"{rel}:{idx}",
+                    validation=val_dict,
+                    now_iso=now,
+                    commit=False,
+                )
+                entries_updated += 1
+
+            conn.execute(
+                "UPDATE managed_files SET file_sha256 = ?, updated_at = ? WHERE rel_path = ?",
+                (new_sha, now, rel),
+            )
+            files_synced += 1
+
+    return {
+        "files_checked": len(managed_rows),
+        "files_synced": files_synced,
+        "files_blocked": files_blocked,
+        "entries_updated": entries_updated,
+        "warnings_acked": warnings_acked,
+        "validation_errors": validation_errors,
+        "blocked_reasons": blocked_reasons,
+    }

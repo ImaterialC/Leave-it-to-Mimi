@@ -1,0 +1,496 @@
+"""Full-tree Text/0_MasterDB/ XUAT exporter with write-ahead manifests and opt-in retirement."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import threading
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from mimi.config import NewlineStripConfig, collapse_rhs_newlines, strip_lhs_newlines
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.progress import ProgressReporter, get_progress
+from mimi.workpack.binding import parse_json_unique_object
+
+from .archiver import (
+    ArchiveSummary,
+    InterruptedApplyError,
+    PlannedRetirement,
+    _atomic_write_json,
+    _durable_write_bytes,
+    _prune_empty_managed_dirs,
+    assert_archive_outside_tl_root,
+    execute_planned_retirement,
+    find_duplicate_lines,
+    plan_duplicate_retirement,
+    scan_pending_apply_manifests,
+    write_retirement_backups,
+)
+from .boss_desc import boss_lengths, format_boss_description_en
+from .codec import (
+    XuatCodecError,
+    escape_xuat_field,
+    format_mimi_header,
+    parse_xuat_line,
+)
+from .lookup_forms import compute_four_forms, strip_dotnet_whitespace
+from .ownership import (
+    ENEMIES_REL_PATH,
+    MANAGED_ROOT,
+    SKILLS_SHARED_REL_PATH,
+    UNITS_SUBDIR,
+    OwnershipPlan,
+    is_field_sectioned_path,
+    resolve_corpus_ownership,
+)
+from .patterns import (
+    PatternRule,
+    build_skill_action_regex,
+    build_template_regex,
+    load_pattern_rules,
+    load_template_regex_field_specs,
+)
+from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
+
+_SQLITE_IN_CHUNK_SIZE = 500
+_ASCII_TO_FULLWIDTH_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
+_ENEMY_SLOT_INDEX_RE = re.compile(r"(?:main|sp)_skill_([1-4])")
+
+
+def expand_enemy_skill_slot_placeholders(
+    export_jp: str,
+    export_en: str,
+    enemy_skill_slots: Sequence[str],
+) -> tuple[list[tuple[str, str]], list[str]]:
+    """Expand runtime '【スキル{0}】' enemy skill literals to concrete full-width/ASCII slot literals.
+
+    PriconneBossDescFixup Rev 4 (ImaterialC/A@8c77a117) captures MasterDB entries 1:1 via native
+    UILabel.set_text while keeping 0_MasterDB/Enemies.txt strictly literal-only. Expands JP '{0}'
+    -> full-width '１'..'４' and EN '{0}' -> ASCII '1'..'4'.
+    """
+    if "{0}" not in export_jp:
+        return [(export_jp, export_en)], []
+    matches = [_ENEMY_SLOT_INDEX_RE.fullmatch(s) if isinstance(s, str) else None for s in enemy_skill_slots]
+    if not matches or not all(matches):
+        return [(export_jp, export_en)], [
+            f"Enemy skill '{{0}}' has no main_skill_N/sp_skill_N slot mapping; kept raw template: {export_jp[:40]!r}"
+        ]
+    slot_nums = sorted({int(m.group(1)) for m in matches if m})
+    if (export_jp.count("{0}") != 1 or export_en.count("{0}") != 1
+            or re.search(r"[{}]", export_jp.replace("{0}", "") + export_en.replace("{0}", ""))):
+        return [(export_jp, export_en)], [
+            f"Enemy skill '{{0}}' has a missing or invalid '{{0}}' placeholder; kept raw template: {export_jp[:40]!r}"
+        ]
+    expanded: list[tuple[str, str]] = []
+    for num in slot_nums:
+        num_ascii = str(num)
+        num_fw = num_ascii.translate(_ASCII_TO_FULLWIDTH_DIGITS)
+        expanded.append((export_jp.replace("{0}", num_fw), export_en.replace("{0}", num_ascii)))
+    return expanded, []
+
+
+@dataclass(frozen=True, slots=True)
+class ExportValidationViolation:
+    code: str
+    rel_path: str
+    entry_ids: tuple[str, ...]
+    message: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "code": self.code,
+            "rel_path": self.rel_path,
+            "entry_ids": list(self.entry_ids),
+            "message": self.message,
+        }
+
+
+class ExportValidationError(RuntimeError):
+    """Raised when planned export output violates RHS guardrails, tag nesting, or warning review."""
+
+    def __init__(self, violations: list[ExportValidationViolation]) -> None:
+        self.violations = violations
+        preview = "; ".join(f"{v.rel_path}: {v.code}" for v in violations[:5])
+        super().__init__(
+            f"Export blocked by {len(violations)} validation violation(s): {preview}"
+        )
+
+STATUS_RANK = {
+    "UNTRANSLATED": 0,
+    "FLAGGED": 0,
+    "STALE": 0,
+    "SEEDED": 1,
+    "DRAFT": 2,
+    "REVIEWED": 3,
+    "APPROVED": 4,
+}
+
+
+@dataclass(slots=True)
+class ExportFilePlan:
+    rel_path: str
+    category: str
+    unit_id: int | None
+    tables: list[str]
+    lines: list[str]
+    entry_count: int
+    content: str
+    content_sha256: str
+
+
+@dataclass(slots=True)
+class ExportResult:
+    run_id: str
+    applied: bool
+    dry_run: bool
+    staged: bool
+    output_root: str
+    files_planned: int
+    entries_exported: int
+    entries_skipped_codec: int
+    outcome: str = "ok"
+    isolated_count: int = 0
+    auto_repaired: int = 0
+    isolated_items: list[dict[str, Any]] = field(default_factory=list)
+    blocked_paths: list[str] = field(default_factory=list)
+    held_count: int = 0
+    orphans_pruned: int = 0
+    removed_managed_paths: list[str] = field(default_factory=list)
+    duplicate_identical_count: int = 0
+    duplicate_conflicting_count: int = 0
+    duplicate_files_count: int = 0
+    archive_summary: ArchiveSummary | None = None
+    warnings: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "applied": self.applied,
+            "dry_run": self.dry_run,
+            "staged": self.staged,
+            "output_root": self.output_root,
+            "files_planned": self.files_planned,
+            "entries_exported": self.entries_exported,
+            "entries_skipped_codec": self.entries_skipped_codec,
+            "outcome": self.outcome, "isolated_count": self.isolated_count,
+            "isolated_items": self.isolated_items, "blocked_paths": self.blocked_paths,
+            "exported_entries": self.entries_exported, "exported_files": self.files_planned,
+            "auto_repaired": self.auto_repaired, "held_count": self.held_count,
+            "isolated_targets": len({eid for i in self.isolated_items for eid in i["entry_ids"]}),
+            "isolated_unique_keys": len({i.get("effective_ksha") or tuple(i["entry_ids"]) for i in self.isolated_items}),
+            "blocked_files": len(self.blocked_paths), "removed_files": len(self.removed_managed_paths),
+            "orphans_pruned": self.orphans_pruned,
+            "removed_managed_paths": self.removed_managed_paths,
+            "duplicate_identical_count": self.duplicate_identical_count,
+            "duplicate_conflicting_count": self.duplicate_conflicting_count,
+            "duplicate_files_count": self.duplicate_files_count,
+            "archive_summary": self.archive_summary.to_dict() if self.archive_summary else None,
+            "warnings": self.warnings,
+        }
+
+
+_RUN_ID_LOCK = threading.Lock()
+_RUN_ID_SEQ = 0
+
+
+def _make_run_id() -> str:
+    global _RUN_ID_SEQ
+    with _RUN_ID_LOCK:
+        _RUN_ID_SEQ += 1
+        seq = _RUN_ID_SEQ
+        ts = datetime.now(UTC).strftime("run_%Y%m%d_%H%M%S_%f")
+    return f"{ts}_{seq:06d}"
+
+
+def _assert_unique_section_headers(rel_path: str, lines: list[str]) -> None:
+    seen: set[str] = set()
+    for line in lines:
+        if line.startswith("// --- ") and line.endswith(" ---"):
+            if line in seen:
+                raise RuntimeError(f"Duplicate section header {line!r} emitted in {rel_path}")
+            seen.add(line)
+
+
+def _build_skill_action_regex(jp: str, en: str) -> str | None:
+    """Backward-compatible wrapper around patterns.build_skill_action_regex."""
+    return build_skill_action_regex(jp, en)
+
+
+def build_export_plans(
+    *,
+    store: WorkspaceStore,
+    isolate_defects: bool = False,
+    min_status: str = "REVIEWED",
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    pattern_rules: list[PatternRule] | None = None,
+    allow_vertical_wrap: bool = False,
+    verify_dotnet: bool = False,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
+    defer_manual_review_names: bool = False,
+    skill_state_path: Path | None = None,
+    extraction_schema_path: Path | None = None,
+) -> tuple[list[ExportFilePlan], int, list[str], OwnershipPlan]:
+    """Compile eligible translations from mimi.db into deterministic Text/0_MasterDB/ plans.
+
+    Always resolves key-level ownership corpus-wide FIRST; optional categories/unit_ids filter
+    selects complete target files (for staging/dry-run inspection only).
+    Hard-fails via ExportConflictError on divergent EN translations for identical keys/templates.
+    """
+    min_rank = STATUS_RANK.get(min_status.upper(), STATUS_RANK["REVIEWED"])
+    allowed_statuses = [st for st, rk in STATUS_RANK.items() if rk >= min_rank and rk > 0]
+
+    skill_state: dict[str, Any] | None = None
+    populated_skill_units: set[int] = set()
+    if skill_state_path is not None and skill_state_path.is_file():
+        import json as _json
+
+        try:
+            loaded_sk = _json.loads(skill_state_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            if isolate_defects:
+                raise
+            loaded_sk = None
+        if isolate_defects and not (isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict)):
+            raise ValueError("Invalid skill state")
+        if isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict):
+            skill_state = loaded_sk
+            for g in skill_state["groups"].values():
+                if g.get("removed") or g.get("status") != "VERIFIED":
+                    continue
+                owners = [int(u) for u in (g.get("owner_units") or ())]
+                if len(owners) == 1 and (
+                    g.get("compiled_rules") or (g.get("en_text") and g.get("compile_patterns"))
+                ):
+                    populated_skill_units.add(owners[0])
+
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
+    lhs_strip_fields = set(nl_cfg.lhs_fields) if nl_cfg.enabled else set()
+    rhs_strip_fields = set(nl_cfg.rhs_fields) if nl_cfg.enabled else set()
+    template_regex_specs = load_template_regex_field_specs(extraction_schema_path)
+
+    violations: list[ExportValidationViolation] = []
+    validation_json_by_eid: dict[str, str] = {}
+    expanded = {}
+
+    def _check_item_validation_json(rel_path: str, item_eids: list[str]) -> None:
+        for eid in item_eids:
+            raw_vj = validation_json_by_eid.get(eid, "").strip()
+            if not raw_vj or raw_vj == "{}":
+                continue
+            try:
+                parsed_vj = parse_json_unique_object(raw_vj, context=f"validation_json[{eid}]")
+            except ValueError as exc:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message=str(exc),
+                    )
+                )
+                continue
+            if not isinstance(parsed_vj, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json must be a JSON object",
+                    )
+                )
+                continue
+            wr = parsed_vj.get("warning_review")
+            if wr is None:
+                continue
+            if not isinstance(wr, dict):
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review must be a JSON object",
+                    )
+                )
+                continue
+            req = wr.get("required")
+            ack = wr.get("acknowledged")
+            if type(req) is not bool or type(ack) is not bool:
+                violations.append(
+                    ExportValidationViolation(
+                        code="MALFORMED_VALIDATION_JSON",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="validation_json.warning_review.required/acknowledged must be booleans",
+                    )
+                )
+                continue
+            if req and not ack:
+                violations.append(
+                    ExportValidationViolation(
+                        code="UNACKNOWLEDGED_WARNING_REVIEW",
+                        rel_path=rel_path,
+                        entry_ids=(eid,),
+                        message="Translation has unacknowledged v3 Gate 5 warning review",
+                    )
+                )
+
+    def _check_output_guards(
+        rel_path: str,
+        item_eids: tuple[str, ...],
+        *,
+        en_text: str,
+        rule_line: str,
+        source_text: str | None,
+    ) -> None:
+        raw_scan = scan_raw_xuat_line_rhs(rule_line)
+        dec_scan = scan_translation_rhs(en_text)
+        if raw_scan.has_tl_note or dec_scan.has_tl_note:
+            violations.append(
+                ExportValidationViolation(
+                    code="TL_NOTE_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Translator note ('TL Note:') detected in planned export output",
+                )
+            )
+        if raw_scan.has_xu003 or dec_scan.has_xu003:
+            violations.append(
+                ExportValidationViolation(
+                    code="XU003_TOKEN_LEAK",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message="Forbidden placeholder/token leak (XU003) detected in planned export output",
+                )
+            )
+        nest_res = validate_rich_tag_nesting(en_text, source_text=source_text)
+        if not nest_res.ok:
+            violations.append(
+                ExportValidationViolation(
+                    code="TAG_NESTING_ERROR",
+                    rel_path=rel_path,
+                    entry_ids=item_eids,
+                    message=nest_res.reason,
+                )
+            )
+
+    from mimi.workpack.validator import detect_wire_echo_leak
+
+    def candidate_error(path, row, rule):
+        start = len(violations)
+        try:
+            if rule is not None:
+                ids = (rule.rule_id,)
+                en, source = rule.replacement, None
+                line = rule.format_xuat_line()
+            else:
+                eid = row["entry_id"]
+                ids = (eid,)
+                validation_json_by_eid[eid] = str(row["validation_json"] or "")
+                _check_item_validation_json(path, [eid])
+                en, source = row["en_text"].strip(), row["decoded_jp"]
+                line = "key=" + escape_xuat_field(en, is_key=False)
+            echo = detect_wire_echo_leak(source or "", en)
+            if echo:
+                return "WIRE_ECHO_LEAK", echo
+            _check_output_guards(path, ids, en_text=en, rule_line=line, source_text=source)
+            if len(violations) > start:
+                return violations[start].code, violations[start].message
+        except XuatCodecError as exc:
+            return "CODEC_ROUNDTRIP_FAIL", str(exc)
+        finally:
+            del violations[start:]
+        return None
+
+    ownership_plan = resolve_corpus_ownership(
+        isolate_defects=isolate_defects, candidate_error=candidate_error,
+        store=store,
+        allowed_statuses=allowed_statuses,
+        pattern_rules=pattern_rules,
+        verify_dotnet=verify_dotnet,
+        include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        newline_strip=nl_cfg,
+        defer_manual_review_names=defer_manual_review_names,
+        populated_skill_units=populated_skill_units,
+    )
+
+    cat_filter = set(categories) if categories else None
+    uid_filter = set(unit_ids) if unit_ids else None
+
+    plans: list[ExportFilePlan] = []
+    skipped_codec = 0
+    warnings = list(ownership_plan.warnings)
+
+
+    # Independent SOURCE_DRIFT check across ownership_plan.drifted_entries (catches all-drifted files!)
+    for d in ownership_plan.drifted_entries:
+        if cat_filter is not None and d.category not in cat_filter:
+            continue
+        if uid_filter is not None and d.unit_id not in uid_filter:
+            continue
+        violations.append(
+            ExportValidationViolation(
+                code="SOURCE_DRIFT",
+                rel_path=d.rel_path,
+                entry_ids=(d.entry_id,),
+                message=d.reason,
+            )
+        )
+
+    # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
+    # which represent covered untranslated/unexported rows).
+    selected_entry_ids: set[str] = set()
+    literal_owners: dict[str, tuple[str, str]] = {}
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+        for item in items:
+            if item.kind in ("literal", "skill_action_regex", "template_regex"):
+                selected_entry_ids.update(item.entry_ids)
+
+    # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
+
+    ordered_eids = sorted(selected_entry_ids)
+    for start in range(0, len(ordered_eids), _SQLITE_IN_CHUNK_SIZE):
+        chunk = ordered_eids[start : start + _SQLITE_IN_CHUNK_SIZE]
+        ph = ",".join("?" for _ in chunk)
+        for vrow in store.conn.execute(
+            f"SELECT entry_id, validation_json FROM translations WHERE entry_id IN ({ph})",
+            chunk,
+        ).fetchall():
+            validation_json_by_eid[str(vrow["entry_id"])] = str(vrow["validation_json"] or "")
+
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+
+        tables = sorted({i.source_table for i in items if i.source_table})
+        header = format_mimi_header(category=category, tables=tables, unit_id=uid)
+
+        lines: list[str] = [header, ""]
+        seen_rules: set[str] = set()
+        seen_literal_shas: set[str] = set()
+        current_section = ""
+        is_catalog_file = not is_field_sectioned_path(rel_path)
+        exported_in_file = 0
+        literal_buf_section = ""

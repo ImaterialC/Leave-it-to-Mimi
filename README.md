@@ -1,3 +1,11 @@
+## AI Code Audit — Start Here (ai-code-slices/00_MAP.md)
+**STOP before reading large source files or scanning the full tree.** Pre-built symbol jump-maps and byte-exact slices for this repository are indexed in [`ai-code-slices/00_MAP.md`](ai-code-slices/00_MAP.md).
+
+- **Step 1:** Open [`ai-code-slices/00_MAP.md`](ai-code-slices/00_MAP.md) first for the file inventory, split monolith folders, and unsplit symbol index.
+- **Chat / MCP / Bounded-fetch AI:** Follow `00_MAP.md` → `<folder>/index.md` → read ONLY the targeted `.txt` slices (2 hops max; do not fetch monoliths whole).
+- **Shell / Local-clone AI:** Use `<folder>/index.md` and the unsplit symbol index as your symbol-to-`Orig Lines` jump table, then read exact line ranges from canonical files (skip `.txt` mirrors and exclude `ai-code-slices/` from grep).
+- **Audit rules:** Always cite **original repository line numbers** (`Orig Lines`), never slice-local line `1`. Canonical source files are authoritative; inspect `docs/` and `tests/` directly when relevant.
+
 # Leave-it-to-Mimi
 
 Python 3.12, stdlib-only localization pipeline for *Princess Connect! Re:Dive* targeting `ImaterialC/PriconneRe-TL`. Mimi reads Kyouka's derived SQLite MasterDB (`master_cdb_derived.db`, up to 345/380 curated tables) strictly read-only, uses native **Glossary v4** (`v4-safe-external-1`), eliminates repetitive work at `0` AI tokens via deterministic literal materialization and optional Global MasterDB import, dispatches lean AI worker jobs, assembles `clauses_v2` whole-popup Skill Effects in Python with offline `.NET` verification, and writes a reversible `Text/0_MasterDB/` tree.
