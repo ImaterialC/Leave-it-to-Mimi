@@ -102,6 +102,11 @@ def _parse_kyouka_json_strict(stdout: str) -> dict[str, Any]:
     )
     if not isinstance(parsed, dict):
         raise ValueError(f"Kyouka CLI stdout must be a JSON object, got {type(parsed).__name__}")
+    if "\\u" in raw or "\\U" in raw:
+        try:
+            json.dumps(parsed, ensure_ascii=False).encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise ValueError("Kyouka CLI JSON output contains unpaired surrogate code point") from exc
     sver = parsed.get("schema_version")
     if type(sver) is not int or sver != KYOUKA_SCHEMA_VERSION:
         raise ValueError(
@@ -126,10 +131,17 @@ def _parse_kyouka_json_strict(stdout: str) -> dict[str, Any]:
         "previous_sha256",
         "sha256",
         "application_version",
+        "adapter_contract_sha256",
+        "rsa_signature_status",
+        "aes_gcm_status",
     ):
         val = parsed.get(opt_str)
         if val is not None and type(val) is not str:
             raise ValueError(f"Kyouka CLI {opt_str!r} field must be a string or null")
+    for opt_int in ("adapter_schema_version", "table_count"):
+        val = parsed.get(opt_int)
+        if val is not None and (type(val) is not int or val < 0):
+            raise ValueError(f"Kyouka CLI {opt_int!r} field must be a non-negative integer or null")
     return parsed
 
 
@@ -145,14 +157,22 @@ def _resolve_kyouka_root(cfg: MimiConfig) -> Path:
     )
 
 
+def _is_usable_python_file(path: Path) -> bool:
+    """Return True if path resolves to an existing file (allows POSIX venv symlinks & Windows shims)."""
+    try:
+        return path.exists() and path.is_file()
+    except OSError:
+        return False
+
+
 def _resolve_python_executable(cfg: MimiConfig, root_dir: Path) -> str:
     explicit = cfg.kyouka_sync.python_executable.strip()
     if explicit:
         explicit_path = Path(explicit)
         if explicit_path.is_absolute() or "/" in explicit or "\\" in explicit:
-            if not explicit_path.exists() or _is_reparse_or_symlink(explicit_path) or not explicit_path.is_file():
+            if not _is_usable_python_file(explicit_path):
                 raise FileNotFoundError(
-                    f"Configured kyouka_sync.python_executable is missing or not a regular file: {explicit}"
+                    f"Configured kyouka_sync.python_executable is missing or not a file: {explicit}"
                 )
             return str(explicit_path)
         found = shutil.which(explicit)
@@ -167,11 +187,8 @@ def _resolve_python_executable(cfg: MimiConfig, root_dir: Path) -> str:
         root_dir / ".venv" / "bin" / "python",
     )
     for cand in venv_candidates:
-        try:
-            if cand.exists() and not _is_reparse_or_symlink(cand) and cand.is_file():
-                return str(cand)
-        except OSError:
-            continue
+        if _is_usable_python_file(cand):
+            return str(cand)
     return sys.executable
 
 
@@ -261,9 +278,6 @@ def sync_kyouka_master_db(
             argv,
             cwd=str(root_dir),
             capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
             timeout=cfg.kyouka_sync.timeout_seconds,
             shell=False,
             env=env,
@@ -285,12 +299,21 @@ def sync_kyouka_master_db(
         )
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
-    stderr_snippet = _bounded_snippet(proc.stderr or "")
+    raw_stderr = proc.stderr
+    if isinstance(raw_stderr, bytes):
+        stderr_text = raw_stderr.decode("utf-8", errors="replace")
+    else:
+        stderr_text = str(raw_stderr or "")
+    stderr_snippet = _bounded_snippet(stderr_text)
 
     if proc.returncode == 130:
         raise KeyboardInterrupt("Kyouka MasterDB update was cancelled (exit 130).")
 
-    if proc.returncode == 2 and "unrecognized arguments" in (proc.stderr or "") and "--update-master-db" in (proc.stderr or ""):
+    if (
+        proc.returncode == 2
+        and "unrecognized arguments" in stderr_text
+        and "--update-master-db" in stderr_text
+    ):
         return _handle_failure(
             cfg,
             "Installed Kyouka version does not yet support --update-master-db; "
@@ -298,8 +321,22 @@ def sync_kyouka_master_db(
             elapsed_ms=elapsed_ms,
         )
 
+    raw_stdout = proc.stdout
+    if isinstance(raw_stdout, bytes):
+        try:
+            stdout_text = raw_stdout.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            detail = f" (stderr: {stderr_snippet})" if stderr_snippet else ""
+            return _handle_failure(
+                cfg,
+                f"Kyouka CLI returned non-UTF-8 stdout (exit {proc.returncode}): {exc}{detail}",
+                elapsed_ms=elapsed_ms,
+            )
+    else:
+        stdout_text = str(raw_stdout or "")
+
     try:
-        payload = _parse_kyouka_json_strict(proc.stdout or "")
+        payload = _parse_kyouka_json_strict(stdout_text)
     except ValueError as exc:
         detail = f" (stderr: {stderr_snippet})" if stderr_snippet else ""
         return _handle_failure(
