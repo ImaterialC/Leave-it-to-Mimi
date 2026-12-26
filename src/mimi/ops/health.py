@@ -67,6 +67,13 @@ _MANIFEST_CACHE_LOCK = threading.Lock()
 _MANIFEST_CACHE: dict[str, tuple[tuple[Any, ...], tuple[Path, dict[str, Any], str, dict[str, Any]]]] = {}
 _DB_HEALTH_CACHE_LOCK = threading.Lock()
 _DB_HEALTH_CACHE: dict[tuple[Any, ...], dict[str, Any]] = {}
+_ALL_CACHE_ENTRIES: tuple[tuple[threading.Lock, dict[Any, Any]], ...] = (
+    (_SKILL_CACHE_LOCK, _SKILL_STATE_CACHE),
+    (_INPUT_HASH_LOCK, _INPUT_HASH_CACHE),
+    (_CHECKPOINT_CACHE_LOCK, _CHECKPOINT_CACHE),
+    (_MANIFEST_CACHE_LOCK, _MANIFEST_CACHE),
+    (_DB_HEALTH_CACHE_LOCK, _DB_HEALTH_CACHE),
+)
 _CSP_HEADER = (
     "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
     "connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; "
@@ -76,6 +83,13 @@ _CHECKPOINT_BOUND_KEYS = frozenset(
     {"assignment_id", "workpack_id", "binding_sha256", "packet_sha256", "entry_id"}
 )
 _HEALTH_RANK = {"healthy": 0, "collected": 0, "running": 1, "attention": 2, "error": 3}
+
+
+def clear_health_caches() -> None:
+    """Clear all in-memory health inspection caches atomically."""
+    for cache_lock, cache_dict in _ALL_CACHE_ENTRIES:
+        with cache_lock:
+            cache_dict.clear()
 
 
 def _utc_now_iso() -> str:
@@ -96,11 +110,14 @@ def _reject_nonfinite(token: str) -> Any:
 
 
 def _loads_strict(raw: bytes) -> Any:
-    return json.loads(
+    parsed = json.loads(
         raw.decode("utf-8"),
         object_pairs_hook=_unique_json_pairs,
         parse_constant=_reject_nonfinite,
     )
+    if b"\\u" in raw or b"\\U" in raw:
+        encode(parsed)  # Reject escaped unpaired surrogates identically to protocol.decode().
+    return parsed
 
 
 def _is_reparse_or_symlink(info: os.stat_result) -> bool:
@@ -210,7 +227,7 @@ def _inspect_db_readonly_cached(
 ) -> dict[str, Any]:
     """Stat + SQLite-header-keyed wrapper around _inspect_db_readonly (bypassed when deep=True)."""
     if deep:
-        return _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+        return _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active, deep=True)
     db_path = cfg.workspace_db_path
     wal_path = Path(str(db_path) + "-wal")
     sk_path = skill_state_path(cfg)
@@ -227,7 +244,7 @@ def _inspect_db_readonly_cached(
         cached = _DB_HEALTH_CACHE.get(cache_key)
         if cached is not None:
             return cached
-    result = _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active)
+    result = _inspect_db_readonly(cfg, run, manifest_sha, state, is_active=is_active, deep=False)
     with _DB_HEALTH_CACHE_LOCK:
         if len(_DB_HEALTH_CACHE) >= 8:
             _DB_HEALTH_CACHE.clear()
@@ -235,8 +252,12 @@ def _inspect_db_readonly_cached(
     return result
 
 
-def _load_skill_status_index_cached(sk_path: Path) -> dict[str, tuple[bool, str]] | None:
-    """Load slim {gid: (removed, status)} map, cached strictly by (size, mtime_ns, ino)."""
+def _load_skill_status_index_cached(
+    sk_path: Path,
+    *,
+    deep: bool = False,
+) -> dict[str, tuple[bool, str]] | None:
+    """Load slim {gid: (removed, status)} map, cached by (size, mtime_ns, ino) unless deep=True."""
     try:
         st = sk_path.lstat()
     except OSError:
@@ -245,10 +266,11 @@ def _load_skill_status_index_cached(sk_path: Path) -> dict[str, tuple[bool, str]
         return None
     key = str(sk_path.resolve())
     sig = (st.st_size, st.st_mtime_ns, st.st_ino)
-    with _SKILL_CACHE_LOCK:
-        cached = _SKILL_STATE_CACHE.get(key)
-        if cached is not None and cached[0] == sig:
-            return cached[1]
+    if not deep:
+        with _SKILL_CACHE_LOCK:
+            cached = _SKILL_STATE_CACHE.get(key)
+            if cached is not None and cached[0] == sig:
+                return cached[1]
     sk_state = load_skill_state(sk_path)
     if sk_state is None:
         return None
@@ -428,6 +450,7 @@ def _inspect_db_readonly(
     state: dict[str, Any],
     *,
     is_active: bool = True,
+    deep: bool = False,
 ) -> dict[str, Any]:
     """Read-only batched inspection of receipts, review counts, and pending DB drift."""
     run_id = str(run["run_id"])
@@ -733,7 +756,9 @@ def _inspect_db_readonly(
                                 p_st = p_target_states.get(tid)
                                 expected_status = p_st["status"] if p_st is not None else item["prior_status"]
                                 expected_origin = p_st["origin"] if p_st is not None else item["prior_origin"]
-                                expected_en_sha = p_st["en_sha256"] if p_st is not None else item["prior_en_sha256"]
+                                expected_en_sha = (
+                                    p_st["en_sha256"] if p_st is not None else item["prior_en_sha256"]
+                                )
                                 if (
                                     live is None
                                     or live["presence_status"] != "ACTIVE"
@@ -774,7 +799,7 @@ def _inspect_db_readonly(
         ]
         if pending_skills:
             sk_path = skill_state_path(cfg)
-            status_idx = _load_skill_status_index_cached(sk_path)
+            status_idx = _load_skill_status_index_cached(sk_path, deep=deep)
             if status_idx is None:
                 out["ok"] = False
                 out["global_issues"].append(
@@ -1255,7 +1280,7 @@ def _inspect_agent_unit(
             id_key = id_field_for(ptype)
             items = []
             for eid in eids:
-                item: dict[str, Any] = {id_key: eid, "en": answers[eid]}
+                item = {id_key: eid, "en": answers[eid]}
                 if ptype == "skill_effects" and eid in clauses_map:
                     item["clause_en"] = clauses_map[eid]
                 items.append(item)
@@ -1393,9 +1418,11 @@ def _inspect_inbox_readonly(
     return out
 
 
-def _build_idle_report(elapsed_ms: int) -> dict[str, Any]:
+def _build_idle_report(elapsed_ms: int, *, deep: bool = False) -> dict[str, Any]:
     return {
         "schema_version": HEALTH_SCHEMA_VERSION,
+        "deep": bool(deep),
+        "cache_mode": "verified" if deep else "cached",
         "active": False,
         "run_id": None,
         "mode": None,
@@ -1460,18 +1487,18 @@ def inspect_dispatch_health_with_context(
     try:
         pointer = manifest.get_pointer(cfg)
     except (OSError, ValueError) as exc:
-        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000))
+        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep)
         rep["overall"] = "error"
         rep["global_issues"] = [f"Unreadable dispatch pointer: {exc}"]
         return rep, None
 
     if not pointer.get("run_id"):
-        return _build_idle_report(int((time.perf_counter() - t0) * 1000)), None
+        return _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep), None
 
     try:
         directory, run, manifest_sha, state = _load_run_cached(cfg, pointer, deep=deep)
     except (OSError, ValueError, KeyError) as exc:
-        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000))
+        rep = _build_idle_report(int((time.perf_counter() - t0) * 1000), deep=deep)
         rep["run_id"] = str(pointer.get("run_id"))
         rep["overall"] = "error"
         rep["global_issues"] = [f"Frozen dispatch manifest or state unreadable: {exc}"]
@@ -1662,7 +1689,10 @@ def inspect_dispatch_health_with_context(
         running = False
         active_in_agent = False
         saved = 0
-        pending = max(0, entries_n - sum(len(p["entry_ids"]) for p in packs if p["workpack_id"] in receipts))
+        pending = max(
+            0,
+            entries_n - sum(len(p["entry_ids"]) for p in packs if p["workpack_id"] in receipts),
+        )
         held: list[str] = []
         complete_packs = 0
         lock_active = False
@@ -1927,7 +1957,12 @@ def inspect_dispatch_health_with_context(
     total_packs = sum(len(w["packs"]) for w in run["workers"])
     if global_issues or summary["error"] > 0:
         overall = "error"
-    elif total_packs > 0 and len(receipts) == total_packs and summary["attention"] == 0 and summary["running"] == 0:
+    elif (
+        total_packs > 0
+        and len(receipts) == total_packs
+        and summary["attention"] == 0
+        and summary["running"] == 0
+    ):
         overall = "collected"
     elif summary["running"] > 0:
         overall = "running"
@@ -1939,6 +1974,8 @@ def inspect_dispatch_health_with_context(
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
     report = {
         "schema_version": HEALTH_SCHEMA_VERSION,
+        "deep": bool(deep),
+        "cache_mode": "verified" if deep else "cached",
         "active": is_active,
         "run_id": run_id,
         "mode": mode,
