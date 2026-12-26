@@ -55,7 +55,7 @@ def _make_cfg(
     )
 
 
-def _kyouka_payload(
+def _kyouka_payload_bytes(
     *,
     status: str = "up_to_date",
     updated: bool = False,
@@ -64,28 +64,30 @@ def _kyouka_payload(
     truth_version: str | None = "10071910",
     warnings: list[str] | None = None,
     error: str | None = None,
-) -> str:
-    return json.dumps(
-        {
-            "schema_version": 1,
-            "application_version": "1.0.144",
-            "status": status,
-            "updated": updated,
-            "provider": "official_cdb",
-            "db_path": db_path,
-            "previous_truth_version": previous_truth_version,
-            "truth_version": truth_version,
-            "previous_sha256": "a" * 64,
-            "sha256": "b" * 64,
-            "adapter_schema_version": 3,
-            "adapter_contract_sha256": "c" * 64,
-            "table_count": 380,
-            "rsa_signature_status": "skipped_by_config",
-            "aes_gcm_status": "authenticated",
-            "warnings": warnings if warnings is not None else [],
-            "error": error,
-        }
-    )
+    extra: dict[str, Any] | None = None,
+) -> bytes:
+    obj: dict[str, Any] = {
+        "schema_version": 1,
+        "application_version": "1.0.144",
+        "status": status,
+        "updated": updated,
+        "provider": "official_cdb",
+        "db_path": db_path,
+        "previous_truth_version": previous_truth_version,
+        "truth_version": truth_version,
+        "previous_sha256": "a" * 64,
+        "sha256": "b" * 64,
+        "adapter_schema_version": 3,
+        "adapter_contract_sha256": "c" * 64,
+        "table_count": 380,
+        "rsa_signature_status": "skipped_by_config",
+        "aes_gcm_status": "authenticated",
+        "warnings": warnings if warnings is not None else [],
+        "error": error,
+    }
+    if extra:
+        obj.update(extra)
+    return json.dumps(obj).encode("utf-8")
 
 
 def test_kyouka_sync_config_defaults_and_validation(tmp_path: Path) -> None:
@@ -129,19 +131,19 @@ def test_kyouka_sync_contract_outcomes_and_path_mismatch(
     cfg = _make_cfg(tmp_path, enabled=True)
     seen_calls: list[dict[str, Any]] = []
 
-    def _fake_run(argv: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+    def _fake_run(argv: list[str], **kwargs: Any) -> subprocess.CompletedProcess[bytes]:
         seen_calls.append({"argv": argv, "kwargs": kwargs})
         return subprocess.CompletedProcess(
             args=argv,
             returncode=0,
-            stdout=_kyouka_payload(
+            stdout=_kyouka_payload_bytes(
                 status="updated",
                 updated=True,
                 db_path=str(cfg.derived_db_path),
                 previous_truth_version="10071910",
                 truth_version="10071920",
             ),
-            stderr="[INFO] updated\n",
+            stderr=b"[INFO] updated\n",
         )
 
     monkeypatch.setattr(subprocess, "run", _fake_run)
@@ -165,13 +167,57 @@ def test_kyouka_sync_contract_outcomes_and_path_mismatch(
         lambda argv, **_kw: subprocess.CompletedProcess(
             args=argv,
             returncode=0,
-            stdout=_kyouka_payload(status="offline_fallback", updated=False, db_path=str(other_db)),
-            stderr="",
+            stdout=_kyouka_payload_bytes(status="offline_fallback", updated=False, db_path=str(other_db)),
+            stderr=b"",
         ),
     )
     res_mm = sync_kyouka_master_db(cfg)
     assert res_mm.status == "offline_fallback"
     assert any("configured to read" in w for w in res_mm.warnings)
+
+
+def test_kyouka_sync_strict_utf8_surrogates_and_17key_validation(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    cfg_warn = _make_cfg(tmp_path, enabled=True, on_error="warn_and_continue")
+
+    # Non-UTF-8 stdout must be rejected strictly (no silent U+FFFD replacement).
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda argv, **_kw: subprocess.CompletedProcess(args=argv, returncode=0, stdout=b"\xff\xfe", stderr=b""),
+    )
+    res_bad_utf8 = sync_kyouka_master_db(cfg_warn)
+    assert res_bad_utf8.status == "error" and "non-UTF-8 stdout" in (res_bad_utf8.error or "")
+
+    # Escaped lone surrogates must be rejected.
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda argv, **_kw: subprocess.CompletedProcess(
+            args=argv,
+            returncode=0,
+            stdout=b'{"schema_version":1,"status":"up_to_date","updated":false,"db_path":"\\ud800"}',
+            stderr=b"",
+        ),
+    )
+    res_sur = sync_kyouka_master_db(cfg_warn)
+    assert res_sur.status == "error" and "surrogate" in (res_sur.error or "")
+
+    # Bad table_count / adapter_schema_version types rejected.
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda argv, **_kw: subprocess.CompletedProcess(
+            args=argv,
+            returncode=0,
+            stdout=_kyouka_payload_bytes(extra={"table_count": "380"}),
+            stderr=b"",
+        ),
+    )
+    res_tc = sync_kyouka_master_db(cfg_warn)
+    assert res_tc.status == "error" and "table_count" in (res_tc.error or "")
 
 
 def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
@@ -185,7 +231,7 @@ def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
     monkeypatch.setattr(
         subprocess,
         "run",
-        lambda argv, **_kw: subprocess.CompletedProcess(args=argv, returncode=130, stdout="", stderr=""),
+        lambda argv, **_kw: subprocess.CompletedProcess(args=argv, returncode=130, stdout=b"", stderr=b""),
     )
     with pytest.raises(KeyboardInterrupt):
         sync_kyouka_master_db(cfg_warn)
@@ -197,8 +243,8 @@ def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
         lambda argv, **_kw: subprocess.CompletedProcess(
             args=argv,
             returncode=2,
-            stdout="",
-            stderr="error: unrecognized arguments: --update-master-db",
+            stdout=b"",
+            stderr=b"error: unrecognized arguments: --update-master-db",
         ),
     )
     res_old = sync_kyouka_master_db(cfg_warn)
@@ -206,7 +252,7 @@ def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
     assert res_old.error is not None and "v1.0.144+" in res_old.error
 
     # Timeout respects warn_and_continue vs fail.
-    def _raise_timeout(argv: list[str], **_kw: Any) -> subprocess.CompletedProcess[str]:
+    def _raise_timeout(argv: list[str], **_kw: Any) -> subprocess.CompletedProcess[bytes]:
         raise subprocess.TimeoutExpired(cmd=argv, timeout=180)
 
     monkeypatch.setattr(subprocess, "run", _raise_timeout)
@@ -222,8 +268,8 @@ def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
         lambda argv, **_kw: subprocess.CompletedProcess(
             args=argv,
             returncode=0,
-            stdout='{"schema_version":1,"schema_version":1,"status":"up_to_date","updated":false}',
-            stderr="",
+            stdout=b'{"schema_version":1,"schema_version":1,"status":"up_to_date","updated":false}',
+            stderr=b"",
         ),
     )
     res_dup = sync_kyouka_master_db(cfg_warn)
@@ -235,15 +281,15 @@ def test_kyouka_sync_error_policies_timeout_cancel_and_unsupported_flag(
         lambda argv, **_kw: subprocess.CompletedProcess(
             args=argv,
             returncode=0,
-            stdout=_kyouka_payload(status="update_available", updated=False),
-            stderr="",
+            stdout=_kyouka_payload_bytes(status="update_available", updated=False),
+            stderr=b"",
         ),
     )
     res_chk = sync_kyouka_master_db(cfg_warn)
     assert res_chk.status == "error" and "check-only" in (res_chk.error or "")
 
 
-def test_auto_sync_runs_kyouka_before_opening_db_and_launcher_skips_loop_redraw(
+def test_auto_sync_order_extraction_toctou_and_launcher_ctrl_c(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -271,6 +317,14 @@ def test_auto_sync_runs_kyouka_before_opening_db_and_launcher_skips_loop_redraw(
     with pytest.raises(RuntimeError, match="stop-test-after-order-check"):
         auto_flow.auto_sync(cfg, check_kyouka=True)
     assert order == ["kyouka:None:False", "glossary_load"]
+
+    # run_launcher handles startup KeyboardInterrupt (exit 130) cleanly without traceback.
+    monkeypatch.setattr(
+        auto_flow,
+        "auto_sync",
+        lambda *_a, **_kw: (_ for _ in ()).throw(KeyboardInterrupt("cancelled")),
+    )
+    assert auto_flow.run_launcher(cfg, check_kyouka=True) == 0
 
     # run_launcher runs check_kyouka=True once at startup, then check_kyouka=False on redraw.
     sync_flags: list[bool] = []
@@ -300,13 +354,9 @@ def test_auto_sync_runs_kyouka_before_opening_db_and_launcher_skips_loop_redraw(
         def stop(self) -> None:
             pass
 
-    inputs = iter(["9", "0"])
+    inputs2 = iter(["3", "0"])
     monkeypatch.setattr(auto_flow, "auto_sync", _fake_auto_sync)
     monkeypatch.setattr(auto_flow.health, "DashboardHealthServer", _DummyServer)
-    monkeypatch.setattr("builtins.input", lambda _prompt="": next(inputs))
-
-    # Invalid choice '9' hits continue, so let's trigger a real redraw via Choice 3 (no runs) then 0.
-    inputs2 = iter(["3", "0"])
     monkeypatch.setattr("builtins.input", lambda _prompt="": next(inputs2))
     monkeypatch.setattr(auto_flow, "list_archive_runs", lambda _store: [])
     rc = auto_flow.run_launcher(cfg, check_kyouka=True)

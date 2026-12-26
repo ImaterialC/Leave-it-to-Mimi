@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from typing import Any
@@ -276,11 +277,7 @@ def auto_sync(
         tl_text_dir=cfg.tl_text_dir,
     )
 
-    # Check active dispatch and run optional Kyouka headless update BEFORE opening derived_db_path.
-    has_active, active_run_id, ptr_warn = _read_active_dispatch_id_safe(cfg)
-    if ptr_warn:
-        warnings.append(ptr_warn)
-
+    # Run optional Kyouka headless update BEFORE opening derived_db_path or resolving Glossary v4 units.
     if not check_kyouka:
         kyouka_res = KyoukaSyncResult(
             attempted=False,
@@ -288,10 +285,10 @@ def auto_sync(
         )
     elif cfg.kyouka_sync.enabled or force_kyouka:
         with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
-            has_active, active_run_id, ptr_warn_locked = _read_active_dispatch_id_safe(cfg)
-            if ptr_warn_locked and ptr_warn_locked not in warnings:
-                warnings.append(ptr_warn_locked)
-            if has_active:
+            has_active_k, active_run_id, ptr_warn = _read_active_dispatch_id_safe(cfg)
+            if ptr_warn:
+                warnings.append(ptr_warn)
+            if has_active_k:
                 kyouka_res = sync_kyouka_master_db(
                     cfg,
                     active_dispatch_id=active_run_id or "active",
@@ -315,6 +312,23 @@ def auto_sync(
     with prog.stage("Checking MasterDB version"):
         db_sha = sha256_file(cfg.derived_db_path)
         game_version, _prov = load_kyouka_provenance(cfg.derived_db_path)
+
+    if (
+        kyouka_res.attempted
+        and kyouka_res.status in ("updated", "rebuilt_local", "up_to_date")
+        and kyouka_res.sha256
+        and (
+            not kyouka_res.db_path
+            or os.path.normcase(os.path.abspath(kyouka_res.db_path))
+            == os.path.normcase(os.path.abspath(str(cfg.derived_db_path)))
+        )
+        and kyouka_res.sha256.lower() != db_sha.lower()
+    ):
+        warnings.append(
+            f"MasterDB bytes changed after Kyouka update handoff "
+            f"(reported {kyouka_res.sha256[:8]}, on-disk {db_sha[:8]}); "
+            "continuing with validated on-disk file."
+        )
 
     pointer = manifest.get_pointer(cfg)
     has_active = bool(pointer.get("active"))
@@ -368,20 +382,29 @@ def auto_sync(
             "Collect/apply or close the active job before syncing the new database."
         )
     elif needs_extract:
-        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
-            ext_res = extract_derived_db(
-                store=store,
-                derived_db_path=cfg.derived_db_path,
-                schema_path=cfg.extraction_schema_path,
-                glossary=glossary,
-                ref_master_db_path=cfg.ref_master_db_path,
-                reports_dir=cfg.reports_dir,
-                copy_snapshot=copy_snapshot,
-                glossary_path=cfg.resolved_glossary_dir,
-                progress=progress,
-            )
-            extracted_now = True
-            warnings.extend(ext_res.warnings)
+        with lock(manifest.operation_lock(cfg)):
+            # Re-verify under operation_lock to prevent TOCTOU snapshot mutation if a dispatch opened concurrently.
+            if bool(manifest.get_pointer(cfg).get("active")):
+                has_active = True
+                warnings.append(
+                    "MasterDB, extraction schema, or glossary changed while an active job is open. "
+                    "Collect/apply or close the active job before syncing the new database."
+                )
+            else:
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    ext_res = extract_derived_db(
+                        store=store,
+                        derived_db_path=cfg.derived_db_path,
+                        schema_path=cfg.extraction_schema_path,
+                        glossary=glossary,
+                        ref_master_db_path=cfg.ref_master_db_path,
+                        reports_dir=cfg.reports_dir,
+                        copy_snapshot=copy_snapshot,
+                        glossary_path=cfg.resolved_glossary_dir,
+                        progress=progress,
+                    )
+                    extracted_now = True
+                    warnings.extend(ext_res.warnings)
 
     # Sync skill-effects state.json (skipped if active dispatch + DB changed)
     sk_path = skill_state_path(cfg)
@@ -414,58 +437,62 @@ def auto_sync(
     gm_cfg = cfg.global_masterdb
     materialization = {}
     if not has_active:
-        with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
-            snap_row = store.latest_snapshot()
-            if snap_row is None:
-                raise RuntimeError("No workspace snapshot after extraction")
-            sid = int(snap_row["snapshot_id"])
-            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
-            with prog.stage("Materializing canonical v4 names"):
-                mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
-                shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
-                materialized_count = mat.materialized + shadow.materialized
-            if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
-                gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
-                fp = compute_global_import_fingerprint(
-                    en_db_path=gm_cfg.en_db_path,
-                    jp_ref_db_path=gm_cfg.jp_ref_db_path,
-                    source_tag=gm_tag,
-                    snapshot_id=int(snap_row["snapshot_id"]),
-                    glossary=glossary,
-                    exclude_fields=gm_cfg.exclude_fields,
-                    exclude_entries=gm_cfg.exclude_entries,
-                    propagate_shared_keys=gm_cfg.propagate_shared_keys,
-                    skip_semantic_drift=gm_cfg.skip_semantic_drift,
-                    newline_strip=cfg.newline_strip,
-                    schema_path=cfg.extraction_schema_path,
-                )
-                if not is_global_import_current(store.conn, fp):
-                    with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
-                        gm_res = import_global_masterdb(
-                            store=store,
-                            ctx=ctx,
+        with lock(manifest.operation_lock(cfg)):
+            if bool(manifest.get_pointer(cfg).get("active")):
+                has_active = True
+            else:
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    snap_row = store.latest_snapshot()
+                    if snap_row is None:
+                        raise RuntimeError("No workspace snapshot after extraction")
+                    sid = int(snap_row["snapshot_id"])
+                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+                    with prog.stage("Materializing canonical v4 names"):
+                        mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                        shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
+                        materialized_count = mat.materialized + shadow.materialized
+                    if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
+                        gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
+                        fp = compute_global_import_fingerprint(
                             en_db_path=gm_cfg.en_db_path,
-                            schema_path=cfg.extraction_schema_path,
-                            glossary=glossary,
                             jp_ref_db_path=gm_cfg.jp_ref_db_path,
                             source_tag=gm_tag,
+                            snapshot_id=int(snap_row["snapshot_id"]),
+                            glossary=glossary,
                             exclude_fields=gm_cfg.exclude_fields,
                             exclude_entries=gm_cfg.exclude_entries,
                             propagate_shared_keys=gm_cfg.propagate_shared_keys,
                             skip_semantic_drift=gm_cfg.skip_semantic_drift,
                             newline_strip=cfg.newline_strip,
-                            reports_dir=cfg.reports_dir,
-                            dry_run=False,
-                            copy_snapshot=copy_snapshot,
+                            schema_path=cfg.extraction_schema_path,
                         )
-                    global_import_summary = gm_res.to_dict()
-            literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
-            materialization = {
-                "names": mat.to_dict(),
-                "shadows": shadow.to_dict(),
-                "literals": literals.to_dict(),
-            }
-            del ctx
+                        if not is_global_import_current(store.conn, fp):
+                            with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
+                                gm_res = import_global_masterdb(
+                                    store=store,
+                                    ctx=ctx,
+                                    en_db_path=gm_cfg.en_db_path,
+                                    schema_path=cfg.extraction_schema_path,
+                                    glossary=glossary,
+                                    jp_ref_db_path=gm_cfg.jp_ref_db_path,
+                                    source_tag=gm_tag,
+                                    exclude_fields=gm_cfg.exclude_fields,
+                                    exclude_entries=gm_cfg.exclude_entries,
+                                    propagate_shared_keys=gm_cfg.propagate_shared_keys,
+                                    skip_semantic_drift=gm_cfg.skip_semantic_drift,
+                                    newline_strip=cfg.newline_strip,
+                                    reports_dir=cfg.reports_dir,
+                                    dry_run=False,
+                                    copy_snapshot=copy_snapshot,
+                                )
+                            global_import_summary = gm_res.to_dict()
+                    literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
+                    materialization = {
+                        "names": mat.to_dict(),
+                        "shadows": shadow.to_dict(),
+                        "literals": literals.to_dict(),
+                    }
+                    del ctx
 
     rules = load_pattern_rules(cfg.pattern_rules_path)
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
@@ -1444,6 +1471,9 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
     prog = ProgressReporter()
     try:
         sync_info = auto_sync(cfg, check_kyouka=check_kyouka, progress=prog)
+    except KeyboardInterrupt:
+        print("\nExiting Mimi launcher.")
+        return 0
     except Exception as exc:
         print(f"\n[ERROR] Startup sync failed: {exc}")
         return 1
