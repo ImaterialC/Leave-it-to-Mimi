@@ -20,6 +20,7 @@ from mimi.workpack.boss import (
 )
 from mimi.workpack.boss_graph import plan_graph, preview, replay, whole_cost
 from mimi.xuat.boss_desc import (
+    _passes_parity_guard,
     boss_lengths,
     format_boss_description_checked,
     is_boss_description_entry,
@@ -359,6 +360,28 @@ def test_boss_323402_style_repeated_section_survives_formatting():
     assert out.count("[Return of the Rose]") == 3
     assert out.count("►") == 6
     assert format_boss_description_checked(out) == out
+
+
+def test_boss_323402_indented_bracket_continuation_and_mid_hyphen_parity():
+    # Indented bracket continuation after a sentence-ending bullet joins the bullet,
+    # while a column-zero bracket line remains a standalone section header.
+    en = (
+        "[Magic] Lore.\n\n"
+        "[Skill 3]\n"
+        "► Applies a special buff to all allies.\n"
+        "　[Return of the Rose]\n"
+        "[Return of the Rose]\n"
+        "► Consumes [Return of the Rose] to recover HP."
+    )
+    out = format_boss_description_checked(en)
+    assert out is not None
+    assert "► Applies a special buff to all allies. [Return of the Rose]\n\n[Return of the Rose]\n►" in out
+    assert format_boss_description_checked(out) == out
+    # Parity guard must reject corrupting a mid-line prose hyphen into a bullet marker.
+    assert _passes_parity_guard("Phase 1 - Enrage", "Phase 1 - Enrage")
+    assert not _passes_parity_guard("Phase 1 - Enrage", "Phase 1 ► Enrage")
+    assert _passes_parity_guard("Line one\n- continuation", "Line one - continuation")
+    assert _passes_parity_guard("[Skill 1]\n- Deals damage", "[Skill 1]\n► Deals damage")
 
 
 # --- exporter slot expansion -------------------------------------------------
