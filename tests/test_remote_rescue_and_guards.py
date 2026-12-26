@@ -62,7 +62,9 @@ def test_validator_rejects_wire_echo_arrays(tmp_path: Path) -> None:
     assert _detect_wire_echo_leak("キャル", '["tok","Kyaru","F"]') is not None
     assert _detect_wire_echo_leak("キャル", '["rule","Natural English"]') is not None
     assert _detect_wire_echo_leak("キャル", "Kyaru") is None
-    assert _detect_wire_echo_leak("[テスト]", '["tok","x"]') is None
+    # Slice 2A: the blanket jp.startswith("[") exemption is removed; only a verbatim
+    # echo inside jp exempts, so a wire array against bracketed JP still flags.
+    assert _detect_wire_echo_leak("[テスト]", '["tok","x"]') is not None
 
     vres = validate_translation(
         entry=entry,

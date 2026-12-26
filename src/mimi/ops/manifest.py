@@ -1,5 +1,6 @@
 """Verify local workpacks and freeze the dispatch contract."""
 
+import re
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -14,7 +15,6 @@ from mimi.glossary.contexts import resolve_entry_context
 from mimi.workpack.binding import (
     compute_binding_sha256,
     compute_prior_en_sha256,
-    is_protected_translation,
     load_latest_generation_meta,
     load_workpack_binding,
 )
@@ -160,11 +160,26 @@ def binding(conn, pid, identity, generation):
 PARTIAL_RECEIPT_PREFIX = "ops_partial_receipt:v1:"
 
 
-def partial_receipt_key(run_id, pid):
-    return f"{PARTIAL_RECEIPT_PREFIX}{run_id}:{pid}"
+def receipt_key(run_id, pid, *, version=1):
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("Unsupported receipt version")
+    return f"ops_receipt:v{version}:{run_id}:{pid}"
 
 
-def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
+def partial_receipt_key(run_id, pid, *, version=1):
+    return receipt_key(run_id, pid, version=version).replace("ops_receipt:", "ops_partial_receipt:", 1)
+
+
+def valid_dispositions(rec, version):
+    if version == 1:
+        return rec.get("version", 1) == 1
+    allowed = {"REVIEWED", "DRAFT", "SOFT", "FLAGGED", "ISOLATED", "INDEPENDENTLY_RESOLVED", "VERIFIED"}
+    return (rec.get("version") == 2 and isinstance(rec.get("targets"), dict)
+            and all(isinstance(v, str) and v in allowed for v in rec["targets"].values())
+            and isinstance(rec.get("canonical_sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", rec["canonical_sha256"]) is not None)
+
+
+def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id, version=1):
     """Parse and strictly validate a committed partial ops receipt against the frozen manifest."""
     try:
         rec = decode(str(raw_value).encode("utf-8"))
@@ -172,6 +187,7 @@ def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
         raise ValueError(f"committed partial receipt is corrupt ({exc})") from exc
     if (
         not isinstance(rec, dict)
+        or not valid_dispositions(rec, version)
         or rec.get("partial") is not True
         or (manifest_sha is not None and rec.get("manifest_sha256") != manifest_sha)
         or rec.get("binding_sha256") != spec["binding_sha256"]
@@ -183,6 +199,8 @@ def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
     ):
         raise ValueError("committed partial receipt disagrees with frozen manifest")
     allowed_targets = set(spec["target_ids"])
+    if not set(rec["targets"]) <= allowed_targets:
+        raise ValueError("Foreign partial targets")
     target_states = rec["target_states"]
     for tid, st in target_states.items():
         if (
@@ -203,6 +221,8 @@ def validate_partial_receipt(raw_value, *, manifest_sha, spec, worker_id):
 def target_state(conn, pid, record, *, check_live, partial_target_states=None):
     items = {}
     targets = set()
+    from .isolation import effective_key_rank
+
     partial_map = partial_target_states or {}
     for row in conn.execute("SELECT * FROM workpack_items WHERE workpack_id = ?", (pid,)):
         linked = decode(row["linked_entries_json"].encode("utf-8"))
@@ -238,14 +258,9 @@ def target_state(conn, pid, record, *, check_live, partial_target_states=None):
                 or live["source_sha256"] != item["source_sha256"]
                 or live["last_snapshot_id"] != item["last_snapshot_id"]
                 or sha256_text(live["context_json"]) != item["context_sha256"]
-                or live["status"] != expected_status or live["origin"] != expected_origin
-                or compute_prior_en_sha256(live["en_text"]) != expected_en_sha
-                or is_protected_translation(
-                    live["status"],
-                    live["origin"],
-                    source_sha256=live["tl_source_sha256"],
-                    entry_source_sha256=live["source_sha256"],
-                )
+                or ((live["status"] != expected_status or live["origin"] != expected_origin
+                     or compute_prior_en_sha256(live["en_text"]) != expected_en_sha)
+                    and effective_key_rank(dict(live)) > 4)
             ):
                 raise ValueError(f"{pid}: linked target drift for {target}")
     if set(items) != set(record.representative_entry_ids) or len(targets) != record.linked_entry_count:
@@ -916,7 +931,7 @@ def load_run(cfg, requested=None):
     raw = read(directory / "manifest.json", 64 * 1024 * 1024)
     sha = digest(raw)
     doc = decode(raw)
-    if sha != selected["manifest_sha256"] or doc["run_id"] != run or doc["version"] != VERSION:
+    if sha != selected["manifest_sha256"] or doc["run_id"] != run or type(doc["version"]) is not int or doc["version"] not in (1, 2):
         raise ValueError("Frozen dispatch manifest changed")
     return directory, doc, sha, decode(read(directory / "state.json"))
 
@@ -934,7 +949,7 @@ def frozen_worker_header(directory, worker):
     agents_sha = worker.get("agents_md_sha256")
     if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
         raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
-    job = _load_assignment(folder)
+    job = _load_assignment(folder, host=True)
     return folder, job, ()
 
 
@@ -950,7 +965,7 @@ def frozen_worker(directory, worker):
     agents_sha = worker.get("agents_md_sha256")
     if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
         raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
-    job, packets = load_job(folder)
+    job, packets = load_job(folder, host=True)
     return folder, job, packets
 
 
@@ -968,7 +983,7 @@ def frozen_batch_header(directory, batch):
     agents_sha = batch.get("agents_md_sha256")
     if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
         raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
-    job = _load_assignment(folder)
+    job = _load_assignment(folder, host=True)
     return folder, job, ()
 
 
@@ -985,5 +1000,5 @@ def frozen_batch(directory, batch):
     agents_sha = batch.get("agents_md_sha256")
     if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
         raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
-    job, packets = load_job(folder)
+    job, packets = load_job(folder, host=True)
     return folder, job, packets

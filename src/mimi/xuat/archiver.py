@@ -781,7 +781,9 @@ def _plan_undo_actions(
             if isinstance(item, dict):
                 pre_sha = str(item.get("prev_sha256") or item.get("pre_sha256") or "")
                 post_sha = str(item.get("post_sha256") or "")
-            if subdir:
+            metadata_only = (section == "removed_managed_files" and isinstance(item, dict)
+                             and item.get("prev_existed") is False)
+            if subdir and not metadata_only:
                 backup_path = run_dir / subdir / rel
                 if (
                     backup_path.is_symlink()
@@ -810,6 +812,10 @@ def _plan_undo_actions(
                     action = "restore"
                 else:
                     action = "external_drift"
+            elif metadata_only:
+                action = "external_drift" if dest.exists() else "noop"
+                if force and exists:
+                    action = "unlink"
             elif section == "removed_managed_files":
                 if exists and pre_sha and cur_sha == pre_sha and allow_already_restored:
                     action = "noop"
@@ -1010,7 +1016,7 @@ def _apply_undo_db_updates(
                     item.get("prev_entry_count"),
                     item.get("prev_min_status"),
                     item.get("prev_last_run_id"),
-                    now,
+                    item.get("prev_updated_at") or now,
                     str(item["rel_path"]),
                 ),
             )
@@ -1036,7 +1042,7 @@ def _apply_undo_db_updates(
                     prev_sha,
                     int(item.get("prev_entry_count", 0)),
                     str(item.get("prev_last_run_id", rid)),
-                    now,
+                    item.get("prev_updated_at") or now,
                     str(item.get("prev_min_status", "REVIEWED")),
                 ),
             )
@@ -1294,6 +1300,13 @@ def undo_run(
                 dest = tl_text_dir / rel
                 if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
                     raise RuntimeError(f"Unsafe restore destination: {rel}")
+                if (section == "removed_managed_files" and isinstance(item, dict)
+                        and item.get("prev_existed") is False):
+                    if dest.exists():
+                        if not force or not dest.is_file():
+                            raise RuntimeError(f"Unexpected recreated file: {rel}")
+                        dest.unlink()
+                    continue
                 if subdir:
                     backup = run_dir / subdir / rel
                     digest = (

@@ -493,6 +493,8 @@ def response_digest(obj):
     items = obj["translations"]
     key = "id" if items and "id" in items[0] else "entry_id"
     ordered = dict(obj, translations=sorted(items, key=lambda item: item[key]))
+    if "isolated" in obj:
+        ordered["isolated"] = sorted(obj["isolated"], key=lambda r: r.get("id", r.get("entry_id")))
     return digest(encode(ordered))
 
 
@@ -1236,11 +1238,11 @@ def _read_child(parent, name, limit=MAX_RESPONSE):
     return raw
 
 
-def _load_assignment(root):
+def _load_assignment(root, *, host=False):
     job = decode(read(root / "ASSIGNMENT.json", MAX_TOTAL))
     rules_name = job["rules_path"]
     if (
-        job["version"] != VERSION or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
+        type(job["version"]) is not int or job["version"] not in ((1, 2) if host else (VERSION,)) or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
         or digest(read(safe_path(root, rules_name))) != job["rules_sha256"]
     ):
         raise ValueError("Job rules or version changed")
@@ -1259,8 +1261,8 @@ def _load_packet(root, spec):
     return packet
 
 
-def load_job(root):
-    job = _load_assignment(root)
+def load_job(root, *, host=False):
+    job = _load_assignment(root, host=host)
     return job, [_load_packet(root, spec) for spec in job["packs"]]
 
 
@@ -1330,7 +1332,18 @@ def check_checkpoint(
         raise ValueError("Unexpected checkpoint fields")
 
 
-def scan_job(root, job, packets):
+def validate_isolation(value, *, checkpoint=False):
+    if (type(value) is not dict
+            or (checkpoint and {"entry_id", "id", "hold", "en", "clause_en", "isolated"} & value.keys())
+            or any(type(value.get(k)) is not str for k in ("code", "reason", "prior_attempt", "prior_attempt_sha256"))
+            or not value["code"].strip() or not value["reason"].strip()
+            or type(value.get("truncated")) is not bool
+            or not re.fullmatch("[0-9a-f]{64}", value["prior_attempt_sha256"])
+            or (not value["truncated"] and digest(value["prior_attempt"].encode()) != value["prior_attempt_sha256"])):
+        raise ValueError("Invalid isolation evidence")
+
+
+def scan_job(root, job, packets, *, host=False):
     results = safe_path(root, "results")
     files = {item.name for item in results.iterdir()} if results.exists() else set()
     completed = {}
@@ -1349,6 +1362,12 @@ def scan_job(root, job, packets):
                 continue
             files.remove(name)
             record = decode(_read_child(results, name, 512 * 1024))
+            if host and job.get("version") == 2 and isinstance(record, dict) and "isolated" in record:
+                if set(record) != set(bound) | {"isolated"} or any(record[k] != v for k, v in bound.items()):
+                    raise ValueError("Invalid isolation checkpoint binding or fields")
+                validate_isolation(record["isolated"], checkpoint=True)
+                completed[name] = record
+                continue
             check_checkpoint(
                 record, bound, entry, adaptive_newlines=True,
                 pack_type=ptype, compile_meta=cmeta.get(iid), glossary=glossary,

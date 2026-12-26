@@ -23,8 +23,10 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.ops.protocol import detect_batch_collapse
+from mimi.ops.isolation import effective_key_rank, record_isolation_case
+from mimi.ops.protocol import detect_batch_collapse, response_digest, validate_isolation
 from mimi.workpack.materialize import parse_v4_name_entry_meta
+from mimi.workpack.validator import detect_wire_echo_leak
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field
@@ -33,10 +35,8 @@ from mimi.xuat.lookup_forms import compute_four_forms
 from .binding import (
     BINDING_SCHEMA_VERSION,
     MATCHER_VERSION_V4,
-    canonical_json_bytes,
     compute_binding_sha256,
     compute_prior_en_sha256,
-    is_protected_translation,
     is_sha256_hex,
     load_workpack_binding,
     parse_json_unique_object,
@@ -179,6 +179,7 @@ def _normalize_response_items(
     default_workpack_id: str,
     *,
     is_v3: bool = False,
+    allow_empty: bool = False,
 ) -> tuple[str, str | None, list[tuple[str, str]]]:
     """Validate response structure strictly and return (workpack_id, binding_sha256, [(entry_id, en)])."""
     binding_sha: str | None = None
@@ -280,9 +281,31 @@ def _normalize_response_items(
         _check_utf8_encodable(en_val, label=f"translation[{eid}]")
         pairs.append((eid, en_val))
 
-    if not pairs:
+    if not pairs and not allow_empty:
         raise ValueError("Response contains zero translations")
     return wp_id, binding_sha, pairs
+
+
+def _verify_windows(windows, representatives):
+    """Recompute on the complete bound inputs, including rejected answers."""
+    if not isinstance(windows, list) or not windows:
+        raise ValueError("Missing frozen collapse windows")
+    seen = set()
+    collapsed = set()
+    for window in windows:
+        if not isinstance(window, dict) or not isinstance(window.get("entry_ids"), list):
+            raise ValueError("Invalid collapse window")
+        ids = window["entry_ids"]
+        if not ids or len(set(ids)) != len(ids) or seen.intersection(ids) or not set(ids) <= representatives.keys():
+            raise ValueError("Overlapping or foreign collapse window")
+        seen.update(ids)
+        flagged = detect_batch_collapse([representatives[eid] for eid in ids])
+        if sorted(flagged) != sorted(window.get("collapsed_ids", [])):
+            raise ValueError("Collapse evidence disagrees with bound inputs")
+        collapsed.update(flagged)
+    if seen != representatives.keys():
+        raise ValueError("Incomplete collapse evidence")
+    return collapsed
 
 
 def import_responses(
@@ -373,10 +396,14 @@ def import_responses(
 
     # Phase 1: Parse & group ALL response files BEFORE any DB writes.
     parsed_by_wp: dict[str, list[tuple[Path, str | None, list[tuple[str, str]]]]] = defaultdict(list)
+    defects = {}
+    windows = {}
+    submissions = {}
     for resp_file in files:
         try:
             if resp_file.stat().st_size > MAX_RESPONSE_BYTES:
                 raise ValueError(f"Response file exceeds maximum size ({MAX_RESPONSE_BYTES} bytes)")
+            v2 = False
             if active_ops_receipts is None:
                 raw_text = resp_file.read_text(encoding="utf-8-sig")
             else:
@@ -384,16 +411,40 @@ def import_responses(
                 raw_text = raw_bytes.decode("utf-8")
                 strict_obj = parse_json_unique_object(raw_text)
                 context = active_ops_receipts[strict_obj["workpack_id"]]
-                canonical = dict(strict_obj, translations=sorted(
-                    strict_obj["translations"], key=lambda item: item["entry_id"]
-                ))
+                v2 = context.get("version", 1) == 2 and context.get("mode", "agent") == "agent"
                 if (sha256(raw_bytes).hexdigest() != context["raw_sha256"]
-                    or sha256(canonical_json_bytes(canonical)).hexdigest() != context["canonical_sha256"]):
+                        or response_digest(strict_obj) != context["canonical_sha256"]):
                     raise ValueError("Dispatch response digest changed before import")
-            payload = extract_json_payload(raw_text)
+            payload = strict_obj if active_ops_receipts is not None else extract_json_payload(raw_text)
+            if v2:
+                if (payload.get("protocol_version") != 2 or not isinstance(payload.get("isolated"), list)
+                        or assignments_dir is None or not context.get("assignment_sha256")
+                        or payload.get("binding_sha256") != context["binding_sha256"]):
+                    raise ValueError("Incomplete v2 dispatch binding or dispositions")
+            elif isinstance(payload, dict) and ("isolated" in payload or "window_collapse" in payload
+                                               or payload.get("protocol_version", 1) != 1):
+                raise ValueError("Worker isolation requires a v2 agent dispatch")
             wp_id, resp_binding_sha, pairs = _normalize_response_items(
-                payload, resp_file.stem, is_v3=True
+                payload, resp_file.stem, is_v3=True, allow_empty=v2
             )
+            submissions[wp_id] = context["canonical_sha256"] if active_ops_receipts else sha256(raw_text.encode()).hexdigest()
+            if v2:
+                seen = {eid for eid, _ in pairs}
+                if any({"hold", "isolated"} & row.keys() for row in payload["translations"]):
+                    raise ValueError("Overlapping v2 dispositions")
+                for item in payload["isolated"]:
+                    eid = item["entry_id"]
+                    if type(eid) is not str or not eid or eid in seen or "en" in item or "hold" in item:
+                        raise ValueError("Invalid or duplicate isolation disposition")
+                    seen.add(eid)
+                    evidence = {k: v for k, v in item.items() if k != "entry_id"}
+                    validate_isolation(evidence, checkpoint=True)
+                    defects[wp_id, eid] = evidence
+                    pairs.append((eid, evidence["prior_attempt"]))
+                if not pairs:
+                    raise ValueError("Missing v2 dispositions")
+                if "window_collapse" in payload:
+                    windows[wp_id] = payload["window_collapse"]
         except Exception as exc:
             _reject(f"{resp_file.name}: {exc}")
             continue
@@ -605,6 +656,8 @@ def import_responses(
                     continue
 
                 complete = len(pairs) == len(wp_items_meta)
+                if not complete and active_ops_receipts and active_ops_receipts[wp_id].get("version") == 2:
+                    raise ValueError("Incomplete v2 dispositions")
                 if require_complete_packs and not complete:
                     partial_packs += 1
                     _reject(
@@ -685,26 +738,16 @@ def import_responses(
                             break
                         live_status = str(live_row["tl_status"])
                         live_origin = str(live_row["tl_origin"])
-                        if is_protected_translation(
-                            live_status,
-                            live_origin,
-                            source_sha256=str(live_row["tl_source_sha256"]),
-                            entry_source_sha256=str(live_row["source_sha256"]),
-                        ):
-                            pack_fail_reason = (
-                                f"{resp_file.name}: Approved or human translation is protected "
-                                f"for entry_id={t_eid!r} (status={live_status!r}, origin={live_origin!r})",
-                                False,
-                            )
-                            break
-
+                        preserved = effective_key_rank(live_row) <= 4
                         live_en = str(live_row["tl_en_text"] or "")
                         partial_t_states = (
                             prior_partial_receipt["target_states"]
                             if prior_partial_receipt is not None
                             else {}
                         )
-                        if t_eid in partial_t_states:
+                        if preserved:
+                            pass  # Current independent resolution supersedes the frozen TL baseline only.
+                        elif t_eid in partial_t_states:
                             p_st = partial_t_states[t_eid]
                             live_prior_en_sha = compute_prior_en_sha256(live_row["tl_en_text"])
                             if (
@@ -964,13 +1007,17 @@ def import_responses(
             # Local Assignment was verified fail-closed in Phase 2 when assignments_dir is provided.
             local_assignment = pack.local_assignment
 
-            collapsed_reps = detect_batch_collapse(
-                [
-                    (tgt.rep_eid, str(tgt.entry_dict["decoded_jp"]), tgt.en_text)
-                    for tgt in pack.targets
-                    if tgt.rep_eid == str(tgt.entry_dict["entry_id"])
-                ]
-            )
+            reps = {
+                tgt.rep_eid: (tgt.rep_eid, str(tgt.entry_dict["decoded_jp"]), tgt.en_text)
+                for tgt in pack.targets if tgt.rep_eid == tgt.entry_dict["entry_id"]
+            }
+            ctx = (active_ops_receipts or {}).get(pack.wp_id, {})
+            if pack.wp_id in windows:
+                if any(defects.get((pack.wp_id, eid), {}).get("truncated") for eid in reps):
+                    raise ValueError("Cannot verify collapse from truncated attempts")
+                collapsed_reps = _verify_windows(windows[pack.wp_id], reps)
+            else:
+                collapsed_reps = detect_batch_collapse(reps.values())
             for tgt in pack.targets:
                 target_eid = str(tgt.entry_dict["entry_id"])
                 tbl = str(tgt.entry_dict["source_table"])
@@ -979,6 +1026,40 @@ def import_responses(
                 candidate_en = tgt.en_text.strip()
                 v4_finish_flags: list[str] = []
                 fix_name_before: str | None = None
+
+                live = dict(conn.execute("""
+                    SELECT e.source_sha256, t.source_sha256 AS tl_source_sha256, t.status,
+                           t.origin, t.en_text FROM entries e LEFT JOIN translations t USING(entry_id)
+                    WHERE e.entry_id=?
+                """, (target_eid,)).fetchone())
+                if live["source_sha256"] != tgt.expected_source_sha:
+                    raise ValueError("Target changed during fan-out")
+                rank = effective_key_rank(live)
+                protected = rank <= 4
+                evidence = defects.get((pack.wp_id, tgt.rep_eid), {})
+                key_sha = tgt.entry_dict.get("key_collapsed_sha") or compute_four_forms(decoded_jp).trimmed_collapsed_sha
+
+                def isolate(code, detail, *, conflict=False, _rank=rank, _protected=protected,
+                            _ctx=ctx, _pack=pack, _target_eid=target_eid, _tgt=tgt,
+                            _key_sha=key_sha, _evidence=evidence, _outcomes=outcomes):
+                    state = ("REVIEW" if conflict and _rank == 0 else "RESOLVED") if _protected else "OPEN"
+                    record_isolation_case(
+                        conn, dispatch_id=_ctx.get("dispatch_id") or (_ctx.get("key", "") + "::manual").split(":")[2],
+                        workpack_id=_pack.wp_id, target_id=_target_eid, source_sha256=_tgt.expected_source_sha,
+                        effective_key_sha=_key_sha, submission_sha256=submissions[_pack.wp_id],
+                        reason_code=code, reason_detail=detail, prior_attempt=_tgt.en_text,
+                        prior_attempt_sha256=_evidence.get("prior_attempt_sha256", ""),
+                        truncated=_evidence.get("truncated", False), state=state,
+                        dependencies={"representative": _tgt.rep_eid}, provenance={"origin": clean_origin},
+                    )
+                    _outcomes[_target_eid] = "INDEPENDENTLY_RESOLVED" if _protected else "ISOLATED"
+
+                echo = detect_wire_echo_leak(decoded_jp, tgt.en_text)
+                if evidence or echo:
+                    isolate(evidence.get("code", "WIRE_ECHO_LEAK"), evidence.get("reason", echo))
+                    entries_flagged += int(not protected)
+                    all_clean &= protected
+                    continue
 
                 # 1. Local Assignment.finish() restoration & hold/flag enforcement
                 if local_assignment is not None and tgt.rep_eid in local_assignment.original:
@@ -990,7 +1071,7 @@ def import_responses(
                         # On hold: keep original record unchanged in mimi.db (never overwrite prior good TL).
                         entries_flagged += 1
                         all_clean = False
-                        outcomes[target_eid] = "HOLD"
+                        isolate("ASSIGNMENT_HOLD", str(fres.hold_reason))
                         review_queue_items.append(
                             {
                                 "workpack_id": pack.wp_id,
@@ -1057,7 +1138,25 @@ def import_responses(
                         )
                     )
                     vres.ok = False
+                if protected:
+                    existing = live["en_text"].strip()
+                    if boss_group_by_ksha.get(tgt_ksha, False):
+                        existing = format_boss_description_en(existing)
+                    if not vres.ok or vres.soft_flags:
+                        isolate("VALIDATION_FAILED", "Candidate did not pass clean validation")
+                    elif existing != candidate_en.strip():
+                        isolate("CONFLICT_UNRESOLVABLE", "Current translation preserved", conflict=True)
+                    else:
+                        outcomes[target_eid] = "INDEPENDENTLY_RESOLVED"
+                    continue
                 if not vres.ok:
+                    finding = vres.errors[0] if vres.errors else None
+                    isolate(finding.code if finding else "VALIDATION_FAILED",
+                            finding.message if finding else "Invalid translation")
+                    if detect_wire_echo_leak(decoded_jp, candidate_en) or ctx.get("version") == 2:
+                        entries_flagged += 1
+                        all_clean = False
+                        continue
                     status = "FLAGGED"
                     entries_flagged += 1
                     all_clean = False
@@ -1096,6 +1195,13 @@ def import_responses(
                     now_iso=now,
                     allow_overwrite_protected=False,
                 )
+                if vres.ok and not vres.soft_flags:
+                    conn.execute("""
+                        UPDATE isolation_ledger SET state='RESOLVED', resolved_at=?, updated_at=?,
+                            reserved_dispatch_id=NULL, resolution_note='Validated import'
+                        WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
+                          AND state IN ('OPEN','RESERVED')
+                    """, (now, now, target_eid, tgt.expected_source_sha))
                 entries_imported += 1
                 if active_ops_receipts is not None:
                     outcomes[target_eid] = "SOFT" if vres.ok and vres.soft_flags else status

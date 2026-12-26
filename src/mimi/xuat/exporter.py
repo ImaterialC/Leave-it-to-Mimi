@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -22,8 +23,8 @@ from .archiver import (
     ArchiveSummary,
     InterruptedApplyError,
     PlannedRetirement,
-    _atomic_write_bytes,
     _atomic_write_json,
+    _durable_write_bytes,
     _prune_empty_managed_dirs,
     assert_archive_outside_tl_root,
     execute_planned_retirement,
@@ -158,6 +159,12 @@ class ExportResult:
     files_planned: int
     entries_exported: int
     entries_skipped_codec: int
+    outcome: str = "ok"
+    isolated_count: int = 0
+    auto_repaired: int = 0
+    isolated_items: list[dict[str, Any]] = field(default_factory=list)
+    blocked_paths: list[str] = field(default_factory=list)
+    held_count: int = 0
     orphans_pruned: int = 0
     removed_managed_paths: list[str] = field(default_factory=list)
     duplicate_identical_count: int = 0
@@ -176,6 +183,13 @@ class ExportResult:
             "files_planned": self.files_planned,
             "entries_exported": self.entries_exported,
             "entries_skipped_codec": self.entries_skipped_codec,
+            "outcome": self.outcome, "isolated_count": self.isolated_count,
+            "isolated_items": self.isolated_items, "blocked_paths": self.blocked_paths,
+            "exported_entries": self.entries_exported, "exported_files": self.files_planned,
+            "auto_repaired": self.auto_repaired, "held_count": self.held_count,
+            "isolated_targets": len({eid for i in self.isolated_items for eid in i["entry_ids"]}),
+            "isolated_unique_keys": len({i.get("effective_ksha") or tuple(i["entry_ids"]) for i in self.isolated_items}),
+            "blocked_files": len(self.blocked_paths), "removed_files": len(self.removed_managed_paths),
             "orphans_pruned": self.orphans_pruned,
             "removed_managed_paths": self.removed_managed_paths,
             "duplicate_identical_count": self.duplicate_identical_count,
@@ -216,6 +230,7 @@ def _build_skill_action_regex(jp: str, en: str) -> str | None:
 def build_export_plans(
     *,
     store: WorkspaceStore,
+    isolate_defects: bool = False,
     min_status: str = "REVIEWED",
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
@@ -246,7 +261,11 @@ def build_export_plans(
         try:
             loaded_sk = _json.loads(skill_state_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
+            if isolate_defects:
+                raise
             loaded_sk = None
+        if isolate_defects and not (isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict)):
+            raise ValueError("Invalid skill state")
         if isinstance(loaded_sk, dict) and isinstance(loaded_sk.get("groups"), dict):
             skill_state = loaded_sk
             for g in skill_state["groups"].values():
@@ -263,67 +282,9 @@ def build_export_plans(
     rhs_strip_fields = set(nl_cfg.rhs_fields) if nl_cfg.enabled else set()
     template_regex_specs = load_template_regex_field_specs(extraction_schema_path)
 
-    ownership_plan = resolve_corpus_ownership(
-        store=store,
-        allowed_statuses=allowed_statuses,
-        pattern_rules=pattern_rules,
-        verify_dotnet=verify_dotnet,
-        include_skill_action_regex=include_skill_action_regex,
-        include_skill_action_literals=include_skill_action_literals,
-        newline_strip=nl_cfg,
-        defer_manual_review_names=defer_manual_review_names,
-        populated_skill_units=populated_skill_units,
-    )
-
-    cat_filter = set(categories) if categories else None
-    uid_filter = set(unit_ids) if unit_ids else None
-
-    plans: list[ExportFilePlan] = []
-    skipped_codec = 0
-    warnings = list(ownership_plan.warnings)
     violations: list[ExportValidationViolation] = []
-
-    # Independent SOURCE_DRIFT check across ownership_plan.drifted_entries (catches all-drifted files!)
-    for d in ownership_plan.drifted_entries:
-        if cat_filter is not None and d.category not in cat_filter:
-            continue
-        if uid_filter is not None and d.unit_id not in uid_filter:
-            continue
-        violations.append(
-            ExportValidationViolation(
-                code="SOURCE_DRIFT",
-                rel_path=d.rel_path,
-                entry_ids=(d.entry_id,),
-                message=d.reason,
-            )
-        )
-
-    # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
-    # which represent covered untranslated/unexported rows).
-    selected_entry_ids: set[str] = set()
-    for rel_path in sorted(ownership_plan.items_by_file.keys()):
-        items = ownership_plan.items_by_file[rel_path]
-        category, uid = ownership_plan.file_meta[rel_path]
-        if cat_filter is not None and category not in cat_filter:
-            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
-                continue
-        if uid_filter is not None and uid not in uid_filter:
-            continue
-        for item in items:
-            if item.kind in ("literal", "skill_action_regex", "template_regex"):
-                selected_entry_ids.update(item.entry_ids)
-
-    # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
     validation_json_by_eid: dict[str, str] = {}
-    ordered_eids = sorted(selected_entry_ids)
-    for start in range(0, len(ordered_eids), _SQLITE_IN_CHUNK_SIZE):
-        chunk = ordered_eids[start : start + _SQLITE_IN_CHUNK_SIZE]
-        ph = ",".join("?" for _ in chunk)
-        for vrow in store.conn.execute(
-            f"SELECT entry_id, validation_json FROM translations WHERE entry_id IN ({ph})",
-            chunk,
-        ).fetchall():
-            validation_json_by_eid[str(vrow["entry_id"])] = str(vrow["validation_json"] or "")
+    expanded = {}
 
     def _check_item_validation_json(rel_path: str, item_eids: list[str]) -> None:
         for eid in item_eids:
@@ -426,6 +387,97 @@ def build_export_plans(
                 )
             )
 
+    from mimi.workpack.validator import detect_wire_echo_leak
+
+    def candidate_error(path, row, rule):
+        start = len(violations)
+        try:
+            if rule is not None:
+                ids = (rule.rule_id,)
+                en, source = rule.replacement, None
+                line = rule.format_xuat_line()
+            else:
+                eid = row["entry_id"]
+                ids = (eid,)
+                validation_json_by_eid[eid] = str(row["validation_json"] or "")
+                _check_item_validation_json(path, [eid])
+                en, source = row["en_text"].strip(), row["decoded_jp"]
+                line = "key=" + escape_xuat_field(en, is_key=False)
+            echo = detect_wire_echo_leak(source or "", en)
+            if echo:
+                return "WIRE_ECHO_LEAK", echo
+            _check_output_guards(path, ids, en_text=en, rule_line=line, source_text=source)
+            if len(violations) > start:
+                return violations[start].code, violations[start].message
+        except XuatCodecError as exc:
+            return "CODEC_ROUNDTRIP_FAIL", str(exc)
+        finally:
+            del violations[start:]
+        return None
+
+    ownership_plan = resolve_corpus_ownership(
+        isolate_defects=isolate_defects, candidate_error=candidate_error,
+        store=store,
+        allowed_statuses=allowed_statuses,
+        pattern_rules=pattern_rules,
+        verify_dotnet=verify_dotnet,
+        include_skill_action_regex=include_skill_action_regex,
+        include_skill_action_literals=include_skill_action_literals,
+        newline_strip=nl_cfg,
+        defer_manual_review_names=defer_manual_review_names,
+        populated_skill_units=populated_skill_units,
+    )
+
+    cat_filter = set(categories) if categories else None
+    uid_filter = set(unit_ids) if unit_ids else None
+
+    plans: list[ExportFilePlan] = []
+    skipped_codec = 0
+    warnings = list(ownership_plan.warnings)
+
+
+    # Independent SOURCE_DRIFT check across ownership_plan.drifted_entries (catches all-drifted files!)
+    for d in ownership_plan.drifted_entries:
+        if cat_filter is not None and d.category not in cat_filter:
+            continue
+        if uid_filter is not None and d.unit_id not in uid_filter:
+            continue
+        violations.append(
+            ExportValidationViolation(
+                code="SOURCE_DRIFT",
+                rel_path=d.rel_path,
+                entry_ids=(d.entry_id,),
+                message=d.reason,
+            )
+        )
+
+    # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
+    # which represent covered untranslated/unexported rows).
+    selected_entry_ids: set[str] = set()
+    for rel_path in sorted(ownership_plan.items_by_file.keys()):
+        items = ownership_plan.items_by_file[rel_path]
+        category, uid = ownership_plan.file_meta[rel_path]
+        if cat_filter is not None and category not in cat_filter:
+            if not any(i.category in cat_filter or bool(i.source_categories & cat_filter) for i in items):
+                continue
+        if uid_filter is not None and uid not in uid_filter:
+            continue
+        for item in items:
+            if item.kind in ("literal", "skill_action_regex", "template_regex"):
+                selected_entry_ids.update(item.entry_ids)
+
+    # Chunk IN (...) queries to stay safely below SQLite's bind-parameter limit on full exports.
+
+    ordered_eids = sorted(selected_entry_ids)
+    for start in range(0, len(ordered_eids), _SQLITE_IN_CHUNK_SIZE):
+        chunk = ordered_eids[start : start + _SQLITE_IN_CHUNK_SIZE]
+        ph = ",".join("?" for _ in chunk)
+        for vrow in store.conn.execute(
+            f"SELECT entry_id, validation_json FROM translations WHERE entry_id IN ({ph})",
+            chunk,
+        ).fetchall():
+            validation_json_by_eid[str(vrow["entry_id"])] = str(vrow["validation_json"] or "")
+
     for rel_path in sorted(ownership_plan.items_by_file.keys()):
         items = ownership_plan.items_by_file[rel_path]
         category, uid = ownership_plan.file_meta[rel_path]
@@ -492,11 +544,15 @@ def build_export_plans(
             literal_buf_section = ""
 
         for item in items:
+            before = len(violations)
             if item.kind == "pattern_rule" and item.pattern_rule is not None:
                 _flush_literal_section()
                 try:
                     rule_line = item.pattern_rule.format_xuat_line()
                 except XuatCodecError as exc:
+                    if isolate_defects:
+                        violations.append(ExportValidationViolation(
+                            "CODEC_ROUNDTRIP_FAIL", rel_path, tuple(item.entry_ids), "Cannot encode item"))
                     skipped_codec += 1
                     warnings.append(f"Pattern codec skip ({item.pattern_rule.rule_id}): {exc}")
                     continue
@@ -512,6 +568,8 @@ def build_export_plans(
                     rule_line=rule_line,
                     source_text=None,
                 )
+                if isolate_defects and len(violations) != before:
+                    continue
                 section = "Pattern Rules (Curated)"
                 if section != current_section:
                     if current_section:
@@ -535,6 +593,9 @@ def build_export_plans(
                     verify_dotnet=verify_dotnet,
                 )
                 if not rule_line:
+                    if isolate_defects:
+                        violations.append(ExportValidationViolation(
+                            "CODEC_ROUNDTRIP_FAIL", rel_path, tuple(item.entry_ids), "Cannot encode item"))
                     skipped_codec += 1
                     warnings.append(f"Template regex skip: {item.decoded_jp[:40]!r}")
                     continue
@@ -549,6 +610,8 @@ def build_export_plans(
                     rule_line=rule_line,
                     source_text=item.decoded_jp,
                 )
+                if isolate_defects and len(violations) != before:
+                    continue
                 section = f"{item.source_table}.{item.field_path} (template regex)"
                 if section != current_section:
                     if current_section:
@@ -574,6 +637,9 @@ def build_export_plans(
                     verify_dotnet=verify_dotnet,
                 )
                 if not rule_line:
+                    if isolate_defects:
+                        violations.append(ExportValidationViolation(
+                            "CODEC_ROUNDTRIP_FAIL", rel_path, tuple(item.entry_ids), "Cannot encode item"))
                     skipped_codec += 1
                     warnings.append(f"Skill action regex skip: {item.decoded_jp[:40]!r}")
                     continue
@@ -588,6 +654,8 @@ def build_export_plans(
                     rule_line=rule_line,
                     source_text=item.decoded_jp,
                 )
+                if isolate_defects and len(violations) != before:
+                    continue
                 section = f"{item.source_table}.{item.field_path} (regex)"
                 if section != current_section:
                     if current_section:
@@ -631,15 +699,19 @@ def build_export_plans(
 
             section = item.source_table if is_catalog_file else f"{item.source_table}.{item.field_path}"
             for export_jp, export_en in pairs:
+                before = len(violations)
                 try:
                     ek = escape_xuat_field(export_jp, is_key=True)
                     ev = escape_xuat_field(export_en, is_key=False)
                 except XuatCodecError as exc:
+                    if isolate_defects:
+                        violations.append(ExportValidationViolation(
+                            "CODEC_ROUNDTRIP_FAIL", rel_path, tuple(item.entry_ids), "Cannot encode item"))
                     skipped_codec += 1
                     warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
                     continue
                 forms = compute_four_forms(export_jp)
-                if forms.trimmed_collapsed_sha in seen_literal_shas:
+                if not isolate_defects and forms.trimmed_collapsed_sha in seen_literal_shas:
                     continue
                 seen_literal_shas.add(forms.trimmed_collapsed_sha)
 
@@ -665,6 +737,12 @@ def build_export_plans(
                     source_text=export_jp,
                 )
 
+                if isolate_defects:
+                    if len(violations) != before:
+                        continue
+                    rank = min(ownership_plan.ranks[e] for e in item.entry_ids)
+                    expanded.setdefault(forms.trimmed_collapsed_sha, []).append(
+                        (rank, export_en, rel_path, literal_line, item.entry_ids))
                 if literal_buf and section != literal_buf_section:
                     _flush_literal_section()
                 literal_buf_section = section
@@ -689,6 +767,39 @@ def build_export_plans(
                 content_sha256=hashlib.sha256(content.encode("utf-8")).hexdigest(),
             )
         )
+
+    if isolate_defects:
+        # Resolve after expansion, across every file, before identical-line deduplication.
+        from collections import Counter
+
+        discard = Counter()
+        for sha, rows in expanded.items():
+            if len(rows) == 1:
+                continue
+            best = min(r[0] for r in rows)
+            values = {r[1] for r in rows if r[0] == best}
+            kept = False
+            for rank, en, path, line, ids in rows:
+                if len(values) == 1 and rank == best and not kept:
+                    kept = True
+                    continue
+                discard[path, line] += 1
+                if len(values) > 1 or en not in values:
+                    ownership_plan.isolated_items.append(dict(
+                        entry_ids=ids, effective_ksha=sha, rel_path=path,
+                        reason_code="CONFLICT_UNRESOLVABLE", reason_detail="Expanded literal collision"))
+        for file in plans:
+            retained = []
+            for line in file.lines:
+                if discard[file.rel_path, line]:
+                    discard[file.rel_path, line] -= 1
+                    file.entry_count -= 1
+                else:
+                    retained.append(line)
+            file.lines = retained
+            file.content = "\n".join(retained) + "\n"
+            file.content_sha256 = hashlib.sha256(file.content.encode()).hexdigest()
+        plans = [file for file in plans if file.entry_count]
 
     # Merge verified Mimi skill-effect rules into Units/<Unit>.txt & Skills_Shared.txt
     if skill_state is not None:
@@ -718,9 +829,9 @@ def build_export_plans(
                     ]
                 except ValueError:
                     compiled_rules = []
-            if not compiled_rules:
+            if not compiled_rules and not (isolate_defects and g.get("en_text") and g.get("compile_patterns")):
                 compiled_rules = [str(r) for r in (g.get("compiled_rules") or ()) if str(r).strip()]
-            if not compiled_rules:
+            if not compiled_rules and not isolate_defects:
                 continue
             owners = [int(u) for u in (g.get("owner_units") or ())]
             if len(owners) == 1:
@@ -738,6 +849,11 @@ def build_export_plans(
             if uid_filter is not None and suid not in uid_filter:
                 continue
             gid = str(g["group_id"])
+            ownership_plan.skill_sources[gid] = str(g.get("group_content_sha256") or "")
+            if not compiled_rules:
+                violations.append(ExportValidationViolation(
+                    "SKILL_COMPILE_FAILED", srel, (gid,), "No valid compiled rules for verified group"))
+                continue
             sha16 = str(g.get("group_content_sha256") or "")[:16]
             bucket = skills_by_file.setdefault(srel, (scat, suid, []))
             bucket[2].append((gid, sha16, compiled_rules))
@@ -766,6 +882,7 @@ def build_export_plans(
                     if rline in seen_srules:
                         continue
                     seen_srules.add(rline)
+                    before = len(violations)
                     parsed_rule = parse_xuat_line(rline, 1)
                     rule_rhs = (
                         parsed_rule.decoded_value
@@ -779,6 +896,11 @@ def build_export_plans(
                         rule_line=rline,
                         source_text=None,
                     )
+                    if isolate_defects and (parsed_rule.kind != "regex" or detect_wire_echo_leak("", rule_rhs)):
+                        violations.append(ExportValidationViolation(
+                            "CODEC_ROUNDTRIP_FAIL", srel, (gid,), "Invalid skill regex"))
+                    if isolate_defects and len(violations) != before:
+                        continue
                     if sha16:
                         lines_buf.append(f"// mimi:sk={gid}:{sha16}")
                     lines_buf.append(rline)
@@ -802,7 +924,13 @@ def build_export_plans(
 
         plans = [plans_by_rel[k] for k in sorted(plans_by_rel)]
 
-    if violations:
+    if isolate_defects:
+        for v in violations:
+            ownership_plan.isolated_items.append(dict(
+                entry_ids=list(v.entry_ids), rel_path=v.rel_path, reason_code=v.code,
+                effective_ksha=ownership_plan.effective_keys.get(v.entry_ids[0], "") if v.entry_ids else "",
+                key_preview="", reason_detail=v.message))
+    elif violations:
         raise ExportValidationError(violations)
 
     return plans, skipped_codec, warnings, ownership_plan
@@ -858,6 +986,7 @@ def export_translations(
     staging_dir: Path,
     archive_dir: Path,
     pattern_rules_path: Path | None = None,
+    isolate_defects: bool = False,
     min_status: str = "REVIEWED",
     categories: list[str] | None = None,
     unit_ids: list[int] | None = None,
@@ -896,6 +1025,7 @@ def export_translations(
 
     rules = load_pattern_rules(pattern_rules_path)
     plans, skipped_codec, warnings, ownership_plan = build_export_plans(
+        isolate_defects=isolate_defects,
         store=store,
         min_status=min_status,
         categories=categories,
@@ -912,6 +1042,65 @@ def export_translations(
     )
     run_id = _make_run_id()
     total_entries = sum(p.entry_count for p in plans)
+    from mimi.ops.isolation import ledger_available, record_isolation_case
+
+    issues = ownership_plan.isolated_items
+    discovered = list(issues)
+    if isolate_defects and ledger_available(store.conn):
+        seen = {eid for issue in issues for eid in issue["entry_ids"]}
+        for row in store.conn.execute("""
+            SELECT i.* FROM isolation_ledger i LEFT JOIN entries e ON i.target_id=e.entry_id
+            WHERE i.state != 'RESOLVED' AND (i.target_type='skill_group' OR
+                (e.presence_status='ACTIVE' AND e.source_sha256=i.source_sha256))
+        """):
+            eid = row["target_id"]
+            if eid not in seen and ownership_plan.ranks.get(eid, 6) > 4:
+                issues.append(dict(entry_ids=[eid], effective_ksha=row["effective_key_sha"],
+                                   reason_code=row["reason_code"], reason_detail="Open isolation", rel_path=""))
+                seen.add(eid)
+
+    def persist(conn):
+        for issue in discovered:
+            for eid in issue["entry_ids"]:
+                row = conn.execute("""SELECT e.source_sha256,t.en_text FROM entries e
+                    LEFT JOIN translations t ON t.entry_id=e.entry_id WHERE e.entry_id=?""", (eid,)).fetchone()
+                prior = str(row[1] or "") if row else ""
+                submission = hashlib.sha256(json.dumps([issue, prior], sort_keys=True).encode()).hexdigest()
+                record_isolation_case(
+                    conn, dispatch_id="export", workpack_id=issue["rel_path"], target_id=eid,
+                    target_type="skill_group" if skill_state_path and not row and eid in skill_ids else "ordinary",
+                    source_sha256=row[0] if row else skill_ids.get(eid, submission),
+                    submission_sha256=submission, prior_attempt=prior,
+                    effective_key_sha=issue["effective_ksha"], reason_code=issue["reason_code"],
+                    reason_detail=issue["reason_detail"], provenance={"run_id": run_id})
+
+    skill_ids = ownership_plan.skill_sources
+    summary = dict(outcome=("partial_success" if issues else "ok") if total_entries else "clean_empty",
+                   isolated_count=len(issues), isolated_items=issues, auto_repaired=ownership_plan.auto_repaired)
+
+    def stopped(outcome, paths, warning):
+        return ExportResult(run_id=run_id, applied=False, dry_run=dry_run, staged=False,
+                            output_root=str(tl_text_dir), files_planned=0, entries_exported=0,
+                            entries_skipped_codec=skipped_codec, warnings=[*warnings, warning],
+                            blocked_paths=sorted(paths), **dict(summary, outcome=outcome))
+
+    if apply_to_tl and not dry_run and not stage:
+        assert_archive_outside_tl_root(archive_dir, tl_root)
+
+        pending = scan_pending_apply_manifests(
+            archive_dir=archive_dir,
+            store=store,
+            tl_root=tl_root,
+            tl_text_dir=tl_text_dir,
+        )
+        if pending:
+            raise InterruptedApplyError(pending)
+
+    if not total_entries and issues:
+        if apply_to_tl and not dry_run and not stage and discovered:
+            with store.transaction() as conn:
+                persist(conn)
+        return stopped("all_isolated", [], "All export candidates were isolated; existing 0_MasterDB/ tree left unchanged and may be stale.")
     projected_keys = _extract_projected_key_map(plans)
 
     skipped_invalid: list[str] = []
@@ -950,6 +1139,7 @@ def export_translations(
     # 1. Dry-run: strictly zero file writes anywhere
     if dry_run:
         return ExportResult(
+            **summary,
             run_id=run_id,
             applied=False,
             dry_run=True,
@@ -989,6 +1179,7 @@ def export_translations(
             }
             _atomic_write_json(staging_dir / "stage_manifest.json", stage_manifest)
         return ExportResult(
+            **summary,
             run_id=run_id,
             applied=False,
             dry_run=False,
@@ -1006,17 +1197,6 @@ def export_translations(
         )
 
     # 3. Full-tree --apply to PriconneRe-TL/Text/0_MasterDB/
-    assert_archive_outside_tl_root(archive_dir, tl_root)
-
-    pending = scan_pending_apply_manifests(
-        archive_dir=archive_dir,
-        store=store,
-        tl_root=tl_root,
-        tl_text_dir=tl_text_dir,
-    )
-    if pending:
-        raise InterruptedApplyError(pending)
-
     known_managed: dict[str, dict[str, Any]] = {
         str(r["rel_path"]): dict(r)
         for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
@@ -1045,6 +1225,12 @@ def export_translations(
                 cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
                 if cur_sha != str(known_managed[rel]["file_sha256"]):
                     modified.append(rel)
+    if isolate_defects:
+        protected = {rel for rel in known_managed if rel.startswith(f"{MANAGED_ROOT}/")
+                     and rel not in planned_paths and rel not in removed_managed_paths}
+        blocked = protected | set(untracked + modified + missing)
+        if blocked:
+            return stopped("blocked", blocked, "Apply blocked by protected, modified or missing destinations.")
     if untracked:
         raise RuntimeError(
             f"Untracked destination file(s) would be overwritten: {', '.join(untracked[:5])}. "
@@ -1093,6 +1279,7 @@ def export_translations(
             else None
         )
         return ExportResult(
+            **summary,
             run_id=run_id,
             applied=True,
             dry_run=False,
@@ -1140,7 +1327,10 @@ def export_translations(
         if dest.is_file():
             prev_bytes = dest.read_bytes()
             prev_sha = hashlib.sha256(prev_bytes).hexdigest()
-            _atomic_write_bytes(prev_managed_dir / p.rel_path, prev_bytes)
+            backup = prev_managed_dir / p.rel_path
+            _durable_write_bytes(backup, prev_bytes)
+            if hashlib.sha256(backup.read_bytes()).hexdigest() != prev_sha:
+                raise OSError(f"Backup verification failed: {backup}")
             mrow = known_managed.get(p.rel_path, {})
             manifest["updated_managed_files"].append(
                 {
@@ -1151,6 +1341,7 @@ def export_translations(
                     "prev_entry_count": mrow.get("entry_count"),
                     "prev_min_status": mrow.get("min_status"),
                     "prev_last_run_id": mrow.get("last_run_id"),
+                    "prev_updated_at": mrow.get("updated_at"),
                 }
             )
         elif p.rel_path in known_managed:
@@ -1182,18 +1373,27 @@ def export_translations(
         if dest.is_file():
             prev_bytes = dest.read_bytes()
             prev_sha = hashlib.sha256(prev_bytes).hexdigest()
-            _atomic_write_bytes(removed_managed_dir / rel, prev_bytes)
-            manifest["removed_managed_files"].append(
-                {
-                    "rel_path": rel,
-                    "category": str(mrow.get("category", "")),
-                    "unit_id": mrow.get("unit_id"),
-                    "prev_sha256": prev_sha,
-                    "prev_entry_count": int(mrow.get("entry_count", 0)),
-                    "prev_min_status": str(mrow.get("min_status", "REVIEWED")),
-                    "prev_last_run_id": str(mrow.get("last_run_id", "")),
-                }
-            )
+            backup = removed_managed_dir / rel
+            _durable_write_bytes(backup, prev_bytes)
+            if hashlib.sha256(backup.read_bytes()).hexdigest() != prev_sha:
+                raise OSError(f"Backup verification failed: {backup}")
+            existed = True
+        else:
+            existed = False
+            prev_sha = str(mrow["file_sha256"])
+        manifest["removed_managed_files"].append(
+            {
+                "rel_path": rel,
+                "prev_existed": existed,
+                "prev_updated_at": mrow["updated_at"],
+                "category": str(mrow.get("category", "")),
+                "unit_id": mrow.get("unit_id"),
+                "prev_sha256": prev_sha,
+                "prev_entry_count": int(mrow.get("entry_count", 0)),
+                "prev_min_status": str(mrow.get("min_status", "REVIEWED")),
+                "prev_last_run_id": str(mrow.get("last_run_id", "")),
+            }
+        )
 
     if has_retirement_mutations and planned_retirement is not None:
         write_retirement_backups(planned=planned_retirement, run_dir=run_dir, manifest=manifest)
@@ -1225,6 +1425,10 @@ def export_translations(
     orphans_pruned = 0
     for item in manifest["removed_managed_files"]:
         p = tl_text_dir / str(item["rel_path"])
+        if not item["prev_existed"]:
+            if p.exists():
+                raise RuntimeError(f"Missing orphan reappeared during apply: {p}")
+            continue
         if p.is_file():
             p.unlink()
             orphans_pruned += 1
@@ -1278,6 +1482,7 @@ def export_translations(
 
     # Single atomic SQLite commit BEFORE flipping manifest state to COMMITTED
     with store.transaction() as conn:
+        persist(conn)
         conn.execute(
             """
             INSERT INTO archive_runs(
@@ -1321,6 +1526,7 @@ def export_translations(
     _atomic_write_json(manifest_path, manifest)
 
     return ExportResult(
+            **summary,
         run_id=run_id,
         applied=True,
         dry_run=False,

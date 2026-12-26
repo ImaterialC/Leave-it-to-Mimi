@@ -57,6 +57,8 @@ a{color:#204e3b}ul{padding-left:1.3rem;margin:.3rem 0}label{display:block}input{
   <h1>Mimi worker dashboard <span id="mode-pill" class="badge offline">Offline Snapshot (file://)</span></h1>
   <p id="run"></p>
   <p id="totals"></p>
+  <p><span class="badge" id="isolated"></span><span class="badge attention" id="open-isolations"></span>
+  <span id="retry-hint"></span></p>
   <div class="health-toolbar">
     <button id="btn-check-health" type="button" class="primary">Check Batch Health</button>
     <label class="inline-check"><input id="toggle-autorefresh" type="checkbox"> Auto-refresh (30s)</label>
@@ -113,12 +115,18 @@ const formatRunLine=(runId,mode,profile,state,checked,lanes)=>{
 const formatTotalsLine=(received,total,review)=>
   received+"/"+total+" packs collected · "+review.drafts+" drafts · "+
   review.soft_flags+" soft warnings · "+review.hard_flags+" hard flags · "+review.approved+" reviewed or approved";
+function renderIsolation(review={}) {
+  document.querySelector("#isolated").textContent="Isolated "+(review.isolated||0);
+  document.querySelector("#open-isolations").textContent="Open Isolations "+(review.open_isolations||0);
+  document.querySelector("#retry-hint").textContent=review.open_isolations>0?"mimi retry-isolated coming in Slice 2B":"";
+}
 const formatHealthBanner=(checked,hs,elapsedMs,suffix)=>
   "Health ("+checked+(typeof elapsedMs==="number"?" · "+elapsedMs+"ms":"")+"): "+
   hs.healthy+" healthy · "+hs.running+" running · "+hs.attention+" attention · "+
   hs.error+" error · "+hs.collected+" collected"+(suffix?" "+suffix:"");
 
 runEl.textContent=formatRunLine(view.run,view.mode,view.profile,view.state,view.checked,view.lanes);
+renderIsolation(view.review);
 totalsEl.textContent=formatTotalsLine(view.received,view.total,view.review||{drafts:0,soft_flags:0,hard_flags:0,approved:0});
 
 const renderGlobalIssues=(items,opts)=>{
@@ -390,6 +398,7 @@ const applyHealth=report=>{
   }
   runEl.textContent=formatRunLine(report.run_id,report.mode,report.profile,report.status,report.checked_at,report.lanes);
   if(report.packs&&report.review){
+    renderIsolation(report.review);
     totalsEl.textContent=formatTotalsLine(report.packs.received,report.packs.total,report.review);
   }
   const extra=[];
@@ -675,7 +684,13 @@ def build_view(
     hr_workers = (health_report or {}).get("workers") or {}
     hr_batches = (health_report or {}).get("batches") or {}
     checked_at = (health_report or {}).get("checked_at") or timestamp()
-    effective_review = (health_report or {}).get("review") or review
+    effective_review = dict((health_report or {}).get("review") or review or {})
+    if "open_isolations" not in effective_review and getattr(cfg, "workspace_db_path", None) and cfg.workspace_db_path.is_file():
+        from mimi.db.readonly_snapshot import open_workspace_readonly
+
+        from .isolation import open_isolations
+        with open_workspace_readonly(cfg.workspace_db_path) as db:
+            effective_review["open_isolations"] = open_isolations(db)
 
     global_issues = []
     if health_report:
@@ -757,7 +772,7 @@ def build_view(
                 info["status"] = f"Collected (via {via})" if via else "Collected"
             elif mode == "agent" and "saved" in observed:
                 info["status"] = (
-                    f"{observed['saved']}/{info['entries']} saved · {len(hold_list)} held · "
+                    f"{observed['saved']}/{info['entries']} saved · {observed.get('isolated', 0)} isolated · {len(hold_list)} held · "
                     f"{observed['pending']} unprocessed · {observed['complete_packs']}/{len(packs)} packs complete"
                 )
                 if not observed["pending"]:
@@ -766,7 +781,7 @@ def build_view(
                 parts = []
                 if "saved" in observed:
                     parts.append(
-                        f"Agent: {observed['saved']}/{info['entries']} saved · "
+                        f"Agent: {observed['saved']}/{info['entries']} saved · {observed.get('isolated', 0)} isolated · "
                         f"{len(hold_list)} held · {observed['pending']} pending"
                     )
                 if observed.get("zip_delivery"):
@@ -864,7 +879,7 @@ def build_view(
                 b_status = (
                     "Collected" if (b_rec == len(b_packs) and b_packs) else
                     (
-                        f"{b_obs['saved']}/{b_entries} saved · {len(b_hold_list)} held · "
+                        f"{b_obs['saved']}/{b_entries} saved · {b_obs.get('isolated', 0)} isolated · {len(b_hold_list)} held · "
                         f"{b_obs['pending']} pending · {b_rec}/{len(b_packs)} packs collected"
                         if "saved" in b_obs
                         else f"{b_rec}/{len(b_packs)} packs collected"

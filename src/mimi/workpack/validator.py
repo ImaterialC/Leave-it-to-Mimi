@@ -42,19 +42,26 @@ from mimi.xuat.rhs_scanner import (
 
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
 _WIRE_ECHO_RE = re.compile(
-    r'^\s*\[\s*"(?:tok|rule|batch|speakers|section|ok|err|end|item)"\s*,',
+    r'^\s*\[\s*(?:"(?:batch|rule|speakers|tok|glossary|section|sec|status|partial|ok|err|end|item)"'
+    r'\s*(?:,|\]|$)|[1-9]\d*\s*,\s*(?:"|\{))',
     re.IGNORECASE,
 )
 
 
-def _detect_wire_echo_leak(jp: str, en: str) -> str | None:
-    """Reject worker protocol JSONL wire arrays echoed as translations."""
-    stripped_en = en.strip()
-    if not stripped_en:
-        return None
-    if _WIRE_ECHO_RE.match(stripped_en) and not jp.strip().startswith("["):
-        return "Worker protocol wire array leaked into English translation"
+def detect_wire_echo_leak(jp: str, en: str) -> str | None:
+    for line in en.splitlines():
+        raw = line.strip()
+        inner = re.sub(r"^\x60{3}(?:jsonl?|ndjson)?\s*", "", raw, flags=re.I)
+        inner = inner.lstrip("\x60'\"“‘ \t").rstrip("\x60'”’ \t")
+        if inner.endswith(']"'):
+            inner = inner[:-1]
+        for candidate in (raw, inner):
+            if _WIRE_ECHO_RE.match(candidate) and candidate not in jp:
+                return "Worker protocol wire array leaked into English translation"
     return None
+
+
+_detect_wire_echo_leak = detect_wire_echo_leak
 
 
 @dataclass(slots=True)

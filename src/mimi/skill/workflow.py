@@ -580,7 +580,8 @@ def commit_skill_answers(
 
     if changed:
         recompute_skill_summary(skill_state)
-        save_skill_state(state_path, skill_state)
+        if state_path is not None:
+            save_skill_state(state_path, skill_state)
 
     return {
         "verified": verified_ids,
