@@ -252,6 +252,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
+    pilot = sub.add_parser("pilot-boss", help="Read-only boss decomposition and literal preview (JSON)")
+    pilot.add_argument("--json", dest="as_json", action="store_true", default=argparse.SUPPRESS)
+    pilot.add_argument("--details", action="store_true", help="Include local source spans, evidence and requests")
+    pilot.add_argument("--answers", type=Path, action="append", default=[],
+                       help="Bound reply JSON file. Repeat to supply repairs for failed or missing requests")
+
     mine = sub.add_parser("mine-patterns", help="Read-only physical census, pattern families and agent windows")
     mine.add_argument("--json", dest="as_json", action="store_true", default=argparse.SUPPRESS)
     mine.add_argument("--workers", type=int, default=1, help="Contiguous workers per control lane")
@@ -605,6 +611,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         cfg = _load_cfg_from_args(args)
         cmd = args.command
+
+        if cmd == "pilot-boss":
+            from mimi.ops.boss_pilot import pilot_boss
+            from mimi.workpack.binding import parse_json_unique_object
+
+            envelopes = [parse_json_unique_object(p.read_text(encoding="utf-8-sig"), context="boss replies")
+                         for p in args.answers]
+            report = pilot_boss(cfg, details=args.details, envelopes=envelopes)
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8")
+            json.dump(report, sys.stdout, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            print()
+            return 0
 
         if cmd == "mine-patterns":
             from mimi.ops.mine_patterns import markdown, mine_patterns

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 import re
-from collections import Counter
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from typing import Any
 
 from mimi.config import NewlineStripConfig
@@ -33,8 +33,31 @@ _MULTI_HSPACE_RE = re.compile(r"[ \t]{2,}")
 _UNCONDITIONAL_BULLET_RE = re.compile(r"^[ \t]*(?:・|•|►)[ \t]*(?=\S)")
 _HYPHEN_BULLET_RE = re.compile(r"^[ \t]*-(?:[ \t]+|(?=[A-Z]))(?=\S)")
 _STANDALONE_HEADER_RE = re.compile(r"^\[[^\[\]]+(?:\[[^\[\]]+\][^\[\]]*)*\]$")
+_MID_HYPHEN_RE = re.compile(r"(?<=\s)- ")
 _SENTENCE_END_CHARS = frozenset(".!?…:")
 _TRAILING_WRAP_CHARS = frozenset("\"'”’)]")
+MAX_SOURCE_UNITS = 2000
+
+
+@dataclass(frozen=True, slots=True)
+class BossLengths:
+    jp_utf16: int
+    en_utf16: int
+    limit: int
+
+    @property
+    def source_over_limit(self) -> bool:
+        return self.jp_utf16 > self.limit
+
+    def allows_queue(self, *, passthrough: bool = False, spammer: bool = False) -> bool:
+        # Spamming components have a separate early guard, even for passthrough.
+        return not self.source_over_limit or (passthrough and not spammer)
+
+
+def boss_lengths(jp: str, en: str, limit: int = MAX_SOURCE_UNITS) -> BossLengths:
+    """Measure decoded, expanded text as .NET strings. Cache lookup is UI-dependent."""
+    return BossLengths(len(jp.encode("utf-16-le")) // 2, len(en.encode("utf-16-le")) // 2, limit)
+
 
 _LINE1_ROLE_TAGS: frozenset[str] = frozenset(
     {
@@ -91,14 +114,20 @@ _CJK_PUNCT_MAP = str.maketrans(
 )
 
 
-def _parse_context_dict(raw_ctx: Any) -> dict[str, Any]:
+def parse_boss_context(raw_ctx: Any) -> dict[str, Any]:
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate context field")
+        return result
+
     if not raw_ctx:
         return {}
     if isinstance(raw_ctx, dict):
         return raw_ctx
     try:
-        parsed = json.loads(str(raw_ctx))
-    except (TypeError, ValueError):
+        parsed = json.loads(str(raw_ctx), object_pairs_hook=unique)
+    except (TypeError, ValueError, RecursionError):
         return {}
     return parsed if isinstance(parsed, dict) else {}
 
@@ -111,7 +140,7 @@ def is_boss_description_entry(entry: Mapping[str, Any]) -> bool:
     if tbl in BOSS_DESC_COMMENT_TABLES and fld == "comment":
         return True
     if tbl == "skill_data" and fld == "description":
-        ctx = _parse_context_dict(entry.get("context_json"))
+        ctx = parse_boss_context(entry.get("context_json"))
         return ctx.get("is_enemy_only_skill") is True
     return False
 
@@ -236,24 +265,34 @@ def _fold_cjk_outside_sentinels(text: str, sentinel: str) -> str:
     return "".join(parts)
 
 
+def _signature(text: str) -> list[str]:
+    matches = [m for rx in (_COMBINED_TAG_RE, PLACEHOLDER_RE, _GLOSSARY_TOKEN_RE)
+               for m in rx.finditer(text)]
+    return [m[0] for m in sorted(matches, key=lambda m: m.start())]
+
+
+def _content(text: str) -> str:
+    # Compare all non-layout characters. Normalize only the formatter's allowed
+    # punctuation substitutions and line-initial bullet markers.
+    lines = text.translate(_CJK_PUNCT_MAP).splitlines()
+    for i, line in enumerate(lines):
+        line = _UNCONDITIONAL_BULLET_RE.sub("► ", line, count=1)
+        lines[i] = _MID_HYPHEN_RE.sub("► ", _HYPHEN_BULLET_RE.sub("► ", line, count=1))
+    return "".join("".join(lines).split())
+
+
 def _passes_parity_guard(original: str, formatted: str) -> bool:
-    """Fail-safe self-check ensuring formatting never regresses placeholders, tags, nesting, or codec."""
-    if Counter(extract_placeholders(formatted)) != Counter(extract_placeholders(original)):
+    if not formatted.strip() or _content(original) != _content(formatted):
         return False
-    if Counter(extract_rich_tags(formatted)) != Counter(extract_rich_tags(original)):
+    if _signature(original) != _signature(formatted):
         return False
-
-    orig_nest = validate_rich_tag_nesting(original)
-    fmt_nest = validate_rich_tag_nesting(formatted)
-    if orig_nest.ok:
-        if not fmt_nest.ok:
-            return False
-    else:
-        if not fmt_nest.ok and fmt_nest.en_signature != orig_nest.en_signature:
-            return False
-
-    orig_has_comment = any(ln.lstrip(" \t").startswith("//") for ln in original.split("\n"))
-    if not orig_has_comment and any(ln.lstrip(" \t").startswith("//") for ln in formatted.split("\n")):
+    if extract_placeholders(original) != extract_placeholders(formatted):
+        return False
+    if extract_rich_tags(original) != extract_rich_tags(formatted):
+        return False
+    if not all(validate_rich_tag_nesting(s).ok for s in (original, formatted)):
+        return False
+    if any(ln.lstrip().startswith("//") for ln in formatted.split("\n")):
         return False
 
     try:
@@ -264,21 +303,35 @@ def _passes_parity_guard(original: str, formatted: str) -> bool:
 
 
 def format_boss_description_en(en_text: str) -> str:
-    """Format Boss Description EN RHS for PriconneBossDescFixup Rev 4.
+    """Preserve legacy whole translations verbatim on a failed format."""
+    return format_boss_description_checked(en_text) or en_text
 
-    Strictly pure, idempotent (f(f(x)) == f(x)), and fail-open on any parity regression.
-    Never modifies JP LHS; operates on decoded EN text only.
-    """
+
+def format_boss_description_checked(en_text: str) -> str | None:
+    """Return no candidate on a failed Rev 4 guard. Never certify the fallback."""
     if not isinstance(en_text, str) or not en_text.strip():
-        return en_text
+        return None
 
     normalized_nl = en_text.replace("\r\n", "\n").replace("\r", "\n")
     sentinel = _pick_sentinel_char(normalized_nl)
     if sentinel is None:
-        return en_text
+        return None
 
     masked, tokens, tag_tok_re = _mask_protected_spans(normalized_nl, sentinel)
-    folded = _fold_cjk_outside_sentinels(masked, sentinel)
+    # Preserve the distinction between an indented buff name and the following
+    # column-zero header (323402), even after a sentence-ending bullet.
+    lines: list[str] = []
+    in_bullet = False
+    for raw in masked.split("\n"):
+        stripped = raw.lstrip(" \t　")
+        if in_bullet and stripped and raw != stripped and not _UNCONDITIONAL_BULLET_RE.match(stripped):
+            if _is_standalone_bracket_header(stripped.translate(_CJK_PUNCT_MAP), tag_tok_re):
+                lines[-1] = f"{lines[-1].rstrip()} {stripped}"
+                continue
+        else:
+            in_bullet = bool(_UNCONDITIONAL_BULLET_RE.match(raw) or _HYPHEN_BULLET_RE.match(raw))
+        lines.append(raw)
+    folded = _fold_cjk_outside_sentinels("\n".join(lines), sentinel)
 
     # Line-wise horizontal trim (never \s* under re.MULTILINE so \n\n breaks stay intact).
     raw_lines = [ln.strip(" \t") for ln in folded.split("\n")]
@@ -448,12 +501,8 @@ def format_boss_description_en(en_text: str) -> str:
         joined = restore_re.sub(lambda m: tokens.get(m.group(0), m.group(0)), joined)
 
     formatted = "\n".join(ln.rstrip(" \t") for ln in joined.split("\n")).strip("\n")
-    if not formatted:
-        return en_text
-
-    # Step 5: Fail-safe parity guard (return input unchanged on any regression).
     if not _passes_parity_guard(en_text, formatted):
-        return en_text
+        return None
 
     return formatted
 

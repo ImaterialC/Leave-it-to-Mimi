@@ -33,7 +33,7 @@ from .archiver import (
     scan_pending_apply_manifests,
     write_retirement_backups,
 )
-from .boss_desc import BOSS_DESC_FIELD_SPECS, format_boss_description_en
+from .boss_desc import boss_lengths, format_boss_description_en
 from .codec import (
     XuatCodecError,
     escape_xuat_field,
@@ -61,7 +61,7 @@ from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_
 
 _SQLITE_IN_CHUNK_SIZE = 500
 _ASCII_TO_FULLWIDTH_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
-_ENEMY_SLOT_INDEX_RE = re.compile(r"^(?:main|sp)_skill_(\d+)$")
+_ENEMY_SLOT_INDEX_RE = re.compile(r"(?:main|sp)_skill_([1-4])")
 
 
 def expand_enemy_skill_slot_placeholders(
@@ -77,20 +77,16 @@ def expand_enemy_skill_slot_placeholders(
     """
     if "{0}" not in export_jp:
         return [(export_jp, export_en)], []
-    slot_nums = sorted(
-        {
-            int(m.group(1))
-            for slot in enemy_skill_slots
-            if (m := _ENEMY_SLOT_INDEX_RE.match(slot.strip())) is not None and int(m.group(1)) > 0
-        }
-    )
-    if not slot_nums:
+    matches = [_ENEMY_SLOT_INDEX_RE.fullmatch(s) if isinstance(s, str) else None for s in enemy_skill_slots]
+    if not matches or not all(matches):
         return [(export_jp, export_en)], [
             f"Enemy skill '{{0}}' has no main_skill_N/sp_skill_N slot mapping; kept raw template: {export_jp[:40]!r}"
         ]
-    if "{0}" not in export_en:
+    slot_nums = sorted({int(m.group(1)) for m in matches if m})
+    if (export_jp.count("{0}") != 1 or export_en.count("{0}") != 1
+            or re.search(r"[{}]", export_jp.replace("{0}", "") + export_en.replace("{0}", ""))):
         return [(export_jp, export_en)], [
-            f"Enemy skill '{{0}}' EN translation is missing '{{0}}' placeholder; kept raw template: {export_jp[:40]!r}"
+            f"Enemy skill '{{0}}' has a missing or invalid '{{0}}' placeholder; kept raw template: {export_jp[:40]!r}"
         ]
     expanded: list[tuple[str, str]] = []
     for num in slot_nums:
@@ -454,6 +450,7 @@ def build_export_plans(
     # Collect entry_ids ONLY from literal and skill_action_regex items (never pattern_rule.entry_ids,
     # which represent covered untranslated/unexported rows).
     selected_entry_ids: set[str] = set()
+    literal_owners: dict[str, tuple[str, str]] = {}
     for rel_path in sorted(ownership_plan.items_by_file.keys()):
         items = ownership_plan.items_by_file[rel_path]
         category, uid = ownership_plan.file_meta[rel_path]
@@ -545,6 +542,8 @@ def build_export_plans(
 
         for item in items:
             before = len(violations)
+            if rel_path == ENEMIES_REL_PATH and item.kind != "literal":
+                raise ValueError(f"Non-literal item forbidden in {ENEMIES_REL_PATH}")
             if item.kind == "pattern_rule" and item.pattern_rule is not None:
                 _flush_literal_section()
                 try:
@@ -678,42 +677,46 @@ def build_export_plans(
                 if rhs_strip_fields and item_fields <= rhs_strip_fields
                 else item.en_text
             )
-            if (
-                rel_path == ENEMIES_REL_PATH
-                and item_fields <= BOSS_DESC_FIELD_SPECS
-                and not (rhs_strip_fields and item_fields & rhs_strip_fields)
-            ):
+            if rel_path == ENEMIES_REL_PATH and item.boss_description:
                 base_en = format_boss_description_en(base_en)
             if (
-                item.source_table == "skill_data"
-                and item.field_path == "description"
+                rel_path == ENEMIES_REL_PATH
+                and "skill_data.description" in item_fields
                 and "{0}" in base_jp
-                and item.enemy_skill_slots
             ):
                 pairs, exp_warnings = expand_enemy_skill_slot_placeholders(
                     base_jp, base_en, item.enemy_skill_slots
                 )
-                warnings.extend(exp_warnings)
+                if (exp_warnings or base_jp.split("\n", 1)[0] != "【スキル{0}】"
+                        or base_en.split("\n", 1)[0] != "[Skill {0}]"):
+                    violations.append(ExportValidationViolation(
+                        "INVALID_ENEMY_SLOT", rel_path, tuple(item.entry_ids),
+                        "Enemy skill needs complete slot mappings and matching placeholders"))
+                    continue
             else:
                 pairs = [(base_jp, base_en)]
 
             section = item.source_table if is_catalog_file else f"{item.source_table}.{item.field_path}"
             for export_jp, export_en in pairs:
                 before = len(violations)
+                if item.boss_description:
+                    lengths = boss_lengths(export_jp, export_en)
+                    if lengths.source_over_limit:
+                        warnings.append(
+                            f"{item.record_group_key} exceeds XUAT source limit {lengths.limit} "
+                            f"(UTF-16 JP={lengths.jp_utf16}, EN={lengths.en_utf16}). Verify literal lookup."
+                        )
                 try:
                     ek = escape_xuat_field(export_jp, is_key=True)
                     ev = escape_xuat_field(export_en, is_key=False)
                 except XuatCodecError as exc:
-                    if isolate_defects:
+                    if isolate_defects or rel_path == ENEMIES_REL_PATH:
                         violations.append(ExportValidationViolation(
                             "CODEC_ROUNDTRIP_FAIL", rel_path, tuple(item.entry_ids), "Cannot encode item"))
                     skipped_codec += 1
                     warnings.append(f"Codec skip ({export_jp[:30]!r}): {exc}")
                     continue
                 forms = compute_four_forms(export_jp)
-                if not isolate_defects and forms.trimmed_collapsed_sha in seen_literal_shas:
-                    continue
-                seen_literal_shas.add(forms.trimmed_collapsed_sha)
 
                 literal_line = f"{ek}={ev}"
                 rt = parse_xuat_line(literal_line, 1)
@@ -743,6 +746,16 @@ def build_export_plans(
                     rank = min(ownership_plan.ranks[e] for e in item.entry_ids)
                     expanded.setdefault(forms.trimmed_collapsed_sha, []).append(
                         (rank, export_en, rel_path, literal_line, item.entry_ids))
+                else:
+                    key = forms.trimmed_collapsed_sha
+                    prior = literal_owners.setdefault(key, (rel_path, export_en))
+                    if ENEMIES_REL_PATH in (prior[0], rel_path) and prior != (rel_path, export_en):
+                        violations.append(ExportValidationViolation(
+                            "ENEMY_LITERAL_COLLISION", rel_path, tuple(item.entry_ids),
+                            "Enemy literal collides with a different translation or destination"))
+                    if key in seen_literal_shas:
+                        continue
+                    seen_literal_shas.add(key)
                 if literal_buf and section != literal_buf_section:
                     _flush_literal_section()
                 literal_buf_section = section
