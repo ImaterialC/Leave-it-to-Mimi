@@ -33,7 +33,6 @@ _MULTI_HSPACE_RE = re.compile(r"[ \t]{2,}")
 _UNCONDITIONAL_BULLET_RE = re.compile(r"^[ \t]*(?:・|•|►)[ \t]*(?=\S)")
 _HYPHEN_BULLET_RE = re.compile(r"^[ \t]*-(?:[ \t]+|(?=[A-Z]))(?=\S)")
 _STANDALONE_HEADER_RE = re.compile(r"^\[[^\[\]]+(?:\[[^\[\]]+\][^\[\]]*)*\]$")
-_MID_HYPHEN_RE = re.compile(r"(?<=\s)- ")
 _SENTENCE_END_CHARS = frozenset(".!?…:")
 _TRAILING_WRAP_CHARS = frozenset("\"'”’)]")
 MAX_SOURCE_UNITS = 2000
@@ -271,18 +270,35 @@ def _signature(text: str) -> list[str]:
     return [m[0] for m in sorted(matches, key=lambda m: m.start())]
 
 
-def _content(text: str) -> str:
+def _content_matches(original: str, formatted: str) -> bool:
     # Compare all non-layout characters. Normalize only the formatter's allowed
-    # punctuation substitutions and line-initial bullet markers.
-    lines = text.translate(_CJK_PUNCT_MAP).splitlines()
-    for i, line in enumerate(lines):
+    # punctuation substitutions and line-initial bullet markers; a line-initial
+    # hyphen in original may stay '-' (unwrapped prose) or become '►' (bullet),
+    # while mid-line hyphens must stay literal '-'.
+    orig_chars: list[str | None] = []
+    for line in original.translate(_CJK_PUNCT_MAP).splitlines():
+        if m := _UNCONDITIONAL_BULLET_RE.match(line):
+            orig_chars.append("►")
+            rest = line[m.end() :]
+        elif m := _HYPHEN_BULLET_RE.match(line):
+            orig_chars.append(None)
+            rest = line[m.end() :]
+        else:
+            rest = line
+        orig_chars.extend("".join(rest.split()))
+
+    fmt_chars: list[str] = []
+    for line in formatted.translate(_CJK_PUNCT_MAP).splitlines():
         line = _UNCONDITIONAL_BULLET_RE.sub("► ", line, count=1)
-        lines[i] = _MID_HYPHEN_RE.sub("► ", _HYPHEN_BULLET_RE.sub("► ", line, count=1))
-    return "".join("".join(lines).split())
+        fmt_chars.extend("".join(line.split()))
+
+    if len(orig_chars) != len(fmt_chars):
+        return False
+    return all(oc == fc or (oc is None and fc in ("-", "►")) for oc, fc in zip(orig_chars, fmt_chars, strict=True))
 
 
 def _passes_parity_guard(original: str, formatted: str) -> bool:
-    if not formatted.strip() or _content(original) != _content(formatted):
+    if not formatted.strip() or not _content_matches(original, formatted):
         return False
     if _signature(original) != _signature(formatted):
         return False
