@@ -16,6 +16,7 @@ from mimi.extract.global_masterdb import (
     import_global_masterdb,
     is_global_import_current,
 )
+from mimi.extract.kyouka_sync import KyoukaSyncResult, sync_kyouka_master_db
 from mimi.extract.readonly import load_kyouka_provenance, sha256_file
 from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
 from mimi.progress import ProgressReporter, get_progress
@@ -238,27 +239,78 @@ def _active_dispatch_summary(cfg: MimiConfig) -> dict[str, Any] | None:
     return out
 
 
+def _read_active_dispatch_id_safe(cfg: MimiConfig) -> tuple[bool, str | None, str | None]:
+    """Return (has_active_or_unsafe, active_run_id, pointer_warning) without opening derived_db_path."""
+    try:
+        pointer = manifest.get_pointer(cfg)
+    except (OSError, ValueError) as exc:
+        return True, "unreadable_pointer", f"Dispatch pointer unreadable ({exc}); skipping Kyouka update."
+    if pointer.get("active"):
+        return True, str(pointer.get("run_id") or "active"), None
+    return False, None, None
+
+
 def auto_sync(
     cfg: MimiConfig,
     *,
     copy_snapshot: bool = False,
+    check_kyouka: bool = True,
+    force_kyouka: bool = False,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Automatically sync MasterDB delta (ordinary + skill effects) with zero unmanaged file reads.
 
+    - Optional Kyouka headless MasterDB sync runs BEFORE opening `derived_db_path` or loading
+      Glossary v4 unit resolution so Windows `os.replace()` never hits an open handle.
     - Never runs index_priconnere_tl() or seed.
     - Protects in-flight active dispatches from snapshot mutation if MasterDB changed mid-job.
     - On cold reset (empty mimi.db or newly created skill state.json), bootstraps strictly
       from verified Mimi-header files inside 0_MasterDB/ only.
     """
     prog = get_progress(progress)
-    glossary = _load_active_glossary(cfg)
+    warnings: list[str] = []
 
     pending_interrupted = scan_pending_apply_manifests(
         archive_dir=cfg.archive_dir,
         tl_root=cfg.priconne_tl_root,
         tl_text_dir=cfg.tl_text_dir,
     )
+
+    # Check active dispatch and run optional Kyouka headless update BEFORE opening derived_db_path.
+    has_active, active_run_id, ptr_warn = _read_active_dispatch_id_safe(cfg)
+    if ptr_warn:
+        warnings.append(ptr_warn)
+
+    if not check_kyouka:
+        kyouka_res = KyoukaSyncResult(
+            attempted=False,
+            status="skipped_flag" if (cfg.kyouka_sync.enabled or force_kyouka) else "disabled",
+        )
+    elif cfg.kyouka_sync.enabled or force_kyouka:
+        with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+            has_active, active_run_id, ptr_warn_locked = _read_active_dispatch_id_safe(cfg)
+            if ptr_warn_locked and ptr_warn_locked not in warnings:
+                warnings.append(ptr_warn_locked)
+            if has_active:
+                kyouka_res = sync_kyouka_master_db(
+                    cfg,
+                    active_dispatch_id=active_run_id or "active",
+                    enabled_override=True if force_kyouka else None,
+                    force=force_kyouka,
+                )
+            else:
+                with prog.stage("Checking Kyouka MasterDB update"):
+                    kyouka_res = sync_kyouka_master_db(
+                        cfg,
+                        active_dispatch_id=None,
+                        enabled_override=True if force_kyouka else None,
+                        force=force_kyouka,
+                    )
+    else:
+        kyouka_res = KyoukaSyncResult(attempted=False, status="disabled")
+    warnings.extend(kyouka_res.warnings)
+
+    glossary = _load_active_glossary(cfg)
 
     with prog.stage("Checking MasterDB version"):
         db_sha = sha256_file(cfg.derived_db_path)
@@ -306,7 +358,6 @@ def auto_sync(
                 ):
                     needs_extract = True
 
-    warnings: list[str] = []
     extracted_now = False
     materialized_count = 0
     bootstrap_counts: dict[str, int] | None = None
@@ -444,6 +495,7 @@ def auto_sync(
         "db_sha256": db_sha,
         "db_short_sha": db_sha[:8],
         "glossary_tree_sha256": glossary.tree_sha256,
+        "kyouka_sync": kyouka_res.to_dict(),
         "extracted_now": extracted_now,
         "materialized_v4_names": materialized_count,
         "materialization": materialization,
@@ -1217,6 +1269,29 @@ def auto_collect_apply(
     }
 
 
+def _format_kyouka_banner_line(ks: dict[str, Any]) -> str | None:
+    status = str(ks.get("status") or "")
+    if not ks.get("attempted") and status != "skipped_active_dispatch":
+        return None
+    sec = (int(ks.get("elapsed_ms") or 0)) / 1000.0
+    prev_v = ks.get("previous_truth_version")
+    cur_v = ks.get("truth_version") or "unknown"
+    if status == "updated":
+        ver_label = f"v{prev_v} -> v{cur_v}" if prev_v and prev_v != cur_v else f"v{cur_v}"
+        return f"  Kyouka Sync   :  Updated ({ver_label}, {sec:.1f}s)"
+    if status == "up_to_date":
+        return f"  Kyouka Sync   :  Up to date (v{cur_v}, {sec:.1f}s)"
+    if status == "rebuilt_local":
+        return f"  Kyouka Sync   :  Rebuilt locally (v{cur_v}, {sec:.1f}s)"
+    if status == "offline_fallback":
+        return f"  Kyouka Sync   :  Offline fallback (using local v{cur_v})"
+    if status == "skipped_active_dispatch":
+        return "  Kyouka Sync   :  Skipped (active job open)"
+    if status == "error":
+        return "  Kyouka Sync   :  Failed (continuing with local DB; see warning below)"
+    return None
+
+
 def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None) -> None:
     ver = sync_info["game_version"] or "unknown"
     sha = sync_info["db_short_sha"]
@@ -1230,6 +1305,9 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     print("=" * 68)
     print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})  [SYNCED]")
     print("=" * 68)
+    ks_line = _format_kyouka_banner_line(sync_info.get("kyouka_sync") or {})
+    if ks_line:
+        print(ks_line)
     pat_cov = int(ord_info.get("pattern_covered") or 0)
     pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
     print(
@@ -1361,11 +1439,11 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
         print("Apply skipped due to collection errors. Resolve errors and retry.")
 
 
-def run_launcher(cfg: MimiConfig) -> int:
+def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
     """Interactive launcher invoked by double-clicking mimi.bat."""
     prog = ProgressReporter()
     try:
-        sync_info = auto_sync(cfg, progress=prog)
+        sync_info = auto_sync(cfg, check_kyouka=check_kyouka, progress=prog)
     except Exception as exc:
         print(f"\n[ERROR] Startup sync failed: {exc}")
         return 1
@@ -1511,9 +1589,9 @@ def run_launcher(cfg: MimiConfig) -> int:
             except Exception as exc:
                 print(f"\n[ERROR] {exc}")
 
-            # Refresh fast cached summary before redrawing menu
+            # Refresh fast cached summary before redrawing menu (never re-invoke Kyouka in loop)
             try:
-                sync_info = auto_sync(cfg, progress=prog)
+                sync_info = auto_sync(cfg, check_kyouka=False, progress=prog)
             except Exception as exc:
                 print(f"\n[WARN] Status refresh failed: {exc}")
     except KeyboardInterrupt:
