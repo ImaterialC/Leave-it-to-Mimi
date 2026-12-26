@@ -1,0 +1,468 @@
+def _read_child(parent, name, limit=MAX_RESPONSE):
+    path = parent / name
+    before = path.lstat()
+    if stat.S_ISLNK(before.st_mode) or getattr(before, "st_file_attributes", 0) & 0x400:
+        raise ValueError(f"Linked path is forbidden: {path.name}")
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
+        raise ValueError(f"Unsafe or oversized file: {path.name}")
+    with path.open("rb") as source:
+        raw = source.read(min(before.st_size + 1, limit + 1))
+    after = path.lstat()
+    if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
+        after.st_size, after.st_mtime_ns, after.st_ino
+    ):
+        raise ValueError(f"File changed while reading: {path.name}")
+    return raw
+
+
+def _load_assignment(root):
+    job = decode(read(root / "ASSIGNMENT.json", MAX_TOTAL))
+    rules_name = job["rules_path"]
+    if (
+        job["version"] != VERSION or rules_name not in {"README_WORKER.md", "WORKER_RULES.md"}
+        or digest(read(safe_path(root, rules_name))) != job["rules_sha256"]
+    ):
+        raise ValueError("Job rules or version changed")
+    return job
+
+
+def _load_packet(root, spec):
+    raw = read(safe_path(root, packet_name(spec)))
+    packet = decode(raw)
+    ptype = packet_type(packet)
+    if (digest(raw), packet["workpack_id"], packet["binding_sha256"],
+        [item_id_of(item, ptype) for item in packet["entries"]]) != (
+        spec["packet_sha256"], spec["workpack_id"], spec["binding_sha256"], spec["entry_ids"]
+    ):
+        raise ValueError("Packet changed")
+    return packet
+
+
+def load_job(root):
+    job = _load_assignment(root)
+    return job, [_load_packet(root, spec) for spec in job["packs"]]
+
+
+def checkpoint_name_for(workpack_id, entry_id):
+    return digest(encode([workpack_id, entry_id])) + ".json"
+
+
+def checkpoint_name(packet, entry):
+    return checkpoint_name_for(packet["workpack_id"], item_id_of(entry, packet_type(packet)))
+
+
+def checkpoint_binding_for(job, spec, entry_id):
+    return {
+        "assignment_id": job["assignment_id"], "workpack_id": spec["workpack_id"],
+        "binding_sha256": spec["binding_sha256"], "packet_sha256": spec["packet_sha256"],
+        "entry_id": entry_id,
+    }
+
+
+def checkpoint_binding(job, spec, entry):
+    return checkpoint_binding_for(job, spec, item_id_of(entry, packet_type(spec)))
+
+
+def check_checkpoint(
+    record,
+    bound,
+    entry,
+    *,
+    adaptive_newlines=False,
+    pack_type="ordinary",
+    compile_meta=None,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
+    if type(record) is not dict or any(record.get(key) != value for key, value in bound.items()):
+        raise ValueError("Checkpoint binding changed")
+    if set(record) == set(bound) | {"en"} or (
+        pack_type == "skill_effects" and set(record) == set(bound) | {"en", "clause_en"}
+    ):
+        if pack_type == "skill_effects":
+            if "clause_en" in record:
+                clause_en = record["clause_en"]
+                if type(clause_en) is not list or not all(type(c) is str for c in clause_en):
+                    raise ValueError("Invalid clause_en in skill checkpoint")
+                if compile_meta and compile_meta.get("clauses"):
+                    assembled = assemble_popup_v2(
+                        compile_meta.get("cast_time"), compile_meta["clauses"], clause_en,
+                    )
+                    if assembled != record["en"]:
+                        raise ValueError("Skill checkpoint clause_en does not match assembled 'en'")
+            return check_skill_answer(entry, record["en"], compile_meta, protected=True, glossary=glossary)
+        check_answer(
+            entry,
+            record["en"],
+            protected=True,
+            adaptive_newlines=adaptive_newlines,
+            glossary=glossary,
+            rhs_newline_strip_fields=rhs_newline_strip_fields,
+        )
+        return None
+    elif set(record) == set(bound) | {"hold"}:
+        reason = record["hold"]
+        if type(reason) is not str or not reason.strip() or len(reason) > 500:
+            raise ValueError("Invalid hold reason")
+        return None
+    else:
+        raise ValueError("Unexpected checkpoint fields")
+
+
+def scan_job(root, job, packets):
+    results = safe_path(root, "results")
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
+    completed = {}
+    pending = []
+    for spec, packet in zip(job["packs"], packets, strict=True):
+        ptype = packet_type(packet)
+        cmeta = packet.get("compile_meta") or {}
+        glossary = packet.get("glossary") or []
+        rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
+        for entry in packet["entries"]:
+            iid = item_id_of(entry, ptype)
+            name = checkpoint_name_for(packet["workpack_id"], iid)
+            bound = checkpoint_binding_for(job, spec, iid)
+            if name not in files:
+                pending.append((packet, entry, name, bound))
+                continue
+            files.remove(name)
+            record = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(
+                record, bound, entry, adaptive_newlines=True,
+                pack_type=ptype, compile_meta=cmeta.get(iid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            completed[name] = record
+    if files:
+        raise ValueError("Unknown result files")
+    return completed, pending
+
+
+def read_collected_pack_ids(root, *, valid_pack_ids=None):
+    path = safe_path(root, COLLECTED_PACKS_FILE)
+    if not path.exists():
+        return set()
+    doc = decode(read(path, MAX_RESPONSE))
+    if type(doc) is not dict:
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: expected JSON object")
+    if not set(doc) <= {"version", "collected_pack_ids"} or "collected_pack_ids" not in doc:
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: unexpected or missing fields")
+    if "version" in doc and (type(doc["version"]) is not int or doc["version"] != 1):
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: unsupported version {doc['version']!r}")
+    raw_ids = doc["collected_pack_ids"]
+    if type(raw_ids) is not list or any(type(item) is not str or not item for item in raw_ids):
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: 'collected_pack_ids' must be a list of strings")
+    ids = set(raw_ids)
+    if len(ids) != len(raw_ids):
+        raise ValueError(f"Invalid {COLLECTED_PACKS_FILE}: duplicate pack IDs")
+    if valid_pack_ids is not None:
+        unknown_ids = sorted(ids - set(valid_pack_ids))
+        if unknown_ids:
+            raise ValueError(
+                f"Invalid {COLLECTED_PACKS_FILE}: unknown pack ID(s) not in assignment: {', '.join(unknown_ids[:5])}"
+            )
+    return ids
+
+
+_read_collected_pack_ids = read_collected_pack_ids
+
+
+def _resolve_segment_packs(job, segment):
+    if segment is None:
+        return None, list(job["packs"])
+    seg = str(segment).strip()
+    if not _SEGMENT_ID_RE.fullmatch(seg):
+        raise ValueError(f"Invalid segment ID {segment!r}")
+    matched = [spec for spec in job["packs"] if spec.get("segment_id") == seg]
+    if not matched:
+        raise ValueError(f"Unknown segment ID {seg!r} in assignment {job.get('worker_id', '')}")
+    return seg, matched
+
+
+def _scan_agent_index(root, job, *, segment=None, collected_pack_ids=None):
+    seg, active_packs = _resolve_segment_packs(job, segment)
+    collected = set(collected_pack_ids or ())
+    results = safe_path(root, "results")
+    files = {item.name for item in results.iterdir()} if results.exists() else set()
+    all_expected = set()
+    name_by_key = {}
+    for spec in job["packs"]:
+        pid = spec["workpack_id"]
+        for eid in spec["entry_ids"]:
+            name = checkpoint_name_for(pid, eid)
+            if name in all_expected:
+                raise ValueError("Duplicate representative ID in assignment")
+            all_expected.add(name)
+            name_by_key[(pid, eid)] = name
+    unknown = files - all_expected
+    if unknown:
+        raise ValueError("Unknown result files")
+
+    saved_items = []
+    saved_by_eid = {}
+    first_pending = None
+    pending_count = 0
+    collected_count = 0
+    for spec in active_packs:
+        pid = spec["workpack_id"]
+        if pid in collected:
+            collected_count += len(spec["entry_ids"])
+            continue
+        for eid in spec["entry_ids"]:
+            name = name_by_key[(pid, eid)]
+            if name not in files:
+                if first_pending is None:
+                    first_pending = (spec, eid, name)
+                pending_count += 1
+            else:
+                saved_items.append((spec, eid, name))
+                saved_by_eid[(pid, eid)] = (spec, name)
+    return results, saved_by_eid, saved_items, first_pending, pending_count, seg, active_packs, collected_count
+
+
+def _results_dir_fingerprint(results, *, allowed_names=None):
+    if not results.exists():
+        return digest(b"[]")
+    rows = []
+    with os.scandir(results) as entries:
+        for item in entries:
+            if allowed_names is not None and item.name not in allowed_names:
+                continue
+            info = item.stat(follow_symlinks=False)
+            rows.append([item.name, info.st_size, info.st_mtime_ns])
+    rows.sort()
+    return digest(encode(rows))
+
+
+def _read_raw_cache_doc(root, *, segment=None):
+    path = safe_path(root, _counts_cache_file(segment))
+    if not path.is_file():
+        return None
+    try:
+        cached = decode(read(path, 256 * 1024))
+    except (OSError, ValueError):
+        return None
+    return cached if type(cached) is dict else None
+
+
+def _valid_batch_receipt(rec, *, require_slots=False):
+    if not (
+        type(rec) is dict
+        and type(rec.get("token")) is str
+        and type(rec.get("payload_sha")) is str
+        and type(rec.get("confirmed")) is int
+        and type(rec.get("held")) is int
+        and rec["confirmed"] >= 0
+        and 0 <= rec["held"] <= rec["confirmed"]
+    ):
+        return False
+    if require_slots:
+        slots = rec.get("slots")
+        if (
+            type(slots) is not list
+            or len(slots) != rec["confirmed"]
+            or any(
+                type(pair) is not list
+                or len(pair) != 2
+                or type(pair[0]) is not str
+                or type(pair[1]) is not str
+                for pair in slots
+            )
+        ):
+            return False
+        aliases = rec.get("aliases")
+        if aliases is not None and (
+            type(aliases) is not dict
+            or any(type(k) is not str or type(v) is not str for k, v in aliases.items())
+        ):
+            return False
+    return True
+
+
+def _valid_active_window(rec):
+    if not (
+        type(rec) is dict
+        and type(rec.get("token")) is str
+        and type(rec.get("slots")) is list
+        and rec["slots"]
+        and all(
+            type(pair) is list
+            and len(pair) == 2
+            and type(pair[0]) is str
+            and type(pair[1]) is str
+            for pair in rec["slots"]
+        )
+    ):
+        return False
+    aliases = rec.get("aliases")
+    if aliases is not None and (
+        type(aliases) is not dict
+        or any(type(k) is not str or type(v) is not str for k, v in aliases.items())
+    ):
+        return False
+    wb = rec.get("wire_bytes")
+    if wb is not None and (type(wb) is not int or wb < 0):
+        return False
+    return True
+
+
+def _read_cache_doc(root, results, total_saved, *, segment=None, allowed_names=None):
+    cached = _read_raw_cache_doc(root, segment=segment)
+    if cached is None:
+        return None
+    fp = _results_dir_fingerprint(results, allowed_names=allowed_names)
+    if not (
+        cached.get("names_sha") == fp
+        and cached.get("total") == total_saved
+        and type(cached.get("held")) is int
+        and 0 <= cached["held"] <= total_saved
+    ):
+        return None
+    lb = cached.get("last_batch")
+    if lb is not None and not _valid_batch_receipt(lb):
+        return None
+    pb = cached.get("pending_batch")
+    if pb is not None and not _valid_batch_receipt(pb, require_slots=True):
+        return None
+    aw = cached.get("active_window")
+    if aw is not None and not _valid_active_window(aw):
+        return None
+    wb = cached.get("wire_bytes")
+    if wb is not None and (type(wb) is not int or wb < 0):
+        return None
+    return cached
+
+
+def _write_cache_doc(
+    root,
+    results,
+    total_saved,
+    holds,
+    *,
+    segment=None,
+    allowed_names=None,
+    last_batch=None,
+    pending_batch=None,
+    active_window=None,
+    wire_bytes=None,
+):
+    fp = _results_dir_fingerprint(results, allowed_names=allowed_names)
+    doc = {"names_sha": fp, "total": total_saved, "held": holds}
+    if last_batch is not None:
+        doc["last_batch"] = last_batch
+    if pending_batch is not None:
+        doc["pending_batch"] = pending_batch
+    if active_window is not None:
+        doc["active_window"] = active_window
+    if wire_bytes is not None and wire_bytes > 0:
+        doc["wire_bytes"] = wire_bytes
+    atomic(safe_path(root, _counts_cache_file(segment)), encode(doc))
+
+
+def _read_counts_cache(root, results, total_saved, *, segment=None, allowed_names=None):
+    doc = _read_cache_doc(root, results, total_saved, segment=segment, allowed_names=allowed_names)
+    return doc["held"] if doc is not None else None
+
+
+def _write_counts_cache(root, results, total_saved, holds, *, segment=None, allowed_names=None):
+    _write_cache_doc(root, results, total_saved, holds, segment=segment, allowed_names=allowed_names)
+
+
+def _jsonl_dumps(obj):
+    return (
+        json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def _jsonl_line_bytes(obj):
+    return (_jsonl_dumps(obj) + "\n").encode("utf-8")
+
+
+def _pack_unit_key(spec):
+    uid = spec.get("unit_id")
+    if uid is not None:
+        return str(uid)
+    m = _UNIT_ID_FROM_WP_RE.search(str(spec.get("workpack_id") or ""))
+    return m.group(1) if m else None
+
+
+def _short_pack_label(workpack_id):
+    return _SHORT_WP_SUFFIX_RE.sub("", str(workpack_id))
+
+
+def _compact_glossary_tuple(term):
+    jp = str(term.get("jp") or "")
+    en = str(term.get("en") or term.get("preferred_en") or "")
+    swap_avoids = term.get("swap_avoids") or ()
+    swapped_ci = {
+        str(s.get("bad") or "").strip().casefold()
+        for s in swap_avoids
+        if isinstance(s, dict) and not s.get("case_sensitive") and str(s.get("bad") or "").strip()
+    }
+    swapped_cs = {
+        str(s.get("bad") or "").strip()
+        for s in swap_avoids
+        if isinstance(s, dict) and s.get("case_sensitive") and str(s.get("bad") or "").strip()
+    }
+    avoid = [
+        str(a) for a in (term.get("avoid") or ())
+        if str(a) and str(a).strip().casefold() not in swapped_ci and str(a).strip() not in swapped_cs
+    ]
+    extra = {}
+    if term.get("plural_en"):
+        extra["plural"] = term["plural_en"]
+    if term.get("notes"):
+        extra["note"] = term["notes"]
+    if term.get("matched_surfaces") and term["matched_surfaces"] != [jp]:
+        extra["surfaces"] = term["matched_surfaces"]
+    if term.get("observed_forms"):
+        extra["forms"] = term["observed_forms"]
+    if extra:
+        return [jp, en, avoid, extra]
+    if avoid:
+        return [jp, en, avoid]
+    return [jp, en]
+
+
+def _entry_jp_text(entry, ptype):
+    if ptype == "skill_effects":
+        parts = [str(entry.get("jp_popup") or "")]
+        if entry.get("skill_name_jp"):
+            parts.append(str(entry["skill_name_jp"]))
+        if entry.get("skill_desc_jp"):
+            parts.append(str(entry["skill_desc_jp"]))
+        return "\n".join(parts)
+    return str(entry.get("jp") or "")
+
+
+def _glossary_term_matches_text(term, text):
+    surfaces = [str(s) for s in (term.get("matched_surfaces") or ()) if str(s)]
+    jp = str(term.get("jp") or "")
+    if jp and jp not in surfaces:
+        surfaces.append(jp)
+    return any(s in text for s in surfaces)
+
+
+def _filter_sliced_packet_glossary(packet, included_entries, ptype):
+    terms = packet.get("glossary") or ()
+    if not terms or len(included_entries) >= len(packet.get("entries") or ()):
+        return terms
+    included_ids = {item_id_of(e, ptype) for e in included_entries}
+    included_text = "\n".join(_entry_jp_text(e, ptype) for e in included_entries)
+    excluded_text = "\n".join(
+        _entry_jp_text(e, ptype)
+        for e in (packet.get("entries") or ())
+        if item_id_of(e, ptype) not in included_ids
+    )
+    if not excluded_text:
+        return terms
+    kept = []
+    for term in terms:
+        if _glossary_term_matches_text(term, included_text) or not _glossary_term_matches_text(term, excluded_text):
+            kept.append(term)
+    return kept
+
+

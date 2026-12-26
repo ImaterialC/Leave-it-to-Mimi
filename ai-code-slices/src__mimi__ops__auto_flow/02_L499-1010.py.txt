@@ -1,0 +1,512 @@
+def auto_start(
+    cfg: MimiConfig,
+    *,
+    mode: str,
+    only: str | None = None,  # None (unified) | "ordinary" | "skill"
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    max_packs: int | None = None,
+    workers: int | None = None,
+    batches: int | None = None,
+    lanes: list[str] | None = None,
+    unlimited: bool = False,
+    open_browser: bool = True,
+    dashboard_url: str | None = None,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Pack the unified Mimi delta and open worker_dashboard.html.
+
+    Supports 4 distinct modes (full remaining backlog by default):
+      - agent:  single unbounded autonomous job (w01 = 100% backlog; opt-in --workers N splits evenly)
+      - hybrid: parallel Agent batches (b01..bM) each subdivided into Web AI segments (w01..wN)
+      - zip:    Web AI upload/download bundles (w01..wN)
+      - github: private board PR lane (bounded cleanly by GitHub's 1,800-pack / 4,000-file ceiling)
+    """
+    if mode not in ("agent", "zip", "github", "hybrid"):
+        raise ValueError(f"Unsupported worker mode: {mode!r}")
+    if only not in (None, "ordinary", "skill"):
+        raise ValueError(f"Unsupported --only filter: {only!r}")
+    if unlimited and (max_packs is not None or workers is not None or batches is not None):
+        raise ValueError("--unlimited cannot be combined with --max-packs, --workers, or --batches")
+    if workers is not None and workers < 1:
+        raise ValueError("--workers must be >= 1")
+    if batches is not None and batches < 1:
+        raise ValueError("--batches must be >= 1")
+    if max_packs is not None and max_packs < 1:
+        raise ValueError("--max-packs must be >= 1")
+
+    manifest.root(cfg)
+    if manifest.get_pointer(cfg).get("active"):
+        raise ValueError("An active job already exists. Collect & Apply (Option 2) or close it first.")
+
+    glossary = _load_active_glossary(cfg)
+    prog = get_progress(progress)
+    is_hybrid = mode == "hybrid"
+    wave_cfg = cfg.ops.agent_wave
+    hybrid_cfg = cfg.ops.hybrid
+
+    configured_pack_limit = (cfg.ops.auto_batch_packs or {}).get(mode)
+    if unlimited:
+        pack_limit: int | None = None
+        target_workers: int | None = None
+        target_batches: int | None = None
+    elif max_packs is not None:
+        pack_limit = max_packs
+        target_workers = None
+        target_batches = None
+    elif (mode == "agent" and workers is not None) or (is_hybrid and batches is not None):
+        pack_limit = None
+        target_workers = workers if mode == "agent" else None
+        target_batches = batches if is_hybrid else None
+    elif configured_pack_limit is not None and configured_pack_limit > 0:
+        pack_limit = int(configured_pack_limit)
+        target_workers = None
+        target_batches = None
+    else:
+        pack_limit = None
+        target_workers = wave_cfg.workers_per_wave if mode == "agent" else None
+        target_batches = hybrid_cfg.batches_per_wave if is_hybrid else None
+
+    skill_pack_size = AGENT_SKILL_PACK_SIZE if mode in ("agent", "hybrid") else SKILL_PACK_DEFAULT_SIZE
+    skill_absorb_tail = True
+
+    preset = getattr(cfg.ops, "agent_preset" if is_hybrid else f"{mode}_preset")
+    initial_cap = PRESETS[preset]
+
+    warnings: list[str] = []
+    active_lanes: list[str] | None = None
+    board = None
+    if is_hybrid:
+        # Defer network github.Board.verify() until after partitioning confirms GitHub fits.
+        active_lanes, board, warnings = _resolve_hybrid_lanes(cfg, lanes, verify_board=False)
+    elif mode == "github":
+        board = wizard.selected_board(cfg)
+        github.Board(cfg.ops.credential_name).verify(board)
+
+    deferred = 0
+    selected_packs: list[dict[str, Any]] = []
+    selected_packets: dict[str, bytes] = {}
+    selected_assignments: dict[str, dict[str, Any]] = {}
+    generation_label = "auto"
+
+    # Decide pack allocation across ordinary & skill_effects (homogeneous typed packs inside one unified dispatch)
+    want_ordinary = only in (None, "ordinary")
+    want_skills = only in (None, "skill") and categories is None
+
+    skill_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
+    sk_pending_count = int((skill_state.get("summary") or {}).get("pending", 0))
+
+    identity = manifest.current(cfg, glossary)
+
+    # Identify characters that already have partial Mimi progress so cohesive auto_start finishes them first
+    in_progress_units: list[int] = []
+    if categories is None and unit_ids is None:
+        prog_uids: set[int] = set()
+        for g in (skill_state.get("groups") or {}).values():
+            if g.get("removed") or g.get("status") != "VERIFIED":
+                continue
+            owners = [int(u) for u in (g.get("owner_units") or ())]
+            if len(owners) == 1:
+                prog_uids.add(owners[0])
+        if cfg.workspace_db_path.is_file():
+            sa_lit_filter = (
+                ""
+                if cfg.include_skill_action_literals
+                else (
+                    "AND NOT (e.source_table = 'skill_action' "
+                    "AND e.field_path IN ('description', 'level_up_disp'))"
+                )
+            )
+            with open_workspace_readonly(cfg.workspace_db_path) as ro:
+                for r in ro.execute(
+                    f"""
+                    SELECT DISTINCT e.primary_unit_id
+                    FROM entries e
+                    JOIN translations t ON t.entry_id = e.entry_id
+                    WHERE e.presence_status = 'ACTIVE'
+                      AND e.primary_unit_id IS NOT NULL
+                      AND t.status IN ('REVIEWED', 'APPROVED')
+                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?, ?, ?)
+                      AND t.source_sha256 = e.source_sha256
+                      AND COALESCE(t.en_text, '') != ''
+                      {sa_lit_filter}
+                    """,
+                    tuple(ALL_DETERMINISTIC_ORIGINS),
+                ).fetchall():
+                    prog_uids.add(int(r["primary_unit_id"]))
+        in_progress_units = sorted(prog_uids)
+
+    # 1. Select packs: full backlog by default (or explicit opt-in --batches / --max-packs slice).
+    if pack_limit is None:
+        wave_ord_soft = (
+            target_batches * wave_cfg.soft_ordinary_entries
+            if (is_hybrid and target_batches is not None)
+            else None
+        )
+        wave_ord_hard = (
+            target_batches * wave_cfg.hard_ordinary_entries
+            if (is_hybrid and target_batches is not None)
+            else None
+        )
+        if want_ordinary:
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=wave_ord_hard,
+                    soft_entry_limit=wave_ord_soft,
+                    dispatch_limit=0,
+                    write_prompts=False,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
+                )
+            deferred = split_res.deferred
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(
+                    cfg.workspace_db_path
+                ) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
+                        conn, cfg, glossary, identity, mode=mode,
+                    )
+                generation_label = gen
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
+
+        if want_skills and sk_pending_count > 0:
+            active_skill_state = skill_state
+            if is_hybrid and target_batches is not None:
+                chosen_ord_units = sorted(
+                    {int(p["unit_id"]) for p in selected_packs if p.get("unit_id") is not None}
+                )
+                skill_cap = (
+                    target_batches * wave_cfg.max_skill_groups
+                    if selected_packs
+                    else target_batches * wave_cfg.skill_only_max_groups
+                )
+                active_skill_state = _select_bounded_skill_state(
+                    skill_state,
+                    unit_ids=unit_ids,
+                    chosen_ord_units=chosen_ord_units,
+                    priority_units=in_progress_units,
+                    max_groups=skill_cap,
+                )
+            if selected_packs:
+                selected_packs, sk_packets = _interleave_agent_skills(
+                    selected_packs,
+                    active_skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    priority_units=in_progress_units,
+                    generation=generation_label,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                )
+            else:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    active_skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    priority_unit_ids=in_progress_units or None,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
+    else:
+        if want_ordinary and want_skills and sk_pending_count > 0:
+            skill_quota = max(1, pack_limit // 4) if pack_limit >= 2 else 0
+            ord_quota = max(1, pack_limit - skill_quota)
+        elif want_skills and not want_ordinary:
+            skill_quota = pack_limit
+            ord_quota = 0
+        else:
+            ord_quota = pack_limit
+            skill_quota = 0
+
+        ord_unit_ids: list[int] = []
+        if ord_quota > 0:
+            entry_limit = ord_quota * initial_cap.split.max_entries_per_batch
+            with WorkspaceStore(cfg.workspace_db_path) as store:
+                split_res = split_workpacks(
+                    store=store,
+                    workpack_dir=cfg.workpack_dir,
+                    glossary=glossary,
+                    split_config=initial_cap.split,
+                    statuses=AUTO_ORDINARY_STATUSES,
+                    categories=categories,
+                    unit_ids=unit_ids,
+                    limit=entry_limit,
+                    dispatch_limit=ord_quota,
+                    write_prompts=False,
+                    pattern_rules_path=cfg.pattern_rules_path,
+                    include_skill_action_literals=cfg.include_skill_action_literals,
+                    exclude_mimi_done=True,
+                    unit_first=(categories is None),
+                    priority_unit_ids=in_progress_units or None,
+                    progress=progress,
+                )
+            deferred = split_res.deferred
+            if split_res.workpacks_created > 0:
+                with prog.stage("Verifying ordinary workpacks"), open_workspace_readonly(
+                    cfg.workspace_db_path
+                ) as conn:
+                    conn.execute("BEGIN")
+                    gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
+                        conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
+                    )
+                seen_ouids: set[int] = set()
+                for p in ord_packs:
+                    if p.get("unit_id") is not None:
+                        ouid = int(p["unit_id"])
+                        if ouid not in seen_ouids:
+                            seen_ouids.add(ouid)
+                            ord_unit_ids.append(ouid)
+                generation_label = gen
+                selected_packs.extend(ord_packs)
+                selected_packets.update(ord_packets)
+                selected_assignments.update(ord_assignments)
+
+        remaining_slots = pack_limit - len(selected_packs)
+        if want_skills and remaining_slots > 0:
+            target_sk_packs = max(skill_quota, remaining_slots)
+            if unit_ids is not None:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+            elif ord_unit_ids:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=ord_unit_ids,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+                if len(sk_specs) < target_sk_packs:
+                    picked_gids = {eid for sp in sk_specs for eid in sp["entry_ids"]}
+                    extra_specs, extra_packets = build_skill_workpacks(
+                        skill_state,
+                        glossary=glossary,
+                        unit_ids=None,
+                        priority_unit_ids=in_progress_units or None,
+                        exclude_group_ids=picked_gids,
+                        max_packs=target_sk_packs - len(sk_specs),
+                        pack_size=skill_pack_size,
+                        absorb_tail=skill_absorb_tail,
+                        generation_tag=generation_label,
+                    )
+                    sk_specs.extend(extra_specs)
+                    sk_packets.update(extra_packets)
+            else:
+                sk_specs, sk_packets = build_skill_workpacks(
+                    skill_state,
+                    glossary=glossary,
+                    unit_ids=None,
+                    priority_unit_ids=in_progress_units or None,
+                    max_packs=target_sk_packs,
+                    pack_size=skill_pack_size,
+                    absorb_tail=skill_absorb_tail,
+                    generation_tag=generation_label,
+                )
+            selected_packs.extend(sk_specs)
+            selected_packets.update(sk_packets)
+
+    if not selected_packs:
+        return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
+
+    worker_groups = None
+    nested_batches = None
+    ws = hybrid_cfg.web_segment
+    if is_hybrid:
+        assert active_lanes is not None
+        nested_batches = partition_nested_hybrid(
+            selected_packs,
+            agent_cfg=wave_cfg,
+            hybrid_cfg=hybrid_cfg,
+            max_batches=target_batches,
+            max_packs_per_batch=None,
+        )
+        selected_packs = [pack for batch in nested_batches for pack in batch["packs"]]
+        kept_pids = {pack["workpack_id"] for pack in selected_packs}
+        selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+        selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
+        seg_count = sum(len(batch["segments"]) for batch in nested_batches)
+        if "github" in active_lanes:
+            if _exceeds_github_board_limit(len(selected_packs), seg_count):
+                if hybrid_cfg.require_github_board or active_lanes == ["github"]:
+                    raise ValueError(
+                        f"Hybrid dispatch has {len(selected_packs)} packs across {seg_count} segments, "
+                        f"exceeding GitHub's board limit ({GITHUB_SAFE_MAX_PACKS} packs / "
+                        f"{GITHUB_MAX_WALK_FILES} files). Pass --batches N or omit 'github' from --lanes."
+                    )
+                warnings.append(
+                    f"GitHub lane skipped for this run ({len(selected_packs)} packs / {seg_count} segments "
+                    f"exceed GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / {GITHUB_MAX_WALK_FILES}-file "
+                    "board limit). Agent and ZIP lanes published the full backlog; pass --batches N "
+                    "to include GitHub."
+                )
+                active_lanes = [item for item in active_lanes if item != "github"]
+                board = None
+            elif board is not None:
+                try:
+                    github.Board(cfg.ops.credential_name).verify(board)
+                except (ValueError, OSError) as exc:
+                    if hybrid_cfg.require_github_board or active_lanes == ["github"]:
+                        raise
+                    warnings.append(
+                        f"GitHub lane disabled for this run (board unavailable: {exc}). "
+                        "Continuing with remaining lanes."
+                    )
+                    active_lanes = [item for item in active_lanes if item != "github"]
+                    board = None
+        capacity = agent_capacity(initial_cap, selected_packs)
+    elif mode == "agent":
+        if target_workers is not None and target_workers > 1:
+            worker_groups = partition_even_workers(selected_packs, target_workers)
+        else:
+            worker_groups = [selected_packs]
+        capacity = agent_capacity(initial_cap, selected_packs)
+    elif mode == "zip":
+        worker_groups = partition_bounded_workers(
+            selected_packs,
+            max_workers=None,
+            soft_ordinary_entries=ws.soft_ordinary_entries,
+            hard_ordinary_entries=ws.hard_ordinary_entries,
+            max_skill_groups=ws.max_skill_groups,
+            skill_only_max_groups=ws.max_skill_groups,
+            max_jp_chars=ws.max_jp_chars,
+            max_packet_bytes=ws.max_packet_bytes,
+            max_packs=ws.max_packs,
+        )
+        capacity = agent_capacity(initial_cap, selected_packs)
+    else:
+        worker_groups = partition_bounded_workers(
+            selected_packs,
+            max_workers=None,
+            soft_ordinary_entries=ws.soft_ordinary_entries,
+            hard_ordinary_entries=ws.hard_ordinary_entries,
+            max_skill_groups=ws.max_skill_groups,
+            skill_only_max_groups=ws.max_skill_groups,
+            max_jp_chars=ws.max_jp_chars,
+            max_packet_bytes=ws.max_packet_bytes,
+            max_packs=ws.max_packs,
+        )
+        if _exceeds_github_board_limit(len(selected_packs), len(worker_groups)):
+            trimmed_groups: list[list[dict[str, Any]]] = []
+            trimmed_packs = 0
+            for grp in worker_groups:
+                if trimmed_groups and _exceeds_github_board_limit(
+                    trimmed_packs + len(grp), len(trimmed_groups) + 1
+                ):
+                    break
+                trimmed_groups.append(grp)
+                trimmed_packs += len(grp)
+            omitted = len(selected_packs) - trimmed_packs
+            worker_groups = trimmed_groups
+            selected_packs = [pack for grp in worker_groups for pack in grp]
+            kept_pids = {pack["workpack_id"] for pack in selected_packs}
+            selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
+            selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
+            warnings.append(
+                f"GitHub board capped this run at {len(selected_packs)} packs ({len(worker_groups)} workers; "
+                f"{omitted} remaining pack(s) deferred to stay within GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / "
+                f"{GITHUB_MAX_WALK_FILES}-file board ceiling)."
+            )
+        capacity = agent_capacity(initial_cap, selected_packs)
+
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
+            directory, run, _ = manifest.freeze(
+                cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
+                board=board, synthetic=False, assignments=selected_assignments,
+                worker_groups=worker_groups,
+                nested_batches=nested_batches,
+                lanes=active_lanes,
+            )
+            state = wizard.publish(cfg, directory, run, {"status": "PREPARED"})
+            counts = {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0}
+            dash_path = dashboard.render(cfg, directory, run, state, {}, {}, counts)
+
+    clipboard_copied: bool | None = None
+    agent_extra: dict[str, Any] = {}
+    if is_hybrid:
+        agent_extra["lanes"] = list(state.get("published_lanes") or active_lanes or ())
+        agent_extra["batches"] = [b["batch_id"] for b in (run.get("batches") or ())]
+        agent_extra["segments"] = [w["worker_id"] for w in run["workers"]]
+        if "agent" in agent_extra["lanes"]:
+            jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+            agent_extra["job_dirs"] = [str(jobs_root / b["batch_id"]) for b in (run.get("batches") or ())]
+        if "zip" in agent_extra["lanes"]:
+            agent_extra["zip_files"] = [
+                str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
+            ]
+            agent_extra["inbox_dir"] = str(manifest.root(cfg) / "inbox")
+        if state.get("publication_sha"):
+            agent_extra["publication_sha"] = state["publication_sha"]
+    elif mode == "agent":
+        jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
+        job_dir = jobs_root / run["workers"][0]["worker_id"]
+        ptypes = sorted({str(p.get("pack_type") or "ordinary") for p in run["workers"][0]["packs"]})
+        if len(run["workers"]) == 1:
+            prompt_text = agent_job.prompt(
+                run["run_id"],
+                run["workers"][0]["worker_id"],
+                job_dir=job_dir,
+                pack_types=ptypes,
+                project_root=cfg.project_root,
+                total_workers=1,
+            )
+            agent_extra["job_dir"] = str(job_dir)
+            agent_extra["prompt_file"] = str(job_dir / "PROMPT.txt")
+            clipboard_copied = agent_job.copy_to_clipboard(prompt_text)
+            agent_extra["clipboard_copied"] = clipboard_copied
+        else:
+            agent_extra["job_dirs"] = [str(jobs_root / w["worker_id"]) for w in run["workers"]]
+            agent_extra["workers"] = [w["worker_id"] for w in run["workers"]]
+
+    if is_hybrid:
+        should_open_browser = open_browser and hybrid_cfg.auto_open_dashboard
+    else:
+        should_open_browser = open_browser
+    opened = wizard.open_dashboard(dash_path, should_open_browser, url=dashboard_url)
+    result: dict[str, Any] = {
+        "status": state["status"],
+        "dispatch_id": run["run_id"],
+        "mode": mode,
+        "packs": len(selected_packs),
+        "worker_count": len(run["workers"]),
+        "deferred": deferred,
+        "pack_types": run.get("pack_types", ["ordinary"]),
+        "entries": sum(len(p["entry_ids"]) for p in selected_packs),
+        "dashboard": str(dash_path),
+        "warnings": warnings,
+        **opened,
+        **agent_extra,
+    }
+    if mode == "zip":
+        result["zip_files"] = [
+            str(directory / "out" / name) for name in (state.get("artifacts") or {}).values()
+        ]
+        result["inbox_dir"] = str(manifest.root(cfg) / "inbox")
+    return result
+
+

@@ -1,0 +1,328 @@
+"""Deterministic Glossary v4 Placeholder, Restoration & Avoid Engine (safe-external)."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from .catalog import MAX_INPUT_CHARS, MAX_LEDGER_ITEMS, GlossaryV4Error, rule_view
+from .contexts import ALLOWED_CONTEXTS
+
+RAW_SENTINEL = "[[G_"
+TOKEN_RE = re.compile(r"\[\[G_(F|M|PL|IT|U)_(\d{4,})(?::([a-z0-9_]+))?\]\]")
+ANY_BRACKET_TOKEN_RE = re.compile(r"\[\[G_[^\]]*\]\]", re.IGNORECASE)
+# CONTRACT.md §5 exact XU003 leak scanner (Python Unicode semantics, NO IGNORECASE, NO ASCII).
+LEAK_RE = re.compile(
+    r"\[\[[Gg]_[^\]]*\]\]|\[\[[Gg]_|"
+    r"(?<![A-Za-z0-9_])[Gg]_[A-Za-z]+_\d{4,}(?::[A-Za-z0-9_]+)?(?![A-Za-z0-9_])"
+)
+# CONTRACT.md §5 exact fixed TL_NOTE_LEAK rule (never compiled from candidate JSON).
+TL_NOTE_LEAK_RE = re.compile(r"\bTL\s*Note\s*:", re.IGNORECASE)
+
+PURE_KATAKANA_RE = re.compile(r"^[ァ-ヶー・＝=＆&]+$")
+KATAKANA_CHAR_RE = re.compile(r"[ァ-ヶー]")
+TRAILING_ELONGATION_RE = re.compile(
+    r"^([ーッっ]+)(?=$|[\s。、！？!?…「」『』（）()♪☆♡～〜・,.:;\"'\\])"
+)
+ELONGATED_HONORIFIC_RE = re.compile(
+    r"^(?:さ[ー～〜]+ん|く[ー～〜]+ん|ちゃ[ー～〜]+ん|さま[ー～〜]+|せんぱ[ー～〜]+い|せんせ[ー～〜]+い|きゅ[ー～〜]+ん|は[ー～〜]+ん|た[ー～〜]+ん|っち[ー～〜]+)"
+)
+PROTECTED_SPAN_RE = re.compile(
+    r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
+    r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
+    r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[/?size(?:=[^\]\r\n]*)?\]"
+    r"|\[url=[^\]\r\n]*\]|\[/url\]"
+    r"|\[/\]"
+    r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
+    r"|\{[A-Za-z0-9_]+\}"
+    r"|%[sd]"
+    r"|\\n|\r\n|\r|\n|%3D",
+    re.IGNORECASE,
+)
+# Same as PROTECTED_SPAN_RE minus newline tokens (for Mimi newline_strip / adaptive_newlines).
+STRUCTURAL_PROTECTED_RE = re.compile(
+    r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
+    r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
+    r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
+    r"|\[/?size(?:=[^\]\r\n]*)?\]"
+    r"|\[url=[^\]\r\n]*\]|\[/url\]"
+    r"|\[/\]"
+    r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
+    r"|\{[A-Za-z0-9_]+\}"
+    r"|%[sd]"
+    r"|%3D",
+    re.IGNORECASE,
+)
+KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・… \t\u3000]+)$")
+KISHI_STUTTER_RE = re.compile(r"(?:^|[\s「『（(。！？!?…　]|\\n)き[、・…]+$")
+FIRST_PERSON_EN_RE = re.compile(
+    r"\b(?:I|I'm|I'll|I've|I'd|me|my|mine|myself|we|we're|we'll|we've|we'd|us|our|ours|ourselves)\b",
+    re.IGNORECASE,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class LedgerItem:
+    token: str
+    tag: str
+    token_id: int
+    entity_id: int
+    source_entry_id: int
+    en: str
+    slot: str | None = None
+    slot_en: str | None = None
+    matched_jp: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "token": self.token,
+            "tag": self.tag,
+            "token_id": self.token_id,
+            "entity_id": self.entity_id,
+            "source_entry_id": self.source_entry_id,
+            "en": self.en,
+            "slot": self.slot,
+            "slot_en": self.slot_en,
+            "matched_jp": self.matched_jp,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> LedgerItem:
+        return cls(
+            token=str(data["token"]),
+            tag=str(data["tag"]),
+            token_id=int(data["token_id"]),
+            entity_id=int(data["entity_id"]),
+            source_entry_id=int(data["source_entry_id"]),
+            en=str(data["en"]),
+            slot=data.get("slot"),
+            slot_en=data.get("slot_en"),
+            matched_jp=str(data.get("matched_jp", "")),
+        )
+
+
+@dataclass
+class SubstituteOutput:
+    masked_jp: str
+    ledger: list[LedgerItem]
+    active_unmasked_terms: list[dict[str, str]]
+    stutter_skips: list[tuple[str, str]] = field(default_factory=list)
+    unconfirmed: list[str] = field(default_factory=list)
+
+
+@dataclass
+class IntegrityReport:
+    status: str  # "pass" | "soft_flag" | "hard_reject"
+    restored_en: str | None
+    hard_errors: list[str] = field(default_factory=list)
+    soft_flags: list[str] = field(default_factory=list)
+    avoid_warnings: list[str] = field(default_factory=list)
+
+
+def _find_all_intervals(text: str, needle: str) -> list[tuple[int, int]]:
+    if not needle:
+        return []
+    out: list[tuple[int, int]] = []
+    pos = 0
+    while True:
+        idx = text.find(needle, pos)
+        if idx == -1:
+            break
+        out.append((idx, idx + len(needle)))
+        pos = idx + 1
+    return out
+
+
+def _overlaps_any(start: int, end: int, intervals: Sequence[tuple[int, int]]) -> bool:
+    for a, b in intervals:
+        if start < b and a < end:
+            return True
+    return False
+
+
+def _build_shadow_view(raw_text: str) -> tuple[str, list[int]]:
+    chars: list[str] = []
+    raw_indices: list[int] = []
+    i = 0
+    n = len(raw_text)
+    while i < n:
+        if i + 1 < n and raw_text[i] == "\\" and raw_text[i + 1] == "n":
+            i += 2
+            continue
+        if i + 1 < n and raw_text[i] == "\r" and raw_text[i + 1] == "\n":
+            i += 2
+            continue
+        if raw_text[i] in ("\r", "\n"):
+            i += 1
+            continue
+        chars.append(raw_text[i])
+        raw_indices.append(i)
+        i += 1
+    return "".join(chars), raw_indices
+
+
+def _shadow_exclude_intervals(
+    raw_text: str,
+    shadow_text: str,
+    shadow_to_raw: list[int],
+    excludes: Sequence[str],
+) -> list[tuple[int, int]]:
+    intervals: list[tuple[int, int]] = []
+    for ex in excludes:
+        if not ex:
+            continue
+        if ex in raw_text:
+            intervals.extend(_find_all_intervals(raw_text, ex))
+        if ex in shadow_text:
+            for s_start, s_end in _find_all_intervals(shadow_text, ex):
+                r_start = shadow_to_raw[s_start]
+                r_end = shadow_to_raw[s_end - 1] + 1
+                intervals.append((r_start, r_end))
+    return intervals
+
+
+def compile_avoid_re(term: str, *, case_sensitive: bool = False) -> re.Pattern[str]:
+    flags = 0 if case_sensitive else re.IGNORECASE
+    return re.compile(
+        rf"(?<![A-Za-z0-9'\u2019]){re.escape(term)}(?![A-Za-z0-9])",
+        flags,
+    )
+
+
+def avoid_pattern_for_entry(term: str, entry: dict[str, Any]) -> re.Pattern[str]:
+    pat = compile_avoid_re(term, case_sensitive=False)
+    en_val = entry.get("en", "")
+    plural_val = entry.get("plural_en", "")
+    if (en_val and pat.search(en_val)) or (plural_val and pat.search(plural_val)):
+        return compile_avoid_re(term, case_sensitive=True)
+    return pat
+
+
+class GlossaryPlaceholderEngine:
+    """Safe-external v4 substitution and restoration engine (fixed local rules, bounded work)."""
+
+    def __init__(self, glossary_data: dict[str, Any], *, safe_external: bool = True) -> None:
+        if glossary_data.get("schema_version") != 3:
+            raise GlossaryV4Error(
+                f"Expected rule_view schema_version == 3, got {glossary_data.get('schema_version')!r}",
+                code="invalid_rule_view",
+            )
+        self.data = glossary_data
+        self.safe_external = safe_external
+        self.entries_by_id: dict[int, dict[str, Any]] = {}
+        self.active_entries: list[dict[str, Any]] = []
+        for entry in glossary_data.get("entries", []):
+            eid = int(entry["id"])
+            self.entries_by_id[eid] = entry
+            if entry.get("status", "active") == "active":
+                self.active_entries.append(entry)
+
+        hon = glossary_data.get("honorifics", {})
+        self.suffixes: list[tuple[str, str, str]] = []
+        self.slot_to_en: dict[str, str] = {}
+        for item in hon.get("suffixes", []):
+            slot = item["slot"]
+            en_suf = item["en"]
+            self.slot_to_en[slot] = en_suf
+            for sjp in item["jp"]:
+                self.suffixes.append((sjp, slot, en_suf))
+        self.suffixes.sort(key=lambda x: (-len(x[0]), x[0]))
+        self.suffix_lexeme_excludes: tuple[str, ...] = tuple(hon.get("suffix_lexeme_excludes", []))
+
+        # CONTRACT.md §6: bind TL_NOTE_LEAK strictly to fixed local compiled regex (never external re.compile).
+        self.forbidden_rhs: list[tuple[str, re.Pattern[str], str]] = [
+            ("TL_NOTE_LEAK", TL_NOTE_LEAK_RE, "Translator notes are forbidden inside XUAT values.")
+        ]
+
+        self.maskable_surfaces: list[tuple[str, dict[str, Any]]] = []
+        self.maskable_entries_by_surface: dict[str, list[dict[str, Any]]] = {}
+        self.unmasked_surfaces: list[tuple[str, dict[str, Any]]] = []
+        for entry in self.active_entries:
+            mode = entry.get("mode", "prompt_only")
+            cat = entry["category"]
+            surfaces = [entry["jp"], *entry.get("aliases_jp", [])]
+            if cat in ("character", "nickname") and mode in ("auto", "context_gated"):
+                for s in surfaces:
+                    if s:
+                        self.maskable_surfaces.append((s, entry))
+                        self.maskable_entries_by_surface.setdefault(s, []).append(entry)
+            elif cat in ("character", "guild", "term", "nickname") and mode == "prompt_only":
+                for s in surfaces:
+                    if s:
+                        self.unmasked_surfaces.append((s, entry))
+
+    @classmethod
+    def from_dir(cls, root: Path, *, safe_external: bool = True) -> GlossaryPlaceholderEngine:
+        return cls(rule_view(root), safe_external=safe_external)
+
+    def resolve_canonical(self, entry: dict[str, Any]) -> dict[str, Any]:
+        if "entity_id" in entry:
+            return self.entries_by_id[int(entry["entity_id"])]
+        return entry
+
+    def derive_tag(self, entry: dict[str, Any]) -> str:
+        canon = self.resolve_canonical(entry)
+        if canon.get("number", "singular") == "plural":
+            return "PL"
+        pronoun = canon.get("pronoun", "they")
+        if pronoun == "she":
+            return "F"
+        if pronoun == "he":
+            return "M"
+        if pronoun == "it":
+            return "IT"
+        return "U"
+
+    def token_id_for(self, entry: dict[str, Any]) -> int:
+        if entry.get("surface_role") == "alias" and "entity_id" in entry:
+            canon = self.entries_by_id[int(entry["entity_id"])]
+            if entry["en"] == canon["en"]:
+                return int(canon["id"])
+        return int(entry["id"])
+
+    def _effective_boundary(self, entry: dict[str, Any], surface: str) -> str:
+        if "boundary_override" in entry:
+            return str(entry["boundary_override"])
+        if PURE_KATAKANA_RE.match(surface):
+            return "katakana_word"
+        return "none"
+
+    def _allow_honorific_slot(self, entry: dict[str, Any]) -> bool:
+        if "allow_honorific_slot" in entry:
+            return bool(entry["allow_honorific_slot"])
+        return entry["category"] == "character" and entry.get("number", "singular") == "singular"
+
+    def _context_allows(self, entry: dict[str, Any], context: str) -> bool:
+        ctxs = entry.get("contexts", ["all"])
+        return "all" in ctxs or context in ctxs
+
+    def _is_stuttered(self, jp_text: str, start: int, surface: str) -> bool:
+        if surface.startswith("騎士") and start >= 2:
+            prefix = jp_text[max(0, start - 8) : start]
+            if KISHI_STUTTER_RE.search(prefix):
+                return True
+        if start < 2 or not PURE_KATAKANA_RE.match(surface):
+            return False
+        prefix_window = jp_text[max(0, start - 6) : start]
+        m = KATAKANA_STUTTER_RE.search(prefix_window)
+        if not m:
+            return False
+        return surface.startswith(m.group(1))
+
+    def _check_katakana_boundary(
+        self, jp_text: str, start: int, end: int
+    ) -> tuple[bool, str | None]:
+        if start > 0 and KATAKANA_CHAR_RE.match(jp_text[start - 1]):
+            return False, None
+        if end < len(jp_text) and KATAKANA_CHAR_RE.match(jp_text[end]):
+            m = TRAILING_ELONGATION_RE.match(jp_text[end:])
+            if m:
+                return True, m.group(1)
+            return False, None
+        return True, None
+
