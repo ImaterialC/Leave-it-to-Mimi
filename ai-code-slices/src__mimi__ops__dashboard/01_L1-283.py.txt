@@ -1,0 +1,283 @@
+"""Render a self-contained dashboard with static snapshot and optional live loopback health."""
+
+import re
+
+from . import agent_job, github, zip_bundle
+from .manifest import agent_jobs_run_dir, root, timestamp
+from .protocol import atomic, encode, packet_type
+
+HTML = """<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mimi worker dashboard</title>
+<style>
+body{background:#f4f2ec;color:#1d211c;font:1rem system-ui;margin:2rem auto;padding:0 1rem;max-width:74rem}
+h1,h2,h3{line-height:1.18;margin:.3rem 0}header{border-bottom:2px solid #32634e;padding-bottom:.8rem}
+article,aside,.seg-card{background:white;border:1px solid #ccd2c8;border-radius:.6rem;margin:1rem 0;padding:1rem}
+.seg-card{background:#fafbf9;border-color:#d4dcd6;margin:.6rem 0;padding:.75rem .9rem}
+.collected-card{border-color:#2d6a4f;background:#f3f9f5}
+.attention-card{border-color:#b45309;background:#fffbf2}
+.error-card{border-color:#b91c1c;background:#fef2f2}
+.running-card{border-color:#1d4ed8;background:#f0f6ff}
+button{background:#204e3b;color:white;border:0;border-radius:.35rem;padding:.45rem .75rem;margin:.25rem .35rem .25rem 0;cursor:pointer;font-size:.9rem;min-height:36px}
+button.primary{background:#186646;font-weight:600;padding:.55rem .95rem}
+button.secondary{background:#3d5a4f}
+button.github-btn{background:#24292f}
+button.filter-btn{background:#e4ede8;color:#1b4332;font-weight:600;padding:.35rem .7rem}
+button.filter-btn.active{background:#186646;color:white}
+button:disabled{background:#9aa5a0;cursor:not-allowed}
+:where(button,a,input,summary):focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.badge{display:inline-block;background:#e4ede8;color:#1b4332;border-radius:.3rem;padding:.15rem .5rem;font-size:.8rem;margin:0 .35rem .2rem 0;font-weight:600}
+.badge.healthy,.badge.collected{background:#d8f3dc;color:#1b4332}
+.badge.running{background:#dbeafe;color:#1e40af}
+.badge.attention{background:#fef3c7;color:#92400e}
+.badge.error{background:#fee2e2;color:#991b1b}
+.badge.tier{background:#ede9fe;color:#5b21b6}
+.badge.live{background:#d8f3dc;color:#1b4332}
+.badge.offline{background:#fef3c7;color:#92400e}
+.badge.overlap{background:#fef3c7;color:#92400e}
+.health-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;margin:.6rem 0}
+.inline-check{display:inline-flex;align-items:center;gap:.3rem;font-size:.9rem;color:#2b3a30;cursor:pointer}
+.inline-check input{margin:0}
+.global-issues{background:#fef2f2;border:1px solid #fca5a5;border-radius:.45rem;padding:.6rem .85rem;margin:.5rem 0;color:#7f1d1d}
+.global-issues.warn{background:#fffbf2;border-color:#fcd34d;color:#78350f}
+.prompt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem;margin:.4rem 0}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.8rem 0}
+.search-input{padding:.4rem .65rem;border:1px solid #b7c4bc;border-radius:.35rem;font-size:.9rem;min-width:14rem;margin:0}
+.seg-list{margin-top:.6rem;padding-left:.6rem;border-left:3px solid #cbd5ce}
+.issues{color:#991b1b;font-size:.9rem;margin:.3rem 0}
+.meta{color:#415547;font-size:.9rem;margin:.25rem 0}
+small,summary{color:#415547}textarea{display:block;width:98%;min-height:11rem;margin-top:.6rem;font-family:monospace;font-size:.82rem}
+a{color:#204e3b}ul{padding-left:1.3rem;margin:.3rem 0}label{display:block}input{margin:.4rem 0}
+.hidden{display:none!important}
+</style>
+<header>
+  <h1>Mimi worker dashboard <span id="mode-pill" class="badge offline">Offline Snapshot (file://)</span></h1>
+  <p id="run"></p>
+  <p id="totals"></p>
+  <div class="health-toolbar">
+    <button id="btn-check-health" type="button" class="primary">Check Batch Health</button>
+    <label class="inline-check"><input id="toggle-autorefresh" type="checkbox"> Auto-refresh (30s)</label>
+    <label id="wrap-github" class="inline-check hidden"><input id="toggle-github" type="checkbox"> Include GitHub PRs</label>
+    <button id="btn-copy-serve" type="button" class="secondary hidden">Copy Serve Command</button>
+    <span id="copy-serve-status" class="meta" role="status"></span>
+  </div>
+  <p id="health-banner" class="meta" aria-live="polite"></p>
+  <div id="global-issues" class="global-issues hidden" role="alert"></div>
+  <div id="filters" class="filters"></div>
+</header>
+<main id="workers"></main>
+<script id="snapshot" type="application/json">SNAPSHOT</script>
+<script id="mimi-live" type="application/json">LIVE_CONFIG</script>
+<script>
+"use strict";
+const view=JSON.parse(document.querySelector("#snapshot").textContent);
+const liveCfg=JSON.parse(document.querySelector("#mimi-live").textContent);
+const el=(tag,label,parent,cls)=>{const n=document.createElement(tag); if(label)n.textContent=label; if(cls)n.className=cls; parent.append(n); return n;};
+const button=(label,fn,parent,cls,disabled)=>{const b=el("button",label,parent,cls); b.type="button"; if(disabled)b.disabled=true; b.onclick=fn; return b;};
+const copyText=async(value,statusEl,parent)=>{
+  try{await navigator.clipboard.writeText(value); if(statusEl)statusEl.textContent="Copied ";}
+  catch{
+    const field=el("textarea","",parent||document.body);
+    field.value=value; field.readOnly=true; field.focus(); field.select();
+    if(statusEl)statusEl.textContent="Select and copy manually ";
+  }
+};
+const copy=(label,value,parent,cls)=>{
+  const status=el("span","",parent,"meta");
+  status.setAttribute("role","status");
+  button(label,()=>copyText(value,status,parent),parent,cls);
+};
+const healthLabel=s=>s==="collected"?"Collected":s==="running"?"Running":s==="attention"?"Attention":s==="error"?"Error":s==="idle"?"Idle":"Healthy";
+const cardCls=h=>h==="collected"?"collected-card":h==="running"?"running-card":h==="attention"?"attention-card":h==="error"?"error-card":"";
+const serveCmd="mimi dashboard --serve --open";
+const runEl=document.querySelector("#run");
+const totalsEl=document.querySelector("#totals");
+const bannerEl=document.querySelector("#health-banner");
+const globalIssuesEl=document.querySelector("#global-issues");
+const modePillEl=document.querySelector("#mode-pill");
+const checkBtn=document.querySelector("#btn-check-health");
+const autoToggle=document.querySelector("#toggle-autorefresh");
+const ghWrap=document.querySelector("#wrap-github");
+const ghToggle=document.querySelector("#toggle-github");
+const copyServeBtn=document.querySelector("#btn-copy-serve");
+const copyServeStatus=document.querySelector("#copy-serve-status");
+copyServeBtn.onclick=()=>copyText(serveCmd,copyServeStatus,copyServeBtn.parentElement);
+
+const formatRunLine=(runId,mode,profile,state,checked,lanes)=>{
+  if(!runId)return "No active dispatch · Last checked "+(checked||"");
+  return [runId,mode,profile,state,"Last checked "+checked].concat(lanes&&lanes.length?["Lanes: "+lanes.join(", ")]:[]).join(" · ");
+};
+const formatTotalsLine=(received,total,review)=>
+  received+"/"+total+" packs collected · "+review.drafts+" drafts · "+
+  review.soft_flags+" soft warnings · "+review.hard_flags+" hard flags · "+review.approved+" reviewed or approved";
+const formatHealthBanner=(checked,hs,elapsedMs,suffix)=>
+  "Health ("+checked+(typeof elapsedMs==="number"?" · "+elapsedMs+"ms":"")+"): "+
+  hs.healthy+" healthy · "+hs.running+" running · "+hs.attention+" attention · "+
+  hs.error+" error · "+hs.collected+" collected"+(suffix?" "+suffix:"");
+
+runEl.textContent=formatRunLine(view.run,view.mode,view.profile,view.state,view.checked,view.lanes);
+totalsEl.textContent=formatTotalsLine(view.received,view.total,view.review||{drafts:0,soft_flags:0,hard_flags:0,approved:0});
+
+const renderGlobalIssues=(items,opts)=>{
+  const list=(items||[]).filter(Boolean);
+  if(!list.length&&!(opts&&opts.reload)){
+    globalIssuesEl.classList.add("hidden");
+    globalIssuesEl.classList.remove("warn");
+    globalIssuesEl.replaceChildren();
+    return;
+  }
+  globalIssuesEl.classList.remove("hidden");
+  globalIssuesEl.classList.toggle("warn",Boolean(opts&&opts.warn));
+  const nodes=[];
+  if(opts&&opts.reload){
+    const p=document.createElement("p");
+    p.textContent=opts.reload+" ";
+    const b=document.createElement("button");
+    b.type="button"; b.textContent="Reload Dashboard";
+    b.onclick=()=>window.location.reload();
+    p.append(b);
+    nodes.push(p);
+  }
+  if(list.length){
+    const ul=document.createElement("ul");
+    for(const msg of list){
+      const li=document.createElement("li"); li.textContent=msg; ul.append(li);
+    }
+    nodes.push(ul);
+  }
+  globalIssuesEl.replaceChildren(...nodes);
+};
+
+if(view.healthSummary){
+  bannerEl.textContent=formatHealthBanner(
+    view.checked,view.healthSummary,view.elapsedMs,
+    liveCfg.live?"":"(offline snapshot)"
+  );
+}else if(!view.run){
+  bannerEl.textContent="No dispatch found yet. Start a job via mimi.bat or click Check Batch Health after starting one.";
+}
+renderGlobalIssues(view.globalIssues||[],{warn:false});
+
+const parent=document.querySelector("#workers");
+if(view.stale)el("p","Transport observation unavailable. Local receipts remain visible.",parent,"issues");
+
+const cards={};
+const batchRefs={};
+const workerRefs={};
+const filterable=[];
+const segWraps=[];
+let activeFilter="all";
+let searchQuery="";
+
+const setFilter=mode=>{
+  activeFilter=mode;
+  for(const btn of document.querySelectorAll(".filter-btn"))btn.classList.toggle("active",btn.dataset.f===mode);
+  const q=searchQuery.trim().toLowerCase();
+  for(const item of filterable){
+    let show=true;
+    if(mode==="remaining")show=item.status!=="collected";
+    else if(mode==="active")show=item.status==="running";
+    else if(mode==="attention")show=item.status==="attention"||item.status==="error";
+    else if(mode==="collected")show=item.status==="collected";
+    if(show&&q)show=item.searchText.includes(q);
+    item.node.classList.toggle("hidden",!show);
+  }
+};
+const filterBar=document.querySelector("#filters");
+for(const [key,label] of [["all","All"],["remaining","Remaining"],["active","Running"],["attention","Attention / Error"],["collected","Collected"]]){
+  const b=button(label,()=>setFilter(key),filterBar,"filter-btn"+(key==="all"?" active":""));
+  b.dataset.f=key;
+}
+const searchInput=el("input","",filterBar,"search-input");
+searchInput.id="search-filter";
+searchInput.type="search";
+searchInput.placeholder="Filter b01, w12, Enemies, unit...";
+searchInput.setAttribute("aria-label","Filter batches or segments");
+searchInput.oninput=()=>{searchQuery=searchInput.value||""; setFilter(activeFilter);};
+const renderPromptDetails=(items,host)=>{
+  const valid=items.filter(x=>x.text);
+  if(!valid.length)return null;
+  const d=el("details","",host);
+  el("summary","View prompts ("+valid.length+")",d);
+  for(const item of valid){
+    el("small",item.label,d);
+    const t=el("textarea","",d); t.readOnly=true; t.value=item.text;
+  }
+  return d;
+};
+const renderIssuesList=(host,items)=>{
+  const list=(items||[]).filter(Boolean);
+  if(!list.length){host.classList.add("hidden"); host.replaceChildren(); return;}
+  host.classList.remove("hidden");
+  const nodes=list.map(msg=>{const li=document.createElement("li"); li.textContent=msg; return li;});
+  host.replaceChildren(...nodes);
+};
+
+if(!view.run){
+  const empty=el("article","",parent);
+  el("h2","Idle",empty);
+  el("p","No active or previous dispatch is recorded in this workspace yet.",empty,"meta");
+}else if(view.mode==="hybrid"&&Array.isArray(view.batches)&&view.batches.length){
+  const byId=Object.fromEntries(view.workers.map(w=>[w.id,w]));
+  const collapseByDefault=view.batches.length>6;
+  if(collapseByDefault){
+    let allExpanded=false;
+    const toggleAllBtn=button("Expand All Segments",()=>{
+      allExpanded=!allExpanded;
+      for(const sw of segWraps)sw.open=allExpanded;
+      toggleAllBtn.textContent=allExpanded?"Collapse All Segments":"Expand All Segments";
+    },filterBar,"secondary");
+    toggleAllBtn.id="btn-toggle-segments";
+  }
+  for(const batch of view.batches){
+    const bCard=el("article","",parent,cardCls(batch.health));
+    el("h2",batch.id+" (Agent Batch · "+batch.workerIds.length+" segments)",bCard);
+    const badges=el("p","",bCard);
+    el("span","Agent Batch",badges,"badge tier");
+    const bHealthBadge=el("span",healthLabel(batch.health),badges,"badge "+(batch.health||"healthy"));
+    el("span",batch.scopeLabel||"Unified",badges,"badge");
+    const bOverlapBadge=el("span","Overlap",badges,"badge overlap"+(batch.overlap?"":" hidden"));
+    const bStatusEl=el("p",batch.status,bCard,"meta");
+    const bIssuesEl=el("ul","",bCard,"issues"+(batch.issues&&batch.issues.length?"":" hidden"));
+    renderIssuesList(bIssuesEl,batch.issues);
+    const bPromptNodes=[];
+    if(batch.prompt||batch.path){
+      const bar=el("div","",bCard,"prompt-bar");
+      if(batch.prompt)copy("Copy Full Batch Agent Prompt ("+batch.id+")",batch.prompt,bar,"primary");
+      if(batch.path){copy("Copy batch path",batch.path,bar,"secondary");el("span",'codex --cd "'+batch.path+'"',bar,"meta");}
+      bPromptNodes.push(bar);
+    }
+    const bCountsEl=el("p",batch.entries+" entries · "+batch.jp+" JP chars · "+batch.bytes+" bytes · "+batch.received+"/"+batch.packCount+" packs collected",bCard,"meta");
+    const bDet=renderPromptDetails([{label:"Full Batch Agent Prompt ("+batch.id+")",text:batch.prompt}],bCard);
+    if(bDet)bPromptNodes.push(bDet);
+    if(batch.health==="collected"){for(const pn of bPromptNodes)pn.classList.add("hidden");}
+    const segWrap=el("details","",bCard);
+    if(!collapseByDefault&&batch.health!=="collected")segWrap.open=true;
+    segWraps.push(segWrap);
+    el("summary","Nested Web AI Segments ("+batch.workerIds.length+")",segWrap);
+    const segHost=el("div","",segWrap,"seg-list");
+    const searchParts=[batch.id,batch.scopeLabel||"",...batch.workerIds];
+    for(const sid of batch.workerIds){
+      const seg=byId[sid];
+      if(!seg)continue;
+      for(const pk of seg.packs||[]){searchParts.push(pk.id,pk.category);}
+      const sCard=el("div","",segHost,"seg-card "+cardCls(seg.health));
+      el("h3",seg.id+" (Segment "+seg.segmentIndex+"/"+seg.segmentTotal+")",sCard);
+      const sb=el("p","",sCard);
+      const sHealthBadge=el("span",healthLabel(seg.health),sb,"badge "+(seg.health||"healthy"));
+      el("span",seg.scopeLabel||"Ordinary Text",sb,"badge");
+      const sActiveBadge=el("span","Active in "+batch.id+" Agent",sb,"badge running"+(seg.activeInAgent?"":" hidden"));
+      const sOverlapBadge=el("span","Overlap",sb,"badge overlap"+(seg.overlap?"":" hidden"));
+      const ev=el("p",seg.status,sCard,"meta"); cards[seg.id]=ev;
+      const sIssuesEl=el("ul","",sCard,"issues"+(seg.issues&&seg.issues.length?"":" hidden"));
+      renderIssuesList(sIssuesEl,seg.issues);
+      const sPromptNodes=[];
+      if(seg.agentPrompt||seg.zipPrompt||seg.githubPrompt||seg.githubDisabledLabel){
+        const bar=el("div","",sCard,"prompt-bar");
+        if(seg.agentPrompt)copy("Copy Agent Prompt",seg.agentPrompt,bar,"primary");
+        else button("Copy Agent Prompt (N/A)",()=>{},bar,"primary",true);
+        if(seg.zipPrompt)copy("Copy ZIP Prompt",seg.zipPrompt,bar,"secondary");
+        else button("Copy ZIP Prompt (N/A)",()=>{},bar,"secondary",true);

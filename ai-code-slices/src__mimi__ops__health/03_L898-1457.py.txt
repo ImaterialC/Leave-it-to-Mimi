@@ -1,0 +1,560 @@
+def _inspect_agent_unit(
+    directory: Path,
+    jobs_root: Path,
+    unit_rec: dict[str, Any],
+    *,
+    is_hybrid_batch: bool,
+    receipts: dict[str, dict[str, Any]],
+    now_epoch: float,
+    deep: bool = False,
+) -> dict[str, Any]:
+    unit_id = str(unit_rec["batch_id"] if is_hybrid_batch else unit_rec["worker_id"])
+    packs: list[dict[str, Any]] = list(unit_rec["packs"])
+    spec_by_pid = {spec["workpack_id"]: spec for spec in packs}
+    seg_ids = sorted(
+        {str(spec.get("segment_id") or unit_id) for spec in packs}
+        if is_hybrid_batch
+        else {unit_id}
+    )
+
+    info: dict[str, Any] = {
+        "id": unit_id,
+        "missing_folder": False,
+        "hygiene_errors": [],
+        "integrity_errors": [],
+        "corrupt_checkpoints": [],
+        "collected_sync_issues": [],
+        "lock_active": False,
+        "last_checkpoint_mtime": None,
+        "last_activity_age_seconds": None,
+        "running": False,
+        "saved": 0,
+        "pending": 0,
+        "held": [],
+        "complete_packs": 0,
+        "received": sum(1 for spec in packs if spec["workpack_id"] in receipts),
+        "pack_count": len(packs),
+        "entry_count": sum(len(spec["entry_ids"]) for spec in packs),
+        "agent_digests": {},
+        "collected_elsewhere": set(),
+        "segments": {
+            sid: {
+                "saved": 0,
+                "pending": 0,
+                "held": [],
+                "complete_packs": 0,
+                "received": 0,
+                "pack_count": 0,
+                "entry_count": 0,
+                "corrupt_checkpoints": [],
+            }
+            for sid in seg_ids
+        },
+    }
+    for spec in packs:
+        sid = str(spec.get("segment_id") or unit_id) if is_hybrid_batch else unit_id
+        st = info["segments"][sid]
+        st["pack_count"] += 1
+        st["entry_count"] += len(spec["entry_ids"])
+        if spec["workpack_id"] in receipts:
+            st["received"] += 1
+
+    # 1. Verify frozen out/<id>/ contract and load rules_path/assignment_id.
+    rules_name: str | None = None
+    rules_sha: str | None = None
+    assignment_id: str | None = None
+    try:
+        out_dir = safe_path(directory, "out", unit_id)
+        if not out_dir.is_dir():
+            info["integrity_errors"].append(f"Frozen out/{unit_id}/ directory is missing.")
+        else:
+            assn_raw = _read_bytes_readonly(safe_path(out_dir, "ASSIGNMENT.json"), MAX_TOTAL)
+            if sha256(assn_raw).hexdigest() != unit_rec["assignment_sha256"]:
+                info["integrity_errors"].append(f"Frozen out/{unit_id}/ASSIGNMENT.json hash mismatch.")
+            else:
+                job_doc = json.loads(assn_raw.decode("utf-8"))
+                if isinstance(job_doc, dict):
+                    if type(job_doc.get("rules_path")) is str:
+                        rules_name = job_doc["rules_path"]
+                    if type(job_doc.get("rules_sha256")) is str:
+                        rules_sha = job_doc["rules_sha256"]
+                    if type(job_doc.get("assignment_id")) is str:
+                        assignment_id = job_doc["assignment_id"]
+            if unit_rec.get("helper_sha256") is not None:
+                h_path = safe_path(out_dir, "helper.py")
+                if not h_path.exists():
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/helper.py is missing.")
+                elif _sha256_file_readonly(h_path, deep=deep) != unit_rec["helper_sha256"]:
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/helper.py hash mismatch.")
+            if unit_rec.get("agents_md_sha256") is not None:
+                a_path = safe_path(out_dir, "AGENTS.md")
+                if not a_path.exists():
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/AGENTS.md is missing.")
+                elif _sha256_file_readonly(a_path, deep=deep) != unit_rec["agents_md_sha256"]:
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/AGENTS.md hash mismatch.")
+            if rules_name and rules_sha:
+                r_path = safe_path(out_dir, rules_name)
+                if not r_path.exists():
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/{rules_name} is missing.")
+                elif _sha256_file_readonly(r_path, deep=deep) != rules_sha:
+                    info["integrity_errors"].append(f"Frozen out/{unit_id}/{rules_name} hash mismatch.")
+    except (OSError, ValueError) as exc:
+        info["integrity_errors"].append(f"Frozen out/{unit_id}/ check failed: {exc}")
+
+    # 2. Check live Agent job folder.
+    try:
+        folder = safe_path(jobs_root, unit_id)
+    except ValueError as exc:
+        info["missing_folder"] = True
+        info["integrity_errors"].append(str(exc))
+        return info
+
+    if not folder.is_dir():
+        info["missing_folder"] = True
+        info["integrity_errors"].append(f"Agent job folder {unit_id}/ is missing on disk.")
+        return info
+
+    # 3. Hygiene scan (all stray scripts/symlinks, never short-circuiting sibling batches).
+    info["hygiene_errors"] = _scan_job_hygiene_all(folder)
+
+    # 4. Input file integrity checks inside the job folder (scandir + parallel SHA-256).
+    expected_root_inputs: list[tuple[str, str, int]] = [
+        ("ASSIGNMENT.json", unit_rec["assignment_sha256"], MAX_TOTAL),
+    ]
+    if unit_rec.get("helper_sha256") is not None:
+        expected_root_inputs.append(("worker.py", unit_rec["helper_sha256"], MAX_RESPONSE))
+    if unit_rec.get("agents_md_sha256") is not None:
+        expected_root_inputs.append(("AGENTS.md", unit_rec["agents_md_sha256"], MAX_RESPONSE))
+    if rules_name and rules_sha:
+        expected_root_inputs.append((rules_name, rules_sha, MAX_RESPONSE))
+
+    to_hash: list[tuple[str, Path, str, int]] = []
+    root_entries: dict[str, os.DirEntry[str]] = {}
+    try:
+        with os.scandir(folder) as it:
+            for item in it:
+                root_entries[item.name] = item
+    except OSError as exc:
+        info["integrity_errors"].append(f"Unreadable job folder {unit_id}/: {exc}")
+
+    for rel, expected_sha, limit in expected_root_inputs:
+        entry = root_entries.get(rel)
+        if entry is None:
+            info["integrity_errors"].append(f"Missing input file: {rel}")
+            continue
+        to_hash.append((rel, Path(entry.path), expected_sha, limit))
+
+    pack_dirs_cache: dict[str, dict[str, os.DirEntry[str]] | None] = {}
+    for spec in packs:
+        rel = spec["input_path"]
+        parent_rel, _, fname = rel.rpartition("/")
+        if parent_rel not in pack_dirs_cache:
+            try:
+                pdir = safe_path(folder, parent_rel) if parent_rel else folder
+                if not pdir.is_dir():
+                    pack_dirs_cache[parent_rel] = None
+                else:
+                    with os.scandir(pdir) as it:
+                        pack_dirs_cache[parent_rel] = {item.name: item for item in it}
+            except (OSError, ValueError):
+                pack_dirs_cache[parent_rel] = None
+        dir_map = pack_dirs_cache[parent_rel]
+        entry = dir_map.get(fname) if dir_map is not None else None
+        if entry is None:
+            info["integrity_errors"].append(f"Missing input file: {rel}")
+            continue
+        to_hash.append((rel, Path(entry.path), spec["packet_sha256"], MAX_RESPONSE))
+
+    def _verify_one(item: tuple[str, Path, str, int]) -> str | None:
+        rel, ipath, expected_sha, limit = item
+        try:
+            if _sha256_file_readonly(ipath, limit, deep=deep) != expected_sha:
+                return f"Modified input file: {rel}"
+        except (OSError, ValueError) as exc:
+            return f"Unreadable input {rel}: {exc}"
+        return None
+
+    if len(to_hash) >= _HASH_PARALLEL_THRESHOLD:
+        with ThreadPoolExecutor(max_workers=_HASH_WORKERS) as pool:
+            for err in pool.map(_verify_one, to_hash):
+                if err is not None:
+                    info["integrity_errors"].append(err)
+                    if len(info["integrity_errors"]) >= _MAX_LISTED_ERRORS:
+                        break
+    else:
+        for item in to_hash:
+            err = _verify_one(item)
+            if err is not None:
+                info["integrity_errors"].append(err)
+                if len(info["integrity_errors"]) >= _MAX_LISTED_ERRORS:
+                    break
+
+    # 5. Non-mutating .worker.lock probe & activity timestamp.
+    info["lock_active"] = _probe_lock_readonly(folder)
+    last_mtime = _latest_activity_mtime(folder)
+    if last_mtime is not None:
+        info["last_checkpoint_mtime"] = datetime.fromtimestamp(last_mtime, UTC).isoformat(
+            timespec="seconds"
+        )
+        info["last_activity_age_seconds"] = max(0, int(now_epoch - last_mtime))
+
+    # 6. Hybrid .collected_packs.json validation.
+    collected_elsewhere: set[str] = set()
+    if is_hybrid_batch:
+        collected_elsewhere, c_err = _inspect_collected_file(folder, valid_pack_ids=set(spec_by_pid))
+        if c_err:
+            info["integrity_errors"].append(c_err)
+        info["collected_elsewhere"] = collected_elsewhere
+        if info["received"] < len(packs):
+            missing_sync = [
+                spec["workpack_id"]
+                for spec in packs
+                if spec["workpack_id"] in receipts and spec["workpack_id"] not in collected_elsewhere
+            ]
+            if missing_sync:
+                info["collected_sync_issues"].append(
+                    f"{len(missing_sync)} collected pack(s) not yet synced to {unit_id}/{COLLECTED_PACKS_FILE}."
+                )
+        ghost_sync = [
+            pid for pid in sorted(collected_elsewhere) if pid in spec_by_pid and pid not in receipts
+        ]
+        if ghost_sync:
+            info["collected_sync_issues"].append(
+                f"{len(ghost_sync)} pack(s) listed in {COLLECTED_PACKS_FILE} without committed DB receipt."
+            )
+
+    # 7. Live single-pass results/ scan (tolerating transient mkstemp files mid-atomic-replace).
+    expected_map: dict[str, tuple[str, str, str, dict[str, Any]]] = {}
+    for spec in packs:
+        pid = spec["workpack_id"]
+        sid = str(spec.get("segment_id") or unit_id) if is_hybrid_batch else unit_id
+        for eid in spec["entry_ids"]:
+            expected_map[checkpoint_name_for(pid, eid)] = (pid, sid, eid, spec)
+
+    results_dir = folder / "results"
+    found_files: dict[str, os.DirEntry[str]] = {}
+    unknown_names: list[str] = []
+    if results_dir.is_dir():
+        for attempt in range(2):
+            found_files = {}
+            unknown_names = []
+            try:
+                with os.scandir(results_dir) as it:
+                    for item in it:
+                        if item.name in expected_map:
+                            found_files[item.name] = item
+                        else:
+                            unknown_names.append(item.name)
+            except OSError as exc:
+                info["integrity_errors"].append(f"Unreadable results/: {exc}")
+                break
+            if not unknown_names:
+                break
+            if attempt == 0:
+                time.sleep(0.1)
+        if unknown_names:
+            sample = ", ".join(sorted(unknown_names)[:5])
+            suffix = f" (+{len(unknown_names) - 5} more)" if len(unknown_names) > 5 else ""
+            info["integrity_errors"].append(f"Unknown result file(s): {sample}{suffix}")
+    elif results_dir.exists():
+        info["integrity_errors"].append("results path exists but is not a directory.")
+
+    answers_by_pack: dict[str, dict[str, Any]] = {}
+    clauses_by_pack: dict[str, dict[str, Any]] = {}
+    holds_by_pack: dict[str, dict[str, str]] = {}
+    corrupt_by_pack: set[str] = set()
+
+    for name, (pid, sid, eid, spec) in expected_map.items():
+        if name not in found_files:
+            continue
+        cpath = results_dir / name
+        ptype = packet_type(spec)
+        last_exc: Exception | None = None
+        parsed: tuple[str, Any, Any] | None = None
+        ckpt_key = os.path.abspath(cpath)
+        for attempt in range(2):
+            try:
+                st = cpath.lstat()
+                if _is_reparse_or_symlink(st):
+                    raise ValueError(f"Linked path is forbidden: {cpath.name}")
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+                    raise ValueError(f"Unsafe file type or link count: {cpath.name}")
+                if st.st_size > 512 * 1024:
+                    raise ValueError(f"Oversized file: {cpath.name}")
+                ckpt_sig = (
+                    st.st_size,
+                    st.st_mtime_ns,
+                    st.st_ino,
+                    assignment_id,
+                    pid,
+                    eid,
+                    spec["binding_sha256"],
+                    spec["packet_sha256"],
+                )
+                if not deep:
+                    with _CHECKPOINT_CACHE_LOCK:
+                        hit = _CHECKPOINT_CACHE.get(ckpt_key)
+                        if hit is not None and hit[0] == ckpt_sig:
+                            parsed = hit[1]
+                            last_exc = None
+                            break
+                with cpath.open("rb") as handle:
+                    raw = handle.read(st.st_size + 1)
+                if len(raw) > 512 * 1024:
+                    raise ValueError(f"Oversized file: {cpath.name}")
+                parsed = _validate_checkpoint_light(
+                    raw,
+                    assignment_id=assignment_id,
+                    workpack_id=pid,
+                    spec=spec,
+                    entry_id=eid,
+                    ptype=ptype,
+                )
+                with _CHECKPOINT_CACHE_LOCK:
+                    if len(_CHECKPOINT_CACHE) >= 65536:
+                        _CHECKPOINT_CACHE.clear()
+                    _CHECKPOINT_CACHE[ckpt_key] = (ckpt_sig, parsed)
+                last_exc = None
+                break
+            except (OSError, ValueError, TypeError) as exc:
+                last_exc = exc
+                if attempt == 0:
+                    time.sleep(0.05)
+        if parsed is None:
+            msg = f"Corrupt checkpoint {pid}/{eid}: {last_exc}"
+            corrupt_by_pack.add(pid)
+            if len(info["corrupt_checkpoints"]) < _MAX_LISTED_ERRORS:
+                info["corrupt_checkpoints"].append(msg)
+            st = info["segments"][sid]
+            if len(st["corrupt_checkpoints"]) < _MAX_LISTED_ERRORS:
+                st["corrupt_checkpoints"].append(msg)
+            continue
+        kind, val, clauses = parsed
+        if kind == "hold":
+            holds_by_pack.setdefault(pid, {})[eid] = str(val)
+        else:
+            answers_by_pack.setdefault(pid, {})[eid] = val
+            if clauses is not None:
+                clauses_by_pack.setdefault(pid, {})[eid] = clauses
+
+    for spec in packs:
+        pid = spec["workpack_id"]
+        sid = str(spec.get("segment_id") or unit_id) if is_hybrid_batch else unit_id
+        st = info["segments"][sid]
+        eids = spec["entry_ids"]
+        ptype = packet_type(spec)
+        answers = answers_by_pack.get(pid, {})
+        clauses_map = clauses_by_pack.get(pid, {})
+        p_holds = holds_by_pack.get(pid, {})
+
+        if pid in receipts:
+            if pid not in corrupt_by_pack and len(answers) == len(eids) and not p_holds:
+                id_key = id_field_for(ptype)
+                items = []
+                for eid in eids:
+                    item: dict[str, Any] = {id_key: eid, "en": answers[eid]}
+                    if ptype == "skill_effects" and eid in clauses_map:
+                        item["clause_en"] = clauses_map[eid]
+                    items.append(item)
+                reply_obj = {
+                    "workpack_id": pid,
+                    "binding_sha256": spec["binding_sha256"],
+                    "translations": items,
+                }
+                info["agent_digests"][pid] = response_digest(reply_obj)
+            continue
+
+        # Count saved/held/pending on uncollected packs.
+        p_saved = len(answers)
+        p_held = len(p_holds)
+        p_pend = max(0, len(eids) - p_saved - p_held)
+        info["saved"] += p_saved
+        info["pending"] += p_pend
+        st["saved"] += p_saved
+        st["pending"] += p_pend
+        for heid in sorted(p_holds):
+            ref = f"{pid}/{heid}"
+            info["held"].append(ref)
+            st["held"].append(ref)
+
+        if pid not in corrupt_by_pack and len(answers) == len(eids) and not p_holds:
+            info["complete_packs"] += 1
+            st["complete_packs"] += 1
+            id_key = id_field_for(ptype)
+            items = []
+            for eid in eids:
+                item = {id_key: eid, "en": answers[eid]}
+                if ptype == "skill_effects" and eid in clauses_map:
+                    item["clause_en"] = clauses_map[eid]
+                items.append(item)
+            reply_obj = {
+                "workpack_id": pid,
+                "binding_sha256": spec["binding_sha256"],
+                "translations": items,
+            }
+            info["agent_digests"][pid] = response_digest(reply_obj)
+
+    age = info["last_activity_age_seconds"]
+    info["running"] = bool(
+        info["lock_active"]
+        or (info["pending"] > 0 and age is not None and age <= ACTIVE_MTIME_SECONDS)
+    )
+    return info
+
+
+def _peek_return_envelope(raw: bytes) -> dict[str, Any] | None:
+    try:
+        with ZipFile(io.BytesIO(raw)) as archive:
+            envelopes = [
+                info
+                for info in archive.infolist()[:MAX_MEMBERS]
+                if info.filename.casefold() == "return.json"
+            ]
+            if len(envelopes) != 1:
+                return None
+            env = _loads_strict(zip_bundle.read_member(archive, envelopes[0], 32768))
+            return env if isinstance(env, dict) else None
+    except (BadZipFile, OSError, RuntimeError, ValueError, KeyError, NotImplementedError):
+        return None
+
+
+def _inspect_inbox_readonly(
+    cfg: MimiConfig,
+    directory: Path,
+    run: dict[str, Any],
+) -> dict[str, Any]:
+    """Lazily validate inbox/ ZIP archives without aborting on the first broken archive."""
+    run_id = str(run["run_id"])
+    base = manifest.root(cfg)
+    inbox = safe_path(base, "inbox")
+    worker_recs = {w["worker_id"]: w for w in run["workers"]}
+    loaded_workers: dict[str, tuple[dict[str, Any], list[dict[str, Any]]]] = {}
+    out: dict[str, Any] = {
+        "valid_archives": 0,
+        "broken_archives": [],
+        "ignored_other_run": 0,
+        "diagnostics": [],
+        "zip_digests": {},
+        "zip_ready_by_worker": {},
+        "worker_errors": {},
+        "worker_delivery": {},
+    }
+    budget = zip_bundle.MAX_INBOX_BYTES
+    expanded_budget = zip_bundle.MAX_INBOX_BYTES
+
+    def _ensure_worker_loaded(wid: str) -> None:
+        if wid in loaded_workers or wid not in worker_recs:
+            return
+        _, job, packets = manifest.frozen_worker(directory, worker_recs[wid])
+        loaded_workers[wid] = (job, packets)
+
+    for folder in (inbox, safe_path(inbox, run_id)):
+        if not folder.is_dir():
+            continue
+        is_run_subdir = folder != inbox
+        for path in sorted(folder.iterdir()):
+            if path.suffix.lower() != ".zip":
+                continue
+            try:
+                size = path.lstat().st_size
+                budget -= size
+                if budget < 0:
+                    out["diagnostics"].append("Inbox scan byte budget exhausted.")
+                    return out
+                raw = _read_bytes_readonly(path, MAX_TOTAL + 1024 * 1024)
+            except (OSError, ValueError) as exc:
+                msg = f"{path.name}: {exc}"
+                if is_run_subdir:
+                    out["broken_archives"].append(msg)
+                else:
+                    out["diagnostics"].append(msg)
+                continue
+
+            env = _peek_return_envelope(raw)
+            env_run = env.get("run_id") if isinstance(env, dict) else None
+            env_worker = env.get("worker_id") if isinstance(env, dict) else None
+
+            if isinstance(env_run, str) and env_run != run_id:
+                out["ignored_other_run"] += 1
+                continue
+
+            if env_run == run_id and isinstance(env_worker, str) and env_worker in worker_recs:
+                try:
+                    _ensure_worker_loaded(env_worker)
+                except (OSError, ValueError) as exc:
+                    msg = f"{path.name}: failed loading frozen worker {env_worker}: {exc}"
+                    out["broken_archives"].append(msg)
+                    out["worker_errors"].setdefault(env_worker, []).append(msg)
+                    continue
+            elif env is None and not is_run_subdir:
+                out["diagnostics"].append(f"{path.name}: unidentifiable return, kept in inbox.")
+                continue
+
+            try:
+                inspected = zip_bundle.inspect_archive(raw, run_id, loaded_workers)
+            except (BadZipFile, RuntimeError, ValueError, KeyError, TypeError, NotImplementedError) as exc:
+                msg = f"{path.name}: {exc}"
+                if is_run_subdir or env_run == run_id:
+                    out["broken_archives"].append(msg)
+                    if isinstance(env_worker, str) and env_worker in worker_recs:
+                        out["worker_errors"].setdefault(env_worker, []).append(msg)
+                else:
+                    out["diagnostics"].append(f"{path.name}: unidentifiable return, kept in inbox.")
+                continue
+
+            if inspected is None:
+                out["ignored_other_run"] += 1
+                continue
+
+            wid, replies = inspected
+            expanded_budget -= sum(len(data) for data, _ in replies.values())
+            if expanded_budget < 0:
+                out["diagnostics"].append("Expanded inbox scan byte budget exhausted.")
+                return out
+            out["valid_archives"] += 1
+            ready_set = out["zip_ready_by_worker"].setdefault(wid, set())
+            for pid, (_data, reply) in replies.items():
+                ready_set.add(pid)
+                out["zip_digests"].setdefault(pid, []).append(response_digest(reply))
+            out["worker_delivery"][wid] = "ZIP ready in inbox"
+
+    return out
+
+
+def _build_idle_report(elapsed_ms: int, *, deep: bool = False) -> dict[str, Any]:
+    return {
+        "schema_version": HEALTH_SCHEMA_VERSION,
+        "deep": bool(deep),
+        "cache_mode": "verified" if deep else "cached",
+        "active": False,
+        "run_id": None,
+        "mode": None,
+        "profile": None,
+        "status": "IDLE",
+        "lanes": [],
+        "checked_at": _utc_now_iso(),
+        "elapsed_ms": elapsed_ms,
+        "github_checked": False,
+        "github_error": None,
+        "overall": "idle",
+        "summary": {"healthy": 0, "running": 0, "attention": 0, "error": 0, "collected": 0},
+        "packs": {"received": 0, "total": 0},
+        "review": {"drafts": 0, "hard_flags": 0, "soft_flags": 0, "approved": 0},
+        "db": {
+            "ok": True,
+            "snapshot_drift": False,
+            "drifted_packs": [],
+            "skill_drift_groups": [],
+        },
+        "inbox": {
+            "valid_archives": 0,
+            "broken_archives": [],
+            "ignored_other_run": 0,
+            "diagnostics": [],
+        },
+        "global_issues": [],
+        "batches": {},
+        "workers": {},
+    }
+
+

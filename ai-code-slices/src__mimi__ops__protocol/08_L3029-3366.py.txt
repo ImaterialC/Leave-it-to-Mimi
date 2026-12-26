@@ -1,0 +1,338 @@
+def _read_save_payload(root, file_arg, limit):
+    if file_arg is None:
+        raw = sys.stdin.buffer.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("Save request too large")
+        return raw
+    root_abs = Path(os.path.abspath(root))
+    target = Path(os.path.abspath(file_arg))
+    if (
+        target.is_relative_to(root_abs / "results")
+        or target.is_relative_to(root_abs / "packs")
+        or (target.parent == root_abs and _is_protected_job_file(target.name))
+    ):
+        raise ValueError("Save input --file cannot point inside protected job paths")
+    return read(target, limit)
+
+
+def _save_agent(root, job, results, saved_by_eid, saved_items, first_pending, *, batch, file_arg=None, segment=None):
+    check_job_hygiene(root)
+    limit = MAX_RESPONSE if batch else 512 * 1024
+    raw = _read_save_payload(root, file_arg, limit)
+    payload = decode(raw)
+    items = payload if batch else [payload]
+    if type(items) is not list or not items:
+        raise ValueError("Expected a nonempty list of results")
+
+    # Identify target pack from first item ID (supports both entry_id for ordinary & id for skill_effects)
+    first_raw = items[0]
+    if type(first_raw) is not dict:
+        raise ValueError("item[0]: Expected a JSON object")
+    first = first_raw.get("id") if "id" in first_raw else first_raw.get("entry_id")
+    if not isinstance(first, str):
+        raise ValueError("item[0]: Expected string entry_id (ordinary) or id (skill_effects)")
+    identifier(first, label="entry_id")
+
+    # A retry can start in a completed pack, even after the job has advanced.
+    matched_saved_specs = [
+        spec for (_wp_id, e), (spec, _) in saved_by_eid.items() if e == first
+    ]
+    if first_pending is not None and first == first_pending[1]:
+        spec = first_pending[0]
+    elif len(matched_saved_specs) == 1:
+        spec = matched_saved_specs[0]
+    elif len(matched_saved_specs) > 1:
+        raise ValueError(f"item[0] ({first[:12]}): Ambiguous saved entry_id across multiple packs")
+    else:
+        raise ValueError(
+            f"item[0] ({first[:12]}): Save accepts only the current pending representative ID"
+            + (f" ({first_pending[1]})" if first_pending is not None else "")
+        )
+    packet = _load_packet(root, spec)
+    spec_pid = spec["workpack_id"]
+    ptype = packet_type(packet)
+    id_key = id_field_for(ptype)
+    cmeta = packet.get("compile_meta") or {}
+    glossary = packet.get("glossary") or []
+    rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
+
+    for idx, item in enumerate(items):
+        if type(item) is not dict:
+            raise ValueError(f"item[{idx}]: Expected a JSON object")
+        expected_value_key = "hold" if "hold" in item else "en"
+        if set(item) != {id_key, expected_value_key}:
+            raise ValueError(f"item[{idx}]: Expected exactly {id_key} and {expected_value_key}")
+        identifier(item[id_key], label=id_key)
+
+    entries = {item_id_of(entry, ptype): entry for entry in packet["entries"]}
+    current_pid = first_pending[0]["workpack_id"] if first_pending else None
+    current_ids = first_pending[0]["entry_ids"] if first_pending else ()
+    pending = (eid for eid in current_ids if (current_pid, eid) not in saved_by_eid)
+    writes = []
+    errors = []
+    translated_pairs = []
+    dotnet_cases = []
+    for idx, item in enumerate(items):
+        eid = item[id_key]
+        short_id = eid[:12]
+        entry = entries.pop(eid, None)
+        if entry is None:
+            errors.append(f"item[{idx}] ({short_id}): Duplicate or unknown representative ID in pack")
+            continue
+        bound = checkpoint_binding_for(job, spec, eid)
+        val_field = "hold" if "hold" in item else "en"
+        record = {**bound, val_field: item[val_field]}
+        try:
+            cases = check_checkpoint(
+                record, bound, entry, adaptive_newlines=True,
+                pack_type=ptype, compile_meta=cmeta.get(eid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            if cases:
+                dotnet_cases.extend(cases)
+        except ValueError as exc:
+            errors.append(f"item[{idx}] ({short_id}): {exc}")
+            continue
+        name = checkpoint_name_for(packet["workpack_id"], eid)
+        if (spec_pid, eid) in saved_by_eid:
+            saved = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(
+                saved, bound, entry, adaptive_newlines=True,
+                pack_type=ptype, compile_meta=cmeta.get(eid), glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            if saved != record:
+                errors.append(f"item[{idx}] ({short_id}): Conflicting saved result")
+                continue
+        else:
+            expected_eid = next(pending, None)
+            if eid != expected_eid:
+                errors.append(
+                    f"item[{idx}] ({short_id}): Save pending entries in pack order "
+                    f"(expected {expected_eid[:12] if expected_eid else 'none'})"
+                )
+                continue
+            writes.append((name, record))
+        if "en" in item:
+            jp_src = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+            translated_pairs.append((eid, jp_src, item["en"]))
+
+    if not errors and batch and len(translated_pairs) >= 3:
+        collapsed = detect_batch_collapse(translated_pairs)
+        if collapsed:
+            sample = next(eid for eid in (e for e, _, _ in translated_pairs) if eid in collapsed)
+            errors.append(
+                f"batch ({sample[:12]}): Suspected duplicate collapse across {len(collapsed)} distinct entries"
+            )
+
+    if not errors and dotnet_cases:
+        errors.extend(_verify_skill_dotnet_cases(dotnet_cases))
+
+    if errors:
+        detail = "; ".join(errors[:5])
+        if len(errors) > 5:
+            detail += f" (+{len(errors) - 5} more)"
+        raise ValueError(detail)
+
+    prior_names = {name for _, _, name in saved_items}
+    prior_holds = (
+        _read_counts_cache(root, results, len(saved_items), segment=segment, allowed_names=prior_names)
+        if writes
+        else None
+    )
+
+    # Validate the entire request first. Each write remains independently resumable.
+    for name, record in writes:
+        atomic(results / name, encode(record))
+    if writes and prior_holds is not None:
+        new_holds = prior_holds + sum("hold" in record for _, record in writes)
+        new_names = prior_names | {name for name, _ in writes}
+        existing_cache = _read_raw_cache_doc(root, segment=segment)
+        valid_lb = existing_cache.get("last_batch") if existing_cache and _valid_batch_receipt(existing_cache.get("last_batch")) else None
+        wb = existing_cache.get("wire_bytes") if existing_cache and type(existing_cache.get("wire_bytes")) is int and existing_cache["wire_bytes"] >= 0 else None
+        _write_cache_doc(
+            root,
+            results,
+            len(saved_items) + len(writes),
+            new_holds,
+            segment=segment,
+            allowed_names=new_names,
+            last_batch=valid_lb,
+            wire_bytes=wb,
+        )
+    if batch:
+        return {
+            "confirmed": len(items), "already_saved": len(items) - len(writes),
+            "held": sum("hold" in item for item in items),
+        }
+    if not writes:
+        return {"confirmed": first, "already_saved": True}
+    return {"confirmed": first, "held": "hold" in items[0]}
+
+
+def agent(root, args):
+    seg_arg = getattr(args, "segment", None)
+    with lock(root / ".worker.lock", wait_seconds=10.0):
+        job = _load_assignment(root)
+        valid_pack_ids = {spec["workpack_id"] for spec in job["packs"]}
+        collected_pack_ids = read_collected_pack_ids(root, valid_pack_ids=valid_pack_ids)
+        results, saved_by_eid, saved_items, first_pending, pending_count, segment, active_packs, collected_count = (
+            _scan_agent_index(root, job, segment=seg_arg, collected_pack_ids=collected_pack_ids)
+        )
+        if args.command == "batch":
+            return _render_batch_view(
+                root, job, results, saved_by_eid, saved_items, first_pending, pending_count,
+                segment=segment, active_packs=active_packs,
+                collected_pack_ids=collected_pack_ids, collected_count=collected_count,
+            )
+        if args.command == "step":
+            pos_file = getattr(args, "file_pos", None)
+            opt_file = getattr(args, "file", None)
+            if pos_file is not None and opt_file is not None:
+                raise ValueError("Pass either positional file or --file, not both")
+            chosen = opt_file if opt_file is not None else pos_file
+            if chosen is not None and str(chosen) == "-":
+                chosen = None
+            result = _step_agent(
+                root, job, results, saved_by_eid, saved_items, first_pending, pending_count,
+                file_arg=chosen, segment=segment, active_packs=active_packs,
+                collected_pack_ids=collected_pack_ids, collected_count=collected_count,
+            )
+            if chosen is not None:
+                root_abs = Path(os.path.abspath(root))
+                target = Path(os.path.abspath(chosen))
+                try:
+                    info = target.lstat()
+                    relative = target.relative_to(root_abs)
+                    allowed = (
+                        bool(relative.parts)
+                        and (len(relative.parts) == 1 or relative.parts[0].casefold() not in {"in", "results"})
+                        and not _is_protected_job_file(target.name)
+                        and stat.S_ISREG(info.st_mode)
+                    )
+                except (OSError, ValueError):
+                    allowed = False
+                if allowed:
+                    try:
+                        target.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+            return result
+        if args.command in {"save", "save-pack"}:
+            return _save_agent(
+                root, job, results, saved_by_eid, saved_items, first_pending,
+                batch=args.command == "save-pack", file_arg=getattr(args, "file", None),
+                segment=segment,
+            )
+
+        counts = _resolve_counts(
+            root, job, results, saved_items, first_pending, pending_count,
+            segment=segment, collected_count=collected_count,
+        )
+        if first_pending is None:
+            return dict(counts, status="Needs clarification" if counts["held"] else "Ready for collection")
+        spec, eid, _name = first_pending
+        packet = _load_packet(root, spec)
+        ptype = packet_type(packet)
+        reply = dict(counts, status="Pending")
+        if ptype != "ordinary":
+            reply["pack_type"] = ptype
+        glossary = _lean_glossary(packet["glossary"])
+        if glossary:
+            reply["glossary"] = glossary
+        if args.command == "next-pack":
+            pid = spec["workpack_id"]
+            reply["workpack_id"] = pid
+            if ptype == "skill_effects":
+                reply["entries"] = [e for e in packet["entries"] if (pid, e["id"]) not in saved_by_eid]
+            else:
+                reply["entries"] = [_lean_entry(e) for e in packet["entries"] if (pid, e["entry_id"]) not in saved_by_eid]
+        else:
+            current_item = next(e for e in packet["entries"] if item_id_of(e, ptype) == eid)
+            reply["current"] = current_item if ptype == "skill_effects" else _lean_entry(current_item)
+        if "speaker_guidance" in packet:
+            reply["speaker_guidance"] = packet["speaker_guidance"]
+        return reply
+
+
+def build_return(root, directory, output):
+    job, packets = load_job(root)
+    expected = {Path(response_name(packet)).name: packet for packet in packets}
+    if set(expected) != {item.name for item in directory.iterdir()}:
+        raise ValueError("Supply exactly the assigned response files")
+    contents = {"RETURN.json": encode(job["return"])}
+    for file, packet in expected.items():
+        raw = read(directory / file)
+        obj = check_response(raw, packet, protected=True, verify_dotnet=True)
+        if packet_type(packet) == "skill_effects":
+            raw_obj = decode(raw)
+            if any("clause_en" in item and "en" not in item for item in raw_obj["translations"]):
+                raw = encode(obj)
+        contents[response_name(packet)] = raw
+    if len(contents) > MAX_MEMBERS or sum(map(len, contents.values())) > MAX_TOTAL:
+        raise ValueError("Return exceeds archive limits")
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_STORED) as archive:
+        for name, raw in sorted(contents.items()):
+            archive.writestr(name, raw)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    subs = parser.add_subparsers(dest="command", required=True)
+    batch_parser = subs.add_parser("batch")
+    batch_parser.add_argument("--segment", default=None)
+    batch_parser.add_argument("--json", action="store_true", dest="as_json")
+    step_parser = subs.add_parser("step")
+    step_parser.add_argument("file_pos", nargs="?", type=Path, default=None)
+    step_parser.add_argument("--file", type=Path, default=None)
+    step_parser.add_argument("--segment", default=None)
+    step_parser.add_argument("--json", action="store_true", dest="as_json")
+    next_parser = subs.add_parser("next")
+    next_parser.add_argument("--segment", default=None)
+    save_parser = subs.add_parser("save")
+    save_parser.add_argument("--file", type=Path)
+    save_parser.add_argument("--segment", default=None)
+    next_pack_parser = subs.add_parser("next-pack")
+    next_pack_parser.add_argument("--segment", default=None)
+    save_pack_parser = subs.add_parser("save-pack")
+    save_pack_parser.add_argument("--file", type=Path)
+    save_pack_parser.add_argument("--segment", default=None)
+    bundle = subs.add_parser("responses")
+    bundle.add_argument("directory", nargs="?", default="responses")
+    bundle.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    try:
+        if args.command == "responses":
+            build_return(root, Path(args.directory), args.out)
+        elif args.command == "batch":
+            res = agent(root, args)
+            if args.as_json:
+                sys.stdout.buffer.write(encode(res["json"]) + b"\n")
+            else:
+                sys.stdout.buffer.write(b"".join(_jsonl_line_bytes(line) for line in res["lines"]))
+        elif args.command == "step":
+            res = agent(root, args)
+            if args.as_json:
+                sys.stdout.buffer.write(encode({"ok": res["ok"], "next": res["next"]["json"]}) + b"\n")
+            else:
+                if res["next"]["json"]["status"] == "Pending":
+                    res["ok"]["next_printed"] = True
+                out = _jsonl_line_bytes(["ok", res["ok"]]) + b"".join(
+                    _jsonl_line_bytes(line) for line in res["next"]["lines"]
+                )
+                sys.stdout.buffer.write(out)
+        else:
+            sys.stdout.buffer.write(encode(agent(root, args)) + b"\n")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        message = str(exc)
+        if args.command == "step":
+            # Malformed payload fields can be echoed before a window's aliases are known.
+            message = ANY_GLOSSARY_BRACKET_RE.sub("<glossary token>", message)
+        print(message, file=sys.stderr)
+        return 5
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

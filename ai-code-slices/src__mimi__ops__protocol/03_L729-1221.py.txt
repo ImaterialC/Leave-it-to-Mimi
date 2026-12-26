@@ -1,0 +1,493 @@
+def _mechanical_normalize(
+    jp,
+    answer,
+    *,
+    context="",
+    source_table="",
+    field_path="",
+    is_skill=False,
+    expected_aliases=None,
+    glossary=None,
+):
+    """Bounded deterministic mechanical normalizer (non-protected segments only)."""
+    if type(answer) is not str or not answer:
+        return answer, False
+    original = answer
+    text = answer
+
+    # 1. Agent Protocol v2.1 ONLY: trim horizontal whitespace inside active expected alias brackets.
+    if expected_aliases:
+        def _fix_alias_space(m):
+            cand = f"[[{m.group(1)}]]"
+            return cand if cand in expected_aliases else m.group(0)
+        text = ALIAS_SPACED_RE.sub(_fix_alias_space, text)
+
+    # 2. Segment-safe punctuation, scoped formatting, & spacing normalization (never mutates tags/placeholders/tokens).
+    is_bg_name = not is_skill and field_path == "bg_name" and type(jp) is str and "_" in jp
+    is_skill_prose = is_skill or (source_table == "skill_data" and field_path == "description")
+    parts = _PROTECTED_NORM_SPLIT_RE.split(text)
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        if not seg:
+            continue
+        seg = _JP_ELLIPSIS_RE.sub(
+            lambda m: "..." if len(m.group(0)) <= 2 else "..." * ((len(m.group(0)) + 1) // 2),
+            seg,
+        )
+        seg = seg.translate(_ASCII_MAP)
+        seg = _FULLWIDTH_PCT_RE.sub("%", seg)
+        if type(jp) is str and "ルピ" in jp:
+            seg = _RUPEE_RE.sub(_rupie_spelling, seg)
+        if is_bg_name:
+            seg = _BG_UNDERSCORE_RE.sub(" - ", seg)
+        if is_skill_prose:
+            seg = _SKILL_SELFS_RE.sub(lambda m: "Own" if m.group(0)[0].isupper() else "own", seg)
+        if is_skill:
+            seg = _SKILL_SECONDS_RE.sub(r"\1s", seg)
+        if not is_skill:
+            seg = _JP_DASH_RUN_RE.sub("\u2014", seg)
+        seg = _FLAIR_SPACE_RE.sub(r"\1", seg)
+        seg = _MULTI_HSPACE_RE.sub(" ", seg)
+        parts[idx] = seg
+    text = "".join(parts).strip()
+
+    # 2b. Single-pass entry-JP-gated glossary avoid->en post-swap (host-verified swap_avoids only).
+    if glossary:
+        text = _apply_glossary_auto_swap(jp, text, glossary, context=context)
+
+    if is_skill:
+        if isinstance(jp, str):
+            expected = {int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(jp)}
+            source_raw = {int(m.group(1) or m.group(2)) for m in re.finditer(r"\$\{(\d+)\}|\$(\d+)", jp)}
+            if expected:
+                text = re.sub(
+                    r"\$\$|\$\{(\d+)\}|\$(\d+)",
+                    lambda m: m.group(0)
+                    if m.group(0) == "$$"
+                    else (
+                        "{" + (m.group(1) or m.group(2)) + "}"
+                        if int(m.group(1) or m.group(2)) in expected
+                        and int(m.group(1) or m.group(2)) not in source_raw
+                        else m.group(0)
+                    ),
+                    text,
+                )
+        text = re.sub(r"^►[ \t]*((?:If|On|While)\b[^\n]*:)[ \t]*$", r"\1", text, flags=re.MULTILINE)
+        text = re.sub(r"^►[ \t]*(?=\S)", "► ", text, flags=re.MULTILINE)
+        text = re.sub(r"^(Cast time:[ \t]*[0-9.]+s)\.?[ \t]*\n+", r"\1.\n", text, flags=re.MULTILINE)
+
+    # 3. Conservative dialogue-only trailing flair restoration (♪, ☆, ♡, and digit-free ★).
+    if not is_skill and context == "dialogue" and type(jp) is str and jp.strip():
+        jp_stripped = jp.rstrip()
+        tail = jp_stripped[-1]
+        if tail in {"\u266a", "\u2606", "\u2661", "\u2605"}:
+            allow = True
+            if tail == "\u2605" and _STAR_DIGIT_RE.search(jp_stripped):
+                allow = False
+            if allow and tail not in text and not _CLOSING_TAG_END_RE.search(text):
+                if text.endswith(".") and not text.endswith("..."):
+                    text = text[:-1] + tail
+                else:
+                    text = text + tail
+
+    return text, (text != original)
+
+
+def check_answer(
+    entry,
+    answer,
+    *,
+    protected=False,
+    adaptive_newlines=False,
+    glossary=None,
+    rhs_newline_strip_fields=None,
+):
+    if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
+        raise ValueError("Provide nonblank English without outer whitespace")
+    _check_v4_tokens(entry, answer, protected=protected)
+    if protected:
+        placeholders = [item for item in PLACEHOLDER.findall(answer) if item != "%%"]
+        tags = [item.replace("%3D", "=") for item in UNITY.findall(answer)] + NGUI.findall(answer)
+        if Counter(placeholders) != Counter(entry["placeholders"]):
+            raise ValueError(
+                f"Preserve placeholders (expected {sorted(entry['placeholders'])}, got {sorted(placeholders)})"
+            )
+        if tags != entry["tags"]:
+            raise ValueError(
+                f"Preserve ordered tags (expected {entry['tags']}, got {tags})"
+            )
+        if not _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields):
+            jp_nl = entry["jp"].count("\n")
+            en_nl = answer.count("\n")
+            if adaptive_newlines:
+                if jp_nl == 0 and en_nl != 0:
+                    raise ValueError(f"Line break not allowed in single-line entry (expected 0, got {en_nl})")
+                if jp_nl > 0 and (en_nl > jp_nl + 1 or "\n\n\n" in answer):
+                    raise ValueError(f"Too many line breaks (source has {jp_nl}, got {en_nl})")
+            elif en_nl != jp_nl:
+                raise ValueError(f"Preserve explicit line breaks (expected {jp_nl}, got {en_nl})")
+        if JP_CHAR.search(entry["jp"]) and JP_CHAR.search(answer):
+            raise ValueError("Japanese characters remain in English translation")
+        if TL_NOTE_RE.search(answer):
+            raise ValueError("Translator note ('TL Note:') is forbidden")
+        dummy_reason = detect_dummy_translation(entry["jp"], answer)
+        if dummy_reason is not None:
+            raise ValueError(dummy_reason)
+        if glossary:
+            _check_glossary_avoid(answer, glossary, jp=entry["jp"])
+
+
+def format_skill_number(val):
+    """Format numeric skill metadata cleanly (18.0 -> '18', 18.5 -> '18.5', 1.05 -> '1.05')."""
+    if val is None or isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise ValueError(f"Invalid numeric skill metadata value: {val!r}")
+    fval = float(val)
+    if not math.isfinite(fval):
+        raise ValueError(f"Invalid non-finite skill metadata value: {val!r}")
+    rounded = round(fval, 4)
+    if rounded.is_integer():
+        return str(int(rounded))
+    return f"{rounded:.4f}".rstrip("0").rstrip(".")
+
+
+def classify_skill_clause_kind(jp, action_type=None):
+    """Structurally classify a visible skill clause as 'header' or 'effect'."""
+    text = (jp or "").strip()
+    if not text:
+        return "effect"
+    if _CLAUSE_HEADER_END_RE.search(text):
+        return "header"
+    if action_type in _CLAUSE_HEADER_ACTION_TYPES and _CLAUSE_BARE_HEADER_RE.search(text):
+        return "header"
+    return "effect"
+
+
+def inspect_jp_duration(jp, db_duration):
+    """Parse explicit JP effect-duration spans (X秒間 / X秒の間 / {k}秒間) vs DB duration.
+
+    Deliberately ignores '毎秒' (per second), 'X秒後' (delay), 'X秒ごと' (interval),
+    and battle-clock conditions ('残り時間30秒未満'/'以上').
+    """
+    db_f = (
+        float(db_duration)
+        if isinstance(db_duration, (int, float))
+        and not isinstance(db_duration, bool)
+        and float(db_duration) > 0
+        else None
+    )
+    norm = (jp or "").translate(_FW_DIGIT_MAP)
+    matches = list(_JP_EXPLICIT_DURATION_RE.finditer(norm))
+    if not matches:
+        return {"status": "none", "jp_seconds": None, "db_seconds": db_f}
+    raw_tokens = [m.group(1) for m in matches]
+    has_dyn = any(tok.startswith("{") for tok in raw_tokens)
+    lit_vals = [float(tok) for tok in raw_tokens if not tok.startswith("{")]
+    if has_dyn and not lit_vals:
+        return {"status": "dynamic", "jp_seconds": None, "db_seconds": db_f}
+    if db_f is None:
+        return {
+            "status": "dynamic" if has_dyn else "matched",
+            "jp_seconds": lit_vals[0],
+            "db_seconds": None,
+        }
+    if any(abs(v - db_f) <= 1e-3 for v in lit_vals):
+        return {
+            "status": "dynamic" if has_dyn else "matched",
+            "jp_seconds": db_f,
+            "db_seconds": db_f,
+        }
+    return {"status": "contradiction", "jp_seconds": lit_vals[0], "db_seconds": db_f}
+
+
+def format_clause_metric_tags(clause_meta):
+    """Build deterministic parenthetical metric suffix in fixed order (duration, radius, range)."""
+    if not isinstance(clause_meta, dict) or clause_meta.get("kind") == "header":
+        return ""
+    parts = []
+    dur = clause_meta.get("duration")
+    if isinstance(dur, (int, float)) and not isinstance(dur, bool) and float(dur) > 0:
+        status = clause_meta.get("jp_dur_status")
+        if status is None:
+            status = inspect_jp_duration(str(clause_meta.get("jp") or ""), dur)["status"]
+        if status == "none":
+            parts.append(f"{format_skill_number(dur)}s")
+    rad = clause_meta.get("radius")
+    if isinstance(rad, (int, float)) and not isinstance(rad, bool) and float(rad) > 0:
+        parts.append(f"{format_skill_number(rad)} radius")
+    rng = clause_meta.get("range")
+    if isinstance(rng, (int, float)) and not isinstance(rng, bool) and float(rng) > 0:
+        parts.append(f"{format_skill_number(rng)} range")
+    return f"({', '.join(parts)})" if parts else ""
+
+
+def _insert_metric_tags(en_clause, tag_str):
+    """Insert '(18s)' etc. cleanly before trailing sentence punctuation with suffix-aware idempotency."""
+    if not tag_str:
+        return en_clause
+    if len(en_clause) >= 1 and en_clause[-1] in ".!?" and not en_clause.endswith("..."):
+        body, punct = en_clause[:-1], en_clause[-1]
+    else:
+        body, punct = en_clause, ""
+    trimmed = body.rstrip()
+    if trimmed.endswith(tag_str):
+        return en_clause
+    cleaned_body = _TRAILING_METRIC_PAREN_RE.sub("", trimmed).rstrip()
+    if not cleaned_body:
+        return f"{tag_str}{punct}"
+    return f"{cleaned_body} {tag_str}{punct}"
+
+
+def assemble_popup_v2(cast_time, clauses_meta, clause_en_list):
+    """Deterministically assemble ordered translated skill clauses + MasterDB metadata into XUAT EN."""
+    if not isinstance(clauses_meta, list) or not clauses_meta:
+        raise ValueError("Missing clause metadata for clauses_v2 assembly")
+    if not isinstance(clause_en_list, list) or len(clause_en_list) != len(clauses_meta):
+        raise ValueError(
+            f"Clause count mismatch (expected {len(clauses_meta)}, "
+            f"got {len(clause_en_list) if isinstance(clause_en_list, list) else 'invalid'})"
+        )
+    lines = []
+    if (
+        cast_time is not None
+        and not isinstance(cast_time, bool)
+        and isinstance(cast_time, (int, float))
+        and float(cast_time) > 0
+    ):
+        lines.append(f"Cast time: {format_skill_number(cast_time)}s.")
+
+    prev_was_bullet = False
+    for idx, (meta, raw_en) in enumerate(zip(clauses_meta, clause_en_list, strict=True), 1):
+        if type(raw_en) is not str:
+            raise ValueError(f"Clause #{idx}: Expected string translation")
+        en = _PRIOR_CAST_LINE_RE.sub("", raw_en).strip()
+        en = _PRIOR_BULLET_PREFIX_RE.sub("", en).strip()
+        if not en:
+            raise ValueError(f"Clause #{idx}: Empty skill clause translation")
+        kind = str(meta.get("kind") or "effect")
+        if kind == "header":
+            if not en.endswith(":"):
+                if en.endswith("..."):
+                    en = en + ":"
+                else:
+                    en = en.rstrip(".!?").rstrip() + ":"
+            if prev_was_bullet:
+                lines.append("")
+            lines.append(en)
+            prev_was_bullet = False
+        else:
+            tag_str = format_clause_metric_tags(meta)
+            en_tagged = _insert_metric_tags(en, tag_str)
+            lines.append(f"► {en_tagged}")
+            prev_was_bullet = True
+    return "\n".join(lines)
+
+
+def sanitize_prior_en(prior_en):
+    """Strip legacy Cast time, ► bullets, and datamine metric/enum fragments from prior_en."""
+    if not isinstance(prior_en, str) or not prior_en.strip():
+        return ""
+    text = _PRIOR_CAST_LINE_RE.sub("", prior_en)
+    text = _PRIOR_BULLET_PREFIX_RE.sub("", text)
+    text = _PRIOR_METRIC_PAREN_RE.sub("", text)
+    text = _PRIOR_FOR_TIME_RE.sub("", text)
+    text = _PRIOR_ENUM_LEAK_RE.sub("", text)
+    cleaned_lines = []
+    for ln in text.splitlines():
+        compact = _MULTI_HSPACE_RE.sub(" ", ln).strip()
+        compact = re.sub(r"\s+([.,!?;:])", r"\1", compact)
+        if compact:
+            cleaned_lines.append(compact)
+    return "\n".join(cleaned_lines)
+
+
+def check_skill_answer(entry, answer, meta, *, protected=False, glossary=None):
+    if type(answer) is not str or not answer.strip() or answer.strip() != answer or len(answer) > 65536:
+        raise ValueError("Provide nonblank English without outer whitespace")
+    if has_unexpected_brackets(entry.get("jp_popup", ""), answer):
+        raise ValueError("Unexpected double brackets in skill translation")
+    if not protected:
+        return None
+    if JP_CHAR.search(answer):
+        raise ValueError("Japanese characters remain in English skill translation")
+    if RAW_DOTNET_CAPTURE_RE.search(answer):
+        raise ValueError("Use {1}, {2} placeholders instead of raw $1/${1} syntax")
+    if TL_NOTE_RE.search(answer):
+        raise ValueError("Translator note ('TL Note:') is forbidden")
+    if XU003_RE.search(answer):
+        raise ValueError("Forbidden XU003/template token leak detected")
+    dummy_reason = detect_dummy_translation(entry.get("jp_popup", ""), answer)
+    if dummy_reason is not None:
+        raise ValueError(dummy_reason)
+    if glossary:
+        _check_glossary_avoid(answer, glossary, jp=entry.get("jp_popup", ""))
+
+    cap_count = int(meta["capture_count"]) if meta else len(entry.get("placeholders") or ())
+    jp_popup_ph = [int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(str(entry.get("jp_popup") or ""))]
+    if cap_count > 0 and set(jp_popup_ph) == set(range(1, cap_count + 1)):
+        exp_counts = Counter(jp_popup_ph)
+    else:
+        exp_counts = Counter({i: 1 for i in range(1, cap_count + 1)})
+    found_counts = Counter(int(m.group(1)) for m in SKILL_CAPTURE_RE.finditer(answer))
+    invalid = sorted(i for i in found_counts if i not in exp_counts)
+    missing = sorted(i for i, need in exp_counts.items() if found_counts.get(i, 0) < need)
+    extra = sorted(i for i, got in found_counts.items() if i in exp_counts and got > exp_counts[i])
+    if missing or invalid or extra:
+        details = []
+        if missing:
+            details.append(f"missing: {', '.join(f'{{{i}}}' for i in missing)}")
+        if invalid:
+            details.append(f"unexpected: {', '.join(f'{{{i}}}' for i in invalid)}")
+        if extra:
+            details.append(
+                "duplicate: "
+                + ", ".join(f"{{{i}}} (expected {exp_counts[i]}, got {found_counts[i]})" for i in extra)
+            )
+        exp_list = ", ".join(f"{{{i}}}" for i in range(1, cap_count + 1)) if cap_count > 0 else "none"
+        details.append(f"expected: {exp_list}")
+        raise ValueError("Skill placeholders mismatch (" + "; ".join(details) + ")")
+
+    # Build .NET replacement & check Python re + generate .NET cases
+    escaped_answer = answer.replace("$", "$$")
+    replacement = SKILL_CAPTURE_RE.sub(
+        lambda m: (
+            f"${{{m.group(1)}}}"
+            if escaped_answer[m.end() : m.end() + 1].isascii()
+            and escaped_answer[m.end() : m.end() + 1].isdigit()
+            else f"${m.group(1)}"
+        ),
+        escaped_answer,
+    )
+    cases = []
+    if meta:
+        for pinfo in meta.get("patterns", ()):
+            pat = pinfo["pattern"]
+            sample_text = pinfo["sample_text"]
+            sample_groups = list(pinfo["sample_groups"])
+            m = re.search(pat, sample_text)
+            if m is None or m.span() != (0, len(sample_text)) or list(m.groups()) != sample_groups:
+                raise ValueError("Compiled regex failed sample match")
+            expected_out = SKILL_CAPTURE_RE.sub(
+                lambda mm, v=sample_groups: v[int(mm.group(1)) - 1],
+                answer,
+            )
+            cases.append({
+                "id": f"{entry['id']}/{pinfo['form']}",
+                "item_id": entry["id"],
+                "pattern": pat,
+                "replacement": replacement,
+                "text": sample_text,
+                "groups": sample_groups,
+                "expected": expected_out,
+            })
+    return cases
+
+
+def _verify_skill_dotnet_cases(cases, *, slot_by_id=None):
+    """Run .NET regex batch verification if pwsh/powershell is available locally."""
+    if not cases:
+        return []
+    host = shutil.which("pwsh") or shutil.which("powershell")
+    if not host:
+        return []
+    payload = {"cases": cases}
+    cmd = base64.b64encode(_DOTNET_SCRIPT.encode("utf-16le")).decode("ascii")
+    try:
+        proc = subprocess.run(
+            [host, "-NoProfile", "-NonInteractive", "-EncodedCommand", cmd],
+            input=base64.b64encode(json.dumps(payload, ensure_ascii=False).encode("utf-8")),
+            capture_output=True, check=True, timeout=60,
+        )
+        out = json.loads(base64.b64decode(proc.stdout.strip(), validate=True).decode("utf-8"))
+        rows = out.get("rows", [])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+        return ["Skill .NET regex verifier failed to execute"]
+    if len(rows) != len(cases):
+        return ["Skill .NET regex verifier returned incomplete results"]
+    errs = []
+    for c, row in zip(cases, rows, strict=True):
+        ok = (
+            row.get("success") is True
+            and row.get("index") == 0
+            and row.get("length") == len(c["text"].encode("utf-16le")) // 2
+            and row.get("groups") == c["groups"]
+            and row.get("value") == c["expected"]
+        )
+        if not ok:
+            iid = c["item_id"]
+            if slot_by_id and iid in slot_by_id:
+                errs.append(f"item #{slot_by_id[iid]} ({iid[:12]}): .NET regex match/replacement failed")
+            else:
+                errs.append(f"({iid[:12]}): .NET regex match/replacement failed")
+    return errs
+
+
+def check_response(raw, packet, *, protected=False, verify_dotnet=False):
+    obj = decode(raw)
+    exact(obj, "workpack_id", "binding_sha256", "translations")
+    if (obj["workpack_id"], obj["binding_sha256"]) != (
+        packet["workpack_id"], packet["binding_sha256"]
+    ) or type(obj["translations"]) is not list:
+        raise ValueError("Response pack ID or binding does not match")
+    ptype = packet_type(packet)
+    id_key = id_field_for(ptype)
+    entries = {item_id_of(entry, ptype): entry for entry in packet["entries"]}
+    cmeta = packet.get("compile_meta") or {}
+    glossary = packet.get("glossary") or []
+    rhs_strip_fields = packet.get("rhs_newline_strip_fields") or ()
+    dotnet_cases = []
+    pairs = []
+    for item in obj["translations"]:
+        if ptype == "skill_effects" and type(item) is dict and set(item) in (
+            {id_key, "en", "clause_en"},
+            {id_key, "clause_en"},
+        ):
+            clause_en = item["clause_en"]
+            if type(clause_en) is not list or not all(type(c) is str for c in clause_en):
+                raise ValueError("Expected list of strings for 'clause_en'")
+        else:
+            exact(item, id_key, "en")
+            clause_en = None
+        iid = identifier(item[id_key], label=id_key)
+        entry = entries.pop(iid, None)
+        if entry is None:
+            raise ValueError("Duplicate or unknown representative ID")
+        if ptype == "skill_effects":
+            item_meta = cmeta.get(iid)
+            if clause_en is not None:
+                if not item_meta or not item_meta.get("clauses"):
+                    raise ValueError("Skill clause_en requires clauses metadata")
+                assembled = assemble_popup_v2(item_meta.get("cast_time"), item_meta["clauses"], clause_en)
+                if "en" in item:
+                    if assembled != item["en"]:
+                        raise ValueError("Skill clause_en assembly mismatch with 'en'")
+                else:
+                    item["en"] = assembled
+                en_text = assembled
+            else:
+                en_text = item["en"]
+            cases = check_skill_answer(entry, en_text, item_meta, protected=protected, glossary=glossary)
+            if cases:
+                dotnet_cases.extend(cases)
+            pairs.append((iid, entry.get("jp_popup", ""), en_text))
+        else:
+            check_answer(
+                entry,
+                item["en"],
+                protected=protected,
+                glossary=glossary,
+                rhs_newline_strip_fields=rhs_strip_fields,
+            )
+            pairs.append((iid, entry["jp"], item["en"]))
+    if entries:
+        raise ValueError("Missing representative IDs")
+    if protected and len(pairs) >= 3:
+        collapsed = detect_batch_collapse(pairs)
+        if collapsed:
+            raise ValueError(f"Suspected duplicate collapse across {len(collapsed)} distinct entries")
+    if protected and verify_dotnet and dotnet_cases:
+        dn_errs = _verify_skill_dotnet_cases(dotnet_cases)
+        if dn_errs:
+            raise ValueError("; ".join(dn_errs[:5]))
+    return obj
+
+

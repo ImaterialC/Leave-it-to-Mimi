@@ -1,0 +1,437 @@
+_COUNTS_CACHE_FILE = ".worker.counts.json"
+_COUNTS_CACHE_RE = re.compile(r"^\.worker\.counts(?:\.[a-z0-9_-]+)?\.json$", re.IGNORECASE)
+_SEGMENT_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
+_PROTECTED_JOB_FILES = frozenset({
+    "ASSIGNMENT.json", "README_WORKER.md", "WORKER_RULES.md", "AGENTS.md",
+    "PROMPT.txt", "worker.py", "check_bundle.py", ".worker.lock",
+    _COUNTS_CACHE_FILE, COLLECTED_PACKS_FILE,
+})
+WINDOW_ORD_MAX_ENTRIES = 60
+WINDOW_ORD_MAX_JP_CHARS = 3500
+WINDOW_SKILL_MAX_ENTRIES = 14
+WINDOW_SKILL_MAX_JP_CHARS = 2500
+WINDOW_MAX_WIRE_BYTES = 7500
+AGENT_WIRE_ADVISORY_BYTES = 200_000
+WINDOW_MAX_GLOSSARY = 60
+WINDOW_MAX_SPEAKERS = 4
+_UNIT_ID_FROM_WP_RE = re.compile(r"_(\d{6})_p\d+_")
+_SHORT_WP_SUFFIX_RE = re.compile(r"_g\d+_[0-9a-f]{12}$")
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def decode(raw):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON key")
+            result[key] = value
+        return result
+
+    def invalid(value):
+        raise ValueError("Non-finite JSON value")
+
+    parsed = json.loads(raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
+    if b"\\u" in raw or b"\\U" in raw:
+        encode(parsed)  # Reject unpaired surrogates even if escaped in the input.
+    return parsed
+
+
+def identifier(value, *, label="identifier"):
+    if (
+        not isinstance(value, str)
+        or not ID.fullmatch(value)
+        or value in {".", ".."}
+        or ".." in value
+        or value.startswith((".", " "))
+        or value.endswith((".", " "))
+        or WINDOWS_DEVICE.match(value)
+    ):
+        raise ValueError(f"Invalid protocol {label}: {value!r}")
+    return value
+
+
+def exact(value, *keys):
+    if type(value) is not dict or set(value) != set(keys):
+        raise ValueError("Unexpected JSON fields")
+
+
+def safe_path(root, *parts):
+    root = Path(os.path.abspath(root))
+    path = root.joinpath(*parts)
+    if not path.is_relative_to(root) or ".." in path.parts:
+        raise ValueError("Path escapes assignment or workspace")
+    for item in (*reversed(path.parents), path):
+        try:
+            info = item.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            raise ValueError(f"Linked path is forbidden: {item.name}")
+    return path
+
+
+def read(path, limit=MAX_RESPONSE):
+    path = safe_path(path.parent, path.name)
+    before = path.stat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > limit:
+        raise ValueError(f"Unsafe or oversized file: {path.name}")
+    with path.open("rb") as source:
+        raw = source.read(min(before.st_size + 1, limit + 1))
+    after = path.stat()
+    if len(raw) > limit or (before.st_size, before.st_mtime_ns, before.st_ino) != (
+        after.st_size, after.st_mtime_ns, after.st_ino
+    ):
+        raise ValueError(f"File changed while reading: {path.name}")
+    return raw
+
+
+def atomic(path, raw, *, sync=True):
+    path = safe_path(path.parent, path.name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(raw)
+            if sync:
+                output.flush()
+                os.fsync(output.fileno())
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)
+
+
+def _is_protected_job_file(name):
+    return (
+        name.casefold() in {item.casefold() for item in _PROTECTED_JOB_FILES}
+        or bool(_COUNTS_CACHE_RE.fullmatch(name))
+    )
+
+
+def _counts_cache_file(segment=None):
+    if not segment:
+        return _COUNTS_CACHE_FILE
+    return f".worker.counts.{segment}.json"
+
+
+def _is_lock_contention(exc):
+    if isinstance(exc, BlockingIOError):
+        return True
+    winerr = getattr(exc, "winerror", None)
+    if winerr == 33:
+        return True
+    return exc.errno in (errno.EACCES, errno.EAGAIN, errno.EDEADLK)
+
+
+@contextmanager
+def lock(path, wait_seconds=0.0):
+    path = safe_path(path.parent, path.name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + max(0.0, float(wait_seconds))
+    with path.open("a+b") as handle:
+        info = os.fstat(handle.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("Unsafe lock file")
+        while True:
+            try:
+                if os.name == "nt":
+                    import msvcrt
+                    handle.seek(0)
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError as exc:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not _is_lock_contention(exc):
+                    raise
+                time.sleep(min(0.1, remaining))
+        yield
+
+
+def packet_name(pack):
+    return f"packs/{identifier(pack['workpack_id'], label='workpack_id')}.workpack.json"
+
+
+def response_name(pack):
+    return f"responses/{identifier(pack['workpack_id'], label='workpack_id')}.response.json"
+
+
+def packet_type(packet_or_spec):
+    return str(packet_or_spec.get("pack_type") or "ordinary")
+
+
+def id_field_for(pack_type):
+    return "id" if pack_type == "skill_effects" else "entry_id"
+
+
+def item_id_of(entry, pack_type="ordinary"):
+    key = id_field_for(pack_type)
+    return entry[key] if key in entry else entry["entry_id"]
+
+
+def check_job_hygiene(root):
+    """Reject stray script/executable files anywhere inside an agent job directory."""
+    root_path = Path(os.path.abspath(root))
+    if not root_path.is_dir():
+        return
+    for dirpath, _dirnames, filenames in os.walk(root_path):
+        cur = Path(dirpath)
+        for fname in filenames:
+            ext = Path(fname).suffix.lower()
+            if ext not in FORBIDDEN_SCRIPT_EXTS:
+                continue
+            if cur == root_path and fname in _PROTECTED_SCRIPTS:
+                continue
+            rel = (cur / fname).relative_to(root_path).as_posix()
+            raise ValueError(
+                f"Forbidden script file in job folder: {rel}. Delete all scripts; TRANSLATION ONLY."
+            )
+
+
+def response_digest(obj):
+    items = obj["translations"]
+    key = "id" if items and "id" in items[0] else "entry_id"
+    ordered = dict(obj, translations=sorted(items, key=lambda item: item[key]))
+    return digest(encode(ordered))
+
+
+def _strip_markup(text):
+    return NGUI.sub("", UNITY.sub("", text)).strip()
+
+
+def detect_dummy_translation(jp, answer):
+    """Return a concise error reason if answer looks like dummy/placeholder/sabotage text."""
+    plain = _strip_markup(answer)
+    folded = re.sub(r"\s+", " ", plain).casefold().strip()
+    if not folded:
+        return None
+    if folded in DUMMY_PROBES or any(folded.startswith(prefix) for prefix in DUMMY_PREFIXES):
+        return "Placeholder or test translation rejected"
+    en_lines = [line.strip().casefold() for line in plain.splitlines() if line.strip()]
+    jp_lines = [line.strip() for line in _strip_markup(jp or "").splitlines() if line.strip()]
+    if len(en_lines) >= 2 and len(set(en_lines)) == 1 and len(set(jp_lines)) > 1:
+        return "Repeated identical lines do not match varied source lines"
+    return None
+
+
+def detect_batch_collapse(pairs):
+    """Return entry_ids exhibiting mass-duplicate collapse across distinct JP sources."""
+    groups = {}
+    eligible = 0
+    for eid, jp, en in pairs:
+        plain_jp = _strip_markup(jp or "")
+        if len(plain_jp) < 6:
+            continue
+        eligible += 1
+        norm_en = re.sub(r"\s+", " ", _strip_markup(en)).casefold().strip()
+        if norm_en:
+            groups.setdefault(norm_en, []).append((eid, plain_jp))
+    flagged = set()
+    for members in groups.values():
+        distinct_jp = {jp for _, jp in members}
+        if len(distinct_jp) >= 5 or (len(distinct_jp) >= 3 and eligible > 0 and len(distinct_jp) * 2 >= eligible):
+            flagged.update(eid for eid, _ in members)
+    return flagged
+
+
+def _lean_entry(entry):
+    return {
+        key: value for key, value in entry.items()
+        if not (key in {"placeholders", "tags"} and not value)
+    }
+
+
+def _lean_glossary(terms):
+    out = []
+    for item in terms:
+        lean = {key: value for key, value in item.items() if value not in ([], "", None)}
+        if lean.get("matched_surfaces") == [lean.get("jp")]:
+            lean.pop("matched_surfaces", None)
+        if lean:
+            out.append(lean)
+    return out
+
+
+def _check_glossary_avoid(answer, glossary_terms, *, jp=None):
+    if not glossary_terms:
+        return
+    for term in glossary_terms:
+        if term.get("enforce") not in (True, "error"):
+            continue
+        if isinstance(jp, str) and jp:
+            has_surface = bool(term.get("jp") or term.get("matched_surfaces"))
+            if has_surface and not _glossary_term_matches_text(term, jp):
+                continue
+        preferred = term.get("en") or term.get("preferred_en") or ""
+        for bad in term.get("avoid") or ():
+            bad_s = str(bad).strip()
+            if not bad_s:
+                continue
+            # Match v4's boundaries and case-only corrections in the standalone worker.
+            pat = r"(?<![A-Za-z0-9'\u2019])" + re.escape(bad_s) + r"(?![A-Za-z0-9])"
+            flags = re.IGNORECASE
+            if any(re.search(pat, form, flags) for form in (preferred, term.get("plural_en") or "")):
+                flags = 0
+            if re.search(pat, answer, flags):
+                raise ValueError(f"Avoid term {bad_s!r} used (prefer {preferred!r})")
+
+
+def _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields=None):
+    if entry.get("strip_rhs_newlines"):
+        return True
+    if rhs_newline_strip_fields:
+        tbl = str(entry.get("source_table") or "")
+        fld = str(entry.get("field_path") or "")
+        if tbl and fld and f"{tbl}.{fld}" in rhs_newline_strip_fields:
+            return True
+    return False
+
+
+def _unexpected_brackets(jp, answer):
+    """Return double-bracket spans in answer that do not occur verbatim in JP."""
+    bad = []
+    start = answer.find("[[")
+    while start >= 0:
+        end = answer.find("]]", start + 2)
+        if end < 0:
+            break
+        span = answer[start:end + 2]
+        if span not in jp:
+            bad.append(span)
+        start = answer.find("[[", end + 2)
+    return bad
+
+
+def has_unexpected_brackets(jp, answer):
+    """Expected glossary tokens and source literals both occur verbatim in JP."""
+    return bool(_unexpected_brackets(jp, answer))
+
+
+def _format_expected_tokens_hint(expected_tokens):
+    uniq = sorted(set(expected_tokens))
+    if uniq:
+        return f"expected ONLY {', '.join(uniq)} for this slot"
+    return "source has NO tokens; remove it"
+
+
+def _check_v4_tokens(entry, answer, *, protected=True):
+    expected_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(entry["jp"])]
+    expected_hint = _format_expected_tokens_hint(expected_tokens)
+    bad_brackets = _unexpected_brackets(entry["jp"], answer)
+    if bad_brackets:
+        raise ValueError(
+            f"Unexpected double brackets {sorted(set(bad_brackets))} ({expected_hint}). "
+            "Copy only source tokens and leave ordinary words unwrapped."
+        )
+    if not protected:
+        return
+    if LEGACY_TOKEN_LEAK_RE.search(answer):
+        raise ValueError("Forbidden legacy/template token leak detected")
+    expected_set = set(expected_tokens)
+    for m in ANY_GLOSSARY_BRACKET_RE.finditer(answer):
+        tok = m.group(0)
+        if not CANONICAL_TOKEN_RE.fullmatch(tok) or tok not in expected_set:
+            raise ValueError(
+                f"Corrupted or unexpected glossary token {tok!r} ({expected_hint}). "
+                "Copy the source token verbatim."
+            )
+    found_tokens = [m.group(0) for m in CANONICAL_TOKEN_RE.finditer(answer)]
+    ctx = str(entry.get("ctx") or "")
+    if ctx in _STRUCTURED_CONTEXTS and Counter(found_tokens) != Counter(expected_tokens):
+        raise ValueError(
+            f"Preserve exact glossary tokens in {ctx} entry "
+            f"(expected {sorted(expected_tokens)}, got {sorted(found_tokens)})"
+        )
+
+
+def _rupie_spelling(match):
+    word = match.group()
+    return word[:3] + ("I" if word[3].isupper() else "i") + word[4:]
+
+
+def _apply_glossary_auto_swap(jp, text, glossary, *, context=""):
+    """Single-pass, entry-JP-gated, protected-span-safe glossary avoid->en post-swap."""
+    if not glossary or not isinstance(jp, str) or not jp or not text:
+        return text
+    by_bad_cf = {}
+    ambiguous_cf = set()
+    for term in glossary:
+        swap_avoids = term.get("swap_avoids")
+        if not swap_avoids or not isinstance(swap_avoids, list):
+            continue
+        if context == "dialogue" and str(term.get("subtype") or "") in _SWAP_EXCLUDED_SUBTYPES:
+            continue
+        en_val = str(term.get("en") or term.get("preferred_en") or "").strip()
+        if not en_val:
+            continue
+        if not _glossary_term_matches_text(term, jp):
+            continue
+        for spec in swap_avoids:
+            if not isinstance(spec, dict):
+                continue
+            bad = str(spec.get("bad") or "").strip()
+            if not bad:
+                continue
+            bad_cf = bad.casefold()
+            cs = bool(spec.get("case_sensitive", False))
+            prev = by_bad_cf.get(bad_cf)
+            if prev is None:
+                by_bad_cf[bad_cf] = (bad, en_val, cs)
+            elif prev[1] != en_val:
+                ambiguous_cf.add(bad_cf)
+
+    active = {k: v for k, v in by_bad_cf.items() if k not in ambiguous_cf}
+    if not active:
+        return text
+
+    ordered = sorted(active.values(), key=lambda item: (-len(item[0]), item[0]))
+    alt = "|".join(re.escape(bad) for bad, _, _ in ordered)
+    combined = re.compile(r"(?<![A-Za-z0-9'\u2019])(?:" + alt + r")(?![A-Za-z0-9])", re.IGNORECASE)
+
+    def _sub_match(m):
+        matched = m.group(0)
+        entry = active.get(matched.casefold())
+        if entry is None:
+            return matched
+        bad, en_val, cs = entry
+        if cs and matched != bad:
+            return matched
+        return en_val
+
+    parts = _PROTECTED_NORM_SPLIT_RE.split(text)
+    changed = False
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        if not seg:
+            continue
+        new_seg = combined.sub(_sub_match, seg)
+        if new_seg != seg:
+            parts[idx] = new_seg
+            changed = True
+    if not changed:
+        return text
+
+    swapped = "".join(parts)
+    # Fail-safe regression guard: never alter placeholders, tags, tokens, or JP-char presence.
+    if (
+        Counter(PLACEHOLDER.findall(swapped)) != Counter(PLACEHOLDER.findall(text))
+        or UNITY.findall(swapped) != UNITY.findall(text)
+        or NGUI.findall(swapped) != NGUI.findall(text)
+        or CANONICAL_TOKEN_RE.findall(swapped) != CANONICAL_TOKEN_RE.findall(text)
+        or ALIAS_TOKEN_RE.findall(swapped) != ALIAS_TOKEN_RE.findall(text)
+        or bool(JP_CHAR.search(swapped)) != bool(JP_CHAR.search(text))
+    ):
+        return text
+    return swapped
+
+
