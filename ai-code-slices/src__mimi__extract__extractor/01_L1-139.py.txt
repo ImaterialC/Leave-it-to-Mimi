@@ -1,0 +1,139 @@
+"""Game database extractor and patch-delta engine."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.glossary.catalog import CONTRACT_REVISION_V4, GLOSSARY_PROFILE_V4, SCHEMA_VERSION_V4
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.glossary.validator import normalize_jp_key
+from mimi.progress import ProgressReporter, get_progress
+from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.patterns import TEMPLATE_REGEX_BLOCKED_TABLES
+
+from .readonly import inspect_kyouka_provenance, load_kyouka_provenance, open_readonly_sqlite, sha256_file
+from .relations import _as_int, build_relation_graph
+from .text_utils import (
+    compute_entry_id,
+    decode_db_text,
+    extract_placeholders,
+    extract_rich_tags,
+    format_record_key,
+    is_extractable_text,
+    is_translatable_field_value,
+    sha256_text,
+)
+
+
+class SchemaDriftError(RuntimeError):
+    """Raised when required tables or PK/text columns are missing from the source DB."""
+
+
+@dataclass(slots=True)
+class ExtractResult:
+    snapshot_id: int
+    game_version: str
+    db_sha256: str
+    tables_processed: int
+    total_extracted: int
+    new_entries: int
+    unchanged_entries: int
+    changed_entries_marked_stale: int
+    removed_entries: int
+    unit_count: int
+    quarantined_non_jp: int = 0
+    quarantine_report_path: str = ""
+    warnings: list[str] = field(default_factory=list)
+    glossary_profile: str = GLOSSARY_PROFILE_V4
+    glossary_sha256: str = ""
+    resolved_units_sha256: str = ""
+    naming_report_json_path: str = ""
+    naming_report_md_path: str = ""
+    naming_summary: dict[str, Any] | None = None
+    preserved_optional_tables: list[str] = field(default_factory=list)
+    preserved_optional_fields: dict[str, list[str]] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "snapshot_id": self.snapshot_id,
+            "game_version": self.game_version,
+            "db_sha256": self.db_sha256,
+            "tables_processed": self.tables_processed,
+            "total_extracted": self.total_extracted,
+            "new_entries": self.new_entries,
+            "unchanged_entries": self.unchanged_entries,
+            "changed_entries_marked_stale": self.changed_entries_marked_stale,
+            "removed_entries": self.removed_entries,
+            "unit_count": self.unit_count,
+            "quarantined_non_jp": self.quarantined_non_jp,
+            "quarantine_report_path": self.quarantine_report_path,
+            "warnings": self.warnings,
+            "preserved_optional_tables": list(self.preserved_optional_tables),
+            "preserved_optional_fields": {
+                tbl: list(flds) for tbl, flds in self.preserved_optional_fields.items()
+            },
+            "glossary_profile": self.glossary_profile,
+            "glossary_sha256": self.glossary_sha256,
+            "resolved_units_sha256": self.resolved_units_sha256,
+        }
+        if self.naming_summary is not None:
+            payload["naming_report_json_path"] = self.naming_report_json_path
+            payload["naming_report_md_path"] = self.naming_report_md_path
+            payload["naming_summary"] = self.naming_summary
+        return payload
+
+
+def _existing_tables(conn: sqlite3.Connection) -> set[str]:
+    return {
+        str(r[0])
+        for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+    }
+
+
+def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    return {str(r[1]) for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()}
+
+
+def _write_quarantine_report(
+    reports_dir: Path,
+    quarantined: list[dict[str, Any]],
+) -> str:
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    json_path = reports_dir / "quarantined_non_jp.json"
+    md_path = reports_dir / "quarantined_non_jp.md"
+
+    by_field: dict[str, dict[str, Any]] = {}
+    for item in quarantined:
+        key = f"{item['table']}.{item['field']} ({item['reason']})"
+        bucket = by_field.setdefault(key, {"count": 0, "samples": []})
+        bucket["count"] += 1
+        if len(bucket["samples"]) < 8 and item["value"] not in bucket["samples"]:
+            bucket["samples"].append(item["value"])
+
+    payload = {
+        "total_quarantined": len(quarantined),
+        "summary_by_field_reason": by_field,
+        "items": quarantined,
+    }
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    lines = [
+        "# Quarantined Non-JP / Non-Translatable Field Values",
+        "",
+        f"- **Total Quarantined:** {len(quarantined):,}",
+        "",
+        "| Field (Reason) | Count | Sample Values |",
+        "|---|---:|---|",
+    ]
+    for label, info in sorted(by_field.items(), key=lambda x: (-x[1]["count"], x[0])):
+        samples = ", ".join(repr(s) for s in info["samples"][:5]).replace("|", "\\|")
+        lines.append(f"| `{label}` | {info['count']:,} | `{samples}` |")
+    md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(md_path)
+
+

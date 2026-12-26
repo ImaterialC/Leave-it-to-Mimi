@@ -1,0 +1,524 @@
+def verify_generation(
+    conn,
+    cfg,
+    glossary,
+    identity,
+    *,
+    categories=None,
+    unit_ids=None,
+    limit=None,
+    abandoned_packs=None,
+    mode=None,
+):
+    base = root(cfg)
+    doc = decode(read(base / "workpacks" / "MANIFEST.json"))
+    latest = load_latest_generation_meta(conn)
+    if not latest or any(
+        latest.get(key) != doc.get(key)
+        for key in ("generation_id", "snapshot_id", "glossary_sha256", "resolved_units_sha256")
+    ) or latest["profile"] != doc["glossary_profile"] or any(
+        latest[key] != identity[key]
+        for key in ("profile", "snapshot_id", "glossary_sha256", "resolved_units_sha256")
+    ):
+        raise ValueError("Disk workpack manifest differs from the current bound generation")
+    generation = latest["generation_id"]
+    listed = doc["workpacks"]
+    if [row["workpack_id"] for row in listed] != latest["workpack_ids"]:
+        raise ValueError("Workpack manifest membership differs from the database")
+    abandoned_set = (
+        abandoned_for_generation(cfg, generation)
+        if abandoned_packs is None
+        else set(abandoned_packs)
+    )
+    category_filter = {c.casefold() for c in categories if c} if categories else None
+    unit_filter = set(unit_ids) if unit_ids else None
+    workpacks_by_id = {
+        str(row["workpack_id"]): row
+        for row in conn.execute("SELECT * FROM workpacks").fetchall()
+    }
+    confirmed_mentions_map = _load_confirmed_mentions(cfg)
+    swap_index = AutoSwapIndex.from_entries(glossary.rule_view_data.get("entries", ()))
+    packs, raw_packets, skipped, assignments_by_pid = [], {}, {}, {}
+    all_targets, all_paths = set(), set()
+    for row in listed:
+        pid = identifier(row["workpack_id"], label="workpack_id")
+        relative = row["json_path"]
+        if relative.casefold() in all_paths:
+            raise ValueError(f"{pid}: invalid workpack location")
+        all_paths.add(relative.casefold())
+        workpack = workpacks_by_id.get(pid)
+        if workpack is None:
+            raise ValueError(f"{pid}: no workpack record")
+        if pid in abandoned_set:
+            skipped["ABANDONED"] = skipped.get("ABANDONED", 0) + 1
+            continue
+        if workpack["status"] != "OPEN":
+            status = workpack["status"]
+            skipped[status] = skipped.get(status, 0) + 1
+            continue
+        if category_filter is not None and str(workpack["category"]).casefold() not in category_filter:
+            continue
+        if unit_filter is not None and workpack["unit_id"] not in unit_filter:
+            continue
+        if limit is not None and len(packs) >= limit:
+            continue
+        path = safe_path(base, relative)
+        if (
+            Path(relative).is_absolute() or not path.is_relative_to(base / "workpacks")
+            or path.name != f"{pid}.workpack.json"
+            or path.resolve() != Path(workpack["json_path"]).resolve()
+        ):
+            raise ValueError(f"{pid}: invalid workpack location")
+        record = binding(conn, pid, identity, generation)
+        if row["generation_id"] != generation or row["binding_sha256"] != record.binding_sha256:
+            raise ValueError(f"{pid}: manifest binding mismatch")
+        pack = decode(read(path))
+        exact(pack, "schema_version", "workpack_id", "generation_id", "binding_sha256",
+              "snapshot_binding", "parent_workpack_ids", "category", "unit_id", "owner_scope",
+              "speaker_profile", "relevant_glossary", "created_at", "entries")
+        if (
+            pack["workpack_id"] != pid or pack["generation_id"] != generation
+            or pack["binding_sha256"] != record.binding_sha256
+            or pack["parent_workpack_ids"] != list(record.parent_workpack_ids)
+            or pack["created_at"] != workpack["created_at"] or pack["category"] != workpack["category"]
+            or pack["unit_id"] != workpack["unit_id"] or len(pack["entries"]) != workpack["entry_count"]
+            or [e["entry_id"] for e in pack["entries"]] != list(record.representative_entry_ids)
+        ):
+            raise ValueError(f"{pid}: workpack file metadata differs from binding")
+        snapshot_binding = pack["snapshot_binding"]
+        exact(
+            snapshot_binding,
+            "binding_schema_version",
+            "profile",
+            "contract_revision",
+            "snapshot_id",
+            "db_sha256",
+            "glossary_sha256",
+            "resolved_units_sha256",
+            "matcher_version",
+            "include_skill_action_regex",
+        )
+        if any(getattr(record, name) != value for name, value in snapshot_binding.items()):
+            raise ValueError(f"{pid}: workpack snapshot differs from binding")
+        linked, targets = target_state(conn, pid, record, check_live=True)
+        if all_targets & targets:
+            raise ValueError(f"{pid}: overlapping linked targets")
+        all_targets.update(targets)
+        for entry in pack["entries"]:
+            exact(entry, "entry_id", "source_table", "record_key", "record_group_key", "field_path",
+                  "jp", "source_sha256", "linked_entry_count", "placeholders", "tags", "context",
+                  "prior_en", "validation_errors", "en")
+            eid = identifier(entry["entry_id"], label="entry_id")
+            source = conn.execute(
+                "SELECT record_group_key, decoded_jp FROM entries WHERE entry_id = ?", (eid,)
+            ).fetchone()
+            if (source["record_group_key"] != entry["record_group_key"] or source["decoded_jp"] != entry["jp"]
+                or entry["linked_entry_count"] != len(linked[eid]) or entry["en"] != ""):
+                raise ValueError(f"{pid}: changed representative content")
+        calculated = build_pack_binding_payload(
+            snapshot_binding, category=pack["category"], unit_id=pack["unit_id"],
+            owner_scope=pack["owner_scope"], batch_index=record.batch_index,
+            speaker_profile=pack["speaker_profile"], relevant_glossary=pack["relevant_glossary"],
+            packed_entries=[dict(entry, _linked_entries=linked[entry["entry_id"]]) for entry in pack["entries"]],
+        )
+        if compute_binding_sha256(calculated) != record.binding_sha256:
+            raise ValueError(f"{pid}: altered workpack payload")
+
+        batch = Assignment(
+            glossary.active_dir,
+            snapshot=glossary.resolved_units,
+            rule_view_data=glossary.rule_view_data,
+        )
+        for entry in pack["entries"]:
+            eid = entry["entry_id"]
+            src_table = entry["source_table"]
+            fld = entry["field_path"]
+            ctx_obj = entry.get("context") if isinstance(entry.get("context"), dict) else {}
+            ctx_name = resolve_entry_context(src_table, fld, pack["category"])
+            unit_arg = None
+            target_arg = None
+            if (
+                src_table in ("unit_comments", "room_unit_comments")
+                and fld == "description"
+                and not ctx_obj.get("_multi_speaker_shared")
+            ):
+                raw_uid = ctx_obj.get("unit_id")
+                if type(raw_uid) is int and raw_uid > 0:
+                    unit_arg = raw_uid
+                if src_table == "unit_comments":
+                    raw_tgt = ctx_obj.get("target_unit_id")
+                    if type(raw_tgt) is int and raw_tgt > 0:
+                        target_arg = raw_tgt
+            mentions = confirmed_mentions_map.get(f"{eid}:{entry['source_sha256']}", ())
+            xuat_key = escape_xuat_field(entry["jp"], is_key=True)
+            batch.add(
+                eid,
+                xuat_key,
+                unit=unit_arg,
+                comment_target=target_arg,
+                confirmed_mentions=mentions,
+                context=ctx_name,
+            )
+
+        rhs_strip = cfg.newline_strip.rhs_fields if cfg.newline_strip.enabled else ()
+        raw = encode(
+            project_packet(
+                pack,
+                linked,
+                batch=batch,
+                resolved_units=glossary.resolved_units,
+                rhs_newline_strip_fields=rhs_strip,
+                swap_index=swap_index,
+            )
+        )
+        raw_packets[pid] = raw
+        assignments_by_pid[pid] = batch.to_local_state(
+            glossary_sha256=identity["glossary_sha256"],
+            db_sha256=identity["db_sha256"],
+            resolved_units_sha256=identity["resolved_units_sha256"],
+            binding_sha256=record.binding_sha256,
+        )
+        spec = {
+            "workpack_id": pid, "binding_sha256": record.binding_sha256, "category": record.category,
+            "entry_ids": list(record.representative_entry_ids), "target_ids": sorted(targets),
+            "jp_chars": sum(len(e["jp"]) for e in pack["entries"]),
+            "bytes": len(raw), "packet_sha256": digest(raw),
+            "linked_sha256": compute_binding_sha256(linked),
+        }
+        if pack["unit_id"] is not None:
+            spec["unit_id"] = pack["unit_id"]
+        packs.append(dict(spec, input_path=packet_name(spec), output_path=response_name(spec)))
+    return generation, packs, raw_packets, skipped, assignments_by_pid
+
+
+def _rules_for(mode, group):
+    ptypes = {packet_type(pack) for pack in group}
+    if mode == "hybrid":
+        if ptypes == {"skill_effects"}:
+            return HYBRID_SKILL_RULES
+        if "skill_effects" in ptypes:
+            return HYBRID_MIXED_RULES
+        return HYBRID_RULES
+    if mode == "agent":
+        if ptypes == {"skill_effects"}:
+            return SKILL_AGENT_RULES
+        if "skill_effects" in ptypes:
+            return MIXED_AGENT_RULES
+        return AGENT_RULES
+    if ptypes == {"skill_effects"}:
+        return SKILL_RULES
+    if "skill_effects" in ptypes:
+        return MIXED_RULES
+    return RULES
+
+
+def freeze(
+    cfg,
+    identity,
+    generation,
+    mode,
+    capacity,
+    packs,
+    packets,
+    *,
+    board=None,
+    synthetic=False,
+    assignments=None,
+    worker_groups=None,
+    nested_batches=None,
+    lanes=None,
+    github_scope=None,
+):
+    run = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:12]
+    directory = safe_path(root(cfg), "dispatch", run)
+    is_hybrid = mode == "hybrid"
+    active_lanes = list(lanes or (("agent", "zip", "github") if is_hybrid else (mode,)))
+    has_agent_lane = mode == "agent" or (is_hybrid and "agent" in active_lanes)
+    external_jobs = agent_jobs_root(cfg) if has_agent_lane else None
+    rules_path = "WORKER_RULES.md" if (mode == "github" or is_hybrid) else "README_WORKER.md"
+    workers = []
+    batches = []
+    helper = read(Path(__file__).with_name("protocol.py")) if (mode != "github") else None
+    all_pack_types = sorted({packet_type(pack) for pack in packs})
+    from . import agent_job
+
+    if assignments is not None:
+        gap_records = []
+        for pack in packs:
+            pid = pack["workpack_id"]
+            if packet_type(pack) == "ordinary" and pid not in assignments:
+                raise ValueError(f"{pid}: missing local Assignment state for ordinary pack")
+            if pid in assignments:
+                assn_doc = assignments[pid]
+                raw_assn = encode(assn_doc)
+                atomic(safe_path(directory, "assignments", f"{pid}.assignment.json"), raw_assn, sync=False)
+                pack["assignment_sha256"] = digest(raw_assn)
+                if assn_doc.get("gaps"):
+                    gap_records.append({"workpack_id": pid, "gaps": assn_doc["gaps"]})
+        if gap_records:
+            atomic(
+                safe_path(cfg.reports_dir, "glossary_v4", f"assignment_gaps_{run}.json"),
+                encode({"run_id": run, "created_at": timestamp(), "workpacks": gap_records}),
+            )
+
+    if is_hybrid:
+        if not nested_batches:
+            raise ValueError("Hybrid dispatch requires non-empty nested_batches")
+        # Single run-wide WORKER_RULES.md so Agent, ZIP, and GitHub board share one rules_sha256.
+        hybrid_rules = _rules_for("hybrid", packs).encode("utf-8")
+        hybrid_rules_sha = digest(hybrid_rules)
+        for batch in nested_batches:
+            batch_id = identifier(batch["batch_id"], label="batch_id")
+            segments = batch["segments"]
+            seg_by_pid = {}
+            seg_worker_ids = []
+            for seg in segments:
+                worker = identifier(seg["worker_id"], label="worker_id")
+                seg_worker_ids.append(worker)
+                group = seg["packs"]
+                for pack in group:
+                    seg_by_pid[pack["workpack_id"]] = worker
+                envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
+                job = dict(
+                    envelope,
+                    profile=identity["profile"],
+                    batch_id=batch_id,
+                    segment_index=seg["segment_index"],
+                    segment_total=seg["segment_total"],
+                    rules_path=rules_path,
+                    rules_sha256=hybrid_rules_sha,
+                    return_=envelope,
+                )
+                job["return"] = job.pop("return_")
+                job["packs"] = [
+                    {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
+                    for pack in group
+                ]
+                raw = encode(job)
+                worker_rec = {
+                    "worker_id": worker,
+                    "batch_id": batch_id,
+                    "segment_index": seg["segment_index"],
+                    "segment_total": seg["segment_total"],
+                    "lanes": list(active_lanes),
+                    "packs": group,
+                    "assignment_sha256": digest(raw),
+                    "helper_sha256": digest(helper) if helper is not None else None,
+                }
+                workers.append(worker_rec)
+                output = directory / "out" / worker
+                if helper is not None:
+                    atomic(output / "helper.py", helper, sync=False)
+                atomic(output / "ASSIGNMENT.json", raw)
+                atomic(output / rules_path, hybrid_rules, sync=False)
+                for pack in group:
+                    atomic(output / packet_name(pack), packets[pack["workpack_id"]], sync=False)
+
+            b_packs = batch["packs"]
+            b_packs_with_seg = [dict(pack, segment_id=seg_by_pid[pack["workpack_id"]]) for pack in b_packs]
+            b_env = {"version": VERSION, "run_id": run, "worker_id": batch_id, "assignment_id": uuid4().hex}
+            b_job = dict(
+                b_env,
+                profile=identity["profile"],
+                segments=seg_worker_ids,
+                rules_path=rules_path,
+                rules_sha256=hybrid_rules_sha,
+                return_=b_env,
+            )
+            b_job["return"] = b_job.pop("return_")
+            b_job["packs"] = [
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
+                for pack in b_packs_with_seg
+            ]
+            b_raw = encode(b_job)
+            agents_raw = None
+            if has_agent_lane:
+                b_ptypes = sorted({packet_type(pack) for pack in b_packs})
+                job_dir = (
+                    safe_path(external_jobs, run, batch_id)
+                    if external_jobs is not None
+                    else safe_path(directory, "jobs", batch_id)
+                )
+                agents_raw = agent_job.agents_md(
+                    run,
+                    batch_id,
+                    job_dir=job_dir,
+                    pack_types=b_ptypes,
+                    project_root=cfg.project_root,
+                    total_workers=len(nested_batches),
+                    hybrid_mode=True,
+                    segments=seg_worker_ids,
+                ).encode("utf-8")
+            batch_rec = {
+                "batch_id": batch_id,
+                "worker_ids": seg_worker_ids,
+                "packs": b_packs_with_seg,
+                "assignment_sha256": digest(b_raw),
+                "helper_sha256": digest(helper) if helper is not None else None,
+            }
+            if agents_raw is not None:
+                batch_rec["agents_md_sha256"] = digest(agents_raw)
+            batches.append(batch_rec)
+            b_out = directory / "out" / batch_id
+            if helper is not None:
+                atomic(b_out / "helper.py", helper, sync=False)
+            if agents_raw is not None:
+                atomic(b_out / "AGENTS.md", agents_raw, sync=False)
+            atomic(b_out / "ASSIGNMENT.json", b_raw)
+            atomic(b_out / rules_path, hybrid_rules, sync=False)
+            for pack in b_packs:
+                atomic(b_out / packet_name(pack), packets[pack["workpack_id"]], sync=False)
+    else:
+        groups = assign(packs, capacity) if worker_groups is None else list(worker_groups)
+        for index, group in enumerate(groups, 1):
+            worker = f"w{index:02}"
+            rules = _rules_for(mode, group).encode("utf-8")
+            envelope = {"version": VERSION, "run_id": run, "worker_id": worker, "assignment_id": uuid4().hex}
+            job = dict(envelope, profile=identity["profile"], rules_path=rules_path,
+                       rules_sha256=digest(rules), return_=envelope)
+            job["return"] = job.pop("return_")
+            job["packs"] = [
+                {key: value for key, value in pack.items() if key not in {"target_ids", "linked_sha256", "assignment_sha256"}}
+                for pack in group
+            ]
+            raw = encode(job)
+            agents_raw = None
+            if mode == "agent":
+                ptypes = sorted({packet_type(pack) for pack in group})
+                job_dir = (
+                    safe_path(external_jobs, run, worker)
+                    if external_jobs is not None
+                    else safe_path(directory, "jobs", worker)
+                )
+                agents_raw = agent_job.agents_md(
+                    run,
+                    worker,
+                    job_dir=job_dir,
+                    pack_types=ptypes,
+                    project_root=cfg.project_root,
+                    total_workers=len(groups),
+                ).encode("utf-8")
+            worker_rec = {
+                "worker_id": worker, "packs": group, "assignment_sha256": digest(raw),
+                "helper_sha256": digest(helper) if helper is not None else None,
+            }
+            if agents_raw is not None:
+                worker_rec["agents_md_sha256"] = digest(agents_raw)
+            workers.append(worker_rec)
+            output = directory / "out" / worker
+            if helper is not None:
+                atomic(output / "helper.py", helper, sync=False)
+            if agents_raw is not None:
+                atomic(output / "AGENTS.md", agents_raw, sync=False)
+            atomic(output / "ASSIGNMENT.json", raw)
+            atomic(output / rules_path, rules, sync=False)
+            for pack in group:
+                atomic(output / packet_name(pack), packets[pack["workpack_id"]], sync=False)
+    manifest = dict(identity, version=VERSION, run_id=run, generation=generation, mode=mode,
+                    capacity=asdict(capacity), created_at=timestamp(), workers=workers, board=board,
+                    synthetic=synthetic)
+    if is_hybrid:
+        manifest["lanes"] = active_lanes
+        manifest["batches"] = batches
+        if github_scope is not None:
+            manifest["github_scope"] = github_scope
+    if all_pack_types != ["ordinary"]:
+        manifest["pack_types"] = all_pack_types
+    if external_jobs is not None:
+        manifest["agent_jobs_dir"] = str(external_jobs)
+    raw = encode(manifest)
+    atomic(directory / "manifest.json", raw)
+    atomic(directory / "state.json", encode({"status": "PREPARED"}))
+    prior_pointer = get_pointer(cfg)
+    next_pointer = {
+        "run_id": run, "manifest_sha256": digest(raw), "active": True,
+        "synthetic_workspace": bool(synthetic) or bool(prior_pointer.get("synthetic_workspace", False)),
+    }
+    if "abandoned_pack_ids" in prior_pointer:
+        next_pointer["abandoned_pack_ids"] = prior_pointer["abandoned_pack_ids"]
+    if "abandoned_generation" in prior_pointer:
+        next_pointer["abandoned_generation"] = prior_pointer["abandoned_generation"]
+    atomic(pointer(cfg), encode(next_pointer))
+    return directory, manifest, digest(raw)
+
+
+def load_run(cfg, requested=None):
+    selected = get_pointer(cfg)
+    run = selected.get("run_id")
+    if not run or requested and requested != run:
+        raise ValueError("No matching current dispatch")
+    directory = safe_path(root(cfg), "dispatch", identifier(run, label="run_id"))
+    raw = read(directory / "manifest.json", 64 * 1024 * 1024)
+    sha = digest(raw)
+    doc = decode(raw)
+    if sha != selected["manifest_sha256"] or doc["run_id"] != run or doc["version"] != VERSION:
+        raise ValueError("Frozen dispatch manifest changed")
+    return directory, doc, sha, decode(read(directory / "state.json"))
+
+
+def frozen_worker_header(directory, worker):
+    """Verify frozen worker header/rules SHA-256 without JSON-decoding every pack file."""
+    from .protocol import _load_assignment
+
+    folder = safe_path(directory, "out", identifier(worker["worker_id"], label="worker_id"))
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != worker["assignment_sha256"]:
+        raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
+    helper_sha = worker["helper_sha256"]
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen helper changed")
+    agents_sha = worker.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
+    job = _load_assignment(folder)
+    return folder, job, ()
+
+
+def frozen_worker(directory, worker):
+    from .protocol import load_job
+
+    folder = safe_path(directory, "out", identifier(worker["worker_id"], label="worker_id"))
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != worker["assignment_sha256"]:
+        raise ValueError(f"{worker['worker_id']}: frozen assignment changed")
+    helper_sha = worker["helper_sha256"]
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen helper changed")
+    agents_sha = worker.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{worker['worker_id']}: frozen AGENTS.md changed")
+    job, packets = load_job(folder)
+    return folder, job, packets
+
+
+def frozen_batch_header(directory, batch):
+    """Verify frozen batch header/rules SHA-256 without JSON-decoding every pack file."""
+    from .protocol import _load_assignment
+
+    bid = identifier(batch["batch_id"], label="batch_id")
+    folder = safe_path(directory, "out", bid)
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != batch["assignment_sha256"]:
+        raise ValueError(f"{bid}: frozen batch assignment changed")
+    helper_sha = batch.get("helper_sha256")
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{bid}: frozen batch helper changed")
+    agents_sha = batch.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
+    job = _load_assignment(folder)
+    return folder, job, ()
+
+
+def frozen_batch(directory, batch):
+    from .protocol import load_job
+
+    bid = identifier(batch["batch_id"], label="batch_id")
+    folder = safe_path(directory, "out", bid)
+    if digest(read(folder / "ASSIGNMENT.json", MAX_TOTAL)) != batch["assignment_sha256"]:
+        raise ValueError(f"{bid}: frozen batch assignment changed")
+    helper_sha = batch.get("helper_sha256")
+    if helper_sha is not None and digest(read(folder / "helper.py")) != helper_sha:
+        raise ValueError(f"{bid}: frozen batch helper changed")
+    agents_sha = batch.get("agents_md_sha256")
+    if agents_sha is not None and digest(read(folder / "AGENTS.md")) != agents_sha:
+        raise ValueError(f"{bid}: frozen batch AGENTS.md changed")
+    job, packets = load_job(folder)
+    return folder, job, packets

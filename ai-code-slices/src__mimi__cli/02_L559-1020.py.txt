@@ -1,0 +1,462 @@
+def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
+    overrides: dict[str, Any] = {}
+    if args.derived_db:
+        overrides["derived_db_path"] = args.derived_db
+    if args.ref_master_db:
+        overrides["ref_master_db_path"] = args.ref_master_db
+    if args.tl_root:
+        overrides["priconne_tl_root"] = args.tl_root
+    if args.glossary_dir:
+        overrides["glossary_dir"] = args.glossary_dir
+    if args.glossary_profile is not None:
+        overrides["glossary_profile"] = args.glossary_profile
+    if args.workspace_db:
+        overrides["workspace_db_path"] = args.workspace_db
+    if getattr(args, "agent_cmd", None):
+        overrides.setdefault("runner", {})["agent_cli_cmd"] = args.agent_cmd
+    if getattr(args, "max_entries", None) is not None:
+        overrides.setdefault("split", {})["max_entries_per_batch"] = args.max_entries
+    if getattr(args, "max_terms", None) is not None:
+        overrides.setdefault("split", {})["max_terms_per_batch"] = args.max_terms
+    if getattr(args, "global_en_db", None):
+        overrides.setdefault("global_masterdb", {})["en_db_path"] = args.global_en_db
+    if getattr(args, "global_jp_ref_db", None):
+        overrides.setdefault("global_masterdb", {})["jp_ref_db_path"] = args.global_jp_ref_db
+    if getattr(args, "source_tag", None) is not None:
+        overrides.setdefault("global_masterdb", {})["source_tag"] = args.source_tag
+    return load_config(config_path=args.config, overrides=overrides)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        cfg = _load_cfg_from_args(args)
+        cmd = args.command
+
+        if cmd == "launcher":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            return run_launcher(cfg, check_kyouka=not bool(args.no_kyouka_update))
+
+        if cmd == "reset":
+            if args.scope is None:
+                if args.as_json or not sys.stdin.isatty():
+                    _emit(
+                        {
+                            "error": "RESET_SCOPE_REQUIRED",
+                            "message": (
+                                "Specify --scope {db,jobs,masterdb,all} when running non-interactively "
+                                "or with --json."
+                            ),
+                        },
+                        as_json=args.as_json,
+                    )
+                    return 2
+                menu_res = run_reset_menu(cfg)
+                if menu_res is None or menu_res.cancelled or menu_res.ok:
+                    return 0
+                return 5
+            res = execute_reset(
+                cfg,
+                args.scope,
+                dry_run=args.dry_run,
+                yes=args.yes,
+                include_skill_state=args.include_skill_state,
+                interactive=(not args.as_json and sys.stdin.isatty()),
+            )
+            _emit(res.to_dict(), as_json=args.as_json)
+            if res.errors:
+                return 5
+            return 0
+
+        if cmd == "auto-sync":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_sync(
+                cfg,
+                copy_snapshot=args.copy_snapshot,
+                check_kyouka=not bool(args.no_kyouka_update),
+                force_kyouka=bool(args.force_kyouka_update),
+                progress=prog,
+            )
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-start":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_start(
+                cfg,
+                mode=args.mode,
+                only=args.only,
+                categories=_parse_csv(args.category),
+                unit_ids=_parse_int_csv(args.unit),
+                max_packs=args.max_packs,
+                workers=args.workers,
+                batches=args.batches,
+                lanes=_parse_csv(args.lanes),
+                unlimited=bool(args.unlimited),
+                open_browser=not args.no_open,
+                progress=prog,
+            )
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-status":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            res = auto_status(cfg, open_browser=bool(args.open))
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "dashboard":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            if not (0 <= int(args.port) <= 65535):
+                raise ValueError(f"Port must be in 0..65535, got {args.port!r}")
+            if args.serve:
+                with DashboardHealthServer(cfg, port=int(args.port)) as server:
+                    if args.open:
+                        open_dashboard(
+                            ops_root(cfg) / "worker_dashboard.html",
+                            True,
+                            url=server.url,
+                        )
+                    print(
+                        f"Live dashboard server: {server.url} (read-only). Press Ctrl+C to stop.",
+                        flush=True,
+                    )
+                    try:
+                        while server.is_running:
+                            time.sleep(0.25)
+                    except KeyboardInterrupt:
+                        print("\nDashboard server stopped.", flush=True)
+                return 0
+            if args.open or not args.as_json:
+                stat_res = auto_status(
+                    cfg,
+                    open_browser=bool(args.open),
+                    check_github=bool(args.github),
+                )
+                payload = stat_res.get("health") or stat_res
+            else:
+                payload = inspect_dispatch_health(cfg, check_github=bool(args.github))
+            _emit(payload, as_json=args.as_json)
+            return 0
+
+        if cmd == "auto-collect-apply":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            prog = ProgressReporter(enabled=False) if args.as_json else ProgressReporter()
+            res = auto_collect_apply(
+                cfg,
+                dispatch_id=args.dispatch_id,
+                worker_id=args.worker,
+                lane=args.lane,
+                finalize_partial=bool(args.finalize_partial),
+                reconcile_missing=args.reconcile_missing,
+                progress=prog,
+            )
+            _emit(res, as_json=args.as_json)
+            col = res.get("collected")
+            if col is not None and (
+                col.get("exit_code", 0) != 0
+                or bool(col.get("errors"))
+                or bool(col.get("skill_errors"))
+            ):
+                return 5
+            return 0
+
+        if cmd == "audit-boss-coverage":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            out_dir = args.out_dir or cfg.reports_dir
+            if cfg.workspace_db_path.is_file():
+                with open_workspace_readonly(cfg.workspace_db_path) as ro_conn:
+                    rep = audit_boss_coverage(
+                        ro_conn=ro_conn,
+                        tl_text_dir=cfg.tl_text_dir,
+                        tl_config_ini=cfg.tl_config_ini,
+                    )
+            else:
+                rep = audit_boss_coverage(
+                    ro_conn=None,
+                    tl_text_dir=cfg.tl_text_dir,
+                    tl_config_ini=cfg.tl_config_ini,
+                )
+            jpath, mpath = write_boss_coverage_reports(rep, out_dir)
+            _emit(
+                {
+                    **rep,
+                    "json_report": str(jpath),
+                    "md_report": str(mpath),
+                },
+                as_json=args.as_json,
+            )
+            return 0
+
+        if cmd == "validate-glossary":
+            validate_glossary_profile(cfg.glossary_profile)
+            gdir = cfg.resolved_glossary_dir
+            _data, errors, warnings = validate_tree(gdir)
+            tree_sha, _ = compute_tree_sha256(gdir)
+            issues = [*errors, *warnings]
+            payload: dict[str, Any] = {
+                "ok": len(errors) == 0,
+                "profile": GLOSSARY_PROFILE_V4,
+                "glossary_dir": str(gdir),
+                "tree_sha256": tree_sha,
+                "issue_count": len(issues),
+                "issues": issues,
+            }
+            if cfg.derived_db_path.is_file() and not errors:
+                snap = resolve_v4_units(cfg.derived_db_path, gdir)
+                payload["resolved_units"] = {
+                    "snapshot_sha256": snap.snapshot_sha256,
+                    "db_sha256": snap.db_sha256,
+                    "total_units": len(snap.units),
+                    "comment_sources": len(snap.comment_sources),
+                    "comment_members": len(snap.comment_members),
+                    "unresolved_count": (
+                        len(snap.unresolved_sources)
+                        + len(snap.unresolved_dialogue)
+                        + len(snap.unresolved_targets)
+                    ),
+                }
+            _emit(payload, as_json=args.as_json)
+            return 0 if payload["ok"] else 5
+
+        if cmd == "skill":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            code, payload = execute_skill(cfg, args)
+            _emit(payload, as_json=args.as_json)
+            return code
+
+        if cmd in ("dispatch", "collect"):
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+
+            def load_ops_glossary() -> ActiveGlossaryV4:
+                return _load_v4_glossary(cfg)
+
+            try:
+                code, payload = execute_ops(cfg, args, glossary_loader=load_ops_glossary)
+            except (GlossaryProfileError, GlossaryV4Error, DatabaseSafetyError):
+                raise
+            except (ValueError, OSError, KeyError, TypeError, EOFError) as exc:
+                _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
+                return 5
+            _emit(payload, as_json=args.as_json)
+            return code
+
+        preloaded_v4: ActiveGlossaryV4 | None = None
+        if cmd in ("extract", "run") or cmd in _SNAPSHOT_COMMANDS:
+            preloaded_v4 = _load_v4_glossary(cfg)
+        elif cmd in _GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS:
+            validate_glossary_profile(cfg.glossary_profile)
+        elif cmd in _RECOVERY_COMMANDS:
+            if args.recover and args.target_file:
+                parser.error("--recover cannot be combined with --file")
+            if args.recover and args.list_runs:
+                parser.error("--recover cannot be combined with --list")
+            if args.dry_run and not args.recover:
+                parser.error("--dry-run is only supported with --recover")
+        else:
+            return 2
+
+        # Guard before opening WorkspaceStore, which immediately enables WAL and runs migrations.
+        assert_workspace_not_aliasing_sources(
+            cfg.workspace_db_path,
+            (
+                cfg.derived_db_path,
+                cfg.ref_master_db_path,
+                cfg.resolved_glossary_dir,
+                cfg.global_masterdb.en_db_path,
+                cfg.global_masterdb.jp_ref_db_path,
+            ),
+        )
+
+        # Strictly read-only pre-WorkspaceStore snapshot profile check (zero DB creation/byte mutation).
+        if cmd == "run" and preloaded_v4 is not None and cfg.workspace_db_path.is_file():
+            require_workspace_snapshot_profile_readonly(
+                cfg.workspace_db_path,
+                expected_profile=GLOSSARY_PROFILE_V4,
+                operation=cmd,
+                expected_glossary_sha256=None,
+                require_snapshot=False,
+            )
+        elif cmd in _SNAPSHOT_COMMANDS and preloaded_v4 is not None:
+            # audit is completely DB-write-free (works standalone when workspace DB is absent).
+            if cmd == "audit":
+                out_dir = args.out_dir or cfg.reports_dir
+                if cfg.workspace_db_path.is_file():
+                    require_workspace_snapshot_profile_readonly(
+                        cfg.workspace_db_path,
+                        expected_profile=GLOSSARY_PROFILE_V4,
+                        operation=cmd,
+                        expected_glossary_sha256=preloaded_v4.tree_sha256,
+                        require_snapshot=True,
+                    )
+                    with open_workspace_readonly(cfg.workspace_db_path) as ro_conn:
+                        rep = audit_priconnere_tl(
+                            tl_text_dir=cfg.tl_text_dir,
+                            glossary=preloaded_v4,
+                            val_config=cfg.validation,
+                            store=None,
+                            ro_conn=ro_conn,
+                        )
+                else:
+                    rep = audit_priconnere_tl(
+                        tl_text_dir=cfg.tl_text_dir,
+                        glossary=preloaded_v4,
+                        val_config=cfg.validation,
+                        store=None,
+                        ro_conn=None,
+                    )
+                jpath, mpath = write_audit_reports(rep, out_dir)
+                payload = {
+                    "json_report": str(jpath),
+                    "md_report": str(mpath),
+                    "files_scanned": rep.files_scanned,
+                    "entries_scanned": rep.entries_scanned,
+                    "counts_by_severity": rep.counts_by_severity,
+                    "counts_by_category": rep.counts_by_category,
+                }
+                if args.emit_fix_workpacks:
+                    payload["fix_workpacks"] = emit_audit_fix_workpacks(rep, cfg.workpack_dir)
+                _emit(payload, as_json=args.as_json)
+                return 0
+
+            if not cfg.workspace_db_path.is_file():
+                raise GlossaryProfileError(
+                    f"Operation {cmd!r} under profile {GLOSSARY_PROFILE_V4!r} requires an extracted "
+                    f"workspace database at {cfg.workspace_db_path} (run 'extract' or 'auto-sync' first)"
+                )
+            require_workspace_snapshot_profile_readonly(
+                cfg.workspace_db_path,
+                expected_profile=GLOSSARY_PROFILE_V4,
+                operation=cmd,
+                expected_glossary_sha256=preloaded_v4.tree_sha256,
+                require_snapshot=True,
+            )
+            if cmd == "env-init":
+                res = build_translation_environment(
+                    workpack_dir=cfg.workpack_dir,
+                    priconne_tl_root=cfg.priconne_tl_root,
+                    glossary=preloaded_v4,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0
+            if cmd == "effective-map" and args.staged:
+                _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
+                return 0
+
+        if cmd == "effective-map" and args.staged:
+            _emit(_run_staged_effective_map(cfg), as_json=args.as_json)
+            return 0
+
+        with ExitStack() as stack:
+            if cmd in {"extract", "split", "run", "finish", "import"} or (
+                cmd == "export" and (args.apply or args.stage)
+            ) or (cmd == "import-global" and not args.dry_run):
+                try:
+                    stack.enter_context(ops_lock(operation_lock(cfg)))
+                    guard_active_dispatch(cfg, output=cmd in {"export", "run", "finish"})
+                except (ValueError, OSError) as exc:
+                    _emit({"error": "OPS_BLOCKED", "message": str(exc)}, as_json=args.as_json)
+                    return 5
+            store = stack.enter_context(WorkspaceStore(cfg.workspace_db_path))
+            if cmd == "run" and preloaded_v4 is not None:
+                require_workspace_snapshot_profile(
+                    store,
+                    expected_profile=GLOSSARY_PROFILE_V4,
+                    operation=cmd,
+                    expected_glossary_sha256=None,
+                    require_snapshot=False,
+                )
+            elif cmd in _SNAPSHOT_COMMANDS and preloaded_v4 is not None:
+                require_workspace_snapshot_profile(
+                    store,
+                    expected_profile=GLOSSARY_PROFILE_V4,
+                    operation=cmd,
+                    expected_glossary_sha256=preloaded_v4.tree_sha256,
+                    require_snapshot=True,
+                )
+
+            if cmd == "extract":
+                assert preloaded_v4 is not None
+                res = extract_derived_db(
+                    store=store,
+                    derived_db_path=cfg.derived_db_path,
+                    schema_path=cfg.extraction_schema_path,
+                    glossary=preloaded_v4,
+                    ref_master_db_path=cfg.ref_master_db_path,
+                    reports_dir=cfg.reports_dir,
+                    copy_snapshot=args.copy_snapshot,
+                    glossary_path=cfg.resolved_glossary_dir,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "index-tl":
+                res = index_priconnere_tl(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    tl_config_ini=cfg.tl_config_ini,
+                )
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "sync-edits":
+                assert preloaded_v4 is not None
+                res = sync_manual_edits(
+                    store=store,
+                    tl_text_dir=cfg.tl_text_dir,
+                    glossary=preloaded_v4,
+                    val_config=cfg.validation,
+                    ack_warnings=args.ack_warnings,
+                    ack_reason=args.ack_reason,
+                    archive_dir=cfg.archive_dir,
+                )
+                _emit(res, as_json=args.as_json)
+                return 0 if res.get("files_blocked", 0) == 0 else 5
+
+            if cmd == "seed":
+                assert preloaded_v4 is not None
+                res = seed_from_corpus(store, glossary=preloaded_v4)
+                _emit(res.to_dict(), as_json=args.as_json)
+                return 0
+
+            if cmd == "import-global":
+                assert preloaded_v4 is not None
+                en_db_path = cfg.global_masterdb.en_db_path
+                if en_db_path is None:
+                    raise ValueError(
+                        "Global EN MasterDB path not configured (set --global-en-db, MIMI_GLOBAL_EN_DB, or global_masterdb.en_db_path)"
+                    )
+                excl = list(cfg.global_masterdb.exclude_fields)
+                if args.include_event_story_titles:
+                    excl = [f for f in excl if f != "event_story_detail.title"]

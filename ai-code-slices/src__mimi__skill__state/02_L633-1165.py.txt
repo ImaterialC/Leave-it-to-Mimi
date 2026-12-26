@@ -1,0 +1,533 @@
+def recompute_skill_summary(state: dict[str, Any]) -> dict[str, int]:
+    groups = state.get("groups", {})
+    active = [g for g in groups.values() if not g.get("removed")]
+    done = sum(1 for g in active if g.get("status") == "VERIFIED" and bool(g.get("origin")))
+    stale = sum(1 for g in active if g.get("status") == "STALE")
+    held = sum(1 for g in active if g.get("status") == "HELD")
+    pending = sum(1 for g in active if g.get("status") in ("PENDING", "STALE", "HELD"))
+    summary = dict(state.get("summary") or {})
+    summary.update(
+        {
+            "unique_groups": len(active),
+            "done_by_mimi": done,
+            "pending": pending,
+            "stale": stale,
+            "held": held,
+        }
+    )
+    state["summary"] = summary
+    return summary
+
+
+def _refresh_cached_skill_patterns(state: dict[str, Any]) -> bool:
+    """Upgrade cached compile_patterns and VERIFIED compiled_rules in-place if compiler format changed."""
+    from .workflow import compile_group_en_from_state_record
+
+    changed = False
+    for g in state.get("groups", {}).values():
+        if g.get("removed"):
+            continue
+        for pspec in g.get("compile_patterns", ()):
+            lits = tuple(str(x) for x in pspec.get("literals", ()))
+            grps = tuple(int(x) for x in pspec.get("groups", ()))
+            if not lits:
+                continue
+            max_g = max(grps, default=0)
+            fresh_pat = Shape(lits, grps, tuple(range(1, max_g + 1))).pattern()
+            if pspec.get("pattern") != fresh_pat:
+                pspec["pattern"] = fresh_pat
+                changed = True
+        if g.get("status") == "VERIFIED" and g.get("en_text") and g.get("compile_patterns"):
+            try:
+                fresh_rules = compile_group_en_from_state_record(g, str(g["en_text"]))["compiled_rules"]
+            except ValueError:
+                continue
+            if list(g.get("compiled_rules") or []) != fresh_rules:
+                g["compiled_rules"] = fresh_rules
+                changed = True
+    return changed
+
+
+def sync_skill_state(
+    cfg: MimiConfig,
+    *,
+    force: bool = False,
+    copy_snapshot: bool = False,
+    progress: ProgressReporter | None = None,
+) -> tuple[dict[str, Any], bool]:
+    """Sync data/skill_effects/state.json with master_cdb_derived.db.
+
+    Returns (state_dict, was_freshly_created_or_updated).
+    Skips full inventory scan when derived_db_sha256 is unchanged unless force=True.
+    """
+    path = skill_state_path(cfg)
+    existing = load_skill_state(path)
+    db_sha = sha256_file(cfg.derived_db_path)
+
+    if (
+        not force
+        and existing is not None
+        and existing.get("last_synced_db_sha256") == db_sha
+        and existing.get("constant_folding_version") == CONSTANT_FOLDING_VERSION
+        and existing.get("metadata_version") == SKILL_METADATA_VERSION
+        and existing.get("assembly_version") == SKILL_ASSEMBLY_VERSION
+        and existing.get("groups")
+        and not any(
+            not g.get("removed") and g.get("reassembly_pending")
+            for g in existing.get("groups", {}).values()
+        )
+    ):
+        refreshed = _refresh_cached_skill_patterns(existing)
+        recompute_skill_summary(existing)
+        if refreshed:
+            save_skill_state(path, existing)
+        return existing, refreshed
+
+    glossary_path = cfg.resolved_glossary_dir if cfg.resolved_glossary_dir.is_dir() else None
+    with open_readonly_sqlite(cfg.derived_db_path, copy_snapshot=copy_snapshot) as conn:
+        inv = build_skill_inventory(
+            conn,
+            cfg.derived_db_path,
+            ref_master_db_path=cfg.ref_master_db_path,
+            glossary_path=glossary_path,
+            progress=progress,
+        )
+
+    fresh_groups = _group_ready_popups(inv)
+    old_groups: dict[str, dict[str, Any]] = dict(existing.get("groups", {})) if existing else {}
+    new_groups: dict[str, dict[str, Any]] = {}
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    truth_ver = str(inv.provenance.truth_version or "")
+
+    fresh_ids = {str(g["group_id"]) for g in fresh_groups}
+
+    # Index removed old groups that carry a prior translation so Cygames skill revamps
+    # (which mint a new group_id while removing the old one) inherit prior_en and mark STALE.
+    removed_by_popup: dict[str, list[tuple[str, dict[str, Any], str]]] = defaultdict(list)
+    removed_by_skill: dict[int, list[tuple[str, dict[str, Any], str]]] = defaultdict(list)
+    for old_gid, prev in old_groups.items():
+        if old_gid in fresh_ids:
+            continue
+        old_en = str(prev.get("en_text") or prev.get("prior_en") or "").strip()
+        if not old_en:
+            continue
+        for pid in prev.get("popup_ids") or ():
+            removed_by_popup[str(pid)].append((old_gid, prev, old_en))
+        for sid in prev.get("skill_ids") or ():
+            try:
+                removed_by_skill[int(sid)].append((old_gid, prev, old_en))
+            except (TypeError, ValueError):
+                continue
+
+    def _find_revamp_prior_en(group: dict[str, Any]) -> str:
+        g_popups = {str(p) for p in (group.get("popup_ids") or ())}
+        g_skills = {int(s) for s in (group.get("skill_ids") or ())}
+
+        def _pick_best(candidates: dict[str, tuple[dict[str, Any], str, int]]) -> str:
+            if not candidates:
+                return ""
+            best_gid = min(
+                candidates,
+                key=lambda ogid: (
+                    1 if candidates[ogid][0].get("removed") else 0,
+                    0 if str(candidates[ogid][0].get("en_text") or "").strip() else 1,
+                    -candidates[ogid][2],
+                    ogid,
+                ),
+            )
+            return candidates[best_gid][1]
+
+        popup_hits: dict[str, tuple[dict[str, Any], str, int]] = {}
+        for pid in g_popups:
+            for ogid, prev_rec, old_en in removed_by_popup.get(pid, ()):
+                cur = popup_hits.get(ogid)
+                popup_hits[ogid] = (prev_rec, old_en, (cur[2] + 1) if cur else 1)
+        if popup_hits:
+            return _pick_best(popup_hits)
+
+        skill_hits: dict[str, tuple[dict[str, Any], str, int]] = {}
+        for sid in g_skills:
+            for ogid, prev_rec, old_en in removed_by_skill.get(sid, ()):
+                cur = skill_hits.get(ogid)
+                skill_hits[ogid] = (prev_rec, old_en, (cur[2] + 1) if cur else 1)
+        return _pick_best(skill_hits)
+
+    from .workflow import _check_global_skill_collisions, compile_group_en_from_state_record
+
+    seen_ids: set[str] = set()
+    upgrade_candidates: dict[str, tuple[str, dict[str, Any], str, dict[str, Any]]] = {}
+    reassembly_candidates: dict[str, tuple[dict[str, Any], list[str], str, dict[str, Any]]] = {}
+    for raw_g in fresh_groups:
+        fold_upgrade = raw_g.get("_fold_upgrade")
+        g = {k: v for k, v in raw_g.items() if not k.startswith("_")}
+        gid = g["group_id"]
+        seen_ids.add(gid)
+        prev = old_groups.get(gid)
+        if prev is not None and not prev.get("removed"):
+            prev_status = str(prev.get("status") or "PENDING")
+            prev_origin = str(prev.get("origin") or "")
+            prev_en = str(prev.get("en_text") or "")
+            prev_sha = str(prev.get("group_content_sha256") or "")
+            prev_mode = str(prev.get("assembly_mode") or "legacy_whole")
+            prev_clause_en = prev.get("clause_en")
+            has_valid_clause_en = (
+                prev_mode == "clause_v1"
+                and isinstance(prev_clause_en, list)
+                and bool(prev_clause_en)
+                and all(isinstance(x, str) for x in prev_clause_en)
+            )
+            can_clause_reassemble = (
+                (
+                    prev_status == "VERIFIED"
+                    or (prev_status == "STALE" and bool(prev.get("reassembly_pending")))
+                )
+                and bool(prev_origin)
+                and has_valid_clause_en
+                and str(prev.get("jp_text_sha256") or "") == str(g.get("jp_text_sha256") or "")
+            )
+            if can_clause_reassemble:
+                if (
+                    prev_status == "VERIFIED"
+                    and str(prev.get("facts_sha256") or "") == str(g.get("facts_sha256") or "")
+                    and int(prev.get("assembly_version") or 0) == SKILL_ASSEMBLY_VERSION
+                    and prev_en
+                ):
+                    merged = {
+                        **g,
+                        "status": "VERIFIED",
+                        "assembly_mode": "clause_v1",
+                        "assembly_version": SKILL_ASSEMBLY_VERSION,
+                        "en_text": prev_en,
+                        "clause_en": list(prev_clause_en),
+                        "prior_en": str(prev.get("prior_en") or ""),
+                        "compiled_rules": list(prev.get("compiled_rules") or []),
+                        "origin": prev_origin,
+                        "truth_version": str(prev.get("truth_version") or truth_ver),
+                        "derived_db_sha256": str(prev.get("derived_db_sha256") or db_sha),
+                        "hold_reason": "",
+                        "updated_at": str(prev.get("updated_at") or now),
+                        "removed": False,
+                    }
+                else:
+                    # Balance patch, assembly bump, or retry after transient verifier outage with
+                    # identical JP text: deterministically re-assemble, recompile, and batch .NET
+                    # re-verify with 0 LLM calls. Preserve clause_v1 + clause_en across transient
+                    # verifier failures so subsequent syncs recover cleanly without downgrading.
+                    prior_en_val = prev_en or str(prev.get("prior_en") or "")
+                    reasm_err = ""
+                    try:
+                        reassembled_en = assemble_popup_v2(
+                            g.get("cast_time"),
+                            list(g.get("clauses") or ()),
+                            list(prev_clause_en),
+                        )
+                        comp = compile_group_en_from_state_record(g, reassembled_en)
+                        if comp["cases"] and all(c["python_ok"] for c in comp["cases"]):
+                            reassembly_candidates[gid] = (prev, list(prev_clause_en), reassembled_en, comp)
+                        else:
+                            reasm_err = "python_regex_verification_failed"
+                    except ValueError as exc:
+                        reasm_err = str(exc)
+
+                    if gid in reassembly_candidates:
+                        merged = {
+                            **g,
+                            "status": "STALE",
+                            "assembly_mode": "clause_v1",
+                            "assembly_version": SKILL_ASSEMBLY_VERSION,
+                            "en_text": "",
+                            "clause_en": list(prev_clause_en),
+                            "prior_en": prior_en_val,
+                            "compiled_rules": [],
+                            "origin": prev_origin,
+                            "truth_version": truth_ver,
+                            "derived_db_sha256": db_sha,
+                            "hold_reason": "",
+                            "reassembly_pending": True,
+                            "reassembly_error": "",
+                            "updated_at": now,
+                            "removed": False,
+                        }
+                    else:
+                        merged = {
+                            **g,
+                            "status": "STALE",
+                            "assembly_mode": "legacy_whole",
+                            "assembly_version": 0,
+                            "en_text": "",
+                            "prior_en": prior_en_val,
+                            "compiled_rules": [],
+                            "origin": prev_origin,
+                            "truth_version": truth_ver,
+                            "derived_db_sha256": db_sha,
+                            "hold_reason": "",
+                            "reassembly_error": reasm_err,
+                            "updated_at": now,
+                            "removed": False,
+                        }
+            elif (
+                prev_status == "VERIFIED"
+                and prev_mode != "clause_v1"
+                and prev_origin
+                and prev_en
+                and prev_sha == g["group_content_sha256"]
+            ):
+                merged = {
+                    **g,
+                    "status": "VERIFIED",
+                    "assembly_mode": "legacy_whole",
+                    "assembly_version": 0,
+                    "en_text": prev_en,
+                    "prior_en": str(prev.get("prior_en") or ""),
+                    "compiled_rules": list(prev.get("compiled_rules") or []),
+                    "origin": prev_origin,
+                    "truth_version": str(prev.get("truth_version") or truth_ver),
+                    "derived_db_sha256": str(prev.get("derived_db_sha256") or db_sha),
+                    "hold_reason": "",
+                    "updated_at": str(prev.get("updated_at") or now),
+                    "removed": False,
+                }
+            elif prev_status == "VERIFIED" and prev_en:
+                merged = {
+                    **g,
+                    "status": "STALE",
+                    "assembly_mode": "legacy_whole",
+                    "assembly_version": 0,
+                    "en_text": "",
+                    "prior_en": prev_en,
+                    "compiled_rules": [],
+                    "origin": prev_origin,
+                    "truth_version": truth_ver,
+                    "derived_db_sha256": db_sha,
+                    "hold_reason": "",
+                    "updated_at": now,
+                    "removed": False,
+                }
+            elif prev_status == "HELD" and prev_sha == g["group_content_sha256"]:
+                merged = {
+                    **g,
+                    "status": "HELD",
+                    "assembly_mode": prev_mode,
+                    "en_text": "",
+                    "prior_en": str(prev.get("prior_en") or ""),
+                    "compiled_rules": [],
+                    "origin": prev_origin,
+                    "truth_version": truth_ver,
+                    "derived_db_sha256": db_sha,
+                    "hold_reason": str(prev.get("hold_reason") or ""),
+                    "updated_at": str(prev.get("updated_at") or now),
+                    "removed": False,
+                }
+            else:
+                merged = {
+                    **g,
+                    "status": "STALE" if prev.get("prior_en") else "PENDING",
+                    "assembly_mode": prev_mode,
+                    "en_text": "",
+                    "prior_en": str(prev.get("prior_en") or prev_en),
+                    "compiled_rules": [],
+                    "origin": "",
+                    "truth_version": truth_ver,
+                    "derived_db_sha256": db_sha,
+                    "hold_reason": "",
+                    "updated_at": now,
+                    "removed": False,
+                }
+        else:
+            revamp_prior_en = ""
+            if prev is not None and prev.get("removed"):
+                revamp_prior_en = str(prev.get("en_text") or prev.get("prior_en") or "").strip()
+            if not revamp_prior_en:
+                revamp_prior_en = _find_revamp_prior_en(g)
+
+            # Safe deterministic 1-to-1 upgrade for VERIFIED groups whose only change is constant folding
+            if isinstance(fold_upgrade, dict):
+                old_gid = str(fold_upgrade.get("raw_group_id") or "")
+                old_prev = old_groups.get(old_gid)
+                if (
+                    old_prev is not None
+                    and old_gid not in fresh_ids
+                    and not old_prev.get("removed")
+                    and str(old_prev.get("status") or "") == "VERIFIED"
+                    and str(old_prev.get("origin") or "").strip()
+                    and str(old_prev.get("en_text") or "").strip()
+                    and list(old_prev.get("popup_ids") or []) == list(g["popup_ids"])
+                    and str(old_prev.get("group_content_sha256") or "") == str(fold_upgrade.get("raw_group_content_sha256") or "")
+                    and old_prev.get("cast_time") == g.get("cast_time")
+                    and list(old_prev.get("omitted_disputed") or []) == list(g.get("omitted_disputed") or [])
+                    and int(old_prev.get("capture_count", -1)) == int(fold_upgrade.get("raw_capture_count", -2))
+                ):
+                    try:
+                        upgraded_en = rewrite_skill_en_placeholders(
+                            str(old_prev["en_text"]),
+                            int(fold_upgrade["raw_capture_count"]),
+                            dict(fold_upgrade["folded_capture_map"]),
+                        )
+                        comp = compile_group_en_from_state_record(g, upgraded_en)
+                        if comp["cases"] and all(c["python_ok"] for c in comp["cases"]):
+                            upgrade_candidates[gid] = (old_gid, old_prev, upgraded_en, comp)
+                    except ValueError:
+                        pass
+
+            merged = {
+                **g,
+                "status": "STALE" if revamp_prior_en else "PENDING",
+                "assembly_mode": "clause_v1",
+                "en_text": "",
+                "prior_en": revamp_prior_en,
+                "compiled_rules": [],
+                "origin": "",
+                "truth_version": truth_ver,
+                "derived_db_sha256": db_sha,
+                "hold_reason": "",
+                "updated_at": now,
+                "removed": False,
+            }
+        new_groups[gid] = merged
+
+    # Batch-verify deterministic clause_v1 balance-patch re-assemblies against collisions + .NET Regex
+    if reassembly_candidates:
+        col_errors_r = _check_global_skill_collisions(
+            {"groups": new_groups},
+            {gid: info[3]["compiled_rules"] for gid, info in reassembly_candidates.items()},
+        )
+        for bad_gid, col_reason in col_errors_r.items():
+            reassembly_candidates.pop(bad_gid, None)
+            if bad_gid in new_groups:
+                new_groups[bad_gid]["reassembly_pending"] = False
+                new_groups[bad_gid]["reassembly_error"] = col_reason
+
+        all_reasm_cases = [c for info in reassembly_candidates.values() for c in info[3]["cases"]]
+        dotnet_reasm_passed: set[str] = set()
+        dotnet_reasm_exc: str = ""
+        if all_reasm_cases:
+            try:
+                batch_r = dotnet.run_batch(all_reasm_cases, progress=progress)
+                for c, row in zip(all_reasm_cases, batch_r["rows"], strict=True):
+                    ok = bool(c["python_ok"])
+                    if c["groups"] is None:
+                        ok = ok and (not row["success"])
+                    else:
+                        ok = (
+                            ok
+                            and row["success"]
+                            and row["index"] == 0
+                            and row["length"] == len(c["text"].encode("utf-16le")) // 2
+                            and row["groups"] == c["groups"]
+                            and row["value"] == c["expected"]
+                        )
+                    if ok:
+                        dotnet_reasm_passed.add(str(c["id"]))
+            except (ValueError, OSError, Exception) as exc:
+                dotnet_reasm_passed = set()
+                dotnet_reasm_exc = str(exc) or type(exc).__name__
+
+        for gid, (prev_rec, prev_clauses, reassembled_en, comp) in reassembly_candidates.items():
+            cases = comp["cases"]
+            target = new_groups[gid]
+            if cases and all(str(c["id"]) in dotnet_reasm_passed for c in cases):
+                target["status"] = "VERIFIED"
+                target["assembly_mode"] = "clause_v1"
+                target["assembly_version"] = SKILL_ASSEMBLY_VERSION
+                target["en_text"] = reassembled_en
+                target["clause_en"] = prev_clauses
+                target["prior_en"] = str(prev_rec.get("prior_en") or "")
+                target["compiled_rules"] = comp["compiled_rules"]
+                target["origin"] = str(prev_rec.get("origin") or "")
+                target["truth_version"] = truth_ver
+                target["derived_db_sha256"] = db_sha
+                target["hold_reason"] = ""
+                target.pop("reassembly_pending", None)
+                target.pop("reassembly_error", None)
+                target["updated_at"] = now
+            elif dotnet_reasm_exc:
+                # Transient verifier outage: preserve retryable clause_v1 + clause_en state.
+                target["reassembly_pending"] = True
+                target["reassembly_error"] = f"dotnet_unavailable: {dotnet_reasm_exc}"
+            else:
+                # Verifier ran and rejected this candidate: keep clause_en intact for inspection,
+                # but clear pending flag so non-forced syncs do not spin on deterministic failures.
+                target["reassembly_pending"] = False
+                target["reassembly_error"] = "dotnet_verification_failed"
+
+    # Batch-verify safe deterministic VERIFIED upgrades against collision checks and .NET Regex
+    upgraded_old_gids: set[str] = set()
+    if upgrade_candidates:
+        col_errors = _check_global_skill_collisions(
+            {"groups": new_groups},
+            {gid: info[3]["compiled_rules"] for gid, info in upgrade_candidates.items()},
+        )
+        for bad_gid in col_errors:
+            upgrade_candidates.pop(bad_gid, None)
+
+        all_upgrade_cases = [c for info in upgrade_candidates.values() for c in info[3]["cases"]]
+        dotnet_passed_ids: set[str] = set()
+        if all_upgrade_cases:
+            try:
+                batch = dotnet.run_batch(all_upgrade_cases, progress=progress)
+                for c, row in zip(all_upgrade_cases, batch["rows"], strict=True):
+                    ok = bool(c["python_ok"])
+                    if c["groups"] is None:
+                        ok = ok and (not row["success"])
+                    else:
+                        ok = (
+                            ok
+                            and row["success"]
+                            and row["index"] == 0
+                            and row["length"] == len(c["text"].encode("utf-16le")) // 2
+                            and row["groups"] == c["groups"]
+                            and row["value"] == c["expected"]
+                        )
+                    if ok:
+                        dotnet_passed_ids.add(str(c["id"]))
+            except (ValueError, OSError, Exception):
+                dotnet_passed_ids = set()
+
+        for gid, (old_gid, old_prev, upgraded_en, comp) in upgrade_candidates.items():
+            cases = comp["cases"]
+            if cases and all(str(c["id"]) in dotnet_passed_ids for c in cases):
+                target = new_groups[gid]
+                target["status"] = "VERIFIED"
+                target["en_text"] = upgraded_en
+                target["prior_en"] = str(old_prev.get("prior_en") or "")
+                target["compiled_rules"] = comp["compiled_rules"]
+                target["origin"] = str(old_prev.get("origin") or "")
+                target["truth_version"] = truth_ver
+                target["derived_db_sha256"] = db_sha
+                target["hold_reason"] = ""
+                target["updated_at"] = now
+                upgraded_old_gids.add(old_gid)
+
+    # Retain removed entries with prior translations marked removed=True so history is preserved without exporting
+    for gid, prev in old_groups.items():
+        if gid not in seen_ids and gid not in upgraded_old_gids and (prev.get("en_text") or prev.get("prior_en")):
+            archived = dict(prev)
+            archived["removed"] = True
+            new_groups[gid] = archived
+
+    state: dict[str, Any] = {
+        "schema_version": STATE_SCHEMA_VERSION,
+        "constant_folding_version": CONSTANT_FOLDING_VERSION,
+        "metadata_version": SKILL_METADATA_VERSION,
+        "assembly_version": SKILL_ASSEMBLY_VERSION,
+        "last_synced_db_sha256": db_sha,
+        "truth_version": truth_ver,
+        "derived_db_path": str(cfg.derived_db_path),
+        "synced_at_utc": now,
+        "summary": {
+            "playable_units": int(inv.census["playable"]["playable_unit_count"]),
+            "ready_popups": int(inv.census["playable"]["assembly_status_counts"].get("READY_FOR_1B", 0)),
+            "unique_groups": 0,
+            "done_by_mimi": 0,
+            "pending": 0,
+            "stale": 0,
+            "held": 0,
+        },
+        "groups": new_groups,
+    }
+    _refresh_cached_skill_patterns(state)
+    recompute_skill_summary(state)
+    save_skill_state(path, state)
+    return state, True
+
+

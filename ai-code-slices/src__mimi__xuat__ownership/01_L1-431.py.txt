@@ -1,0 +1,431 @@
+"""Corpus-wide key-level ownership resolver and export conflict hard-fail gate."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from typing import Any
+
+from mimi.config import (
+    GLOSSARY_PROFILE_V4,
+    NewlineStripConfig,
+    strip_lhs_newlines,
+)
+from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
+from mimi.db.store import WorkspaceStore
+from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_TAG_RE
+from mimi.extract.relations import UNIT_OWNED_TABLES
+from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
+    V4NameEntryMeta,
+    parse_v4_name_entry_meta,
+    summarize_v4_key_name_constraints,
+)
+
+from .boss_desc import format_boss_description_en, is_boss_description_group
+from .lookup_forms import compute_four_forms
+from .patterns import (
+    ENEMY_LITERAL_ONLY_TABLES,
+    PatternPreflightResult,
+    PatternRule,
+    compute_pattern_known_literal_shas,
+    pattern_specificity_key,
+    preflight_pattern_rules,
+)
+
+MANAGED_ROOT = "0_MasterDB"
+SHARED_REL_PATH = f"{MANAGED_ROOT}/Z_Shared.txt"
+UNITS_SUBDIR = f"{MANAGED_ROOT}/Units"
+VOICE_ACTORS_REL_PATH = f"{MANAGED_ROOT}/VoiceActors.txt"
+PROFILES_REL_PATH = f"{MANAGED_ROOT}/Profiles.txt"
+LOCATIONS_REL_PATH = f"{MANAGED_ROOT}/Locations.txt"
+SKILLS_SHARED_REL_PATH = f"{MANAGED_ROOT}/Skills_Shared.txt"
+GUILDHOUSE_SHARED_REL_PATH = f"{MANAGED_ROOT}/GuildHouse_Shared.txt"
+ENEMIES_REL_PATH = f"{MANAGED_ROOT}/Enemies.txt"
+
+_FIELD_SECTIONED_PATHS = frozenset(
+    {
+        VOICE_ACTORS_REL_PATH,
+        PROFILES_REL_PATH,
+        LOCATIONS_REL_PATH,
+        SKILLS_SHARED_REL_PATH,
+        GUILDHOUSE_SHARED_REL_PATH,
+        SHARED_REL_PATH,
+    }
+)
+
+_UNIT_NAME_FIELD = ("unit_data", "unit_name")
+_UNIT_COMMENT_FIELD = ("unit_data", "comment")
+_UNIT_PROFILE_NAME_FIELD = ("unit_profile", "unit_name")
+_UNIT_BG_NAME_FIELD = ("unit_background", "unit_name")
+_VOICE_FIELD = ("unit_profile", "voice")
+_LOCATION_FIELDS = frozenset(
+    {
+        ("unit_background", "bg_name"),
+        ("worldmap", "name"),
+        ("content_map_data", "name"),
+    }
+)
+_GUILDHOUSE_FIELD = ("room_unit_comments", "description")
+_PROFILE_DEDICATED_FIELDS = frozenset(
+    {
+        ("unit_profile", "catch_copy"),
+        ("unit_profile", "self_text"),
+        ("unit_profile", "favorite"),
+        ("unit_profile", "guild"),
+        ("guild", "guild_name"),
+        ("actual_unit_background", "unit_name_jp"),
+        ("unit_profile", "race"),
+        ("unit_profile", "age"),
+        ("unit_profile", "weight"),
+        ("unit_profile", "blood_type"),
+    }
+)
+_SKILL_TABLES = frozenset({"skill_data", "skill_action"})
+_ENEMY_TABLES = ENEMY_LITERAL_ONLY_TABLES
+
+# Lower rank = higher authority when a single canonical key spans multiple tables/fields.
+_FIELD_AUTHORITY_RANK: dict[tuple[str, str], int] = {
+    ("unit_data", "unit_name"): 10,
+    ("unit_data", "comment"): 12,
+    ("unit_profile", "unit_name"): 14,
+    ("unit_profile", "voice"): 15,
+    ("unit_profile", "catch_copy"): 16,
+    ("unit_profile", "self_text"): 17,
+    ("unit_profile", "favorite"): 18,
+    ("unit_profile", "guild"): 19,
+    ("unit_profile", "race"): 20,
+    ("unit_profile", "age"): 21,
+    ("unit_profile", "weight"): 22,
+    ("unit_profile", "blood_type"): 23,
+    ("unit_background", "bg_name"): 25,
+    ("unit_background", "unit_name"): 26,
+    ("unique_equipment_data", "equipment_name"): 30,
+    ("unique_equipment_data", "description"): 31,
+    ("unit_comments", "description"): 35,
+    ("room_unit_comments", "description"): 40,
+    ("skill_data", "name"): 50,
+    ("skill_data", "description"): 51,
+    ("skill_action", "description"): 52,
+    ("skill_action", "level_up_disp"): 53,
+    ("event_navi_comment", "character_name"): 530,
+    ("seven_navi_comment", "character_name"): 531,
+    ("caravan_navi_comment", "character_name"): 532,
+    ("caravan_buddy", "name"): 535,
+    ("navi_comment", "character_name"): 536,
+    ("login_bonus_detail", "character_name"): 537,
+    ("login_bonus_message_data", "character_name"): 538,
+    ("gacha_data", "pick_up_chara_text"): 539,
+    ("labyrinth_enter_guild", "guild_name"): 540,
+    ("dear_chara", "chara_name"): 550,
+    ("sre_announce_data", "character_name"): 551,
+    ("mre_navi_comment", "character_name"): 552,
+    ("empress_sfc_navi_comment", "character_name"): 553,
+    ("sfc_navi_comment", "character_name"): 554,
+    ("bsm_chara", "name"): 555,
+    ("bsm_navi_comment", "character_name"): 556,
+    ("kmk_navi_comment", "character_name"): 557,
+    ("nbb_navi_comment", "character_name"): 558,
+    ("obtent_navi_comment", "character_name"): 559,
+    ("pkb_batter_condition", "name"): 560,
+    ("pkb_navi_comment", "character_name"): 561,
+    ("ttk_navi_comment", "character_name"): 562,
+}
+# Gameplay catalogs can repeat core definitions (e.g. items in gacha odds) and
+# each other's text (e.g. Labyrinth and Invasion relics). Keep their priorities
+# distinct so a catalog-only collision has a single authoritative destination.
+_GAMEPLAY_TABLE_AUTHORITY_RANK: dict[str, int] = {
+    # StoryTitles (Phase 3: outrank Music/Gacha/MypageFrame echoes of event titles
+    # while still yielding to Units, dedicated Profiles/Locations, and core tables)
+    "story_data": 172,
+    "event_story_data": 173,
+    "dear_story_data": 174,
+    "tower_story_data": 175,
+    "story_fbs_top": 176,
+    "story_psa_adv_setting": 177,
+    # Locations
+    "worldmap": 185,
+    "content_map_data": 186,
+    # Profiles
+    "guild": 187,
+    "actual_unit_background": 188,
+    "unit_profile_display_override": 189,
+    "character_love_rankup_text": 190,
+    "clanprofile_content": 191,
+    "myprofile_content": 192,
+    "profile_frame": 193,
+    "custom_mypage_group": 194,
+    "custom_mypage": 195,
+    "mypage_frame": 196,
+    "album_production_list": 197,
+    "album_voice_list": 198,
+    # Quests
+    "training_quest_data": 199,
+    "rarity_6_quest_data": 200,
+    "cooperation_quest_data": 201,
+    "story_quest_data": 202,
+    "travel_area_data": 203,
+    "travel_quest_data": 204,
+    "travel_ex_event_data": 205,
+    # Dungeon
+    "dungeon_area_data": 206,
+    "dungeon_area": 207,
+    "secret_dungeon_emblem_mission": 208,
+    # ClanBattle
+    "clan_battle_period": 209,
+    # Colosseum
+    "colosseum_mission_data": 210,
+    # DawnLabyrinth
+    "labyrinth_quest_data_display": 211,
+    "labyrinth_ex_quest_data_display": 212,
+    "labyrinth_difficulty_effect": 213,
+    "labyrinth_enhance_information": 214,
+    "labyrinth_enter_guild": 215,
+    "labyrinth_event": 216,
+    "labyrinth_event_choice": 217,
+    "labyrinth_event_effect_reward_empty": 218,
+    "labyrinth_relic": 219,
+    "labyrinth_relic_mark_effect": 220,
+    "labyrinth_summon_unit": 221,
+    "labyrinth_mission": 222,
+    # Dimension
+    "invasion_quest_data": 223,
+    "invasion_difficulty_effect": 224,
+    "invasion_relic": 225,
+    "invasion_relic_mark_effect": 226,
+    "invasion_mission_data": 227,
+    "mirage_floor_quest_display": 228,
+    "mirage_nemesis_area": 229,
+    "mirage_nemesis_quest_display": 230,
+    "mirage_battle_effect": 231,
+    "hunt_schedule": 232,
+    "hunt_quest_data": 233,
+    "hunt_battle_effect": 234,
+    "hunt_mission_data": 235,
+    "zodiac_area_setting": 236,
+    "zodiac_quest": 237,
+    "zodiac_quest_battle_effect": 238,
+    "zodiac_mission": 239,
+    # Dome
+    "dome_battle_effect": 240,
+    "dome_quest_challenge_data": 241,
+    "dome_mission_data": 242,
+    # TrialBattle
+    "trial_battle_category": 243,
+    "trial_battle_mission_data": 244,
+    # Byway
+    "byway_quest_data": 245,
+    "byway_story_detail": 246,
+    # Missions
+    "stationary_mission_data": 247,
+    "campaign_mission_data": 248,
+    "emblem_mission_data": 249,
+    "emblem_condition_description": 250,
+    "limited_mission_category": 251,
+    "limited_mission_group": 252,
+    "limited_mission_step": 253,
+    "limited_mission_detail": 254,
+    "limited_mission_label_setting": 255,
+    # BattlePass
+    "battlepass_season": 256,
+    "battlepass_mission": 257,
+    "battlepass_limited_mission": 258,
+    "season_pack": 259,
+    "season_pack_overwrite": 260,
+    # Music
+    "music_list": 261,
+    "music_content": 262,
+    # Gacha
+    "gacha_data": 263,
+    "ticket_gacha_data": 264,
+    "event_gacha_data": 265,
+    "prizegacha_sp_detail": 266,
+    "odds_name_data": 267,
+    # SystemUI
+    "content_release_data": 268,
+    "item_source_system_data": 269,
+    "preset_party_inactive_reason": 270,
+    "glossary_detail": 271,
+    "stamp": 272,
+    "vote_info": 273,
+    "shop_item_description": 274,
+    "gift_message": 275,
+    "serial_group_data": 276,
+    "serial_code_data": 277,
+    "room_exclusive_condition": 278,
+    "login_bonus_data": 279,
+    "birthday_login_bonus_data": 280,
+    "chara_fortune_schedule": 281,
+    "login_bonus_detail": 282,
+    "login_bonus_message_data": 283,
+    "navi_comment": 284,
+    "broadcast_schedule": 285,
+    # Caravan
+    "caravan_rival": 286,
+    "caravan_rival_minigame_list": 287,
+    # Events (Phase 3)
+    "hatsune_quest_area": 288,
+    "hatsune_map": 289,
+    "hatsune_quest": 290,
+    "hatsune_boss": 291,
+    "hatsune_description": 292,
+    "hatsune_unlock_unit_condition": 293,
+    "hatsune_daily_mission_data": 294,
+    "hatsune_stationary_mission_data": 295,
+    "hatsune_special_mission_data": 296,
+    "hatsune_emblem_mission": 297,
+    "hatsune_present": 298,
+    "hatsune_diary_data": 299,
+    "hatsune_diary_script": 300,
+    "hatsune_relay_data": 301,
+    "hatsune_quiz": 302,
+    "shiori_quest_area": 303,
+    "shiori_quest": 304,
+    "shiori_boss": 305,
+    "shiori_description": 306,
+    "shiori_unlock_unit_condition": 307,
+    "shiori_stationary_mission_data": 308,
+    "seven_event_setting": 309,
+    "seven_quest_data": 310,
+    "seven_boss_data": 311,
+    "seven_contents_condition": 312,
+    "seven_tutorial_data": 313,
+    "seven_common_mission_data": 314,
+    "seven_unique_mission_data": 315,
+    "dear_setting": 316,
+    "dear_reward": 317,
+    "sd_navi_comment": 318,
+    # Raids (Phase 3)
+    "legion_quest_data": 319,
+    "legion_battle_bonus": 320,
+    "legion_mission_category_data": 321,
+    "legion_mission_data": 322,
+    "sre_schedule": 323,
+    "sre_boss_data": 324,
+    "sre_battle_bonus": 325,
+    "sre_mission_category_data": 326,
+    "sre_mission_data": 327,
+    "sre_tutorial_data": 328,
+    "sre_announce_data": 329,
+    "mre_setting": 330,
+    "mre_quest_data": 331,
+    "mre_story_data": 332,
+    "mre_mission_data": 333,
+    "mre_tutorial_data": 334,
+    "mre_navi_comment": 335,
+    "kaiser_quest_data": 336,
+    "space_top_data": 337,
+    "space_battle_data": 338,
+    "sekai_top_data": 339,
+    "acn_quest_data": 340,
+    "acn_mission_data": 341,
+    "empress_quest_data": 342,
+    "empress_sfc_navi_comment": 343,
+    "miroku_boss_data": 344,
+    "sfc_schedule": 345,
+    "sfc_group_name": 346,
+    "sfc_navi_comment": 347,
+    # Minigames (Phase 4B: 350..428, strictly above Minigames_Quiz and below Tier-3 >= 500)
+    "arcade_list": 350,
+    "arcade_description": 351,
+    "arcade_story_list": 352,
+    "bsm_background": 353,
+    "bsm_chara": 354,
+    "bsm_default_machines": 355,
+    "bsm_mission": 356,
+    "bsm_navi_comment": 357,
+    "bsm_parts": 358,
+    "bsm_parts_bonus": 359,
+    "bsm_solo_mode": 360,
+    "srt_action": 361,
+    "srt_panel": 362,
+    "srt_reward": 363,
+    "srt_top_talk": 364,
+    "apg_attraction_data": 365,
+    "cgg_completion_data": 366,
+    "cgg_gacha_info": 367,
+    "cgg_goods_data": 368,
+    "fke_happening_list": 369,
+    "fke_reward": 370,
+    "kmk_navi_comment": 371,
+    "kmk_reward": 372,
+    "nbb_emblem": 373,
+    "nbb_face_icon_action_data": 374,
+    "nbb_navi_comment": 375,
+    "nbb_score_reward": 376,
+    "nyx_drama_data": 377,
+    "nyx_phase_data": 378,
+    "nyx_story_data": 379,
+    "obtent_deco_list": 380,
+    "obtent_navi_comment": 381,
+    "obtent_object_list": 382,
+    "obtent_tutorial": 383,
+    "pct_reward": 384,
+    "pkb_batter_condition": 385,
+    "pkb_navi_comment": 386,
+    "pkb_pitcher_ball_type": 387,
+    "pkb_reward": 388,
+    "psy_drama": 389,
+    "psy_note": 390,
+    "psy_reward": 391,
+    "sjr_chara": 392,
+    "sjr_emblem": 393,
+    "sjr_name_former": 394,
+    "sjr_name_later": 395,
+    "sjr_reward": 396,
+    "sjr_ub_data": 397,
+    "ttk_navi_comment": 398,
+    "ttk_reward": 399,
+    "ttk_story": 400,
+    "ttk_weapon": 401,
+    "uek_boss": 402,
+    "uek_mission": 403,
+    "abd_story_data": 404,
+    "ais_story_data": 405,
+    "alces_story": 406,
+    "asb_story_data": 407,
+    "bmy_story_data": 408,
+    "dsb_story_data": 409,
+    "dvs_story_data": 410,
+    "fpc_story_data": 411,
+    "lss_story_data": 412,
+    "lsv_story_data": 413,
+    "lto_story_data": 414,
+    "mhp_story_data": 415,
+    "mme_story_data": 416,
+    "nyd_story_data": 417,
+    "omp_story_data": 418,
+    "rag_story_data": 419,
+    "ske_story_data": 420,
+    "ssp_story_data": 421,
+    "svd_story_data": 422,
+    "tpr_story_data": 423,
+    "won_story_data": 424,
+    "wtm_story_data": 425,
+    "wts_story_data": 426,
+    "xac_story_data": 427,
+    "xeh_story_data": 428,
+    # Minigames_Quiz (Phase 4B: 430..439, strictly below Minigames and < 500)
+    "asm_data": 430,
+    "asm_4_choice_data": 431,
+    "asm_many_answers_data": 432,
+    "asm_reaction_data": 433,
+    "asm_memory_gauge": 434,
+    "asm_archive_completion_reward": 435,
+    "taq_data": 436,
+    "taq_genre": 437,
+    "taq_rewards": 438,
+    "taq_completion_rewards": 439,
+    # Secondary references and notifications
+    "unlock_unit_condition": 541,
+    "gacha_pickup": 542,
+    "zodiac_banner": 543,
+    "limited_mission_move_view": 544,
+    "limited_mission_reminder_unit": 545,
+    "room_item_announcement": 546,
+    "room_item_get_announcement": 547,
+    "event_reminder": 548,
+    "notif_data": 549,
+    "dear_chara": 550,
+}
