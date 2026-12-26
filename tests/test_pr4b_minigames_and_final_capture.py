@@ -39,7 +39,7 @@ def glossary(root):
         "units": {}, "comment_sources": {}, "comment_members": {}, "unknown_suffixes": {},
         "unresolved_sources": [], "unresolved_dialogue": [], "unresolved_targets": [], "missing_guidance": [],
     })
-    return ActiveGlossaryV4(root, root, "a" * 64, {}, "", {"schema_version": 3}, resolved_units=units)
+    return ActiveGlossaryV4(root, root, "a" * 64, {}, "", {"schema_version": 3, "entries": []}, resolved_units=units)
 
 
 def fixture_db(path, rows):

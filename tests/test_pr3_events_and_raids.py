@@ -93,7 +93,7 @@ def test_phase_three_ownership_precedence():
 
 
 def test_non_dialogue_event_field_uses_ui_length_warning():
-    glossary = ActiveGlossaryV4(ROOT, ROOT, "a" * 64, {}, "", {"schema_version": 3})
+    glossary = ActiveGlossaryV4(ROOT, ROOT, "a" * 64, {}, "", {"schema_version": 3, "entries": []})
     entry = {
         "entry_id": "e1",
         "source_table": "hatsune_description",

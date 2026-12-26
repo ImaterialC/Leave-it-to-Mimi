@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import sqlite3
 from collections.abc import Sequence
@@ -19,7 +20,7 @@ from .codec import (
     format_xuat_regex_line,
     verify_dotnet_regex,
 )
-from .lookup_forms import compute_four_forms
+from .lookup_forms import compute_four_forms, effective_ksha, effective_lhs
 
 _PLACEHOLDER_TOKEN_RE = re.compile(r"\{(\d+)\}")
 _TRAILING_DIGIT_RE = re.compile(r"^\d")
@@ -134,24 +135,34 @@ def load_pattern_rules(path: Path | None) -> list[PatternRule]:
     """Load curated pattern rules from config/pattern_rules.json."""
     if path is None or not path.is_file():
         return []
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    rules: list[PatternRule] = []
-    for item in raw.get("rules", []):
-        if not item.get("enabled", True):
-            continue
-        rules.append(
-            PatternRule(
-                rule_id=str(item["rule_id"]),
-                kind=str(item["kind"]).lower(),
-                pattern=str(item["pattern"]),
-                replacement=str(item["replacement"]),
-                target_tables=tuple(str(t) for t in item.get("target_tables", [])),
-                target_fields=tuple(str(f) for f in item.get("target_fields", [])),
+    logger = logging.getLogger(__name__)
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))["rules"]
+        if not isinstance(items, list):
+            raise ValueError("rules must be a list")
+    except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+        logger.error("Curated patterns disabled: %s", exc)
+        return []
+    rules = []
+    for i, item in enumerate(items):
+        try:
+            if item.get("enabled", True) is not True:
+                continue
+            if any(not isinstance(item[k], str) or not item[k].strip()
+                   for k in ("rule_id", "kind", "pattern", "replacement")):
+                raise ValueError("missing rule text")
+            for key in ("target_tables", "target_fields"):
+                scope = item.get(key, [])
+                if not isinstance(scope, list) or any(not isinstance(t, str) or not t for t in scope):
+                    raise ValueError("invalid target scope")
+            rules.append(PatternRule(
+                item["rule_id"], item["kind"].lower(), item["pattern"], item["replacement"],
+                tuple(item.get("target_tables", [])), tuple(item.get("target_fields", [])),
                 requires_group1_dict=bool(item.get("requires_group1_dict", False)),
-                enabled=True,
                 notes=str(item.get("notes", "")),
-            )
-        )
+            ))
+        except (AttributeError, KeyError, TypeError, ValueError, re.error, OverflowError, RecursionError) as exc:
+            logger.error("Curated pattern %d disabled: %s", i, exc)
     return rules
 
 
@@ -250,6 +261,26 @@ def _is_enemy_protected_entry(entry: dict[str, Any]) -> bool:
     return False
 
 
+# One bounded ASCII number in escaped fixed context. No dictionary recursion.
+_CAPTURE = re.compile(r"\(\[0-9\]\{1,([1-9])\}\)")
+_REFERENCE = re.compile(r"\$\{1\}|\$1(?![0-9])")
+
+
+def _dynamic_shape(rule: PatternRule) -> bool:
+    if (not rule.enabled or rule.kind != "r" or rule.requires_group1_dict
+            or len(rule.pattern) > 512 or rule.compiled.groups != 1
+            or not rule.pattern.startswith("^") or not rule.pattern.endswith("$")):
+        return False
+    parts = _CAPTURE.split(rule.pattern[1:-1])
+    if len(parts) != 3:
+        return False
+    fixed = parts[0] + parts[2]
+    if not fixed.strip() or not re.fullmatch(r"(?:[^\\.*+?^{}$()|\[\]\r\n]|\\[\\.*+?^{}$()|\[\] #-])*", fixed):
+        return False
+    text, count = _REFERENCE.subn("", rule.replacement)
+    return count == 1 and "$" not in text and bool(text.strip())
+
+
 def preflight_pattern_rules(
     *,
     store: WorkspaceStore | None = None,
@@ -257,142 +288,116 @@ def preflight_pattern_rules(
     rules: list[PatternRule],
     known_literal_shas: set[str],
     verify_dotnet: bool = False,
+    newline_strip: NewlineStripConfig | None = None,
 ) -> PatternPreflightResult:
-    """Validate curated pattern rules for zero false positives, enemy-table safety, and group-1 dict coverage."""
+    """Only suppress after every active alias has one exact, safe runtime rendering."""
     res = PatternPreflightResult()
     if not rules:
         return res
 
-    db_conn = conn if conn is not None else (store.conn if store is not None else None)
-    if db_conn is None:
+    from mimi.db.readonly_snapshot import _parse_snapshot_row
+    from mimi.workpack.materialize import literal_error
+
+    db = conn if conn is not None else (store.conn if store is not None else None)
+    if db is None:
         raise ValueError("preflight_pattern_rules requires either store or conn")
+    latest = db.execute("SELECT * FROM snapshots ORDER BY snapshot_id DESC LIMIT 1").fetchone()
+    try:
+        snapshot = _parse_snapshot_row(dict(latest)) if latest else None
+    except ValueError:
+        snapshot = None
+    if snapshot is None:
+        res.disabled_rules.extend((r.rule_id, "unverified snapshot") for r in rules)
+        res.warnings.append("Curated patterns disabled without a verified workspace snapshot")
+        return res
+    policy = newline_strip or NewlineStripConfig()
+    active = []
+    blocked = set(known_literal_shas)
+    for raw in db.execute("""
+        SELECT e.entry_id, e.source_table, e.field_path, e.decoded_jp, e.context_json,
+               e.key_collapsed_sha, e.export_mode, e.source_sha256, e.tags_json, e.placeholders_json,
+               e.last_snapshot_id, t.entry_id AS translated
+        FROM entries e LEFT JOIN translations t USING(entry_id)
+        WHERE e.presence_status = 'ACTIVE'
+    """):
+        row = dict(raw)
+        jp = row["decoded_jp"]
+        lhs = effective_lhs(row, policy)
+        keys = {row["key_collapsed_sha"] or compute_four_forms(jp).trimmed_collapsed_sha,
+                effective_ksha(row, policy)}
+        if row["source_table"] == "skill_data" and row["field_path"] == "description" and "{0}" in jp:
+            blocked.update(compute_four_forms(jp.replace("{0}", d)).trimmed_collapsed_sha for d in "１２３４")
+        active.append((row, jp, lhs, keys))
+    corpus = [r[0] for r in db.execute("""
+        SELECT DISTINCT ce.decoded_key FROM tl_corpus_entries ce
+        JOIN tl_corpus_files cf USING(file_id) WHERE cf.ownership = 'UNMANAGED'
+    """) if r[0]]
 
-    active_entries = [
-        dict(r)
-        for r in db_conn.execute(
-            "SELECT entry_id, source_table, field_path, decoded_jp, context_json "
-            "FROM entries WHERE presence_status = 'ACTIVE'"
-        ).fetchall()
-    ]
-    corpus_keys = [
-        str(r["decoded_key"])
-        for r in db_conn.execute(
-            """
-            SELECT DISTINCT ce.decoded_key
-            FROM tl_corpus_entries ce
-            JOIN tl_corpus_files cf ON cf.file_id = ce.file_id
-            WHERE cf.ownership = 'UNMANAGED'
-            """
-        ).fetchall()
-    ]
+    def disable(rule, reason):
+        res.disabled_rules.append((rule.rule_id, reason))
+        res.warnings.append(f"Pattern rule {rule.rule_id} disabled ({reason})")
 
+    admitted = []
+    claims = set()
+    overlaps = set()
     for rule in rules:
-        # Hard-enforce PriconneBossDescFixup.dll Rev 4 literal-only Enemies.txt boundary
-        forbidden_targets = sorted(set(rule.target_tables) & ENEMY_LITERAL_ONLY_TABLES)
-        if forbidden_targets:
-            reason = f"forbidden enemy literal-only target_tables: {', '.join(forbidden_targets)}"
-            res.disabled_rules.append((rule.rule_id, reason))
-            res.warnings.append(f"Pattern rule {rule.rule_id} disabled ({reason})")
-            continue
-
-        ok_compile, err = verify_dotnet_regex(rule.pattern, use_powershell=verify_dotnet)
-        if not ok_compile:
-            res.disabled_rules.append((rule.rule_id, f"compile failed: {err}"))
-            res.warnings.append(f"Pattern rule {rule.rule_id} disabled: {err}")
+        if not _dynamic_shape(rule) or set(rule.target_tables) & ENEMY_LITERAL_ONLY_TABLES:
+            disable(rule, "unsupported dynamic shape or scope")
             continue
         try:
             rule.format_xuat_line()
         except XuatCodecError as exc:
-            res.disabled_rules.append((rule.rule_id, f"codec error: {exc}"))
-            res.warnings.append(f"Pattern rule {rule.rule_id} disabled: {exc}")
+            disable(rule, str(exc))
             continue
-
-        target_set = set(rule.target_tables)
-        target_field_set = set(rule.target_fields)
-
-        def _is_in_target(
-            entry: dict[str, Any], target_field_set: set[str] = target_field_set, target_set: set[str] = target_set
-        ) -> bool:
-            if target_field_set:
-                return f"{entry['source_table']}.{entry['field_path']}" in target_field_set
-            return str(entry["source_table"]) in target_set
-
-        # False-positive & enemy-boundary check against active DB entries
-        fp_hits: list[str] = []
-        enemy_hits: list[str] = []
-        for entry in active_entries:
-            jp_text = str(entry["decoded_jp"])
-            if _is_enemy_protected_entry(entry):
-                if rule.compiled.search(jp_text):
-                    enemy_hits.append(f"{entry['source_table']}:{jp_text[:40]}")
-                    if len(enemy_hits) >= 3:
-                        break
-                continue
-            if _is_in_target(entry):
-                continue
-            if rule.compiled.search(jp_text):
-                fp_hits.append(f"{entry['source_table']}.{entry['field_path']}:{jp_text[:40]}")
-                if len(fp_hits) >= 3:
-                    break
-
-        if enemy_hits:
-            reason = f"matched literal-only Enemies.txt entry: {', '.join(enemy_hits)}"
-            res.disabled_rules.append((rule.rule_id, reason))
-            res.warnings.append(f"Pattern rule {rule.rule_id} disabled ({reason})")
+        if any(rule.compiled.search(key) for key in corpus):
+            disable(rule, "unmanaged corpus collision")
             continue
-
-        if fp_hits:
-            scope_desc = sorted(target_field_set) if target_field_set else sorted(target_set)
-            reason = f"false-positive match outside {scope_desc}: {', '.join(fp_hits)}"
-            res.disabled_rules.append((rule.rule_id, reason))
-            res.warnings.append(f"Pattern rule {rule.rule_id} disabled ({reason})")
-            continue
-
-        # Collect covered in-target entries (enforcing group-1 dictionary coverage for sr: rules)
-        matched_ids: list[str] = []
-        missing_group1 = 0
-        for entry in active_entries:
-            if not _is_in_target(entry):
+        matched = {}
+        values = {}
+        denied = blocked.copy()
+        for row, jp, lhs, keys in active:
+            match = rule.compiled.search(jp)
+            if not match and not rule.compiled.search(lhs):
+                denied.update(keys)
                 continue
-            m = rule.compiled.match(str(entry["decoded_jp"]))
-            if not m:
+            table = row["source_table"]
+            field = f"{table}.{row['field_path']}"
+            if (not match or match.end() != len(jp) or lhs != jp or row["export_mode"] != "literal"
+                    or row["last_snapshot_id"] != snapshot.snapshot_id
+                    or table in snapshot.preserved_optional_tables
+                    or (table, row["field_path"]) in snapshot.preserved_optional_fields
+                    or row["translated"] or _is_enemy_protected_entry(row)
+                    or "glossary_v4_name" in (row["context_json"] or "")
+                    or (table not in rule.target_tables if not rule.target_fields else field not in rule.target_fields)
+                    or (rule.target_tables and table not in rule.target_tables)):
+                disable(rule, "partial match, protected owner or out of scope")
+                break
+            en = _REFERENCE.sub(match[1], rule.replacement)
+            if literal_error(row, en, policy) or any(values.setdefault(k, en) != en for k in keys):
+                disable(rule, "invalid or competing output")
+                break
+            matched[row["entry_id"]] = (jp, en)
+        else:
+            if not matched or denied.intersection(values):
+                disable(rule, "no positive or conflicting literal alias")
                 continue
-            if rule.requires_group1_dict:
-                g1 = m.group(1) if m.lastindex and m.lastindex >= 1 else ""
-                g1_sha = compute_four_forms(g1).trimmed_collapsed_sha
-                if g1_sha not in known_literal_shas:
-                    missing_group1 += 1
-                    continue
-            matched_ids.append(str(entry["entry_id"]))
-
-        if missing_group1:
-            res.warnings.append(
-                f"Pattern rule {rule.rule_id}: {missing_group1} entry/entries kept as literals "
-                f"(group-1 capture missing literal dictionary coverage)"
-            )
-        if not matched_ids:
-            # No entries covered (e.g. dictionary not yet populated for group-1); do not emit dead regex
+            # Mandatory even if optional checks for legacy templates are off.
+            sample, expected = next(iter(matched.values()))
+            ok, error = verify_dotnet_regex(rule.pattern, use_powershell=True,
+                                            probe=(sample, rule.replacement, expected))
+            if not ok:
+                disable(rule, error)
+                continue
+            tokens = set(values) | {rule.rule_id}
+            overlaps.update(claims.intersection(tokens))
+            claims.update(tokens)
+            admitted.append((rule, matched, tokens))
+    for rule, matched, tokens in admitted:
+        if overlaps.intersection(tokens):
+            disable(rule, "overlapping runtime rule")
             continue
-
-        # Check unmanaged corpus keys for broad false positives on non-matching dialogue
-        unmanaged_fp = 0
-        for ck in corpus_keys:
-            if rule.compiled.match(ck):
-                if rule.requires_group1_dict:
-                    m = rule.compiled.match(ck)
-                    if m and m.lastindex and m.lastindex >= 1:
-                        g1_sha = compute_four_forms(m.group(1)).trimmed_collapsed_sha
-                        if g1_sha not in known_literal_shas:
-                            unmanaged_fp += 1
-        if unmanaged_fp > 20:
-            res.warnings.append(
-                f"Pattern rule {rule.rule_id}: {unmanaged_fp} unmanaged corpus keys match without group-1 dict"
-            )
-
         res.active_rules.append(rule)
-        for eid in matched_ids:
-            res.covered_entry_ids.setdefault(eid, rule.rule_id)
-
+        res.covered_entry_ids.update(dict.fromkeys(matched, rule.rule_id))
     return res
 
 

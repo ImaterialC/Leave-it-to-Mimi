@@ -90,7 +90,7 @@ def test_cold_bootstrap_sync_and_orphan_pruning(tmp_path):
     tree_sha = "a" * 64
     meta = {"glossary_v4": {"profile": GLOSSARY_PROFILE_V4, "tree_sha256": tree_sha,
                             "contract_revision": CONTRACT_REVISION_V4, "schema_version": SCHEMA_VERSION_V4}}
-    glossary = ActiveGlossaryV4(tmp_path, tmp_path, tree_sha, {}, "", {"schema_version": 3})
+    glossary = ActiveGlossaryV4(tmp_path, tmp_path, tree_sha, {}, "", {"schema_version": 3, "entries": []})
     try:
         store.conn.execute(
             "INSERT INTO snapshots(provider,db_path,db_sha256,provenance_json,created_at) VALUES (?,?,?,?,?)",
@@ -109,7 +109,7 @@ def test_cold_bootstrap_sync_and_orphan_pruning(tmp_path):
             "units": {}, "comment_sources": {}, "comment_members": {}, "unknown_suffixes": {},
             "unresolved_sources": [], "unresolved_dialogue": [], "unresolved_targets": [], "missing_guidance": [],
         })
-        split_glossary = ActiveGlossaryV4(tmp_path, tmp_path, tree_sha, {}, "", {}, resolved_units=units)
+        split_glossary = ActiveGlossaryV4(tmp_path, tmp_path, tree_sha, {}, "", {"entries": []}, resolved_units=units)
         split = split_workpacks(store=store, workpack_dir=tmp_path / "packs", glossary=split_glossary,
                                 split_config=SplitConfig(), unit_first=True, write_prompts=False)
         manifest = json.loads(Path(split.manifest_path).read_text(encoding="utf-8"))

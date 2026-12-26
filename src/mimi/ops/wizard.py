@@ -560,7 +560,7 @@ def start(cfg, glossary, args):
         with WorkspaceStore(cfg.workspace_db_path) as store:
             split_workpacks(
                 store=store, workpack_dir=cfg.workpack_dir, glossary=glossary,
-                split_config=initial.split, statuses=statuses, limit=args.limit,
+                split_config=initial.split, newline_strip=cfg.newline_strip, statuses=statuses, limit=args.limit,
                 categories=categories,
                 unit_ids=unit_ids,
                 pattern_rules_path=cfg.pattern_rules_path, parent_workpack_ids=parents,

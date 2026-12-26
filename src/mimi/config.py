@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
 import os
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -17,9 +20,128 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+_MASTERY = {"unit_role_mastery_slot_data.name", "item_data.item_name", "item_data.description"}
+_ATOM_FIELDS = {
+    "effect": _MASTERY,
+    "role": _MASTERY | {"knight_mission_data.description", "labyrinth_summon_unit.name"},
+    "heading": {"unit_enemy_data.comment", "enemy_comment_override.comment"},
+}
+_ATOM_IDS = {
+    "role": "attacker breaker buffer debuffer booster healer tank jammer".split(),
+    "effect": (
+        "atk_up critical_up damage_dealt_up normal_attack_boost critical_damage_up hp_up "
+        "physical_def_up magic_def_up buff_boost debuff_boost tp_charge healing_boost "
+        "status_ailment_resistance status_ailment_accuracy"
+    ).split(),
+    "heading": "physical magic special_effects skill_1 skill_2 skill_3 union_burst".split(),
+}
+_WIDTH = {n: n - 0xFEE0 for n in range(0xFF01, 0xFF5F)}
+
+
+def atom_view(value: str) -> str:
+    return re.sub(r"[ \t　]+", " ", value.translate(_WIDTH)).strip(" ")
+
+
+@dataclass(frozen=True, slots=True)
+class Lexicon:
+    digest: str
+    forms: dict[tuple[str, str, str], str | int]
+    error: str = ""
+
+    def lookup(self, field: str, kind: str, jp: str) -> str | int | None:
+        return self.forms.get((field, kind, atom_view(jp)))
+
+    def scoped(self, entries) -> Lexicon:
+        """Reserve v4 spellings even when a width or space variant was declared."""
+        reserved = {}
+        for term in entries:
+            if term.get("status", "active") == "active":
+                for jp in (term.get("jp"), *(term.get("aliases_jp") or ())):
+                    if jp:
+                        reserved.setdefault(atom_view(jp), []).append(term)
+        forms = {}
+        blocked = set()
+        for key, form in self.forms.items():
+            owners = reserved.get(key[2], [])
+            if isinstance(form, int):
+                if len(owners) != 1 or owners[0].get("id") != form or not owners[0].get("en"):
+                    blocked.add(key[2])
+                    continue
+                form = owners[0]["en"]
+            elif owners:
+                blocked.add(key[2])
+                continue
+            forms[key] = form
+        if blocked:
+            logging.getLogger(__name__).warning("Disabled %d contested or missing v4 atoms", len(blocked))
+        return Lexicon(self.digest, forms, self.error)
+
+
+def _unique_keys(pairs):
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"duplicate lexicon key {name}")
+        result[name] = value
+    return result
+
+
+@lru_cache(maxsize=4)
+def _parse_lexicon(raw: bytes) -> Lexicon:
+    data = json.loads(raw.decode("utf8"), object_pairs_hook=_unique_keys)
+    if (not isinstance(data, dict) or set(data) != {"schema_version", "content_revision", "entries"}
+            or type(data["schema_version"]) is not int or data["schema_version"] != 1
+            or not isinstance(data["content_revision"], str) or not data["content_revision"].strip()
+            or not isinstance(data["entries"], list)):
+        raise ValueError("unsupported lexicon header")
+    required = {f"{kind}.{key}" for kind, keys in _ATOM_IDS.items() for key in keys}
+    forms = {}
+    seen = set()
+    for entry in data["entries"]:
+        name = entry["id"]
+        kind = entry["type"]
+        ref = name == "heading.union_burst"
+        form = "v4_id" if ref else "en"
+        if (set(entry) != {"id", "type", "jp", "aliases", "contexts", form}
+                or name not in required or not name.startswith(kind + ".")
+                or not isinstance(entry["contexts"], list) or not entry["contexts"]
+                or len(set(entry["contexts"])) != len(entry["contexts"])
+                or not set(entry["contexts"]) <= _ATOM_FIELDS[kind]
+                or not isinstance(entry["aliases"], list)):
+            raise ValueError(f"invalid atom or context {name}")
+        required.remove(name)
+        value = entry[form]
+        if ref:
+            if type(value) is not int or value != 4007:
+                raise ValueError("unknown v4 reference")
+        elif not isinstance(value, str) or not re.fullmatch(r"[A-Za-z]+(?: [A-Za-z0-9]+)*", value):
+            raise ValueError(f"invalid English form {name}")
+        for jp in [entry["jp"], *entry["aliases"]]:
+            if (not isinstance(jp, str) or not jp or jp.strip() != jp or not jp.isprintable()
+                    or atom_view(jp) in seen):
+                raise ValueError(f"empty or overlapping surface {name}")
+            seen.add(atom_view(jp))
+            for field_name in entry["contexts"]:
+                forms[field_name, kind, atom_view(jp)] = value
+    if required:
+        raise ValueError(f"missing atoms {sorted(required)}")
+    return Lexicon(hashlib.sha256(raw).hexdigest(), forms)
+
+
+def load_lexicon(path: Path | None = None) -> Lexicon:
+    raw = b""
+    try:
+        raw = (path or repo_root() / "config/mimi_lexicon.json").read_bytes()
+        return _parse_lexicon(raw)
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        logging.getLogger(__name__).error("Mimi lexicon disabled: %s", exc)
+        return Lexicon(hashlib.sha256(raw).hexdigest(), {}, str(exc))
+
+
 SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
 
 DEFAULT_LHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "unit_data.comment",
     "equipment_data.description",
     "unique_equipment_data.description",
     "ex_equipment_data.description",

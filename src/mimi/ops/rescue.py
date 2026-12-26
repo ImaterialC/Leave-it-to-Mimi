@@ -12,7 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from mimi.config import MimiConfig, NewlineStripConfig, load_config, strip_lhs_newlines
+from mimi.config import MimiConfig, load_config
 from mimi.db.readonly_snapshot import inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.global_masterdb import validate_global_translation
@@ -21,6 +21,7 @@ from mimi.ops.isolation import effective_key_rank
 from mimi.ops.protocol import lock
 from mimi.skill.state import skill_state_path
 from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
     MaterializationContext,
     materialize_literals,
     materialize_v4_shadow_names,
@@ -32,22 +33,13 @@ from mimi.workpack.validator import _detect_wire_echo_leak
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.exporter import build_export_plans, export_translations
-from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.lookup_forms import effective_ksha as _effective_ksha
 from mimi.xuat.patterns import load_pattern_rules
 
 RESCUE_SHARED_SYNC_ORIGIN = "mimi_shared_key_sync"
 _DIGITS_RE = re.compile(r"[0-9０-９]+")
 _QUOTED_SPAN_RE = re.compile(r"「[^「」\n]{2,24}」")
 _LENTICULAR_SPAN_RE = re.compile(r"【[^【】\n]{2,24}】")
-
-
-def _effective_ksha(row: dict[str, Any], nl_cfg: NewlineStripConfig) -> str:
-    jp = str(row["decoded_jp"])
-    if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
-        stripped = strip_lhs_newlines(jp)
-        if stripped != jp:
-            return compute_four_forms(stripped).trimmed_collapsed_sha
-    return str(row.get("key_collapsed_sha") or "") or compute_four_forms(jp).trimmed_collapsed_sha
 
 
 def _is_drifted(row: dict[str, Any]) -> bool:
@@ -460,6 +452,12 @@ def run_rescue(
                 if len(distinct) <= 1 and not v4_mismatch:
                     continue
 
+                if any(r["tl_origin"] in ALL_DETERMINISTIC_ORIGINS for r in eligible):
+                    unresolvable_conflicts.append({
+                        "key_preview": str(eligible[0]["decoded_jp"])[:80],
+                        "error": "Deterministic conflict requires an owner proof",
+                    })
+                    continue
                 winner, reason, err = _pick_group_winner(
                     full_grp, eligible, meta_by_eid, is_boss_grp=is_boss
                 )
@@ -561,7 +559,7 @@ def run_rescue(
                         and not _is_drifted(r)
                         and _is_clean_candidate(r, str(r.get("en_text") or ""))
                     ]
-                    if not done_rows:
+                    if not done_rows or any(r["tl_origin"] in ALL_DETERMINISTIC_ORIGINS for r in done_rows):
                         continue
                     done_vals = {str(r["en_text"]).strip() for r in done_rows}
                     if len(done_vals) != 1:

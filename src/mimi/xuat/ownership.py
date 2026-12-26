@@ -10,7 +10,6 @@ from typing import Any
 from mimi.config import (
     GLOSSARY_PROFILE_V4,
     NewlineStripConfig,
-    strip_lhs_newlines,
 )
 from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore
@@ -18,13 +17,15 @@ from mimi.extract.global_masterdb import GLOBAL_MASTERDB_ORIGIN, GLOBAL_SOURCE_T
 from mimi.extract.relations import UNIT_OWNED_TABLES
 from mimi.workpack.materialize import (
     ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
     V4NameEntryMeta,
     parse_v4_name_entry_meta,
+    rejected_generated,
     summarize_v4_key_name_constraints,
 )
 
 from .boss_desc import format_boss_description_en, is_boss_description_group
-from .lookup_forms import compute_four_forms
+from .lookup_forms import effective_ksha, effective_lhs
 from .patterns import (
     ENEMY_LITERAL_ONLY_TABLES,
     PatternPreflightResult,
@@ -884,6 +885,8 @@ def resolve_corpus_ownership(
     for r in store.conn.execute("SELECT entry_id, unit_id FROM entry_unit_links").fetchall():
         entry_links[str(r["entry_id"])].add(int(r["unit_id"]))
 
+    # Replay before filtering skills, statuses, and preserved or unselected siblings.
+    unverified = rejected_generated(MaterializationContext(store, newline_strip=nl_cfg))
     # Load ALL active entries (with optional translation) so key sharing is ALWAYS computed corpus-wide
     sa_lit_filter = (
         ""
@@ -921,20 +924,6 @@ def resolve_corpus_ownership(
     def _is_drifted(row: dict[str, Any]) -> bool:
         return str(row.get("tl_source_sha256") or "") != str(row["source_sha256"])
 
-    def _effective_lhs_jp(row: dict[str, Any]) -> str:
-        jp = str(row["decoded_jp"])
-        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
-            return strip_lhs_newlines(jp)
-        return jp
-
-    def _effective_ksha(row: dict[str, Any]) -> str:
-        jp = str(row["decoded_jp"])
-        if nl_cfg.should_strip_lhs(str(row["source_table"]), str(row["field_path"])):
-            stripped = strip_lhs_newlines(jp)
-            if stripped != jp:
-                return compute_four_forms(stripped).trimmed_collapsed_sha
-        return str(row["key_collapsed_sha"]) or compute_four_forms(jp).trimmed_collapsed_sha
-
     # Known translated literal shas (non-drifted eligible DB translations + indexed unmanaged corpus)
     known_literal_shas = compute_pattern_known_literal_shas(
         store.conn,
@@ -945,6 +934,8 @@ def resolve_corpus_ownership(
     from mimi.ops.isolation import effective_key_rank
 
     plan = OwnershipPlan()
+    if unverified:
+        plan.warnings.append(f"Withheld {len(unverified)} unverified deterministic translations for review.")
     paths = {}
     rejected = set()
 
@@ -986,7 +977,7 @@ def resolve_corpus_ownership(
     if isolate_defects:
         for row in all_rows:
             eid = row["entry_id"]
-            plan.effective_keys[eid] = _effective_ksha(row)
+            plan.effective_keys[eid] = effective_ksha(row, nl_cfg)
             plan.ranks[eid] = effective_key_rank(row)
         rules = []
         for rule in pattern_rules or []:
@@ -1002,6 +993,7 @@ def resolve_corpus_ownership(
         rules=pattern_rules or [],
         known_literal_shas=known_literal_shas,
         verify_dotnet=verify_dotnet,
+        newline_strip=nl_cfg,
     )
 
     plan.covered_entry_ids = dict(pf.covered_entry_ids)
@@ -1027,7 +1019,7 @@ def resolve_corpus_ownership(
         elif r["export_mode"] == "template_regex":
             template_regex_groups[str(r["decoded_jp"])].append(r)
         else:
-            ksha = _effective_ksha(r)
+            ksha = effective_ksha(r, nl_cfg)
             all_literal_groups[ksha].append(r)
 
     if not include_skill_action_regex and skipped_sa_total > 0:
@@ -1091,6 +1083,8 @@ def resolve_corpus_ownership(
 
         eligible: list[dict[str, Any]] = []
         for r in uncovered_grp:
+            if r["entry_id"] in unverified:
+                continue
             if r["tl_status"] not in allowed_set or not str(r["en_text"] or "").strip():
                 continue
             if _is_drifted(r):
@@ -1244,7 +1238,7 @@ def resolve_corpus_ownership(
                 field_path=str(rep["field_path"]),
                 record_group_key=str(rep["record_group_key"] or f"{rep['source_table']}|{rep['record_key']}"),
                 field_order=int(rep["field_order"] or 0),
-                decoded_jp=_effective_lhs_jp(rep),
+                decoded_jp=effective_lhs(rep, nl_cfg),
                 en_text=chosen_en,
                 entry_ids=[str(r["entry_id"]) for r in eligible],
                 source_categories=frozenset(str(r["category"]) for r in eligible),

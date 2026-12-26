@@ -67,7 +67,7 @@ def _make_glossary(tmp_path: Path, tree_sha: str = "a" * 64) -> ActiveGlossaryV4
         tree_sha,
         {},
         "",
-        {"schema_version": 3},
+        {"schema_version": 3, "entries": []},
         resolved_units=units,
     )
 

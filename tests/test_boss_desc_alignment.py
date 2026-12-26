@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pytest
@@ -33,11 +34,12 @@ def test_shadow_materialization_and_protection(tmp_path):
             "INSERT INTO snapshots(provider,db_path,db_sha256,created_at) VALUES ('test','test','test','now')"
         )
         def insert(eid, table, field, jp, key, context="{}"):
+            source_sha = hashlib.sha256(jp.encode()).hexdigest()
             store.conn.execute(
                 """INSERT INTO entries(entry_id,source_table,record_key,field_path,category,folder_name,
                 file_stem_hint,raw_jp,decoded_jp,source_sha256,key_collapsed_sha,context_json,
                 first_snapshot_id,last_snapshot_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,1)""",
-                (eid, table, eid, field, "Enemies", "", "Enemies", jp, jp, eid, key, context),
+                (eid, table, eid, field, "Enemies", "", "Enemies", jp, jp, source_sha, key, context),
             )
 
         meta = json.dumps({"glossary_v4_name": {"candidate_en": "Pecorine",
@@ -46,8 +48,11 @@ def test_shadow_materialization_and_protection(tmp_path):
         insert("plain", "unit_enemy_data", "unit_name", "ペコリーヌのシャドウ", "plain")
         insert("mode", "enemy_parameter", "name_jp", "ペコリーヌのシャドウ(モード２)", "mode")
         insert("protected", "tower_enemy_parameter", "name", "ペコリーヌのシャドウ", "protected")
-        store.upsert_translation(entry_id="protected", source_sha256="protected", en_text="Manual",
-                                 status="APPROVED", origin="human", origin_ref="", validation={}, now_iso="now")
+        store.upsert_translation(
+            entry_id="protected",
+            source_sha256=hashlib.sha256("ペコリーヌのシャドウ".encode()).hexdigest(),
+            en_text="Manual", status="APPROVED", origin="human", origin_ref="",
+            validation={}, now_iso="now")
         store.conn.commit()
         result = materialize_v4_shadow_names(store, snapshot_id=1)
         assert result.materialized == 2 and result.skipped_protected >= 1

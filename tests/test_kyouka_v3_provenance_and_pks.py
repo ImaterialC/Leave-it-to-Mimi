@@ -26,7 +26,7 @@ def glossary(root):
         "units": {}, "comment_sources": {}, "comment_members": {}, "unknown_suffixes": {},
         "unresolved_sources": [], "unresolved_dialogue": [], "unresolved_targets": [], "missing_guidance": [],
     })
-    return ActiveGlossaryV4(root, root, "a" * 64, {}, "", {}, resolved_units=units)
+    return ActiveGlossaryV4(root, root, "a" * 64, {}, "", {"entries": []}, resolved_units=units)
 
 
 def test_provenance_validation(tmp_path):
@@ -238,7 +238,8 @@ def test_materialization_respects_field_guards_and_positional_context(optional_c
     )
     store.conn.commit()
     fields = {("unit_data", "unit_name"), ("quest_area_data", "area_name")}
-    ctx = MaterializationContext(store, set(), NewlineStripConfig(), fields)
+    ctx = MaterializationContext(store, set(), NewlineStripConfig(), fields,
+                                 glossary=kwargs["glossary"])
     assert "unit_data.unit_name" not in ctx.by_field
     assert "unit_profile.unit_name" in ctx.by_field
     assert "保護名前" not in ctx.by_jp and "有効名前" in ctx.by_jp
@@ -246,7 +247,7 @@ def test_materialization_respects_field_guards_and_positional_context(optional_c
     assert not ctx.areas
     guarded = next(row for row in ctx.by_id.values() if row["source_table"] == "unit_data")
     assert ctx.protected(guarded)
-    materialize_v4_unit_names(store, snapshot_id=second.snapshot_id, preserved_optional_fields=fields)
+    materialize_v4_unit_names(store, snapshot_id=second.snapshot_id, ctx=ctx)
     statuses = dict(store.conn.execute(
         "SELECT e.source_table, t.status FROM entries e LEFT JOIN translations t USING(entry_id) "
         "WHERE e.source_table IN ('unit_data', 'unit_profile')"

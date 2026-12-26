@@ -23,6 +23,19 @@ PROTECTED_ORIGINS: frozenset[str] = frozenset({"human"})
 _SHA256_HEX_RE = re.compile(r"[0-9a-f]{64}")
 
 
+def current_matcher_version(lexicon_digest: str | None = None) -> str:
+    from mimi.config import load_lexicon
+
+    from .deterministic_rules import RULE_DIGEST
+
+    return f"{MATCHER_VERSION_V4}:{RULE_DIGEST}:{lexicon_digest or load_lexicon().digest}"
+
+
+def supported_matcher_version(version: str) -> bool:
+    # Already dispatched pre-v2 packs retain their original snapshot contract.
+    return version == MATCHER_VERSION_V4 or version == current_matcher_version()
+
+
 def is_sha256_hex(value: Any) -> bool:
     """Return True iff value is an exact 64-character lowercase hex SHA-256 string."""
     return type(value) is str and _SHA256_HEX_RE.fullmatch(value) is not None

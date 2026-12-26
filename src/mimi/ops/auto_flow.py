@@ -449,7 +449,7 @@ def auto_sync(
                     if snap_row is None:
                         raise RuntimeError("No workspace snapshot after extraction")
                     sid = int(snap_row["snapshot_id"])
-                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
                     with prog.stage("Materializing canonical v4 names"):
                         mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
                         shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
@@ -506,7 +506,8 @@ def auto_sync(
                 allowed_statuses=("REVIEWED", "APPROVED"),
                 newline_strip=cfg.newline_strip,
             )
-            pf = preflight_pattern_rules(conn=ro, rules=rules, known_literal_shas=known_shas)
+            pf = preflight_pattern_rules(conn=ro, rules=rules, known_literal_shas=known_shas,
+                                         newline_strip=cfg.newline_strip)
             covered_ids = set(pf.covered_entry_ids.keys())
         ordinary_delta = compute_ordinary_mimi_delta(
             ro,
@@ -752,7 +753,7 @@ def auto_start(
                     store=store,
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
-                    split_config=initial_cap.split,
+                    split_config=initial_cap.split, newline_strip=cfg.newline_strip,
                     statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
                     entry_ids=list(_retry.ordinary) if _retry else None,
                     include_isolated=_retry is not None,
@@ -843,7 +844,7 @@ def auto_start(
                     store=store,
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
-                    split_config=initial_cap.split,
+                    split_config=initial_cap.split, newline_strip=cfg.newline_strip,
                     statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
                     entry_ids=list(_retry.ordinary) if _retry else None,
                     include_isolated=_retry is not None,
@@ -1310,7 +1311,7 @@ def _collect_apply_locked(
     with WorkspaceStore(cfg.workspace_db_path) as store:
         literal_summary = None
         if should_close:
-            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip)
+            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
             literal_summary = materialize_literals(
                 store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
             ).to_dict()
