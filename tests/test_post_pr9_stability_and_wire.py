@@ -13,6 +13,7 @@ import pytest
 from mimi.config import NewlineStripConfig, load_config
 from mimi.extract.global_masterdb import compute_global_import_fingerprint
 from mimi.ops import auto_flow, health, manifest, wizard
+from mimi.skill.state import STATE_SCHEMA_VERSION
 from mimi.xuat import archiver
 from test_pr5a_bossdesc_formatter import _make_glossary
 
@@ -86,8 +87,18 @@ def test_f02_f03_f04_health_deep_bypasses_skill_cache_and_rejects_lone_surrogate
     # F-03: deep=True must bypass _SKILL_STATE_CACHE even on same-size, same-mtime mutation.
     health.clear_health_caches()
     sk_path = tmp_path / "state.json"
-    p1 = json.dumps({"groups": {"g1": {"removed": False, "status": "PENDING"}}})
-    p2 = json.dumps({"groups": {"g1": {"removed": False, "status": "FLAGGED"}}})
+    p1 = json.dumps(
+        {
+            "schema_version": STATE_SCHEMA_VERSION,
+            "groups": {"g1": {"removed": False, "status": "PENDING"}},
+        }
+    )
+    p2 = json.dumps(
+        {
+            "schema_version": STATE_SCHEMA_VERSION,
+            "groups": {"g1": {"removed": False, "status": "FLAGGED"}},
+        }
+    )
     assert len(p1.encode("utf-8")) == len(p2.encode("utf-8"))
 
     sk_path.write_text(p1, encoding="utf-8")
