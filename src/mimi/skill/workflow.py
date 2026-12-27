@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from typing import Any
@@ -442,13 +443,7 @@ def _check_global_skill_collisions(
                 ]
                 if not cross_pairs:
                     continue
-                samples = collisions.probes(shape_by_pattern[pa], shape_by_pattern[pb])
-                if samples is None:
-                    continue
-                # Check whether any probe sample matches BOTH regexes
-                ra = re.compile(pa)
-                rb = re.compile(pb)
-                if any(ra.search(s) and rb.search(s) for s in samples):
+                if collisions.overlap(shape_by_pattern[pa], shape_by_pattern[pb]):
                     for ga, gb in cross_pairs:
                         if ga in all_gids and ga not in failed_gids:
                             failed_gids[ga] = f"Regex overlap collision with {gb}"
@@ -526,7 +521,11 @@ def commit_skill_answers(
     # Authoritative local .NET batch verification
     dotnet_ok_by_case: dict[str, bool] = {}
     if all_cases:
-        batch = dotnet.run_batch(all_cases, progress=progress)
+        try:
+            batch = dotnet.run_batch(all_cases, progress=progress)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            errors.update(dict.fromkeys(compiled, f".NET verification unavailable: {exc}"))
+            return {"verified": [], "held": [], "errors": errors, "summary": skill_state.get("summary", {})}
         for c, row in zip(all_cases, batch["rows"], strict=True):
             if c["groups"] is None:
                 ok = not row["success"]

@@ -2123,6 +2123,101 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
     return lines, wire_bytes
 
 
+def frozen_collapse_windows(job, packets, records, collected=()):
+    """Replay v2 admission from frozen inputs, never from the worker's cache.
+
+    A hybrid agent can work the batch or an individual segment. Check both
+    projections, including the original layout before other lanes collected.
+    The resulting partitions are host-only and never enter the wire digest.
+    """
+    by_pid = {packet["workpack_id"]: packet for packet in packets}
+    saved = {(r["workpack_id"], r["entry_id"]): r for r in records}
+    if not saved:
+        return {}
+    scopes = [job["packs"]]
+    segments = {p.get("segment_id") for p in job["packs"]} - {None}
+    if len(segments) > 1:
+        scopes.extend(_resolve_segment_packs(job, seg)[1] for seg in sorted(segments))
+    result = {}
+    visited = set()
+    for scope in scopes:
+        for excluded in ((), collected):
+            packs = [sp for sp in scope if sp["workpack_id"] not in excluded]
+            key = tuple(sp["workpack_id"] for sp in packs)
+            if key in visited:
+                continue
+            visited.add(key)
+            members = set(key)
+            pending = {slot for slot in saved if slot[0] in members}
+            seen = set()
+            counts = dict(saved=0, held=0, isolated=0, remaining=sum(len(sp["entry_ids"]) for sp in packs))
+            partitions = {}
+            while pending:
+                win = _build_turn_window(
+                    None, job, seen, counts, active_packs=packs,
+                    packet_reader=lambda _, spec: by_pid[spec["workpack_id"]],
+                )
+                rows = []
+                owners = set()
+                for spec, _, entry, eid in win["slots"]:
+                    pid = spec["workpack_id"]
+                    seen.add((pid, eid))
+                    pending.discard((pid, eid))
+                    counts["remaining"] -= 1
+                    record = saved.get((pid, eid))
+                    # A later segment can already be complete. Project missing
+                    # slots forward without adding them to the denominator.
+                    if record is None:
+                        counts["saved"] += 1
+                        continue
+                    if "hold" in record:
+                        counts["held"] += 1
+                        continue
+                    evidence = record.get("isolated")
+                    counts["isolated" if evidence else "saved"] += 1
+                    jp = entry.get("jp_popup", "") if win["pack_type"] == "skill_effects" else entry["jp"]
+                    en = evidence["prior_attempt"] if evidence else record["en"]
+                    rows.append((pid, eid, jp, en, bool(evidence and evidence["truncated"])))
+                    owners.add(pid)
+                for pid in owners:
+                    partitions.setdefault(pid, []).append((win["token"], rows))
+            for pid, partition in partitions.items():
+                result.setdefault(pid, []).append(partition)
+    return result
+
+
+def verify_collapse_windows(pid, partitions, attempts, *, sources=None):
+    """Bind every partition to this pack and check full and per-pack thresholds."""
+    if not partitions:
+        raise ValueError(f"{pid}: missing host collapse windows")
+    flagged = {}
+    for partition in partitions:
+        seen = set()
+        for token, rows in partition:
+            full = []
+            local = []
+            for owner, eid, jp, en, truncated in rows:
+                full.append(((owner, eid), jp, en))
+                if owner == pid:
+                    if eid in seen or attempts.get(eid) != (en, truncated):
+                        raise ValueError(f"{pid}: inconsistent collapse window")
+                    seen.add(eid)
+                    local.append((eid, jp, en))
+            if not local:
+                raise ValueError(f"{pid}: foreign collapse window")
+            if len(rows) >= 3 and any(row[-1] for row in rows):
+                raise ValueError(f"{pid}: cannot verify collapse from truncated attempts")
+            hits = detect_batch_collapse(local)
+            hits.update(eid for owner, eid in detect_batch_collapse(full) if owner == pid)
+            if sources is not None:
+                hits.update(detect_batch_collapse((eid, sources[eid], en) for eid, _, en in local))
+            for eid in hits:
+                flagged.setdefault(eid, token)
+        if seen != attempts.keys():
+            raise ValueError(f"{pid}: incomplete collapse window coverage")
+    return flagged
+
+
 def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, collected_pack_ids=None,
                        packet_reader=None, include_rule=True):
     if packet_reader is None:

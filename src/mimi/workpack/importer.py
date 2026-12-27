@@ -29,6 +29,7 @@ from mimi.ops.protocol import (
     detect_wire_echo_leak,
     response_digest,
     validate_isolation,
+    verify_collapse_windows,
 )
 from mimi.workpack.materialize import parse_v4_name_entry_meta
 from mimi.workpack.warning_review import delete_warning_ack
@@ -290,28 +291,6 @@ def _normalize_response_items(
     return wp_id, binding_sha, pairs
 
 
-def _verify_windows(windows, representatives):
-    """Recompute on the complete bound inputs, including rejected answers."""
-    if not isinstance(windows, list) or not windows:
-        raise ValueError("Missing frozen collapse windows")
-    seen = set()
-    collapsed = set()
-    for window in windows:
-        if not isinstance(window, dict) or not isinstance(window.get("entry_ids"), list):
-            raise ValueError("Invalid collapse window")
-        ids = window["entry_ids"]
-        if not ids or len(set(ids)) != len(ids) or seen.intersection(ids) or not set(ids) <= representatives.keys():
-            raise ValueError("Overlapping or foreign collapse window")
-        seen.update(ids)
-        flagged = detect_batch_collapse([representatives[eid] for eid in ids])
-        if sorted(flagged) != sorted(window.get("collapsed_ids", [])):
-            raise ValueError("Collapse evidence disagrees with bound inputs")
-        collapsed.update(flagged)
-    if seen != representatives.keys():
-        raise ValueError("Incomplete collapse evidence")
-    return collapsed
-
-
 def import_responses(
     *,
     store: WorkspaceStore,
@@ -342,6 +321,7 @@ def import_responses(
         or require_complete_packs or (promote_clean and not allow_ops_promote)
     ):
         raise ValueError("Partial dispatch receipts require exact pack membership and require_complete_packs=False")
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     active_ops_receipts = ops_receipts if ops_receipts is not None else ops_partial_receipts
     if not isinstance(glossary, ActiveGlossaryV4):
         raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
@@ -447,8 +427,9 @@ def import_responses(
                     pairs.append((eid, evidence["prior_attempt"]))
                 if not pairs:
                     raise ValueError("Missing v2 dispositions")
-                if "window_collapse" in payload:
-                    windows[wp_id] = payload["window_collapse"]
+                if "window_collapse" in payload or not context.get("host_windows"):
+                    raise ValueError("Expected host-owned v2 collapse windows")
+                windows[wp_id] = context["host_windows"]
         except Exception as exc:
             _reject(f"{resp_file.name}: {exc}")
             continue
@@ -554,7 +535,10 @@ def import_responses(
                     binding.binding_schema_version != BINDING_SCHEMA_VERSION
                     or binding.profile != glossary.profile
                     or binding.contract_revision != glossary.contract_revision
-                    or not supported_matcher_version(binding.matcher_version)
+                    or not supported_matcher_version(
+                        binding.matcher_version,
+                        frozen_v1=active_ops_receipts is not None and active_ops_receipts[wp_id].get("version") == 1,
+                    )
                 ):
                     _reject(
                         f"{resp_file.name}: Workpack {wp_id!r} binding profile/revision/matcher mismatch",
@@ -734,7 +718,10 @@ def import_responses(
                                 True,
                             )
                             break
-                        if str(live_row["source_sha256"]) != t_expected_sha:
+                        if (
+                            str(live_row["source_sha256"]) != t_expected_sha
+                            or sha256_text(str(live_row["decoded_jp"])) != t_expected_sha
+                        ):
                             pack_fail_reason = (
                                 f"{resp_file.name}: Source drift detected for entry_id={t_eid!r}",
                                 True,
@@ -894,8 +881,17 @@ def import_responses(
                         continue
 
                     assn_mismatch: str | None = None
+                    # Recompute from verified source bytes, bypassing the DB's cached key.
+                    keys = {
+                        row["entry_id"]: effective_ksha(dict(row, key_collapsed_sha=""), nl_cfg)
+                        for row in (t.entry_dict for t in prepared_targets)
+                    }
                     for tgt in prepared_targets:
-                        if tgt.rep_eid != str(tgt.entry_dict["entry_id"]):
+                        eid = str(tgt.entry_dict["entry_id"])
+                        if keys.get(tgt.rep_eid) != keys[eid]:
+                            assn_mismatch = f"{resp_file.name}: Linked effective key drift for {eid!r}"
+                            break
+                        if tgt.rep_eid != eid:
                             continue
                         expected_xuat_key = escape_xuat_field(str(tgt.entry_dict["decoded_jp"]), is_key=True)
                         if expected_xuat_key.startswith(("r:", "sr:")):
@@ -972,7 +968,6 @@ def import_responses(
 
         # Phase 3: Apply ready packs using local Assignment.finish() + standalone literal fix_name().
         v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
-        nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
         review_queue_items: list[dict[str, Any]] = []
         fix_name_logs: list[dict[str, Any]] = []
 
@@ -1016,12 +1011,16 @@ def import_responses(
                 for tgt in pack.targets if tgt.rep_eid == tgt.entry_dict["entry_id"]
             }
             ctx = (active_ops_receipts or {}).get(pack.wp_id, {})
+            collapsed_reps = detect_batch_collapse(reps.values())
             if pack.wp_id in windows:
-                if any(defects.get((pack.wp_id, eid), {}).get("truncated") for eid in reps):
-                    raise ValueError("Cannot verify collapse from truncated attempts")
-                collapsed_reps = _verify_windows(windows[pack.wp_id], reps)
-            else:
-                collapsed_reps = detect_batch_collapse(reps.values())
+                attempts = {
+                    eid: (en, defects.get((pack.wp_id, eid), {}).get("truncated", False))
+                    for eid, _, en in reps.values()
+                }
+                collapsed_reps.update(verify_collapse_windows(
+                    pack.wp_id, windows[pack.wp_id], attempts,
+                    sources={eid: jp for eid, jp, _ in reps.values()},
+                ))
             for tgt in pack.targets:
                 target_eid = str(tgt.entry_dict["entry_id"])
                 tbl = str(tgt.entry_dict["source_table"])
@@ -1067,7 +1066,9 @@ def import_responses(
 
                 # 1. Local Assignment.finish() restoration & hold/flag enforcement
                 if local_assignment is not None and tgt.rep_eid in local_assignment.original:
-                    xuat_key = escape_xuat_field(decoded_jp, is_key=True)
+                    # finish authenticates the dispatched representative. All subsequent
+                    # validation and writes still use the individual target's source.
+                    xuat_key = escape_xuat_field(reps[tgt.rep_eid][1], is_key=True)
                     xuat_val = escape_xuat_field(candidate_en, is_key=False)
                     nl_mode = "strip_rhs" if nl_cfg.should_strip_rhs(tbl, fld) else "adaptive"
                     fres = local_assignment.finish(tgt.rep_eid, xuat_key, xuat_val, newline_mode=nl_mode)
@@ -1229,7 +1230,7 @@ def import_responses(
                 receipt = {
                     key: value
                     for key, value in context.items()
-                    if key not in {"key", "partial_key"}
+                    if key not in {"key", "partial_key", "host_windows", "host_collapsed"}
                 }
                 linked_groups: dict[str, list[str]] = defaultdict(list)
                 for target in pack.targets:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -37,7 +38,7 @@ from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_
 from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
 from mimi.xuat.rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
-from .readonly import open_readonly_sqlite, sha256_file
+from .readonly import pinned_sqlite, sha256_file
 from .text_utils import (
     contains_japanese,
     decode_db_text,
@@ -458,11 +459,15 @@ def compute_global_import_fingerprint(
     skip_semantic_drift: bool,
     newline_strip: NewlineStripConfig,
     schema_path: Path | None = None,
+    source_hashes: tuple[str, str, str] | None = None,
 ) -> dict[str, Any]:
     """Compute a deterministic fingerprint used by auto_sync() to skip redundant imports."""
-    en_sha = sha256_file(en_db_path)
-    jp_sha = sha256_file(jp_ref_db_path) if jp_ref_db_path is not None and jp_ref_db_path.is_file() else ""
-    schema_sha = sha256_file(schema_path) if schema_path is not None and schema_path.is_file() else ""
+    if source_hashes is None:
+        en_sha = sha256_file(en_db_path)
+        jp_sha = sha256_file(jp_ref_db_path) if jp_ref_db_path is not None and jp_ref_db_path.is_file() else ""
+        schema_sha = sha256_file(schema_path) if schema_path is not None and schema_path.is_file() else ""
+    else:
+        en_sha, jp_sha, schema_sha = source_hashes
     glossary_sha = glossary.tree_sha256
     return {
         "en_db_sha256": en_sha,
@@ -651,19 +656,21 @@ def import_global_masterdb(
             exclude_set.add((parts[0], parts[1]))
 
     nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema_bytes = schema_path.read_bytes()
+    schema = json.loads(schema_bytes.decode("utf-8"))
     table_specs: dict[str, Any] = schema.get("tables", {})
     use_jp_ref = jp_ref_db_path is not None and jp_ref_db_path.is_file()
 
     # Read Global EN (+ optional same-era Archive JP) strictly read-only.
-    with open_readonly_sqlite(en_db_path, copy_snapshot=copy_snapshot) as en_conn:
+    with pinned_sqlite(en_db_path, copy_snapshot=copy_snapshot) as (en_conn, en_sha):
         en_tables = _existing_tables(en_conn)
         en_cache = _load_source_table_map(en_conn, en_tables, table_specs, exclude_set=exclude_set)
 
+    jp_sha = ""
     ajp_cache: dict[str, dict[str, dict[str, Any]]] = {}
     if use_jp_ref:
         assert jp_ref_db_path is not None
-        with open_readonly_sqlite(jp_ref_db_path, copy_snapshot=copy_snapshot) as ajp_conn:
+        with pinned_sqlite(jp_ref_db_path, copy_snapshot=copy_snapshot) as (ajp_conn, jp_sha):
             ajp_tables = _existing_tables(ajp_conn)
             ajp_cache = _load_source_table_map(ajp_conn, ajp_tables, table_specs, exclude_set=exclude_set)
 
@@ -679,6 +686,7 @@ def import_global_masterdb(
         skip_semantic_drift=skip_semantic_drift,
         newline_strip=nl_cfg,
         schema_path=schema_path,
+        source_hashes=(en_sha, jp_sha, hashlib.sha256(schema_bytes).hexdigest()),
     )
 
     ctx = ctx or MaterializationContext(store, snap_info.preserved_optional_tables, nl_cfg)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -123,25 +124,31 @@ def _parse_kyouka_json_strict(stdout: str) -> dict[str, Any]:
     err_raw = parsed.get("error")
     if err_raw is not None and type(err_raw) is not str:
         raise ValueError("Kyouka CLI 'error' field must be a string or null")
-    for opt_str in (
-        "provider",
-        "db_path",
-        "previous_truth_version",
-        "truth_version",
-        "previous_sha256",
-        "sha256",
-        "application_version",
-        "adapter_contract_sha256",
-        "rsa_signature_status",
-        "aes_gcm_status",
-    ):
-        val = parsed.get(opt_str)
-        if val is not None and type(val) is not str:
-            raise ValueError(f"Kyouka CLI {opt_str!r} field must be a string or null")
-    for opt_int in ("adapter_schema_version", "table_count"):
-        val = parsed.get(opt_int)
+    required_strings = {"provider", "db_path", "application_version"}
+    nullable_strings = {"previous_truth_version", "truth_version", "rsa_signature_status", "aes_gcm_status"}
+    hashes = {"previous_sha256", "sha256", "adapter_contract_sha256"}
+    integers = {"adapter_schema_version", "table_count"}
+    fields = required_strings | nullable_strings | hashes | integers | {
+        "schema_version", "status", "updated", "warnings", "error",
+    }
+    if parsed.keys() != fields:
+        raise ValueError(f"Kyouka CLI v1 field mismatch: {sorted(fields ^ parsed.keys())}")
+    for key in required_strings:
+        if not isinstance(parsed[key], str) or not parsed[key].strip():
+            raise ValueError(f"Kyouka CLI {key!r} must be a nonempty string")
+    for key in nullable_strings:
+        if parsed[key] is not None and type(parsed[key]) is not str:
+            raise ValueError(f"Kyouka CLI {key!r} must be a string or null")
+    for key in integers:
+        val = parsed[key]
         if val is not None and (type(val) is not int or val < 0):
-            raise ValueError(f"Kyouka CLI {opt_int!r} field must be a non-negative integer or null")
+            raise ValueError(f"Kyouka CLI {key!r} must be a non-negative integer or null")
+    for key in hashes:
+        val = parsed[key]
+        if val is not None and (type(val) is not str or not re.fullmatch("[0-9a-f]{64}", val)):
+            raise ValueError(f"Kyouka CLI invalid {key}")
+    if status in _SUCCESS_UPDATED_STATUSES | _SUCCESS_UNCHANGED_STATUSES and parsed["sha256"] is None:
+        raise ValueError(f"Kyouka CLI {status} requires sha256")
     return parsed
 
 

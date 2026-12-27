@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ from mimi.progress import ProgressReporter, get_progress
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.patterns import TEMPLATE_REGEX_BLOCKED_TABLES
 
-from .readonly import inspect_kyouka_provenance, load_kyouka_provenance, open_readonly_sqlite, sha256_file
+from .readonly import inspect_kyouka_provenance, load_kyouka_provenance, open_readonly_sqlite, pinned_sqlite
 from .relations import _as_int, build_relation_graph
 from .text_utils import (
     compute_entry_id,
@@ -157,21 +158,14 @@ def extract_derived_db(
     active_profile = GLOSSARY_PROFILE_V4
     resolved_snap = glossary.resolved_units
 
-    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    schema_bytes = schema_path.read_bytes()
+    schema = json.loads(schema_bytes.decode("utf-8"))
     schema_ver = schema.get("schema_version")
     if schema_ver not in (2, 3):
         raise SchemaDriftError(
             f"Unsupported extraction_schema.json schema_version={schema_ver!r}; expected 2 or 3."
         )
     table_specs: dict[str, Any] = schema.get("tables", {})
-    db_sha = sha256_file(derived_db_path)
-    prov_report = inspect_kyouka_provenance(derived_db_path, actual_sha256=db_sha)
-    game_version, provenance = load_kyouka_provenance(derived_db_path)
-    if prov_report.present:
-        provenance["cdb_provenance_summary"] = prov_report.to_summary_dict()
-        if not game_version:
-            game_version = prov_report.truth_version
-    warnings: list[str] = list(prov_report.warnings)
     preserved_optional_tables: set[str] = set()
     preserved_optional_fields: set[tuple[str, str]] = set()
 
@@ -182,7 +176,14 @@ def extract_derived_db(
     )
 
     prog = get_progress(progress)
-    with open_readonly_sqlite(derived_db_path, copy_snapshot=copy_snapshot) as src_conn:
+    with pinned_sqlite(derived_db_path, copy_snapshot=copy_snapshot) as (src_conn, db_sha):
+        prov_report = inspect_kyouka_provenance(derived_db_path, actual_sha256=db_sha)
+        game_version, provenance = load_kyouka_provenance(derived_db_path)
+        if prov_report.present:
+            provenance["cdb_provenance_summary"] = prov_report.to_summary_dict()
+            if not game_version:
+                game_version = prov_report.truth_version
+        warnings: list[str] = list(prov_report.warnings)
         ref_conn = ref_ctx.__enter__() if ref_ctx is not None else None
         try:
             present_tables = _existing_tables(src_conn)
@@ -458,7 +459,7 @@ def extract_derived_db(
             "unresolved_sources": len(resolved_snap.unresolved_sources),
         },
     }
-    snapshot_provenance["extraction_schema_sha256"] = sha256_file(schema_path)
+    snapshot_provenance["extraction_schema_sha256"] = hashlib.sha256(schema_bytes).hexdigest()
     snapshot_provenance["naming_candidates"] = naming_summary
     preserved_sorted = sorted(preserved_optional_tables)
     preserved_fields_grouped: dict[str, list[str]] = {}

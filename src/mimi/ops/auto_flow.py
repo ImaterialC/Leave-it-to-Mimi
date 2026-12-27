@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from contextlib import nullcontext
+from copy import deepcopy
 from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from typing import Any
@@ -670,12 +671,17 @@ def auto_start(
     selected_packets: dict[str, bytes] = {}
     selected_assignments: dict[str, dict[str, Any]] = {}
     generation_label = "auto"
+    generation_limit = None
+    ord_packs = []
+    ord_packets = {}
+    ord_assignments = {}
 
     # Decide pack allocation across ordinary & skill_effects (homogeneous typed packs inside one unified dispatch)
     want_ordinary = only in (None, "ordinary")
     want_skills = only in (None, "skill") and categories is None
 
     skill_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
+    planned_skill_state = skill_state
     groups = skill_state["groups"]
     if _retry is not None:
         want_ordinary, want_skills = bool(_retry.ordinary), bool(_retry.skills)
@@ -866,8 +872,9 @@ def auto_start(
                     cfg.workspace_db_path
                 ) as conn:
                     conn.execute("BEGIN")
+                    generation_limit = ord_quota
                     gen, ord_packs, ord_packets, _skipped, ord_assignments = manifest.verify_generation(
-                        conn, cfg, glossary, identity, limit=ord_quota, mode=mode,
+                        conn, cfg, glossary, identity, limit=generation_limit, mode=mode,
                     )
                 seen_ouids: set[int] = set()
                 for p in ord_packs:
@@ -936,6 +943,8 @@ def auto_start(
     if not selected_packs:
         return {"status": "Nothing pending — all Mimi translations are up to date!", "packs": 0}
 
+    # Preserve the generation before retry hints and lane partitioning decorate it.
+    planned_ordinary = deepcopy(ord_packs)
     if _retry:
         _retry.decorate(selected_packs, selected_packets)
     worker_groups = None
@@ -1042,6 +1051,24 @@ def auto_start(
         if manifest.get_pointer(cfg).get("active"):
             raise ValueError("Another dispatch opened during planning")
         with prog.stage(f"Publishing {mode} job ({len(selected_packs)} pack(s))"):
+            fresh_glossary = _load_active_glossary(cfg)
+            if manifest.current(cfg, fresh_glossary) != identity:
+                raise ValueError("Workspace identity changed during planning")
+            if (fresh_glossary.resolved_units is not None
+                    and fresh_glossary.resolved_units.snapshot_sha256 != identity["resolved_units_sha256"]):
+                raise ValueError("Resolved units changed during planning")
+            if planned_ordinary:
+                with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    conn.execute("BEGIN")
+                    fresh_gen, fresh_packs, packets, _, assignments = manifest.verify_generation(
+                        conn, cfg, fresh_glossary, identity, limit=generation_limit, mode=mode,
+                    )
+                if (fresh_gen != generation_label or fresh_packs != planned_ordinary
+                        or packets != ord_packets or assignments != ord_assignments):
+                    raise ValueError("Ordinary generation changed during planning")
+            if any(p.get("pack_type") == "skill_effects" for p in selected_packs):
+                if load_skill_state(skill_state_path(cfg)) != planned_skill_state:
+                    raise ValueError("Skill state changed during planning")
             directory, run, _ = manifest.freeze(
                 cfg, identity, generation_label, mode, capacity, selected_packs, selected_packets,
                 board=board, synthetic=False, assignments=selected_assignments,

@@ -7,9 +7,11 @@ import os
 import re
 from collections import defaultdict
 from collections.abc import Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from mimi.config import NewlineStripConfig, SplitConfig
 from mimi.db.readonly_snapshot import WorkspaceSnapshotInfo, require_workspace_snapshot_profile
@@ -240,10 +242,58 @@ def _build_linked_binding(
     ).to_dict()
 
 
+def _atomic_write_bytes(target: Path, data: bytes) -> None:
+    tmp = target.with_name(f".{target.name}.{uuid4().hex}.tmp")
+    try:
+        with tmp.open("xb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, target)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def _atomic_write_text(target: Path, content: str) -> None:
-    tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
-    tmp.write_text(content, encoding="utf-8")
-    os.replace(tmp, target)
+    _atomic_write_bytes(target, content.encode("utf-8"))
+
+
+def _publish_verified(target: Path, content: str) -> None:
+    _atomic_write_text(target, content)
+    if target.read_bytes() != content.encode("utf-8"):
+        raise OSError(f"Workpack artifact verification failed: {target}")
+
+
+@contextmanager
+def _generation_transaction(store: WorkspaceStore, manifest_path: Path):
+    """Keep the previous discovery manifest recoverable through SQLite commit."""
+    published = None
+    try:
+        with store.transaction() as conn:
+            previous = manifest_path.read_bytes() if manifest_path.exists() else None
+
+            def restore() -> None:
+                if previous is None:
+                    manifest_path.unlink(missing_ok=True)
+                else:
+                    _atomic_write_bytes(manifest_path, previous)
+
+            def publish(content: str) -> None:
+                nonlocal published
+                try:
+                    _publish_verified(manifest_path, content)
+                except BaseException:
+                    # Still holding BEGIN IMMEDIATE, including on bad readback.
+                    restore()
+                    raise
+                published = content.encode("utf-8")
+
+            yield conn, publish
+    except BaseException:
+        # SQLite has released the writer lock. Preserve any newer publication.
+        if published is not None and manifest_path.exists() and manifest_path.read_bytes() == published:
+            restore()
+        raise
 
 
 def build_pack_binding_payload(
@@ -942,7 +992,11 @@ def split_workpacks(
     total_packed = 0
 
     prog = get_progress(progress)
-    with store.transaction() as conn, prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar:
+    manifest_path = wp_root / "MANIFEST.json"
+    with (
+        _generation_transaction(store, manifest_path) as (conn, publish),
+        prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar,
+    ):
         generation_id = allocate_generation_id(conn)
 
         for batch in planned_batches:
@@ -1080,6 +1134,37 @@ def split_workpacks(
             wp_ids.append(wp_id)
             total_packed += len(packed_entries)
 
+        wp_root.mkdir(parents=True, exist_ok=True)
+        generations_dir.mkdir(parents=True, exist_ok=True)
+        (workpack_dir / "responses").mkdir(parents=True, exist_ok=True)
+
+        current_paths: set[Path] = set()
+        for target_path, content in files_to_write:
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            _publish_verified(target_path, content)
+            current_paths.add(target_path.resolve())
+
+        manifest_payload = {
+            "generated_at": now,
+            "generation_id": generation_id,
+            "glossary_profile": active_profile,
+            "snapshot_id": snap_id,
+            "glossary_sha256": active_glossary_sha256,
+            "resolved_units_sha256": resolved_units_sha256,
+            "parent_workpack_ids": list(parents_tuple),
+            "statuses_included": target_statuses,
+            "include_skill_action_regex": include_skill_action_regex,
+            "skipped_skill_action_regex": skipped_skill_action_regex,
+            "skipped_reserved_name_entries": skipped_reserved_name_entries,
+            "skipped_protected_entries": skipped_protected_entries,
+            "warnings": warnings,
+            "workpack_count": len(manifest_items),
+            "total_entries": total_packed,
+            "workpacks": manifest_items,
+        }
+        manifest_text = json.dumps(manifest_payload, ensure_ascii=False, indent=2)
+        _publish_verified(generations_dir / f"MANIFEST_{generation_id}.json", manifest_text)
+        publish(manifest_text)
         save_latest_generation_meta(
             conn,
             {
@@ -1092,39 +1177,6 @@ def split_workpacks(
                 "generated_at": now,
             },
         )
-
-    wp_root.mkdir(parents=True, exist_ok=True)
-    generations_dir.mkdir(parents=True, exist_ok=True)
-    (workpack_dir / "responses").mkdir(parents=True, exist_ok=True)
-
-    current_paths: set[Path] = set()
-    for target_path, content in files_to_write:
-        target_path.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_write_text(target_path, content)
-        current_paths.add(target_path.resolve())
-
-    manifest_payload = {
-        "generated_at": now,
-        "generation_id": generation_id,
-        "glossary_profile": active_profile,
-        "snapshot_id": snap_id,
-        "glossary_sha256": active_glossary_sha256,
-        "resolved_units_sha256": resolved_units_sha256,
-        "parent_workpack_ids": list(parents_tuple),
-        "statuses_included": target_statuses,
-        "include_skill_action_regex": include_skill_action_regex,
-        "skipped_skill_action_regex": skipped_skill_action_regex,
-        "skipped_reserved_name_entries": skipped_reserved_name_entries,
-        "skipped_protected_entries": skipped_protected_entries,
-        "warnings": warnings,
-        "workpack_count": len(manifest_items),
-        "total_entries": total_packed,
-        "workpacks": manifest_items,
-    }
-    manifest_text = json.dumps(manifest_payload, ensure_ascii=False, indent=2)
-    _atomic_write_text(generations_dir / f"MANIFEST_{generation_id}.json", manifest_text)
-    manifest_path = wp_root / "MANIFEST.json"
-    _atomic_write_text(manifest_path, manifest_text)
 
     if clean_stale:
         for r in store.conn.execute("SELECT json_path, prompt_path FROM workpacks WHERE status = 'VALIDATED'").fetchall():

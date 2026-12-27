@@ -7,7 +7,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V4
+from mimi.config import GLOSSARY_PROFILE_V4, NewlineStripConfig
 from mimi.db.readonly_snapshot import GlossaryProfileError, inspect_latest_workspace_snapshot
 from mimi.db.store import WorkspaceStore, utc_now_iso
 from mimi.extract.text_utils import extract_placeholders, extract_rich_tags
@@ -23,7 +23,7 @@ from mimi.workpack.materialize import (
 from mimi.workpack.validator import evaluate_v4_avoid_rules
 
 from .codec import XuatCodecError, escape_xuat_field
-from .lookup_forms import compute_four_forms
+from .lookup_forms import compute_four_forms, effective_lhs
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
 
@@ -73,8 +73,10 @@ def seed_from_corpus(
     store: WorkspaceStore,
     *,
     glossary: ActiveGlossaryV4 | None = None,
+    newline_strip: NewlineStripConfig | None = None,
 ) -> SeedResult:
     """Seed UNTRANSLATED active entries from unscoped UNMANAGED PriconneRe-TL keys under Glossary v4."""
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     snap_info = inspect_latest_workspace_snapshot(store)
     is_v4 = snap_info is not None and snap_info.profile == GLOSSARY_PROFILE_V4
     if glossary is not None:
@@ -144,8 +146,9 @@ def seed_from_corpus(
         groups_by_ksha: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for r in active_rows:
             meta_by_eid[str(r["entry_id"])] = parse_v4_name_entry_meta(r)
-            ksha = str(r["key_collapsed_sha"] or "") or compute_four_forms(str(r["decoded_jp"])).trimmed_collapsed_sha
-            groups_by_ksha[ksha].append(r)
+            for key in {compute_four_forms(lhs).trimmed_collapsed_sha
+                        for lhs in (str(r["decoded_jp"]), effective_lhs(r, nl_cfg))}:
+                groups_by_ksha[key].append(r)
         for ksha, grp in groups_by_ksha.items():
             v3_constraints_by_ksha[ksha] = summarize_v4_key_name_constraints(grp, meta_by_eid)
         if glossary is not None:
@@ -171,8 +174,12 @@ def seed_from_corpus(
                 continue
             checked += 1
             decoded_jp = str(r["decoded_jp"])
-            forms = compute_four_forms(decoded_jp)
-            matches = exact_map.get(forms.exact_sha) or collapsed_map.get(forms.trimmed_collapsed_sha)
+            keys = dict.fromkeys((decoded_jp, effective_lhs(r, nl_cfg)))
+            forms = [compute_four_forms(key) for key in keys]
+            matches = [
+                match for form in forms
+                for match in (exact_map.get(form.exact_sha) or collapsed_map.get(form.trimmed_collapsed_sha, ()))
+            ]
             if not matches:
                 continue
 
@@ -202,17 +209,15 @@ def seed_from_corpus(
             en_val = next(iter(distinct_values))
 
             if is_v4:
-                ksha = str(r["key_collapsed_sha"] or "") or forms.trimmed_collapsed_sha
-                nc = v3_constraints_by_ksha.get(ksha)
-                if nc is not None:
-                    if nc.manual_review_entry_ids:
-                        skipped_v3_manual_review += 1
-                        continue
-                    if nc.reserved_candidates and (
-                        len(nc.reserved_candidates) > 1 or en_val not in nc.reserved_candidates
-                    ):
-                        skipped_v3_name_conflict += 1
-                        continue
+                constraints = [v3_constraints_by_ksha[f.trimmed_collapsed_sha] for f in forms]
+                if any(nc.manual_review_entry_ids for nc in constraints):
+                    skipped_v3_manual_review += 1
+                    continue
+                if any(nc.reserved_candidates and (
+                    len(nc.reserved_candidates) > 1 or en_val not in nc.reserved_candidates
+                ) for nc in constraints):
+                    skipped_v3_name_conflict += 1
+                    continue
 
             expected_ph = sorted(json.loads(str(r["placeholders_json"])))
             actual_ph = sorted(extract_placeholders(en_val))

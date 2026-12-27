@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mimi.config import GLOSSARY_PROFILE_V4, ValidationConfig
+from mimi.config import GLOSSARY_PROFILE_V4, NewlineStripConfig, ValidationConfig
 from mimi.db.readonly_snapshot import (
     GlossaryProfileError,
     inspect_latest_workspace_snapshot,
@@ -36,7 +36,7 @@ from mimi.workpack.warning_review import (
 
 from .boss_desc import format_boss_description_en, is_boss_description_group
 from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
-from .lookup_forms import compute_four_forms
+from .lookup_forms import compute_four_forms, effective_ksha
 from .ownership import MANAGED_ROOT
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
 
@@ -319,6 +319,7 @@ def sync_manual_edits(
     tl_text_dir: Path,
     glossary: ActiveGlossaryV4 | None = None,
     val_config: ValidationConfig | None = None,
+    newline_strip: NewlineStripConfig | None = None,
     ack_warnings: bool = False,
     ack_reason: str = "Acknowledged via sync-edits --ack-warnings",
     archive_dir: Path | None = None,
@@ -375,7 +376,7 @@ def sync_manual_edits(
             "blocked_reasons": [],
         }
 
-    # Build lookup from collapsed_sha -> FULL list of active entries
+    nl_cfg = newline_strip if newline_strip is not None else NewlineStripConfig()
     entry_lookup: dict[str, list[dict[str, Any]]] = {}
     v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
     for r in store.conn.execute(
@@ -390,7 +391,8 @@ def sync_manual_edits(
         if is_v4_glossary:
             v4_meta_by_eid[str(rd["entry_id"])] = parse_v4_name_entry_meta(rd)
         ksha = str(rd["key_collapsed_sha"] or "") or compute_four_forms(str(rd["decoded_jp"])).trimmed_collapsed_sha
-        entry_lookup.setdefault(ksha, []).append(rd)
+        for key in {ksha, effective_ksha(rd, nl_cfg)}:
+            entry_lookup.setdefault(key, []).append(rd)
 
     # Load last-indexed corpus snapshot for managed files to detect regex edits & deletions
     prev_corpus_by_file: dict[str, tuple[set[str], set[str]]] = {}
@@ -425,6 +427,8 @@ def sync_manual_edits(
     now = utc_now_iso()
 
     with store.transaction() as conn:
+        staged_files = []
+        claims: dict[str, dict[str, str]] = {}
         for mr in managed_rows:
             rel = str(mr["rel_path"])
             full = tl_text_dir / rel
@@ -520,6 +524,7 @@ def sync_manual_edits(
             # Validate modified literal lines through shared-key constraints, RHS/nesting guards & 7 gates
             staged_updates: list[tuple[dict[str, Any], str, int, dict[str, Any], WarningAck | None, bool]] = []
             seen_validated_kshas: set[str] = set()
+            file_values: dict[str, str] = {}
             for idx, _dec_k, ksha, cleaned_val in parsed_entries:
                 if ksha in seen_validated_kshas:
                     continue
@@ -552,8 +557,14 @@ def sync_manual_edits(
                             )
                             continue
 
-                is_boss_grp = is_boss_description_group(candidates)
+                is_boss_grp = is_boss_description_group(candidates, newline_strip=nl_cfg)
                 effective_val = format_boss_description_en(cleaned_val) if is_boss_grp else cleaned_val
+
+                for candidate in candidates:
+                    eid = str(candidate["entry_id"])
+                    if file_values.setdefault(eid, effective_val) != effective_val:
+                        file_blocked = True
+                        file_errors.append(f"{rel}:{idx}: DUPLICATE_KEY_CONFLICT for linked entry {eid}")
 
                 # Determine whether this key was actually edited on disk relative to existing translations.
                 translated_candidates = [
@@ -603,6 +614,7 @@ def sync_manual_edits(
                             en_text=effective_val,
                             glossary=glossary,
                             val_config=active_val_cfg,
+                            newline_strip=nl_cfg,
                             store=store,
                             engine=v4_engine,
                             ack_warnings=ack_warnings,
@@ -663,8 +675,25 @@ def sync_manual_edits(
                     blocked_reasons.append(f"{rel}: blocked due to {len(file_errors)} validation/syntax error(s)")
                 continue
 
+            for eid, value in file_values.items():
+                claims.setdefault(eid, {})[rel] = value
+            staged_files.append((rel, new_sha, staged_updates))
+
+        # A raw key and its stripped alias can appear in different edited files.
+        conflicts = {rel for values in claims.values() if len(set(values.values())) > 1 for rel in values}
+        written: set[str] = set()
+        for rel, new_sha, staged_updates in staged_files:
+            if rel in conflicts:
+                files_blocked += 1
+                msg = f"{rel}: DUPLICATE_KEY_CONFLICT across managed files"
+                validation_errors.append(msg)
+                blocked_reasons.append(msg)
+                continue
             for candidate, cleaned_val, idx, val_dict, new_ack, clear_stale_ack in staged_updates:
                 cand_eid = str(candidate["entry_id"])
+                if cand_eid in written:
+                    continue
+                written.add(cand_eid)
                 if new_ack is not None:
                     save_warning_ack(conn, new_ack)
                     warnings_acked += 1
