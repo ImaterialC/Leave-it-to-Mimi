@@ -84,13 +84,7 @@ def _sqlite_ro_uri(path: Path) -> str:
     return f"file:{encoded}?mode=ro&immutable=1"
 
 
-@contextmanager
-def open_readonly_sqlite(
-    db_path: Path,
-    *,
-    copy_snapshot: bool = False,
-) -> Iterator[sqlite3.Connection]:
-    """Open a game SQLite DB strictly read-only with immutable mode."""
+def _validate_source(db_path: Path, copy_snapshot: bool) -> None:
     validate_sqlite_file(db_path, allow_sidecars=copy_snapshot)
     if copy_snapshot:
         for sidecar in detect_sidecars(db_path):
@@ -106,24 +100,51 @@ def open_readonly_sqlite(
                     f"Active SQLite sidecar detected next to {db_path.name} ({sidecar.name}). "
                     f"Use a closed, checkpointed snapshot without active sidecars."
                 )
-    tmp_dir: tempfile.TemporaryDirectory[str] | None = None
-    target = db_path
+
+
+@contextmanager
+def _snapshot_file(db_path: Path, copy_snapshot: bool) -> Iterator[Path]:
+    _validate_source(db_path, copy_snapshot)
+    with tempfile.TemporaryDirectory(prefix="mimi_snap_") as directory:
+        target = Path(directory) / db_path.name
+        shutil.copyfile(db_path, target)
+        _validate_source(db_path, copy_snapshot)
+        yield target
+
+
+@contextmanager
+def pinned_sqlite(db_path: Path, *, copy_snapshot: bool = False) -> Iterator[tuple[sqlite3.Connection, str]]:
+    """Hash and query one private image. Retain the caller's sidecar policy."""
+    with _snapshot_file(db_path, copy_snapshot) as target, _open_immutable(target) as conn:
+        yield conn, sha256_file(target)
+
+
+@contextmanager
+def open_readonly_sqlite(
+    db_path: Path,
+    *,
+    copy_snapshot: bool = False,
+) -> Iterator[sqlite3.Connection]:
+    """Open a game SQLite DB strictly read-only with immutable mode."""
+    if copy_snapshot:
+        with _snapshot_file(db_path, True) as target, _open_immutable(target) as conn:
+            yield conn
+    else:
+        with _open_immutable(db_path) as conn:
+            yield conn
+
+
+@contextmanager
+def _open_immutable(db_path: Path) -> Iterator[sqlite3.Connection]:
+    _validate_source(db_path, False)
+    conn = sqlite3.connect(_sqlite_ro_uri(db_path), uri=True)
     try:
-        if copy_snapshot:
-            tmp_dir = tempfile.TemporaryDirectory(prefix="mimi_snap_")
-            target = Path(tmp_dir.name) / db_path.name
-            shutil.copy2(db_path, target)
-        conn = sqlite3.connect(_sqlite_ro_uri(target), uri=True)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON;")
         conn.execute("PRAGMA trusted_schema = OFF;")
-        try:
-            yield conn
-        finally:
-            conn.close()
+        yield conn
     finally:
-        if tmp_dir is not None:
-            tmp_dir.cleanup()
+        conn.close()
 
 
 @dataclass(slots=True)

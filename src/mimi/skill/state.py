@@ -333,12 +333,7 @@ def fold_verified_constants_for_ready_popups(ready: list[dict[str, Any]]) -> lis
                     gb = pattern_to_cid[pb]
                     if ga == gb:
                         continue
-                    samples = collisions.probes(shape_by_pattern[pa], shape_by_pattern[pb])
-                    if samples is None:
-                        continue
-                    ra = re.compile(pa)
-                    rb = re.compile(pb)
-                    if not any(ra.search(s) and rb.search(s) for s in samples):
+                    if not collisions.overlap(shape_by_pattern[pa], shape_by_pattern[pb]):
                         continue
 
                     pair_unfolded: set[tuple[str, str]] = set()

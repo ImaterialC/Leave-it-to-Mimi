@@ -147,11 +147,11 @@ def current(cfg, glossary):
     }
 
 
-def binding(conn, pid, identity, generation):
+def binding(conn, pid, identity, generation, *, frozen_v1=False):
     record = load_workpack_binding(conn, pid)
     if record is None:
         raise ValueError(f"{pid}: generate fresh bound workpacks")
-    if not supported_matcher_version(record.matcher_version):
+    if not supported_matcher_version(record.matcher_version, frozen_v1=frozen_v1):
         raise ValueError(f"{pid}: stale deterministic rules or lexicon")
     if record.generation_id != generation or record.include_skill_action_regex or any(
         getattr(record, key) != value for key, value in identity.items()

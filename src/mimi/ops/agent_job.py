@@ -15,6 +15,7 @@ from .protocol import (
     decode,
     digest,
     encode,
+    frozen_collapse_windows,
     guard_pending,
     id_field_for,
     item_id_of,
@@ -24,6 +25,7 @@ from .protocol import (
     read_collected_pack_ids,
     safe_path,
     scan_job,
+    verify_collapse_windows,
 )
 
 
@@ -223,6 +225,7 @@ def observe(
     worker_ids=None,
     tolerate_live_writes=False,
     is_hybrid_batches=False,
+    received_packs=None,
 ):
     jobs_base = _jobs_base(directory, jobs_dir)
     candidates, summary = {}, {}
@@ -329,6 +332,11 @@ def observe(
         else:
             collected_elsewhere = set()
 
+        if job.get("version") == 2:
+            if received_packs is not None:
+                collected_elsewhere = set(spec_by_pid).intersection(received_packs)
+            windows = frozen_collapse_windows(job, packets, saved.values(), collected_elsewhere)
+
         holds = {}
         isolated_by_pack = {}
         answers_by_pack = {}
@@ -433,6 +441,12 @@ def observe(
                     {id_key: iid, **isolated[iid]} for iid in entry_ids if iid in isolated
                 ])
             provenance = {"worker_id": seg_id, "assignment_id": job["assignment_id"]}
+            if job.get("version") == 2:
+                proof = windows.get(pid)
+                attempts = {eid: (en, False) for eid, en in answers.items()}
+                attempts.update({eid: (ev["prior_attempt"], ev["truncated"]) for eid, ev in isolated.items()})
+                verify_collapse_windows(pid, proof, attempts)
+                provenance["host_windows"] = proof
             if is_hybrid_batches:
                 provenance["batch_id"] = worker
                 provenance["lane"] = "agent"

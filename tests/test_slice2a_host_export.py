@@ -15,8 +15,9 @@ from mimi.ops import manifest as ops_manifest
 from mimi.ops import protocol
 from mimi.ops.collector import reconcile_skill_journal
 from mimi.ops.isolation import effective_key_rank, isolated_entries, record_isolation_case
+from mimi.ops.protocol import verify_collapse_windows
 from mimi.skill.workflow import commit_skill_answers
-from mimi.workpack.importer import _verify_windows, import_responses
+from mimi.workpack.importer import import_responses
 from mimi.workpack.splitter import plan_workpacks, split_workpacks
 from mimi.xuat import exporter as xuat_exporter
 from mimi.xuat.archiver import undo_run
@@ -139,16 +140,17 @@ def test_plan_workpacks_source_aware_exclusion_and_include_isolated(tmp_path: Pa
 
 def test_verify_windows_recomputes_and_fails_closed() -> None:
     jps = [f"distinct japanese source number {i}" for i in range(5)]
-    reps = {f"e{i}": (f"e{i}", jps[i], "Same EN") for i in range(5)}
-    collapsed = sorted(reps)
-    windows = [{"entry_ids": sorted(reps), "collapsed_ids": collapsed}]
-    assert _verify_windows(windows, reps) == set(collapsed)
-    with pytest.raises(ValueError, match="disagrees"):
-        _verify_windows([{"entry_ids": sorted(reps), "collapsed_ids": []}], reps)
-    with pytest.raises(ValueError, match="Incomplete"):
-        _verify_windows([{"entry_ids": ["e0"], "collapsed_ids": []}], reps)
-    with pytest.raises(ValueError):
-        _verify_windows([{"entry_ids": ["e0", "zz"], "collapsed_ids": []}], reps)
+    pid = "pack_a"
+    attempts = {f"e{i}": ("Same EN", False) for i in range(5)}
+    sources = {f"e{i}": jps[i] for i in range(5)}
+    rows = [(pid, f"e{i}", jps[i], "Same EN", False) for i in range(5)]
+    assert set(verify_collapse_windows(pid, [[("tok1", rows)]], attempts, sources=sources)) == set(attempts)
+    with pytest.raises(ValueError, match="missing host collapse windows"):
+        verify_collapse_windows(pid, [], attempts, sources=sources)
+    with pytest.raises(ValueError, match="incomplete collapse window coverage"):
+        verify_collapse_windows(pid, [[("tok1", rows[:1])]], attempts, sources=sources)
+    with pytest.raises(ValueError, match="inconsistent collapse window"):
+        verify_collapse_windows(pid, [[("tok1", [*rows, (pid, "zz", "extra", "Same EN", False)])]], attempts, sources=sources)
 
 
 # ---------------------------------------------------------------- importer precedence

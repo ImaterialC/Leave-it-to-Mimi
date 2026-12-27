@@ -92,7 +92,7 @@ def run_full_pipeline(
             tl_config_ini=cfg.tl_config_ini,
         )
         results["index_tl"] = idx_res.to_dict()
-        seed_res = seed_from_corpus(store, glossary=glossary)
+        seed_res = seed_from_corpus(store, glossary=glossary, newline_strip=cfg.newline_strip)
         results["seed"] = seed_res.to_dict()
 
     # 3. Split deduplicated paired workpacks & build self-contained workspace

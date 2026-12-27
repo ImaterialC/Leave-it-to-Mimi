@@ -31,9 +31,9 @@ def current_matcher_version(lexicon_digest: str | None = None) -> str:
     return f"{MATCHER_VERSION_V4}:{RULE_DIGEST}:{lexicon_digest or load_lexicon().digest}"
 
 
-def supported_matcher_version(version: str) -> bool:
+def supported_matcher_version(version: str, *, frozen_v1: bool = False) -> bool:
     # Already dispatched pre-v2 packs retain their original snapshot contract.
-    return version == MATCHER_VERSION_V4 or version == current_matcher_version()
+    return (frozen_v1 and version == MATCHER_VERSION_V4) or version == current_matcher_version()
 
 
 def is_sha256_hex(value: Any) -> bool:

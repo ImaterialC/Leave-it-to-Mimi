@@ -14,7 +14,7 @@ from mimi.extract.text_utils import sha256_text
 from mimi.glossary.assignment import Assignment
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.workpack.binding import compute_prior_en_sha256
+from mimi.workpack.binding import compute_prior_en_sha256, current_matcher_version
 from mimi.workpack.importer import import_responses
 from mimi.workpack.validator import _validate_glossary_free_row, validate_translation
 from mimi.workpack.warning_review import (
@@ -461,7 +461,7 @@ def test_import_responses_fails_closed_when_local_assignment_missing_or_tampered
                 "db_sha256": str(snap_row["db_sha256"]),
                 "glossary_sha256": gl.tree_sha256,
                 "resolved_units_sha256": "",
-                "matcher_version": "v4-assignment-1",
+                "matcher_version": current_matcher_version(),
                 "category": "Units",
                 "unit_id": None,
                 "owner_scope": "category:Units",

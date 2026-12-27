@@ -43,7 +43,8 @@ def test_global_index_and_probes():
     assert owners["v24"]["1"][1] == ["initial", "retry"]
     assert owners["v24"]["2"][1] == ["retry"]
     assert buckets["v"] == {"v24", "v{0}"}
-    assert "v24" in collisions.probes(Shape(("v24",), (), ()), Shape(("v", ""), (1,), (1,)))
+    assert collisions.overlap(Shape(("v24",), (), ()), Shape(("v", ""), (1,), (1,)))
+    assert not collisions.overlap(Shape(("v24",), (), ()), Shape(("x", ""), (1,), (1,)))
 
 
 @pytest.mark.parametrize("failure", ["missing", "timeout", "corrupt", "incomplete", "wrong_id"])

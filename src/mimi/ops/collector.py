@@ -30,7 +30,15 @@ from .manifest import (
     valid_dispositions,
     validate_partial_receipt,
 )
-from .protocol import COLLECTED_PACKS_FILE, decode, digest, packet_type, response_digest, validate_isolation
+from .protocol import (
+    COLLECTED_PACKS_FILE,
+    decode,
+    digest,
+    packet_type,
+    response_digest,
+    validate_isolation,
+    verify_collapse_windows,
+)
 
 
 def assignments(directory, manifest, *, worker_ids=None):
@@ -156,6 +164,17 @@ def observe(
         if "agent" in active_lanes:
             jobs_dir = agent_jobs_run_dir(cfg, directory, manifest)
             b_assigns = batch_assignments(directory, manifest, batch_ids=target_batches)
+            received = None
+            if manifest.get("version") == 2:
+                # The skip file lives in the writable job. Only durable receipts
+                # authorize dropping a pack from the host's current projection.
+                with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                    received = {
+                        sp["workpack_id"] for _, job, _ in b_assigns for sp in job["packs"]
+                        if conn.execute("SELECT 1 FROM meta WHERE key = ?", (
+                            receipt_key(manifest["run_id"], sp["workpack_id"], version=2),
+                        )).fetchone()
+                    }
             agent_filter = (
                 (target_batches or set()) | (target_segs or set())
                 if (target_batches or target_segs)
@@ -173,6 +192,7 @@ def observe(
                         worker_ids=agent_filter,
                         tolerate_live_writes=tolerate_live_writes,
                         is_hybrid_batches=True,
+                        received_packs=received,
                     )
                     partials.update(a_partials)
                 else:
@@ -185,6 +205,7 @@ def observe(
                         worker_ids=agent_filter,
                         tolerate_live_writes=tolerate_live_writes,
                         is_hybrid_batches=True,
+                        received_packs=received,
                     )
                 for bid, binfo in agent_prog.items():
                     if binfo.get("busy"):
@@ -298,6 +319,7 @@ def inventory(conn, manifest, manifest_sha, candidates):
         key = receipt_key(manifest["run_id"], pid, version=version)
         saved = conn.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
         replies = candidates.get(pid, [])
+        collapsed = {}
         if version == 2:
             for raw, reply, origin in replies:
                 agent = (origin.get("lane") or manifest["mode"]) == "agent"
@@ -310,6 +332,7 @@ def inventory(conn, manifest, manifest_sha, candidates):
                     raise ValueError(f"{pid}: invalid response binding")
                 field = "id" if packet_type(pack) == "skill_effects" else "entry_id"
                 if any(not isinstance(r, dict) or field not in r or {"isolated", "hold"} & r.keys()
+                       or (agent and not isinstance(r.get("en"), str))
                        for r in reply["translations"]):
                     raise ValueError(f"{pid}: invalid translation disposition")
                 ids = [r[field] for r in reply["translations"]]
@@ -320,6 +343,10 @@ def inventory(conn, manifest, manifest_sha, candidates):
                     ids.append(item[field])
                 if sorted(ids) != sorted(pack["entry_ids"]) or len(ids) != len(set(ids)):
                     raise ValueError(f"{pid}: missing or duplicate representatives")
+                if agent:
+                    attempts = {r[field]: (r["en"], False) for r in reply["translations"]}
+                    attempts.update({r[field]: (r["prior_attempt"], r["truncated"]) for r in reply["isolated"]})
+                    collapsed.update(verify_collapse_windows(pid, origin.get("host_windows"), attempts))
         canonical = {response_digest(reply) for _, reply, _ in replies}
         if len(canonical) > 1:
             raise ValueError(f"{pid}: conflicting versions were delivered")
@@ -361,6 +388,7 @@ def inventory(conn, manifest, manifest_sha, candidates):
                 "raw_sha256": digest(raw),
                 "canonical_sha256": response_digest(reply),
                 "mode": lane, **provenance,
+                **({"host_collapsed": collapsed} if collapsed else {}),
             })
     return packs, receipts, ready
 
@@ -441,7 +469,7 @@ def verify_pending(conn, manifest, identity, packs, receipts, *, worker_ids=None
             continue
         if packet_type(spec) == "skill_effects":
             continue
-        record = binding(conn, pid, identity, manifest["generation"])
+        record = binding(conn, pid, identity, manifest["generation"], frozen_v1=manifest.get("version") == 1)
         partial_rec = partials.get(pid)
         linked, targets = target_state(
             conn,
@@ -713,13 +741,14 @@ def collect(
                     result["partial_ordinary_committed"] = True
                     result["committed"] = True
 
-    if ready_skill or partial_skill:
+    def collect_skills():
         s_path = skill_state_path(cfg)
         before_sha = digest(s_path.read_bytes()) if version == 2 and s_path.is_file() else None
         s_state = load_skill_state(s_path)
         if s_state is None:
-            return 5, dict(result, errors=["Missing data/skill_effects/state.json"],
-                           next_action="Run auto-sync before collecting skill effects"), receipts
+            result.update(errors=["Missing data/skill_effects/state.json"],
+                          next_action="Run auto-sync before collecting skill effects")
+            return False
 
         skill_cases = {}
         if version == 2:
@@ -735,7 +764,16 @@ def collect(
                                         items=[(gid, groups[gid]["group_content_sha256"]) for gid in ids]))
                 if live_sha != ctx["binding_sha256"] or live_sha != ctx["linked_sha256"]:
                     raise ValueError(f"{pid}: skill group binding drift")
-                skill_cases[pid] = {item["id"]: item for item in decode(raw).get("isolated", [])}
+                reply = decode(raw)
+                skill_cases[pid] = {item["id"]: item for item in reply.get("isolated", [])}
+                for item in reply["translations"]:
+                    gid = item["id"]
+                    if gid in ctx.get("host_collapsed", {}):
+                        en = item["en"]
+                        skill_cases[pid][gid] = dict(
+                            code="SUSPECT_DUPLICATE_COLLAPSE", reason="Duplicate translation in frozen window",
+                            prior_attempt=en, prior_attempt_sha256=digest(en.encode()), truncated=False,
+                        )
 
         def _commit_skill_batch(batch_ready, batch_partial, lane_origin):
             skill_answers = {}
@@ -746,6 +784,8 @@ def collect(
                 obj = decode(raw)
                 ids = []
                 for item in obj["translations"]:
+                    if item["id"] in skill_cases.get(pid, {}):
+                        continue
                     en_val, c_val = _resolve_skill_item_en(item, s_state)
                     skill_answers[item["id"]] = en_val
                     if c_val is not None:
@@ -777,6 +817,7 @@ def collect(
         total_verified = 0
         total_held = 0
         skill_receipts_to_write = []
+        skill_packs = []
         now = utc_now_iso()
 
         skill_by_lane: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
@@ -799,7 +840,7 @@ def collect(
                 ids = pack_item_ids.get(pid, [])
                 isolated = skill_cases.get(pid, {})
                 if (ids or isolated) and all(iid in verified_set for iid in ids):
-                    rec = {k: v for k, v in ctx.items() if k != "key"}
+                    rec = {k: v for k, v in ctx.items() if k not in {"key", "host_windows", "host_collapsed"}}
                     rec.update(
                         collected_at=now,
                         pack_status="VALIDATED",
@@ -809,15 +850,16 @@ def collect(
                     skill_receipts_to_write.append(
                         (ctx["key"], json.dumps(rec, ensure_ascii=False, sort_keys=True))
                     )
-                    committed_packs.append(pid)
+                    skill_packs.append(pid)
 
         result["skill_verified"] = total_verified
         result["skill_held"] = total_held
         result["skill_errors"] = skill_errors
         if version == 2 and (skill_errors or len(skill_receipts_to_write) != len(ready_skill)):
-            return 5, dict(result, skill_verified=0, errors=["Skill verification failed"],
-                           next_action="Repair rejected skill responses"), receipts
-        if total_verified or total_held:
+            result.update(skill_verified=0, skill_held=0, errors=["Skill verification failed"],
+                          next_action="Repair rejected skill responses")
+            return False
+        if version == 1 and (total_verified or total_held):
             result["committed"] = True
 
         if skill_receipts_to_write:
@@ -857,8 +899,22 @@ def collect(
                         "INSERT INTO meta(key, value) VALUES (?, ?)",
                         skill_receipts_to_write,
                     )
+            committed_packs.extend(skill_packs)
             if version == 2 and total_verified:
                 reconcile_skill_journal(cfg)
+        return True
+
+    # Ordinary receipts are already durable. Always refresh and clean up their
+    # deliveries, even when a subsequent skill batch cannot be verified.
+    skill_failed = False
+    if ready_skill or partial_skill:
+        try:
+            skill_failed = not collect_skills()
+        except (OSError, SQLiteError, ValueError) as exc:
+            skill_failed = True
+            result.update(errors=[str(exc)], next_action="Repair or retry skill collection")
+            if version == 2 and not set(ready_skill).intersection(committed_packs):
+                result.update(skill_verified=0, skill_held=0)
 
     if committed_packs:
         result.update(committed=True, new_packs=sorted(set(committed_packs)))
@@ -912,6 +968,8 @@ def collect(
     result.update(counts, cleanup_pending=cleanup)
     if cleanup:
         return 5, dict(result, next_action="Retry collection bookkeeping"), receipts
+    if skill_failed:
+        return 5, result, receipts
     unresolved = counts["hard_flags"] or counts["soft_flags"] or bool(result["skill_errors"]) or any(
         details.get("held") for details in progress_map.values()
     )

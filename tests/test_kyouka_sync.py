@@ -60,7 +60,7 @@ def _kyouka_payload_bytes(
     *,
     status: str = "up_to_date",
     updated: bool = False,
-    db_path: str = "",
+    db_path: str = "master_cdb_derived.db",
     previous_truth_version: str | None = "10071910",
     truth_version: str | None = "10071910",
     warnings: list[str] | None = None,

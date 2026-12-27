@@ -1061,6 +1061,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 assert preloaded_v4 is not None
                 res = sync_manual_edits(
                     store=store,
+                    newline_strip=cfg.newline_strip,
                     tl_text_dir=cfg.tl_text_dir,
                     glossary=preloaded_v4,
                     val_config=cfg.validation,
@@ -1073,7 +1074,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
             if cmd == "seed":
                 assert preloaded_v4 is not None
-                res = seed_from_corpus(store, glossary=preloaded_v4)
+                res = seed_from_corpus(store, glossary=preloaded_v4, newline_strip=cfg.newline_strip)
                 _emit(res.to_dict(), as_json=args.as_json)
                 return 0
 
