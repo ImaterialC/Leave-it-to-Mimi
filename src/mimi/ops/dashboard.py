@@ -583,8 +583,9 @@ if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSE
     const epoch=++session;
     try{
       const repo=await get("",epoch);
-      if(repo.id!==view.board||repo.full_name!=="ImaterialC/Mimi"||repo.private!==true||
-         repo.visibility!=="private"||repo.archived||repo.default_branch!=="main")throw Error("Board identity changed");
+      if(repo.id!==BOARD_REPO_ID||repo.id!==view.board||repo.full_name!=="ImaterialC/Mimi"||
+         !["public","private"].includes(repo.visibility)||repo.private!==(repo.visibility==="private")||
+         repo.archived!==false||repo.default_branch!=="main")throw Error("Board identity changed");
       const ref=await get("/git/ref/heads/main",epoch);
       const commit=await get("/git/commits/"+sha(ref.object.sha),epoch);
       const main=await tree(commit.tree.sha,epoch);
@@ -927,13 +928,14 @@ def build_view(
     return view
 
 
-_TEMPLATE_SENTINEL_RE = re.compile(r"SNAPSHOT|LIVE_CONFIG")
+_TEMPLATE_SENTINEL_RE = re.compile(r"SNAPSHOT|LIVE_CONFIG|BOARD_REPO_ID")
 
 
 def render_html(view, *, live_config=None):
     """Serialize a dashboard view dict to standalone UTF-8 HTML bytes (zero disk writes)."""
     live_obj = live_config if isinstance(live_config, dict) else {"live": False}
     replacements = {
+        "BOARD_REPO_ID": str(github.REPO_ID),
         "SNAPSHOT": _json_script_payload(view),
         "LIVE_CONFIG": _json_script_payload(live_obj),
     }
