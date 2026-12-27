@@ -443,6 +443,8 @@ def synthetic_env(tmp_path: Path) -> tuple[MimiConfig, Path, Path]:
         overrides={
             "derived_db_path": str(derived_db),
             "priconne_tl_root": str(tl_root),
+            "glossary_dir": str(tl_root / "docs" / "glossary"),
+            "glossary_v4": {"cache_dir": str(tmp_path / "data" / "glossary_v4")},
             "workspace_db_path": str(tmp_path / "data" / "mimi.db"),
             "archive_dir": str(tmp_path / "data" / "archive"),
             "workpack_dir": str(tmp_path / "workspace"),

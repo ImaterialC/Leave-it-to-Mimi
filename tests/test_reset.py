@@ -499,6 +499,7 @@ def test_cli_reset_dry_run_json_and_confirm_exit_codes(
                 "workpack_dir": str(cfg.workpack_dir),
                 "staging_dir": str(cfg.staging_dir),
                 "reports_dir": str(cfg.reports_dir),
+                "glossary_v4": {"cache_dir": str(cfg.glossary_v4.cache_dir)},
                 "ops": {"agent_jobs_dir": str(cfg.ops.agent_jobs_dir)},
             }
         ),
