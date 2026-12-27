@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Tamaki_(Café)_125101_p01_g0003_ca149ee34fc2",
+  "generation_id": "g0003",
+  "binding_sha256": "ca149ee34fc24584fc94dd6f293b1b1044512ac73562e1fcf8da973d1a732aa9",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 125101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T21:43:39Z",
+  "entries": [
+    {
+      "entry_id": "9eda28e5b70688b651ad3b4dfb538900f146b79a1e03f13c541ba715706c4607",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132511",
+      "record_group_key": "unique_equipment_data|equipment_id=132511",
+      "field_path": "equipment_name",
+      "jp": "ナッシュカッツェ主任服",
+      "source_sha256": "1020108f47a9eb9edf173b4cf8425f71ac8c7090a196becf373bf9920453fcfe",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132511,
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "77db857e4bedd61b69669dccb5b1c96e71bc640e65f5af66f334988b65d6720f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132511",
+      "record_group_key": "unique_equipment_data|equipment_id=132511",
+      "field_path": "description",
+      "jp": "ナッシュカッツェたい焼き担当店員\nタマキの制服。屋台販売で培った\n接客技術と猫たちへの愛で今日も\nナッシュカッツェを盛り立てる。",
+      "source_sha256": "30f9f1601ff1dbb7c1648395b7c5a85b5a2395d81b7f8d7a2673c0ef8cb054cb",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132511,
+        "equipment_name": "ナッシュカッツェ主任服",
+        "unit_name_jp": "タマキ（カフェ）",
+        "unit_name_en": "Tamaki (Café)"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

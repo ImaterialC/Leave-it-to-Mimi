@@ -258,7 +258,7 @@ def snapshot(cfg, directory, run, sha, state, args):
         counts, rows = collector.review(conn, receipts, details=details)
     if details:
         return 0, {"review": counts, "translations": rows, "workers": progress, "diagnostics": diagnostics}
-    path = dashboard.render(cfg, directory, run, state, progress, receipts, counts, stale=bool(diagnostics))
+    path = dashboard.render(cfg, directory, run, state, progress, receipts, counts, stale=False)
     return 0, {"dispatch_id": run["run_id"], "status": state["status"], "packs_collected": len(receipts),
                "dashboard": str(path), "workers": progress, "diagnostics": diagnostics,
                **counts, **open_dashboard(path, args.open)}

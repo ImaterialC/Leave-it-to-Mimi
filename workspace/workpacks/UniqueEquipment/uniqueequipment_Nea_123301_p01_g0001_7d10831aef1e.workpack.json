@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Nea_123301_p01_g0001_7d10831aef1e",
+  "generation_id": "g0001",
+  "binding_sha256": "7d10831aef1e648806c286f59a99a9095c699da114335f1191a6dfb03a48c77b",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 123301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "d6111e2ede03fc6ab9e74972c322538237a29cd613455879eaaf07ff78155155",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132331",
+      "record_group_key": "unique_equipment_data|equipment_id=132331",
+      "field_path": "equipment_name",
+      "jp": "スライミィフェザーローブ",
+      "source_sha256": "5af2be53aa4ae207916e9d03f2a0634353283d5dc8fb72ef8e3204b5830244ce",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132331,
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb7dd017bc7e2471b88b37712015cd61ed048ce90ab635bcd663367d9844170f",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=132331",
+      "record_group_key": "unique_equipment_data|equipment_id=132331",
+      "field_path": "description",
+      "jp": "ネアが首から掛けている羽衣状の\nスライム。アクセサリではなくネア\nの一部である。自在に変形が可能で\n主にカリザを弄ぶために使われる。",
+      "source_sha256": "1b74a5912c2612bd1682bb88cf5fb063d958180796a81e7a07c52789c2813355",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 132331,
+        "equipment_name": "スライミィフェザーローブ",
+        "unit_name_jp": "ネア",
+        "unit_name_en": "Nea"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

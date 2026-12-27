@@ -497,73 +497,92 @@ class Board:
         target_set,
         *,
         shard_id=None,
+        status_only=False,
     ):
-        landed = verify_inputs(self, root_row, public_inputs(shard_workers), allow_responses=True)
-        known_workers = {job["worker_id"] for _, job, _ in shard_workers}
-        if any(path.startswith("responses/") and path.split("/")[1] not in known_workers for path in landed):
-            raise BoardError("Unexpected worker response directory")
+        if status_only:
+            root_entries = self.tree(root_row["sha"])
+            resp_row = root_entries.get("responses")
+            if resp_row is None:
+                landed = {}
+            else:
+                tree_obj = self.request("/git/trees/" + git_id(resp_row["sha"]), query={"recursive": "1"})
+                if not tree_obj.get("truncated"):
+                    landed = {
+                        f"responses/{row['path']}": row
+                        for row in tree_obj.get("tree", ())
+                        if row.get("type") == "blob"
+                    }
+                else:
+                    landed = {f"responses/{k}": v for k, v in self.walk(resp_row).items()}
+        else:
+            landed = verify_inputs(self, root_row, public_inputs(shard_workers), allow_responses=True)
+            known_workers = {job["worker_id"] for _, job, _ in shard_workers}
+            if any(path.startswith("responses/") and path.split("/")[1] not in known_workers for path in landed):
+                raise BoardError("Unexpected worker response directory")
         candidates, statuses = {}, {}
         for _, job, packets in shard_workers:
             worker = job["worker_id"]
             if worker not in target_set:
                 continue
-            branch = f"worker/{run}/{worker}"
             prefix = f"responses/{worker}/"
             actual = {rel: blob for rel, blob in landed.items() if rel.startswith(prefix)}
-            expected = {prefix + packet["workpack_id"] + ".response.json": packet for packet in packets}
-            if set(actual) - set(expected):
-                raise BoardError(f"{worker}: unexpected response paths")
-            pr, open_pr = self.delivery_pr(branch, worker, repo_id)
-            if pr is None and not actual:
-                status = (
-                    {"delivery": "PR open", "pr": open_pr} if open_pr
-                    else {"delivery": "Awaiting verified delivery"}
-                )
+            if status_only:
+                expected_rels = {f"{prefix}{spec['workpack_id']}.response.json" for spec in job["packs"]}
+                done = len(set(actual) & expected_rels)
+                bad = set(actual) - expected_rels
+                if not actual:
+                    delivery = "Awaiting delivery on main"
+                elif bad:
+                    delivery = f"Error on main ({done}/{len(expected_rels)} ok; unexpected file)"
+                elif done == len(expected_rels):
+                    delivery = f"Landed on main ({done}/{len(expected_rels)})"
+                else:
+                    delivery = f"Partial on main ({done}/{len(expected_rels)})"
+                status = {"delivery": delivery, "complete_packs": done}
                 if shard_id is not None:
                     status["shard_id"] = shard_id
                 statuses[worker] = status
                 continue
-            if pr is None:
-                raise BoardError(f"{worker}: response files lack merged PR provenance")
-            merge, blobs = self.landed_pr(pr, published, head, root_prefix, expected)
-            correction, correction_open = self.delivery_pr(
-                branch + "-correction", worker, repo_id,
-            )
-            fixes = {}
-            corrected_merge = None
-            if correction is not None:
-                corrected_merge, fixes = self.landed_pr(
-                    correction, merge, head, root_prefix, expected, correction=True,
-                )
-                blobs.update(fixes)
+            expected = {prefix + packet["workpack_id"] + ".response.json": packet for packet in packets}
+            if set(actual) - set(expected):
+                raise BoardError(f"{worker}: unexpected response paths")
+            if not actual:
+                status = {"delivery": "Awaiting delivery on main"}
+                if shard_id is not None:
+                    status["shard_id"] = shard_id
+                statuses[worker] = status
+                continue
+            done = 0
+            bad = []
             for rel, packet in expected.items():
-                blob = blobs[rel]
-                if rel not in actual or (blob["sha"], blob["mode"]) != (actual[rel]["sha"], actual[rel]["mode"]):
-                    raise BoardError(f"{worker}: main differs from the verified response at {rel}")
-                raw = self.blob(actual[rel])
-                fixed = rel in fixes
-                number = correction["number"] if fixed else pr["number"]
+                if rel not in actual:
+                    continue
                 try:
+                    raw = self.blob(actual[rel])
                     reply = check_response(raw, packet)
-                except (ValueError, KeyError, TypeError) as exc:
-                    raise BoardError(f"PR #{number}, {rel}: {exc}") from exc
-                prov = {
-                    "worker_id": worker, "main_sha": head, "pr": number, "correction": fixed,
-                    "merge_sha": corrected_merge if fixed else merge,
-                }
+                    if decode(raw) != reply:
+                        raw = encode(reply)
+                except (BoardError, ValueError, KeyError, TypeError) as exc:
+                    bad.append(f"{rel.split('/')[-1]}: {exc}")
+                    continue
+                prov = {"worker_id": worker, "main_sha": head}
                 if shard_id is not None:
                     prov["shard_id"] = shard_id
                 candidates[packet["workpack_id"]] = [(raw, reply, prov)]
-            status = {
-                "delivery": "Correction PR open" if correction_open else "Landed and verified",
-                "pr": correction_open or (correction or pr)["number"], "complete_packs": len(expected),
-            }
+                done += 1
+            if bad:
+                delivery = f"Error on main ({done}/{len(expected)} ok; {bad[0]})"
+            elif done == len(expected):
+                delivery = "Landed on main"
+            else:
+                delivery = f"Partial on main ({done}/{len(expected)})"
+            status = {"delivery": delivery, "complete_packs": done}
             if shard_id is not None:
                 status["shard_id"] = shard_id
             statuses[worker] = status
         return candidates, statuses
 
-    def observe(self, manifest, state, workers, *, target_worker_ids=None):
+    def observe(self, manifest, state, workers, *, target_worker_ids=None, status_only=False):
         run = identifier(manifest["run_id"], label="run_id")
         _, head, _, tree = self.verify(manifest["board"])
         known_workers = {job["worker_id"] for _, job, _ in workers}
@@ -585,6 +604,7 @@ class Board:
                 f"runs/{run}",
                 workers,
                 target_set,
+                status_only=status_only,
             )
 
         if not isinstance(shards_meta, dict):
@@ -648,6 +668,7 @@ class Board:
                 shard_workers,
                 target_set,
                 shard_id=sid,
+                status_only=status_only,
             )
             candidates.update(s_cands)
             statuses.update(s_statuses)
@@ -844,10 +865,9 @@ def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None, 
         "@GitHub MCP Server\n"
         f"MODE: TRANSLATION ONLY. Do NOT write code, helper scripts, plans, or external reports. "
         f"Use GitHub MCP in {REPO} at {publication}. Read {root}/WORKER_RULES.md "
-        f"and {root}/assignments/{worker_id}.json.{zip_note} Create or resume worker/{run_id}/{worker_id} "
-        f"at the pinned commit. Translate exactly {count} assigned packs.{skill_note} Commit only "
-        f"{root}/responses/{worker_id}/<pack>.response.json. Check all bindings, IDs and "
-        "the full branch diff. Open or reuse one PR to main for this assignment. "
-        "Leave it open for the maintainer to review and merge. Report the PR link and any blocker. "
-        "Never push directly to main, force-push, edit other jobs or bypass checks."
+        f"and {root}/assignments/{worker_id}.json.{zip_note} "
+        f"Translate exactly {count} assigned packs.{skill_note} "
+        f"Commit ONLY {root}/responses/{worker_id}/<pack>.response.json directly to branch main "
+        "(do NOT create a separate branch or Pull Request; if a commit conflict occurs on main, retry on the latest main head). "
+        "Check all bindings and IDs. Never edit input files or other workers' folders."
     )

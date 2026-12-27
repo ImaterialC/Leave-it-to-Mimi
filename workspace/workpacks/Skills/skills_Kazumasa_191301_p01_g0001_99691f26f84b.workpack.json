@@ -1,0 +1,78 @@
+{
+  "schema_version": 4,
+  "workpack_id": "skills_Kazumasa_191301_p01_g0001_99691f26f84b",
+  "generation_id": "g0001",
+  "binding_sha256": "99691f26f84baa7a9f139c525c62cb1d370611d9dabf446c11705abbe648e8f0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Skills",
+  "unit_id": 191301,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "5b7a30cbbdb65ddbb885733e1706db44a6173be48aac7dba5f2afa987edc5b77",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1913001",
+      "record_group_key": "skill_data|skill_id=1913001",
+      "field_path": "name",
+      "jp": "海の漢の一擲",
+      "source_sha256": "0c461ecf2055b5b7bd713fe78271bae168f005d2b60de5355ee3442d79f74133",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1913001,
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "unit_name_jp": "カズマサ",
+        "unit_name_en": "Kazumasa",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acdbaf640b3bed8fe43a50e6b8f2a03172f617034b1b94cca8c1272f1ee47e05",
+      "source_table": "skill_data",
+      "record_key": "skill_id=1913001",
+      "record_group_key": "skill_data|skill_id=1913001",
+      "field_path": "description",
+      "jp": "自身のＨＰが50%より多い場合、敵に強力なスタンを付与し、さらに物理・魔法防御力を特大ダウンさせる。自身のＨＰが50%以下の場合、味方全体の物理・魔法攻撃力を大アップさせる。",
+      "source_sha256": "ccd857ead2c0656f7a8e3f71c98d8032a0247a88e7f99afd5e4cb29c6e264e62",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "skill_id": 1913001,
+        "name": "海の漢の一擲",
+        "skill_type": 0,
+        "skill_cast_time": 0.0,
+        "skill_area_width": 0,
+        "unit_name_jp": "カズマサ",
+        "unit_name_en": "Kazumasa",
+        "skill_slots": [
+          "union_burst"
+        ]
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

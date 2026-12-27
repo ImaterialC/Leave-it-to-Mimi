@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Akino_103201_p01_g0002_49e80ed96ed0",
+  "generation_id": "g0002",
+  "binding_sha256": "49e80ed96ed02397e893528da92f7033bfcbdc5e7de92fa4652e50d31b6faa02",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 103201,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T11:12:00Z",
+  "entries": [
+    {
+      "entry_id": "bf344428f894b127a9b3d2d3b3cd6be4eef97a6d831a57cbd9caaf173792ac82",
+      "source_table": "unit_background",
+      "record_key": "unit_id=103201",
+      "record_group_key": "unit_background|unit_id=103201",
+      "field_path": "unit_name",
+      "jp": "藤堂 秋乃",
+      "source_sha256": "e2f3307af595d26ff593171e8a19ea4049c9a7f1e29058be3f23a1ff85210d8e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 103201,
+        "bg_id": 500070,
+        "unit_name_jp": "アキノ",
+        "unit_name_en": "Akino",
+        "sibling_en": {
+          "bg_name": "Mercurius Foundation Headquarters"
+        }
+      },
+      "prior_en": "Akino Todo",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Kyaru_106001_p01_g0001_4dd246c5054e",
+  "generation_id": "g0001",
+  "binding_sha256": "4dd246c5054e109cb4c365b7ebff6766f079a6de649ce52118d002d2bfa4d4c8",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 106001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "b34fac8b930050f6d032c32e5869aac1b65fbbc6a03a5b3a6c251ec496589d1a",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130602",
+      "record_group_key": "unique_equipment_data|equipment_id=130602",
+      "field_path": "equipment_name",
+      "jp": "ケイオススフィア",
+      "source_sha256": "2ca6fbb342f5caa496718ed69e60ebea1d3833161d7e209b5b36fea610903b42",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130602,
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4ef7a823504fcbdd3c496514a3a285b9c5e79e411e590a7c772cfc8698e7e97",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130602",
+      "record_group_key": "unique_equipment_data|equipment_id=130602",
+      "field_path": "description",
+      "jp": "キャルの持つグリモワールから溢れ\n出た純粋なる魔力が形を成した物。\n混沌の性質を帯びており、触れた者\nに重篤かつ様々な不利益を与える。",
+      "source_sha256": "ed04df98e33934b5641b390c36c2e5f3a8a9ea57a7d8048a04643c211d4ef2d0",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130602,
+        "equipment_name": "ケイオススフィア",
+        "unit_name_jp": "キャル",
+        "unit_name_en": "Kyaru"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

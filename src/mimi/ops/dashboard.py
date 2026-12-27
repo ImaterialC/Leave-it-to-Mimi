@@ -62,7 +62,7 @@ a{color:#204e3b}ul{padding-left:1.3rem;margin:.3rem 0}label{display:block}input{
   <div class="health-toolbar">
     <button id="btn-check-health" type="button" class="primary">Check Batch Health</button>
     <label class="inline-check"><input id="toggle-autorefresh" type="checkbox"> Auto-refresh (30s)</label>
-    <label id="wrap-github" class="inline-check hidden"><input id="toggle-github" type="checkbox"> Include GitHub PRs</label>
+    <label id="wrap-github" class="inline-check hidden"><input id="toggle-github" type="checkbox"> Include GitHub (main)</label>
     <button id="btn-copy-serve" type="button" class="secondary hidden">Copy Serve Command</button>
     <span id="copy-serve-status" class="meta" role="status"></span>
   </div>

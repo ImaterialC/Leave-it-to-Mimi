@@ -1,0 +1,73 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Suzuna_101601_p01_g0001_dadee3b4df1a",
+  "generation_id": "g0001",
+  "binding_sha256": "dadee3b4df1af67899830e4a3e71c5ad4b6323f3c4e5936f18585833258487bb",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 101601,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "b4f276bc69b67ae2fa5333c78528fb644fd024ef569bb3d864e26cb7b90d1554",
+      "source_table": "unit_background",
+      "record_key": "unit_id=101601",
+      "record_group_key": "unit_background|unit_id=101601",
+      "field_path": "unit_name",
+      "jp": "美波 鈴奈",
+      "source_sha256": "0b490d83f14abd4db102e898f0e4eadcb14e28dbef64187c0b8cc247c0413246",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "bg_id": 500080,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna",
+        "sibling_en": {
+          "bg_name": "Lucent Academy"
+        }
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "524b3c7744f68fd2c230f5bd7fcf8de37f8a54069b2aa68f16b9eb31c96a39bf",
+      "source_table": "unit_data",
+      "record_key": "unit_id=101601",
+      "record_group_key": "unit_data|unit_id=101601",
+      "field_path": "comment",
+      "jp": "【物理】後衛からクリティカル攻撃するカリスマモデル。\n必ずクリティカルするユニオンバーストのダメージは\nスキルによる攻撃力アップでさらに破壊力を増す。",
+      "source_sha256": "a5bf2b31ebf5d94ca80aa6ec09b4d814e49af45e560a5108f51c4250f61e7900",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 101601,
+        "unit_name": "スズナ",
+        "atk_type": 1,
+        "rarity": 2,
+        "unit_name_jp": "スズナ",
+        "unit_name_en": "Suzuna"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

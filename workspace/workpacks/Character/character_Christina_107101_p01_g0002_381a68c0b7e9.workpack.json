@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Christina_107101_p01_g0002_381a68c0b7e9",
+  "generation_id": "g0002",
+  "binding_sha256": "381a68c0b7e9e5a21ed545562eef23d72075af0832a0c1ed713829ca7826dcc0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 107101,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T11:12:00Z",
+  "entries": [
+    {
+      "entry_id": "4adff35e3e634d804e92e27015d49b8bef6928c6f7368ab874d8470f4a4a9f01",
+      "source_table": "unit_background",
+      "record_key": "unit_id=107101",
+      "record_group_key": "unit_background|unit_id=107101",
+      "field_path": "unit_name",
+      "jp": "クリスティーナ・モーガン",
+      "source_sha256": "8cabf55cbd00b4f37952f47a0337e584ad477f2e09536859c7e336e97a1f40fc",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 107101,
+        "bg_id": 500090,
+        "unit_name_jp": "クリスティーナ",
+        "unit_name_en": "Christina",
+        "sibling_en": {
+          "bg_name": "Landosol - Palace Entrance"
+        }
+      },
+      "prior_en": "Christina Morgan",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

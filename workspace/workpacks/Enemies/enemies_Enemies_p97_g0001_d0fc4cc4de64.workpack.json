@@ -1,0 +1,638 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p97_g0001_d0fc4cc4de64",
+  "generation_id": "g0001",
+  "binding_sha256": "d0fc4cc4de648a2332f485647dc1645067c73b14d915881faa4b63b155c5b2ec",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "2116b7fa72fec580bca94abfc529fb044a0481194bd43ca7ab83bf1269d2c35c",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924282101",
+      "record_group_key": "abyss_enemy_parameter|924282101",
+      "field_path": "name",
+      "jp": "ゴブリンライダー",
+      "source_sha256": "ca6ad2dc7af474d11c1049be9e1ec2e08873f371421c386a887e93356b62577c",
+      "linked_entry_count": 108,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924282101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e54387475df14c7737bceecdf562beec286d8ac6db859955f8fc891a1d9690ed",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924282101",
+      "record_group_key": "enemy_m_parts|924282101",
+      "field_path": "name",
+      "jp": "4月深淵討伐戦ゴブリンライダー",
+      "source_sha256": "d34a0b1b49715ae2eed308c4fa5945317b10384a78e04904440d9dac68a5aba6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924282101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1f1fe8be82dab148609f79b1432bbe8f9221ee369ea73fb75529c545d30661eb",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924282102",
+      "record_group_key": "abyss_enemy_parameter|924282102",
+      "field_path": "name",
+      "jp": "ゴブリンライダーA",
+      "source_sha256": "e235e3a8db6977e54ee36fc948cd3d2e5a561e7d88cfebc198aeb4075f333e37",
+      "linked_entry_count": 39,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924282102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "993bb74c681d0aebcb0bef9c4dbe3a10590c07f4b98d4fe0b3b6f200efa15feb",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924282103",
+      "record_group_key": "abyss_enemy_parameter|924282103",
+      "field_path": "name",
+      "jp": "ゴブリンライダーB",
+      "source_sha256": "7db075a4d8dbf9a0632088f2144ad6de5ff053db4f65b5c2e51862b3af1a0229",
+      "linked_entry_count": 39,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924282103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "92d4572a4a8cfecd4c2b977d46e76fc92e42eb87da74e23ea0dc4375532e88cc",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924292101",
+      "record_group_key": "enemy_m_parts|924292101",
+      "field_path": "name",
+      "jp": "5月深淵討伐戦フロストハウンド",
+      "source_sha256": "510218efad3081f7dc692c2629e9f6f1398c17f8e2a65bb655fa122a8f434c77",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924292101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "59d34ffc001dc1854c92902971e350cbdd65da414085cddd06a964788c9f7a34",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924302101",
+      "record_group_key": "enemy_m_parts|924302101",
+      "field_path": "name",
+      "jp": "6月深淵討伐戦ネプテリオン",
+      "source_sha256": "4f1d27d5e8546bdf04afd75de1fe2bc961880e40201765a0534e9219dc8a6ebc",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924302101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eee56ff43d817928a4d188c741dde7a8bc15596d10fcda6562982019b6e1fd28",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924302102",
+      "record_group_key": "abyss_enemy_parameter|924302102",
+      "field_path": "name",
+      "jp": "ネプテリオンA",
+      "source_sha256": "f145eff688f871ee95968d927cb851ab5a987380144a796008ab56c7fe7c144b",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924302102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5103630cb9510a0e379087dc8c571bf0d0624b32b24307f5eace0aa8f50aa17c",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924302103",
+      "record_group_key": "abyss_enemy_parameter|924302103",
+      "field_path": "name",
+      "jp": "ネプテリオンB",
+      "source_sha256": "25c71aa67da9ee9391216faf61c4af3d1cd9e44a868d68fd93c767f842e03a5b",
+      "linked_entry_count": 20,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924302103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e496bd192be9c805e4c3e1aee09aab63d568f60eb067d9f8745a3e9ecc405159",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924303101",
+      "record_group_key": "abyss_enemy_parameter|924303101",
+      "field_path": "name",
+      "jp": "レイジングジョー",
+      "source_sha256": "f6de25d6b84e53789be877a5aa2f631d9c45af452c221d9b953cda9404aaba6f",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924303101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7d3f231770d245139734b48c50b3a3da4a324f3405ef2c209af18868060ad084",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924312101",
+      "record_group_key": "enemy_m_parts|924312101",
+      "field_path": "name",
+      "jp": "7月深淵討伐戦トレントキャッスル",
+      "source_sha256": "98fac3cb44c2c80b21f68afe8a2bf9cb381edbc70d33dc8d67bd66344c6529c2",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924312101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "70ee3322081f2f2c587f2e7fc6bd6d5c7f6dc3580e2711a3e6f58b79f7466c3a",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924313101",
+      "record_group_key": "enemy_comment_override|924313101",
+      "field_path": "comment",
+      "jp": "【物理】怪腕で大地を割る、剛力無双の一角獣。\n稲妻纏う雷角が、獲物の喉元に突き立てられる。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・敵全体に魔法ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n・敵全体に麻痺（必中）\n・自身の魔法防御力が高いほど：麻痺時間アップ\n【スキル１】\n・前から敵３体に魔法固定ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ",
+      "source_sha256": "aa318bf7e608b306943f0981d54f5522f5c2f78081df023a82bbf5e491249bdf",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924313101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "be416064985a67d4b492d959b0fb795d33e4ee609e2c76217b402863f1d7ee02",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924321101",
+      "record_group_key": "enemy_comment_override|924321101",
+      "field_path": "comment",
+      "jp": "【物理】捕食者として君臨する、凶悪な怪鳥獣。\n狩りを続ける膂力と剛爪が、侵入者をつけ狙う。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・前から１番目の敵と周囲に物理ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n【スキル１】\n・前から１番目の敵と周囲に物理ダメージ\n・前から１番目の敵と周囲に麻痺（必中）\n・自身に物理防御力アップ",
+      "source_sha256": "2909e6d8534ac85713db04ba751d52dfb90880a263869a5c50ee92202a4df87a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924321101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a4e39049017cfb6b1411eba94de98518821217056aeaef955fdcdde925116ff6",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924322101",
+      "record_group_key": "enemy_m_parts|924322101",
+      "field_path": "name",
+      "jp": "8月深淵討伐戦フロストハウンド",
+      "source_sha256": "f9b3eac11a4f0af6ef4b8abd97cadce1e18aff3e59f507bac0ab116d0d995a31",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924322101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aba50a0d41de2ad4d7060dddcc779962ad5609f03feb0e5a13dcef6bb3008df1",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924323101",
+      "record_group_key": "enemy_comment_override|924323101",
+      "field_path": "comment",
+      "jp": "【魔法】石化の呪剣を携えた怪鳥。尾蛇の毒牙で\n獲物を蝕み、呪剣の石化で冒険者の歩みを止める。\n\n【特殊効果】\n・飛行効果無視\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・石化状態でない敵全体に魔法ダメージ\n・石化状態でない敵全体に石化（必中）\n・石化状態の敵全体に魔法割合ダメージ\n・敵全体に物理／魔法クリダメダウン（必中）\n【スキル１】\n・前方範囲に魔法ダメージ\n・前方範囲に石化（必中）\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体に毒（必中）",
+      "source_sha256": "fcdc6c700b9df407382b44cac7974042f666cbeacaf93895f3f254ac8779c28e",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924323101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b6e9555e8539ab8b4fe331d5401a54f09690bcd72522b38e6db1df85bd6804e",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924331101",
+      "record_group_key": "enemy_comment_override|924331101",
+      "field_path": "comment",
+      "jp": "【物理】強靭な脚と鋭利なツメを操る獰猛な恐竜。 \n滅びた大地でマグマを喰らい生きる孤高の存在。 \n \n【特殊効果】 \n・全スキルダメージＴＰ回復不可 \n【ユニオンバースト】 \n・前から１番目の敵と周囲に物理ダメージ \n・対象数が少ないほど：ダメージアップ \n・前から１番目の敵と周囲に物理／魔法攻撃力 \n　ダウン（必中） \n・対象数が少ないほど：ダウン量上昇 \n・自身に行動速度アップ \n【スキル１】 \n・前から１番目の敵と周囲に物理ダメージ \n・前から１番目の敵と周囲に物理防御力ダウン \n （必中） \n・対象数が少ないほど：ダウン量上昇",
+      "source_sha256": "5db2eb445bb252c1aea60f49de4a5b16b83e4035c73415050de40da4c7f7bba3",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924331101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad46ad3695add4ac5ce961fa4baa4f80fcc03fbde857e7ee9440f5fd15a3cd2e",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924332101",
+      "record_group_key": "abyss_enemy_parameter|924332101",
+      "field_path": "name",
+      "jp": "ロクス・フォートレス",
+      "source_sha256": "9b1404963a644e99e6d7c527019374643d34c27f5b1a2b733141c5bb3b9ed3ea",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924332101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e34f6b5637ea08e7b66cbd1fa2610c8d6297820903db82cda71c3c334da28e2e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924332101",
+      "record_group_key": "enemy_m_parts|924332101",
+      "field_path": "name",
+      "jp": "9月深淵討伐戦ロクス・フォートレス",
+      "source_sha256": "8921e17e6dc808a967e5d9651ef56bd53b029ef19b5376189f37cf294d301580",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924332101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "53f17919d6e6e37824b6d283546b3bbbe42beee260593ac51809c1d1ddbfda64",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924332102",
+      "record_group_key": "abyss_enemy_parameter|924332102",
+      "field_path": "name",
+      "jp": "ロクス・フォートレスA",
+      "source_sha256": "23c8c15ba78ecdeb723fa6ff812f3e3fb0afcae3fb71f383cbb31825acf5351a",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924332102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67dac04bf81434e777b71e0c974d9e81d853bcf802345686114bda5d34cdfd04",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924332103",
+      "record_group_key": "abyss_enemy_parameter|924332103",
+      "field_path": "name",
+      "jp": "ロクス・フォートレスB",
+      "source_sha256": "d741050ac8bf5c074794d08b3be5799dd0c5f9af977f6d766c953d97536e9d9a",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924332103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6497757521b47062e90f1c762ab326c547d45ef4233de3a2562691aabff6fc10",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924332104",
+      "record_group_key": "abyss_enemy_parameter|924332104",
+      "field_path": "name",
+      "jp": "ロクス・フォートレスC",
+      "source_sha256": "2990a583387de5ddaaecde2b52f3da7cb5b78a9202678dd188bd93240568735b",
+      "linked_entry_count": 13,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924332104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "96eefb7d5c1f3443dc50ad3c572d438dec27c9241083c96001fe11be98776fd3",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924341101",
+      "record_group_key": "abyss_enemy_parameter|924341101",
+      "field_path": "name",
+      "jp": "レインスピリット",
+      "source_sha256": "201f8b09ff436162b9885fc0c37abb0f4382cec64ea29a06c902549ac897305c",
+      "linked_entry_count": 35,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924341101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fcf8d5ce0cbb87a5a7f7f41e5818bffb43b1f59e4fd1a008623c2d7ffdd5554b",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924342101",
+      "record_group_key": "enemy_m_parts|924342101",
+      "field_path": "name",
+      "jp": "10月深淵討伐戦ソードコブラ",
+      "source_sha256": "46624e4c79f521cd78e991eac4880cd3dc3db662383afc03b8f88694c89d9873",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924342101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3b7b8b15709382f498663b3d43ef408c22921dc5d4c7a59358b7acfa6ebcc134",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=924343101",
+      "record_group_key": "abyss_enemy_parameter|924343101",
+      "field_path": "name",
+      "jp": "デミ・カリド",
+      "source_sha256": "f5449d55f03e0486afc654f252e3557aa24fc537fe900da0330ce9d26b1da7e6",
+      "linked_entry_count": 43,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924343101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a748de03558ee59d89f083cba79874f3e4a75920516398c73d2c24493db455d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924351101",
+      "record_group_key": "enemy_comment_override|924351101",
+      "field_path": "comment",
+      "jp": "【物理】強力な氷のブレスで前衛を一瞬で\n氷漬けにし、咬みついて身体を砕く獰猛な深海竜。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ\n・自身に魔法攻撃力アップ\n・このスキルで与えたダメージが高いほど：\n　アップ量上昇\n【スキル１】\n・前から敵３体に魔法ダメージ（召喚体無視）\n・前から敵３体に凍結（召喚体無視・必中）\n・自身の魔法攻撃力が高いほど：凍結時間アップ\n【スキル２】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "1944b19572cb2e93121dd8d724aad0d801adbb26d3e4dc8549fcdc61e3c17aac",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924351101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61520c844f0e42ee701876c89815b18ac5e24ba65c724d0f06817782b9b1ae06",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924352101",
+      "record_group_key": "enemy_comment_override|924352101",
+      "field_path": "comment",
+      "jp": "【物理】魔力を宿せし黒曜の結晶竜。美しい体躯\nの輝きは冥府を彷徨いし魂の嘆きといわれている。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に魔法割合ダメージ\n・敵全体にＴＰダウン（必中）\n【スキル１】\n・敵全体にＨＰ吸収ダウン\n・敵全体に物理防御力ダウン\n【スキル２】\n・物理か魔法攻撃力が最も高い敵１体に物理ダ\n　メージ\n・このスキルの対象と周囲に物理ダメージ\n・このスキルの対象と周囲にＴＰダウン（必中）\n【スキル３】\n・前から敵１体に物理ダメージ",
+      "source_sha256": "ce2a366404211beaba2873b96dc486c259a7c2037fbc869ad146c008795c2812",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924352101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a81c80a7654208275b429b02acdd67401c348763b37b9989e0e3ca3b548812e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=924352101",
+      "record_group_key": "enemy_m_parts|924352101",
+      "field_path": "name",
+      "jp": "11月深淵討伐戦オブシダンワイバーン",
+      "source_sha256": "448a628e21da08b7d77e163a55778f219308be0edd4e9324195db8b24ee5782d",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924352101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "08d7edb52b324d5d6b4a728148138939a51fce65d4a398c2858e25f250a57578",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=924353101",
+      "record_group_key": "enemy_comment_override|924353101",
+      "field_path": "comment",
+      "jp": "【物理】巨体を駆使して暴れ回る大ウサギの魔物。\n繰り出す一撃は消耗が大きく、持てあまし気味。\n\n【特殊効果】\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理ダメージ（飛行効果無視）\n・敵全体をノックバック（飛行効果無視・必中）\n・対象のＨＰが95％未満：スタン（飛行効果無\n　視・必中）\n【スキル１】\n・敵全体に物理ダメージ\n・敵全体を打ち上げる\n・自身にＴＰ回復\n【スキル２】\n・前から敵１体に物理ダメージ（召喚体無視）\n・前から敵１体をノックバック（召喚体無視・\n　必中）",
+      "source_sha256": "304662bfa223656a44c1a94ce495db161a38807c7a388d06bb479fdd537458a6",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 924353101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4b12fa4e02f1d394958b92e9413eb78244ea597b5a936fb6affe1b3d59b929c1",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=925012101",
+      "record_group_key": "enemy_m_parts|925012101",
+      "field_path": "name",
+      "jp": "1月深淵討伐戦ゴブリンライダー",
+      "source_sha256": "ab360529eec823b09fc0366c8401a161e6cb2a0558ad27ac2c77d77a09a99bba",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 925012101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7e8cb536aed35da2a6d04da7a6895e9d05280397333629586f7acc58f612310e",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=925012102",
+      "record_group_key": "abyss_enemy_parameter|925012102",
+      "field_path": "name",
+      "jp": "ゴブリンライダーＡ",
+      "source_sha256": "a27392fd64b8cd0cc259492446b7da72478c847dc24f7350140c0e7c41911500",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 925012102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b6a4360d3d7479cc114e40052052a3e8ac0d2e7fc48b40c9fee1021038924a9",
+      "source_table": "abyss_enemy_parameter",
+      "record_key": "enemy_id=925012103",
+      "record_group_key": "abyss_enemy_parameter|925012103",
+      "field_path": "name",
+      "jp": "ゴブリンライダーＢ",
+      "source_sha256": "472b366a7ad115e34a0b2f3835e81f13669c8f17ba638ac00a9023c5578b5618",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 925012103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e22ce8299f44f333dd59f1a4ca7d56080b42869f937de8b4e4b45ecc58fe838",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=1100000101",
+      "record_group_key": "enemy_parameter|1100000101",
+      "field_path": "name_jp",
+      "jp": "バーストエネミー２３",
+      "source_sha256": "351754524fe3027c49da6747cb6e8213cb9bce70b617bd2c76e2d2912738fbde",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 1100000101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8cac644bb33f24fc7718489d467cadae485a668c63626632e02f0a12cbdcc09c",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=1100000201",
+      "record_group_key": "enemy_parameter|1100000201",
+      "field_path": "name_jp",
+      "jp": "バーストエネミー２４",
+      "source_sha256": "8ee4e820239fc50f4efea2f724207e33b143c93753009c001cd222705acdfe7f",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 1100000201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "668e17a8c5687ad31b2e89a7f20772e69c1e4cae7485d1993e5af9017c788949",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=1100000301",
+      "record_group_key": "enemy_parameter|1100000301",
+      "field_path": "name_jp",
+      "jp": "バーストエネミー２５",
+      "source_sha256": "4a5fb612b4d836ed3ee900bbc3ebbc6e2c8f95bfbfe32b13879679d958777e5f",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 1100000301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7f711e8addb532f8c32b29081055b0999b78265962e192d423e1ebb25b009ab",
+      "source_table": "enemy_parameter",
+      "record_key": "enemy_id=1100000401",
+      "record_group_key": "enemy_parameter|1100000401",
+      "field_path": "name_jp",
+      "jp": "バーストエネミー２６",
+      "source_sha256": "81ffdb65722797286eb9ffd1101834e1da52e4c60b9fbd2bdf23c3b5a9fe82b3",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 1100000401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

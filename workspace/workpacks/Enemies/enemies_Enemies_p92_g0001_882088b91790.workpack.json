@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p92_g0001_882088b91790",
+  "generation_id": "g0001",
+  "binding_sha256": "882088b91790f88698d7c3d3cb000cdfc921be5fb3f4dd4429c82b7304bf0162",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "afcd6692e077717078bb221b4f87699b4550170f3b597d277486718367e932df",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710046003",
+      "record_group_key": "tower_enemy_parameter|710046003",
+      "field_path": "name",
+      "jp": "シャークグリード",
+      "source_sha256": "9c157ed6b56f3e300e5ff001c7133234ed265e203e4b700328a81892b01c7459",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710046003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "26a4549434d077b55accc4c9e679ab7770990b9a3eb134c949f864fa572800ce",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710048003",
+      "record_group_key": "tower_enemy_parameter|710048003",
+      "field_path": "name",
+      "jp": "ノイジーオーク",
+      "source_sha256": "a0e50be3d7de80801ca19147230449901532a1238901337695cd4552e443381d",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710048003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0da87b0230faa1f4a09ca5193a83e895c853cf8a89c18645be89df457dd2df9",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710052003",
+      "record_group_key": "tower_enemy_parameter|710052003",
+      "field_path": "name",
+      "jp": "サンドガーゴイル",
+      "source_sha256": "a49833f78e96adaaa6ecee7660fa7799925eefcee2b6b014a25763bad1e4f5a4",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710052003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2705626f0c18f291336bcbb007c6e0513193be4470c1dbe93d401d4e1a905d0a",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710054003",
+      "record_group_key": "tower_enemy_parameter|710054003",
+      "field_path": "name",
+      "jp": "ソウルイーター",
+      "source_sha256": "dafa68a57dd183304c2e4f4c5c45de79127bc449a2892bd7c3da70b83429f780",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710054003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4e5f4eaa9cf1e28c3c69979decd6f0a133e2ac5f7606b433d105d98d41f0e6e9",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710056003",
+      "record_group_key": "tower_enemy_parameter|710056003",
+      "field_path": "name",
+      "jp": "バーンウルフ",
+      "source_sha256": "9cfa9290c49fffb89f8e7bb45fc8ba49baf24117a59be59f851cbcf421fe9033",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710056003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de1b93fd627e9c34a09b4fcf41400315585432dcc9f141231bbbc63878218f98",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710058003",
+      "record_group_key": "tower_enemy_parameter|710058003",
+      "field_path": "name",
+      "jp": "ラフレシアマンドラゴラ",
+      "source_sha256": "ff0ec5d9e1251e2ee423bd3fc3c0be4b1e7918b13dc36d8deed707a9e4a27ffd",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710058003
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d95fcee47b83be54cc5b6806b11346cb50d28ef1fbf67f3fe1f82a247bc98346",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710062004",
+      "record_group_key": "tower_enemy_parameter|710062004",
+      "field_path": "name",
+      "jp": "マッドファントム",
+      "source_sha256": "ea50f0083b80eecb40ec025340d587ec2bdcc27b0b4e41ea2104edc0d8021a3e",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710062004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af36f6f25b02302048e2c1a644db53d49ce13f6a6bc5c835a09fc024adb0bc05",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710064004",
+      "record_group_key": "tower_enemy_parameter|710064004",
+      "field_path": "name",
+      "jp": "魂喰らいの凶蛇",
+      "source_sha256": "d67d73ccc7382646d9f4166f47839263b74b267501f61fc1520b3e91157295d8",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710064004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "978f0e53dc0a45dc0af93c83ccd30b63bbf717ae2cdd6e546501a153a2215dfc",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710066004",
+      "record_group_key": "tower_enemy_parameter|710066004",
+      "field_path": "name",
+      "jp": "塔の雨神様",
+      "source_sha256": "34e83e6bcc339e980bf82ca9ab1a3a1283f0ca02b25f998df31495587e07576a",
+      "linked_entry_count": 4,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710066004
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bd959af6d235f3992e6c1912cabac40ead1a8665b5b1ff1ac8789b2311411fd8",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710070005",
+      "record_group_key": "tower_enemy_parameter|710070005",
+      "field_path": "name",
+      "jp": "イノセントマジシャン",
+      "source_sha256": "6d65728b04f59044f5903949a2785359abba5ada4c71171e7225ae35a49e2323",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710070005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b49b4db36dc8929a289f7eee591625e06264a0f1589adfb6b9ab687715342266",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710072005",
+      "record_group_key": "tower_enemy_parameter|710072005",
+      "field_path": "name",
+      "jp": "ルナティックベア",
+      "source_sha256": "f610cf8c023d24e2c8706907be29935e83de0d68e9d357e076cef4632c3df7f3",
+      "linked_entry_count": 5,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710072005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b7871ff6e9b7b11f605c994bfaa55eee77325afe9200c31acbbbe66b8b9ba98f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=710078005",
+      "record_group_key": "enemy_m_parts|710078005",
+      "field_path": "name",
+      "jp": "ルナ塔最上階",
+      "source_sha256": "d2ee8f01df6d97fd11d440566e587abd8c34d4767603d581094cf4c987bfce7a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710078005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83bd1d69ba497a944d724f0387a3d6d3a5433409122c59e06d94aebb3361aa19",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710078005",
+      "record_group_key": "tower_enemy_parameter|710078005",
+      "field_path": "name",
+      "jp": "オーバートップフォース",
+      "source_sha256": "5ff489bf1b4738070089b0ba22ed8b690b597921105b9503fcdd45eeb9f5dfca",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710078005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7df2edc36c010a476bfc37235534431c7f7ed38b05c7725abb2241945f0632e4",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710078006",
+      "record_group_key": "tower_enemy_parameter|710078006",
+      "field_path": "name",
+      "jp": "オーバートップフォースA",
+      "source_sha256": "ea7f70b387b47fc50b1b48b4e2d18465781dff1be3ba3a790bee044e9ebc232e",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710078006
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2f90e1293ba5cd29702edc3176ba209c53122840ce249f8e67b3f1ac5eb8cb98",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710078007",
+      "record_group_key": "tower_enemy_parameter|710078007",
+      "field_path": "name",
+      "jp": "オーバートップフォースB",
+      "source_sha256": "8560d7744c5873ae8d8b0d099e5f4888ee8d8c9745384e7fa0cb4b2c905199b7",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710078007
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb6effa92dd325acebaebaab0ce1a15d69111f28d582c66678f0ff8fc15f5785",
+      "source_table": "tower_enemy_parameter",
+      "record_key": "enemy_id=710078008",
+      "record_group_key": "tower_enemy_parameter|710078008",
+      "field_path": "name",
+      "jp": "ルナ塔頂上特殊効果",
+      "source_sha256": "e78872f30c45ef30b3ca7dddeee2fffd71fa419b1cce3bf6a4c2599f8d9997ae",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 710078008
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2e1b8617568b158beaa72506b528d818328ef88346aaf9c1e73860fbc1c96d7a",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=720078005",
+      "record_group_key": "enemy_m_parts|720078005",
+      "field_path": "name",
+      "jp": "ルナ塔最上階EX",
+      "source_sha256": "ca3afa64d5adb679206237ff9b459d3504babe568e0c1f158f799f2eb2d5d6f5",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 720078005
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6826b0711c3a1a766f8a71687078bbd77c4ac06f7964e848a31e61ca06411a81",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=750000501",
+      "record_group_key": "enemy_m_parts|750000501",
+      "field_path": "name",
+      "jp": "追憶カリザ",
+      "source_sha256": "58c54d561a5b9000076a1c79705cb938c5d822e497ffd4c895173c6e6d85beea",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 750000501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c0d14deed1481f25d2003a88d4d09aaffe415b1204620510a2136debff38f183",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=750000701",
+      "record_group_key": "enemy_m_parts|750000701",
+      "field_path": "name",
+      "jp": "追憶ランファ",
+      "source_sha256": "e5ee5f5ad99b3869fa04863ac5c8c7231121d71e998b0a1e69c9730d2c336114",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 750000701
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "05e2c2d2fd0fce83590c61c36a5237b05d20e25759178ce67d7ce1a83b9d8f27",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=750000901",
+      "record_group_key": "enemy_m_parts|750000901",
+      "field_path": "name",
+      "jp": "追憶サーヴァント・ロクス（複部位）",
+      "source_sha256": "01781f5bb519747e8d4667214cc6727f6866484afdcd95ff838f7791db6c7057",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 750000901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2cf1acf7e81ea55dcd655964012215812da594ecf368a05441b56170a6c8e2e3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770330301",
+      "record_group_key": "enemy_m_parts|770330301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度1~2",
+      "source_sha256": "4d8abde972a02671a0bb6e0a2bf0de66d3962cca86b19d968e3b9e5a1bf1ce4f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770330301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6ff33b62d3841c34eb54b06976e2eb46c9a3f845de4e78bffc44bdd4cf8dfd3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770330801",
+      "record_group_key": "enemy_m_parts|770330801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度3",
+      "source_sha256": "c59f4d393b2b4c6068b7144a91786a97e3fd4bc497b218036b54c08392d22868",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770330801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7ffb33289f99a4560a2a6620b7ee550f983f3863b22b53ac060a3eae8692850b",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770331301",
+      "record_group_key": "enemy_m_parts|770331301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度4",
+      "source_sha256": "3548e0eb0e91569e11d046a860ec23218d9432bc51a9f527239f6246b8bc2ae4",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770331301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "db532a4561c9e188e35acb3d9cfdadf799db3cdaf9e649b509002019ed692b9d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770331801",
+      "record_group_key": "enemy_m_parts|770331801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度5",
+      "source_sha256": "0837d9a0ffd22d0dc62851a7d9a2ff7117288e834ed3505003b9a5e9cd781c09",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770331801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "af902ed7de8d57ee0bcd523892a8e37f784a992796a309f61854925f3add4f40",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770332301",
+      "record_group_key": "enemy_m_parts|770332301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度6",
+      "source_sha256": "6aa03040e5693b6c0bacf267a7f1d17098d5bab2fc5f3f2babb1511fa299722d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770332301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a8c30101b451230f5df33e08657f235d18ba3c24b8890de1a1010f8aaeb947e",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770332801",
+      "record_group_key": "enemy_m_parts|770332801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度7",
+      "source_sha256": "8d233f1f276826c53f404fecc44bee35003d60d354c09db9e203ea2319071796",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770332801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "144b5596eb20d5cac9cf67e07460ef930039862f3c2af5ffd9c9689640cb65c5",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770333301",
+      "record_group_key": "enemy_m_parts|770333301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度8",
+      "source_sha256": "e33480591ddb57f173b04ad7bb82596688c0db848bdbbaa19fb62047563660d2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770333301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "df9ff9a7835adebd1086ac2a992f95f61551d8e333c833aa9bca2d9a288b6a85",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770333801",
+      "record_group_key": "enemy_m_parts|770333801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度9",
+      "source_sha256": "5873e565e9e535771c4f522454793d53b1dd4bb39d4cb0d4464eca15b3bb276c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770333801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "177520442a4887bed065b5f66029bc4b288f9033d67e2bf5641002a0750a4b10",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770334301",
+      "record_group_key": "enemy_m_parts|770334301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス フロストハウンド難易度10",
+      "source_sha256": "859d07d5bb192bfdc32aad8b44dbe10f7cd54d5160bf6821b11c13036af5724d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770334301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f0f66291d6f659375e7dd8d72dbcda76dfe25f993ed7222129b6b3a1c2ad9c1f",
+      "source_table": "labyrinth_enemy_parameter",
+      "record_key": "enemy_id=770423001",
+      "record_group_key": "labyrinth_enemy_parameter|770423001",
+      "field_path": "name",
+      "jp": "ミロク",
+      "source_sha256": "1f4d1b2d84db7c9e801b4574c60ef096284a0c603e06c7b7162cc835476b521f",
+      "linked_entry_count": 27,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770423001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "754e2861c85b92ce7af885fccc1407b23ea33c536ff05a4616955c30072043a6",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770530301",
+      "record_group_key": "enemy_m_parts|770530301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度1~2",
+      "source_sha256": "a10e7c57b6dcbf05ec6d9c0d4567dd32d60643db6f87a00d391f880619bcbac7",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770530301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d2f83970655e420c6a46c0d9d93b82eb3e522cba6751b863dff3061085a984c",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770530801",
+      "record_group_key": "enemy_m_parts|770530801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度3",
+      "source_sha256": "733424d8cda1be221996ed4a5fbb890f82eb5b9000b7e5c24b627680b90ff5c6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770530801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de7c7b2567f846067ac1b9638889d73f2fbd252992469572a3578271ad1b644f",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770531301",
+      "record_group_key": "enemy_m_parts|770531301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度4",
+      "source_sha256": "325bb216f0e7fe737ce81532566fedb1e9b7c33e496d902f0cf9d4c22e64344f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770531301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "457e30cb87c4d9e097f1c0a698094ffde8b7957d91f52da1a7f8e7cbec9da1f0",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770531801",
+      "record_group_key": "enemy_m_parts|770531801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度5",
+      "source_sha256": "ca03616f5afc0e7e5c868207ed0706c2ca9b756158775d1e050e740544c8a5e9",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770531801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "79d9f60866f17c3e6636a5f35c648bfe34106eb790d2386645e20fb6ddfe6a86",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770532301",
+      "record_group_key": "enemy_m_parts|770532301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度6",
+      "source_sha256": "21e7e228c002a033c5f0926c50c0dfa5d45e227802c98cf02a87a776d3ed2588",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770532301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0eeba5ed38aaea75bbf3102ddd54cedb42e5a4a2fa9082acf8f36be71b5ccae7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770532801",
+      "record_group_key": "enemy_m_parts|770532801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度7",
+      "source_sha256": "48912267956c9a08de5cdd2a4348139aeed2727282626af13807fac04d032470",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770532801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "daa70ba026f7421480e58caeb2432e4d12e4f7c364abb391f4a19e4154303de3",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770533301",
+      "record_group_key": "enemy_m_parts|770533301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度8",
+      "source_sha256": "96d85d49d6b7be192b5a3338902b0f0f45c32a8388c122935dced3c97d34314d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770533301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ad8ba9c8aebc78816462ceb993afe3c3f79f4b92311129cd5dcbbc6344346ae0",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770533801",
+      "record_group_key": "enemy_m_parts|770533801",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度9",
+      "source_sha256": "fc2a58d1395e2ecfb664533df1c50ef07cb648afd3f885a487df11a36d0fe6c1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770533801
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a00eb502900768994375c71003b3bf58da06f91b29c4bfc403d3faee05a13891",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=770534301",
+      "record_group_key": "enemy_m_parts|770534301",
+      "field_path": "name",
+      "jp": "黎明界ラビリンス ラースドラゴン難易度10",
+      "source_sha256": "8c9a840f2efae37717aba8ca637012f33f72d3352de81f623e26a158fd4ebda8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770534301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2d08b201cd0381a9d6749bf429f41b17b2c07dc3b2782e2ab8657ae1237875ec",
+      "source_table": "labyrinth_enemy_parameter",
+      "record_key": "enemy_id=770900101",
+      "record_group_key": "labyrinth_enemy_parameter|770900101",
+      "field_path": "name",
+      "jp": "ラビリンス難易度効果用エネミー",
+      "source_sha256": "69b85607dbfe187b79d04798b56bbc806611e9309457757830fa8f126340975d",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770900101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0ad1723f8440d8ed2dcf3e2d8293de41ac50ff2c6b16ca520efa7314c7c8ee88",
+      "source_table": "labyrinth_enemy_parameter",
+      "record_key": "enemy_id=770999901",
+      "record_group_key": "labyrinth_enemy_parameter|770999901",
+      "field_path": "name",
+      "jp": "ラビリンス効果用エネミー",
+      "source_sha256": "f2a50d68b3ec20dbe524600321f323e935bfc3bd0a457c110ddf210cbd18d282",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 770999901
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "03116205bed6a2cf3137ee29396d348acd871b122c678b4dec1ec6aa5b958bb1",
+      "source_table": "invasion_enemy_parameter",
+      "record_key": "enemy_id=781001100",
+      "record_group_key": "invasion_enemy_parameter|781001100",
+      "field_path": "name",
+      "jp": "難易度効果用エネミー",
+      "source_sha256": "673b948101f3c86f03dd9bb72959889f8d7868f9a90f8d7a47b5e722efc036e8",
+      "linked_entry_count": 12,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c186d70558c463aca44faaf7f6b5a523f3f48e6e48cb317ed596c1986d6b1cbe",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001121",
+      "record_group_key": "enemy_m_parts|781001121",
+      "field_path": "name",
+      "jp": "トライロッカー 難易度NORMAL",
+      "source_sha256": "1d50931af4e866677a201e07de3b083ebd2a1794d8553b24d393d6950e4798fd",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001121
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "31860c26148bb07abf94c85fe25f7d32cf26798f0f85594b14f829a6ab25ef85",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001151",
+      "record_group_key": "enemy_m_parts|781001151",
+      "field_path": "name",
+      "jp": "ラストドラゴン 難易度NORMAL",
+      "source_sha256": "5f9cfbf4fd11ea131badbd566715f1dbead6923e00327ea16ae66bf7741690d3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001151
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4540e0208c667ef0713dd4c61bdb2a7147709343a76be992880c22fc36b8069d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001221",
+      "record_group_key": "enemy_m_parts|781001221",
+      "field_path": "name",
+      "jp": "トライロッカー 難易度HARD",
+      "source_sha256": "42d3df6b270708db73576e2dcdabe6a8484fe4c7edb5114aee8cbc1f13f50157",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001221
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6fced3896e9bf5f6d1ab69ae075e47d7a84bd2b152074f444c242f2536d14f49",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001251",
+      "record_group_key": "enemy_m_parts|781001251",
+      "field_path": "name",
+      "jp": "ラストドラゴン 難易度HARD",
+      "source_sha256": "3c9163954025c959f8891971a2337430b6e669b025496e753a329f308e2306e6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001251
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b6faa592073a95dabfc98dfe23c8ed13921278156f125bdfc8923f6d9f575bf",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001321",
+      "record_group_key": "enemy_m_parts|781001321",
+      "field_path": "name",
+      "jp": "トライロッカー 難易度VERY HARD",
+      "source_sha256": "70f6ecee6279c5acdf90f4a2a5d0fd730b355d21ab27287a5e098906e058ed00",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001321
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1ba558f0cb232102b05a785610425e6fac4b1b54b7738479106d685486ed5bd8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781001351",
+      "record_group_key": "enemy_m_parts|781001351",
+      "field_path": "name",
+      "jp": "ラストドラゴン 難易度VERY HARD",
+      "source_sha256": "9a479219431be9ca1dc75ddd169c7e0e713119c619600283ce0788a3ea519425",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781001351
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a0d447b9fac4b8852a521bba6d63538db2400f259278e26bf86e6e9bf5ed4999",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781004111",
+      "record_group_key": "enemy_m_parts|781004111",
+      "field_path": "name",
+      "jp": "タフガイスト 難易度NORMAL",
+      "source_sha256": "c7bd22eb3fd829d95a68bd2fb7c24bb8cbd66184bee5cc4f448ef810d9546568",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781004111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce24db986c7e3866bbab5d90638d037b36cfccba11eb00441d48ec2ee569d05d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=781004211",
+      "record_group_key": "enemy_m_parts|781004211",
+      "field_path": "name",
+      "jp": "タフガイスト 難易度HARD",
+      "source_sha256": "272959d0e42fdb483b663399c3c80bc47c1eb9a073e1ee007f7c523da1c75ae7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 781004211
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

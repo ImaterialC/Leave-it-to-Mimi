@@ -1,0 +1,52 @@
+{
+  "schema_version": 4,
+  "workpack_id": "character_Misaki_105001_p01_g0003_1a234eaa773e",
+  "generation_id": "g0003",
+  "binding_sha256": "1a234eaa773ec1fe733fe44bb470bfe9ec2e7c1b4e0d558bf815915573fed18d",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Character",
+  "unit_id": 105001,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T21:43:39Z",
+  "entries": [
+    {
+      "entry_id": "616f6a3ddb934114f70e168adbd81b38d3bbf1357fc34f8090f60ae71e6cf0ef",
+      "source_table": "unit_background",
+      "record_key": "unit_id=105001",
+      "record_group_key": "unit_background|unit_id=105001",
+      "field_path": "unit_name",
+      "jp": "玉泉美咲",
+      "source_sha256": "537442a250e0a2346321f47ff35ee98804c6d92c815701c4c95e55a089aae82d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "unit_id": 105001,
+        "bg_id": 500080,
+        "unit_name_jp": "ミサキ",
+        "unit_name_en": "Misaki",
+        "sibling_en": {
+          "bg_name": "Lucent Academy"
+        }
+      },
+      "prior_en": "Misaki Tamaizumi",
+      "validation_errors": [
+        "fix_name: ambiguous or unknown name"
+      ],
+      "en": ""
+    }
+  ]
+}

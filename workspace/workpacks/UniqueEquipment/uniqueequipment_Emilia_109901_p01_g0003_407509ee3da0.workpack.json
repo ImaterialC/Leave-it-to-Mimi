@@ -1,0 +1,67 @@
+{
+  "schema_version": 4,
+  "workpack_id": "uniqueequipment_Emilia_109901_p01_g0003_407509ee3da0",
+  "generation_id": "g0003",
+  "binding_sha256": "407509ee3da044a550b2e88246bd960cf8cdb2e0663acda979a3c7b67d9176bd",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "UniqueEquipment",
+  "unit_id": 109901,
+  "owner_scope": "SINGLE_UNIT",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T21:43:39Z",
+  "entries": [
+    {
+      "entry_id": "2b64d1f1d7041a4a58791c850a0da98b9477915757327b738a5eaf23038431e9",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130991",
+      "record_group_key": "unique_equipment_data|equipment_id=130991",
+      "field_path": "equipment_name",
+      "jp": "約束の花束",
+      "source_sha256": "cf03c9ecbf1e9454b1ffe153bb2a6ba521956c3f43b1a9c7f7f61c6d966e3b24",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130991,
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "15ce75e7d2af869d58585d69935120b37827ad827bf538c1c86c1e0c62bc4718",
+      "source_table": "unique_equipment_data",
+      "record_key": "equipment_id=130991",
+      "record_group_key": "unique_equipment_data|equipment_id=130991",
+      "field_path": "description",
+      "jp": "エミリアが大切にしている花束。舞\nい散る雪のように儚くきらめく花弁\nはマナに満ち溢れており、精霊たち\nに愛寵されている。",
+      "source_sha256": "8c35914e55404cb9dd0691b28990324f6ca7b220dc0a13a6ab2ce7be07ef56b6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "equipment_id": 130991,
+        "equipment_name": "約束の花束",
+        "unit_name_jp": "エミリア",
+        "unit_name_en": "Emilia"
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

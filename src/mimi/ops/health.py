@@ -1627,9 +1627,9 @@ def inspect_dispatch_health_with_context(
     gh_digests: dict[str, list[str]] = {}
     if check_github and has_github and is_published:
         try:
-            workers_assign = [manifest.frozen_worker(directory, w) for w in run["workers"]]
+            workers_assign = [manifest.frozen_worker_header(directory, w) for w in run["workers"]]
             g_cands, gh_status = github.Board(cfg.ops.credential_name).observe(
-                run, state, workers_assign,
+                run, state, workers_assign, status_only=True,
             )
             for pid, items in g_cands.items():
                 for _raw, reply, _prov in items:
@@ -1763,14 +1763,16 @@ def inspect_dispatch_health_with_context(
         if is_hybrid and received_n < len(packs):
             has_agent_activity = (saved + isolated > 0) or active_in_agent
             has_other_delivery = (zip_ready > 0) or bool(
-                gh_pr or (gh_delivery and gh_delivery != "Awaiting verified delivery")
+                gh_pr or (gh_delivery and gh_delivery not in ("Awaiting verified delivery", "Awaiting delivery on main"))
             )
             if has_agent_activity and has_other_delivery:
                 overlap = True
                 other_labels = []
                 if zip_ready > 0:
                     other_labels.append("ZIP")
-                if gh_pr or (gh_delivery and gh_delivery != "Awaiting verified delivery"):
+                if gh_pr or (
+                    gh_delivery and gh_delivery not in ("Awaiting verified delivery", "Awaiting delivery on main")
+                ):
                     other_labels.append("GitHub")
                 attn_issues.append(
                     f"Overlap: active/progress in {bid} Agent and also present in {'/'.join(other_labels)}."
@@ -1946,6 +1948,12 @@ def inspect_dispatch_health_with_context(
                     b_status += f" · Running (last activity {_format_age(age_s)})"
             else:
                 b_status = f"{b_rec}/{len(b_packs)} packs collected"
+
+            gh_complete = sum(
+                int((gh_status.get(sw) or {}).get("complete_packs") or 0) for sw in b_wids
+            )
+            if gh_complete > 0 and b_rec < len(b_packs):
+                b_status += f" · GitHub: {gh_complete}/{len(b_packs)} packs on main"
 
             batches_out[bid] = {
                 "id": bid,

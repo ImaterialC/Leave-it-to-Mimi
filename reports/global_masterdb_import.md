@@ -11,8 +11,8 @@
 | Metric | Count |
 |---|---:|
 | PK-matched eligible candidates | 34,464 |
-| Imported / updated (PK) | 30,158 |
-| Propagated to `key_collapsed_sha` siblings | 28,510 |
+| Imported / updated (PK) | 30,163 |
+| Propagated to `key_collapsed_sha` siblings | 28,497 |
 | Overrode existing AI/seed/draft rows | 0 |
 | Already current (idempotent skip) | 0 |
 | Entries normalized by glossary swap | 272 (276 replacement(s)) |
@@ -22,7 +22,7 @@
 | Skipped: confirmed Global quality exclusions | 145 |
 | Reverted prior excluded `global_masterdb` rows | 0 |
 | Skipped: internal Global shared-key conflict | 117 |
-| Skipped: protected APPROVED/human conflict | 3,411 |
+| Skipped: protected APPROVED/human conflict | 3,406 |
 | Skipped: v4 reserved/manual-review name constraint | 0 |
 | Skipped: technical validation error | 54 |
 
@@ -30,7 +30,7 @@
 
 | Field | Count |
 |---|---:|
-| `enemy_parameter.name_jp` | 14,281 |
+| `enemy_parameter.name_jp` | 14,276 |
 | `room_unit_comments.description` | 3,615 |
 | `album_production_list.title` | 3,224 |
 | `album_voice_list.title` | 3,182 |
@@ -47,7 +47,7 @@
 | `talent_quest_enemy_parameter.name` | 935 |
 | `hatsune_description.description` | 896 |
 | `stationary_mission_data.description` | 874 |
-| `unit_enemy_data.unit_name` | 816 |
+| `unit_enemy_data.unit_name` | 815 |
 | `shiori_quest.quest_name` | 729 |
 | `skill_data.name` | 682 |
 | `notif_data.comment` | 665 |
@@ -80,7 +80,7 @@
 | `hatsune_quest_area.area_name` | 205 |
 | `seven_enemy_parameter.name` | 179 |
 | `hatsune_diary_script.diary_text` | 172 |
-| `story_data.title` | 154 |
+| `story_data.title` | 153 |
 | `unit_background.bg_name` | 153 |
 | `invasion_enemy_parameter.name` | 126 |
 | `gacha_data.description_2` | 125 |
@@ -114,8 +114,8 @@
 | `character_love_rankup_text.serif_1` | 41 |
 | `shiori_description.description` | 41 |
 | `login_bonus_message_data.message` | 39 |
-| `ailment_data.unknown_3` | 36 |
 | `sre_enemy_parameter.name` | 36 |
+| `ailment_data.unknown_3` | 35 |
 | `odds_name_data.description` | 33 |
 | `stamp.description` | 32 |
 | `srt_action.talk_text` | 30 |

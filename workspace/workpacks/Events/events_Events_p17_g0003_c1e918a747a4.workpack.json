@@ -1,0 +1,932 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p17_g0003_c1e918a747a4",
+  "generation_id": "g0003",
+  "binding_sha256": "c1e918a747a445028759e5c3dd14fac24ee6d8e8a33d667e66295c620fcc50d0",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T21:43:39Z",
+  "entries": [
+    {
+      "entry_id": "19546edacb6e42d9ff5ab8fdb81b7dd58af5c762ec028264586c3685001f90ad",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118103",
+      "record_group_key": "hatsune_quest|10118103",
+      "field_path": "quest_name",
+      "jp": "フリーマーケット会場 1-3",
+      "source_sha256": "d4e089e9998a4337c50d6795c948d6b912db25087af9befce799d41250754e82",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e31e744a924e620cc8870e6908e6fffa0688f822f6c56c788a6e388e541567fd",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10118104",
+      "record_group_key": "event_navi_comment|10118104",
+      "field_path": "character_name",
+      "jp": "ジータ(ウォーロック)",
+      "source_sha256": "046c3a97a01e7ffcc11faf0d4e81d7f3a83213558c633f93759aae83f976e032",
+      "linked_entry_count": 9,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10118104,
+        "event_id": 10118,
+        "character_id": 125501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "544baa3e4ada9051e619d50ae7591cefc5bc447cf58f1f5caf8d52ce264ab2c9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118104",
+      "record_group_key": "hatsune_quest|10118104",
+      "field_path": "quest_name",
+      "jp": "フリーマーケット会場 1-4",
+      "source_sha256": "d27e295d7270524f5852abcbbe286d0dc3f6ff978677139eb5f5b7319bbbd981",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8e3675db65085d1a889a3bdadd267b790977d01b5e6bed708bb8ab9c31741f63",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118105",
+      "record_group_key": "hatsune_quest|10118105",
+      "field_path": "quest_name",
+      "jp": "フリーマーケット会場 1-5",
+      "source_sha256": "83f2191906289dec327c8209ce46865c0952be55fa7d485c8eae15a1b79a1296",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d5f8a063cc94daf59d92124a6dbdfc059931c31d098a17f57d76c6608dc86a9c",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10118106",
+      "record_group_key": "event_navi_comment|10118106",
+      "field_path": "character_name",
+      "jp": "ビカラ(陽)",
+      "source_sha256": "de11f9aa3d68e7d28b7bbe951627ab2982f9dda475e25830758cb12988458c48",
+      "linked_entry_count": 21,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10118106,
+        "event_id": 10118,
+        "character_id": 125601
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed8a4bd11715430d8b920ce0df9da1c8adab0423844342fb19545821efbb4862",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118106",
+      "record_group_key": "hatsune_quest|10118106",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-6",
+      "source_sha256": "6299022abb3c229aa58e694745ca6c2f349da04fa7f81233b8e25ba36e615987",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9c58314976b7294daa018f0cd480dbde42caa45a3e77615f08f8af0bdbcbfe1a",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118107",
+      "record_group_key": "hatsune_quest|10118107",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-7",
+      "source_sha256": "3bf04298d026cd510fab641ed05f9c50ad70d31140466aead236543d5e1efa10",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e9d56d0db29ef1abe58cb187626482bbcb4ddfa97a6fbc93a081d04d2eaf3e4",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118108",
+      "record_group_key": "hatsune_quest|10118108",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-8",
+      "source_sha256": "3a4062988a229db6c8b9b67a1866be55469f827f0aaa2dc04cd38a93b5a4b791",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7482b382b3e161a36af206cef463f99155a87b9fc6b060acdf58639a744c8d94",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118109",
+      "record_group_key": "hatsune_quest|10118109",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-9",
+      "source_sha256": "91f5494ea6f9a6cfa022fe62891223952bf0145eb382332ea16afff80b8f75f0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c174074075946b832057c17f37b8c392d3461af3c7712030fbd3598ebebacb9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118110",
+      "record_group_key": "hatsune_quest|10118110",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-10",
+      "source_sha256": "2668c256cf86bbb7788130409e7c47f89780807ff09ec89e8a38ebaa40ac5bab",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "dfca4c961c1a6d1cd77bc5a216114d6bd438f007e84adea5a64acdfe6d7fce35",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10118111",
+      "record_group_key": "event_navi_comment|10118111",
+      "field_path": "character_name",
+      "jp": "ビカラ(陰)",
+      "source_sha256": "64e0f6be346cde81bf497815136673aabdb25070fa41b2182b4311a905d7ad99",
+      "linked_entry_count": 15,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10118111,
+        "event_id": 10118,
+        "character_id": 125602
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "66a5fcf4bf18f4e291f2221949a8bca56901c16613d3b98f2310258c9af532c5",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118111",
+      "record_group_key": "hatsune_quest|10118111",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-11",
+      "source_sha256": "30b353ace851871f657af9ebfbd65227c55da9d6d4f963e8dc5fb75a341a7f76",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "408a86785f0e4e4472b84be86c6223962f4334150ab7beb58f7488951ef63a77",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118112",
+      "record_group_key": "hatsune_quest|10118112",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-12",
+      "source_sha256": "31f99b76a3658903c779b22883b4338f9d3916f0d9c1a7d834e6c2b4b8b3cfdb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c4aa15d7cf0461c2fba0f69f175b0aea362fb32040b5d456e2e9410bf7f71814",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118113",
+      "record_group_key": "hatsune_quest|10118113",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-13",
+      "source_sha256": "4d4d647b9b23792e0344688400e972908247d88cdb01b1c243c6d40840393ce2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c8f4116d80a7b67cd2d5a6f866b6dc70928439a34c0489a04b16c44c21fa9146",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118114",
+      "record_group_key": "hatsune_quest|10118114",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-14",
+      "source_sha256": "8731e06330d9d469c6eb19ec02a140bc800901bef9da64d064fad9df5c879792",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "35103101d33170b564cd62fb6a29f9693ce1fb1b7bd9076a2a756425fa5b5854",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118115",
+      "record_group_key": "hatsune_quest|10118115",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-15",
+      "source_sha256": "5b20248b43eec96c2847c5740b79767fd172c340f32e230c7d0d0807910277e2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "60c0d9e8d7b9ab6748ffa52212b5ac411bd45a2fd77bf4d1b6f92ddc17d5d549",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118201",
+      "record_group_key": "hatsune_quest|10118201",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-1",
+      "source_sha256": "a4b8ee4b15c25ee12799822d93e4ff35e4c1eea1f29b6aee43065da2685206a4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7a03cc91ef28d64325ccbf14f3df58321c173571532e6b2177b778c1c9c7a0d4",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118202",
+      "record_group_key": "hatsune_quest|10118202",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-2",
+      "source_sha256": "93d49c79cd9acdba0525f247486e94b64489a4daa5943fc2f69c75d386e117ca",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "851afebf798ecfd312d428a132f49d3e776149047a4b1624a35ef6649bc2f37e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118203",
+      "record_group_key": "hatsune_quest|10118203",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-3",
+      "source_sha256": "e898115ac92e6791b07cea4ce9e73acbe037e60907fba7c56d5730f4cd7b52f0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f27deb429bc899a3e2bd85fddd98772737a2d7a02cb1f87883dbf7388953c1b",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118204",
+      "record_group_key": "hatsune_quest|10118204",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-4",
+      "source_sha256": "88d4c2cdb447424c6799f0ece29373f93de259f356642a1c00c2ea6b849faf90",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e19c0a059844a8a08361d220fcc83c0b65b23634b36b0ee0a414a2a0e7078076",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10118205",
+      "record_group_key": "hatsune_quest|10118205",
+      "field_path": "quest_name",
+      "jp": "叡智の森周辺 1-5",
+      "source_sha256": "57c8e34a010fba6596515be27d9f150f4923d4f2a1cd48d4f5e53c52aa2ec5db",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10118205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80e5080ed03263708275333d0066fada2489928e82e5ab3819668349e199cd7a",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10120101",
+      "record_group_key": "hatsune_quest_area|10120101",
+      "field_path": "area_name",
+      "jp": "魔族の街",
+      "source_sha256": "5c64a83c4d2f9ddbf6140ac6c3f4dc2e92941bdbea58f9374632d66566fc0a25",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10120101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6bcdb8d2d8f36ae268e6350ae168604b10ebebcb191b74922b63accad6ddfaf",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120101",
+      "record_group_key": "hatsune_quest|10120101",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-1",
+      "source_sha256": "be6d263b591b89d3f3f8942ccdee0f1b7e45ad14887c4169bb1d47708ff45601",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "da288f675ecd5953b1d9862657b48f6cf7f16eff2ce9a56063b551964df38c68",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120102",
+      "record_group_key": "hatsune_quest|10120102",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-2",
+      "source_sha256": "4f98712149e9a101700b9376c23b8021c2cecfb660ccfd94356c48f5a84a6e78",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b31fd3d67b0ac78caa9115ec47d7d1145a813b7a35b71f55eabe0794cc0531b2",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120103",
+      "record_group_key": "hatsune_quest|10120103",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-3",
+      "source_sha256": "420574e7b95022fb5eb6306985b55247381e69570a570174479862b70426c81e",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "944c63001cf2965f1052d77a4434dec9a049ca94c530108837eb167416ce5279",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120104",
+      "record_group_key": "hatsune_quest|10120104",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-4",
+      "source_sha256": "876a26e139f3fb5c369e6d73b797f3fd9ab10fbc35f792cc1dc31443ebfc0146",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e95f61d5a8c2ecd5bdce4a3275e79f8e6131d20e29619f1dc4828513d1de7d8e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120105",
+      "record_group_key": "hatsune_quest|10120105",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-5",
+      "source_sha256": "87490a56ce6041bd0d8806cb247b60f10c9f0e76ee7028329552dfd6f20a3091",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4eec027d583680938caf94fde3feb31c9518935a5fe26a056e04a1690ecdc613",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120106",
+      "record_group_key": "hatsune_quest|10120106",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-6",
+      "source_sha256": "ade006311cef27418cbd81e205f6136112872528dd549d2693abda787b8c0585",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81cd7ec6cc5439232c351c9e301cd653e3af55cbc497bed1bc1f29d189a3060c",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120107",
+      "record_group_key": "hatsune_quest|10120107",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-7",
+      "source_sha256": "1477788195ac301f88b75a625fe632c9261c25c3483744ad4b418eec3c5cdbb9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b132b09dcc6ee88c80df25c95f8c7835f0524e66e8a61016a6a220908fe9367c",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120108",
+      "record_group_key": "hatsune_quest|10120108",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-8",
+      "source_sha256": "09dc09e46b7467d411e9722964aa98a7e964828a0579269e0836d8a71f0c054f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "666b9388ae94e7ed8f081d9eab8dfa477a41416e204c71423e5afa07878ce0f9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120109",
+      "record_group_key": "hatsune_quest|10120109",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-9",
+      "source_sha256": "f2ac3db4cef71d4233f29e2461b24f4ae0d60e5d3eaf34995c54676038f0307b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aee9d11e7d6304318f582ec5c7552ce96d1a441a848e65b6ceff4cf840a7b12b",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120110",
+      "record_group_key": "hatsune_quest|10120110",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-10",
+      "source_sha256": "fe8ad581f9c9be4b6ce23e66f120a4c93fe1d4b6ee3a68a1a1a230bb63b1d319",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c8cedc98cfff7fcd05d2f15be6bd86fd0a22f6b77a62b5df55ed5aaa133e257",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120111",
+      "record_group_key": "hatsune_quest|10120111",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-11",
+      "source_sha256": "4fa71acd49e2e84bb83d788a4af3a650c70f7943fc78b4b7f45b957863849857",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43c232dba2cc77a7937439d548e3d2a5b6f0ace7f5773862dcd3a8442435cfd9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120112",
+      "record_group_key": "hatsune_quest|10120112",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-12",
+      "source_sha256": "7a7d99e59aea35ed2e91574ebf0a8dfbd33b015c06d1828e9fa72b50315de955",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "962561af5b18c9db0f82876a4f8308ef8b9815901f7e945521980fadedd41479",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120113",
+      "record_group_key": "hatsune_quest|10120113",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-13",
+      "source_sha256": "0beb1353617a9ad4815144e95508491f87d8e6d0021d48ed0f93f102b71b51fb",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1893e0cd652a2ae6125b2adc4c9d7ebad39aa4ee906694559972bcd748ae8aff",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120114",
+      "record_group_key": "hatsune_quest|10120114",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-14",
+      "source_sha256": "df4b12c18630bc148974adba7ba24e94d916f15499ad7b9a1b5fef5060435097",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9d3fcf25834be79a704cda6220aa8d47283dbf1075297e31c14dc515a3748a8f",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10120115",
+      "record_group_key": "hatsune_quest|10120115",
+      "field_path": "quest_name",
+      "jp": "魔族の街 1-15",
+      "source_sha256": "296f8efb5616636e710f8fc9a571bd47d56979aa92391ab72529f76b997beecf",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10120115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "de0e170f1f6396e0e6976ff9e6130f5047ee60c3387a1438fa2025e1a8938b14",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10122102",
+      "record_group_key": "hatsune_quest_area|10122102",
+      "field_path": "area_name",
+      "jp": "夏のオーマ",
+      "source_sha256": "43a91fa4768a4db8771cce1350e399a2b4a627e97ddf6bf3d06561c700a46db0",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10122102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd0c40244245da6cdc9523266fe6ad0017c4056dfaa27b9b25b7edf5c20beb2a",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122106",
+      "record_group_key": "hatsune_quest|10122106",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-6",
+      "source_sha256": "6985f08ad3a44108cb6e77eb9143695c6ef405436a456a94092e8a3d1fc52b37",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "877c7f8e3953c387fddae1d57c2d53005edfcc7dddeb7487ffd9cf0825dfc1b7",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122107",
+      "record_group_key": "hatsune_quest|10122107",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-7",
+      "source_sha256": "0ebd27096460e2e2cf6f932f81e2184518bcb4f05c77ada962d6abdf40adc744",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "622995121c52078347d4e353195f77148bcebbcbba5ac7f0fd069169b5701f28",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122108",
+      "record_group_key": "hatsune_quest|10122108",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-8",
+      "source_sha256": "6d370734cd87ecf1e648a3b5640354730c6bdb5dedc986cc0f2092d8fed78ca0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d835b26e6229797719efa776b2cba494f99bf7a334607ced0d189290798e809e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122109",
+      "record_group_key": "hatsune_quest|10122109",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-9",
+      "source_sha256": "1a4e658ac34394960542f30712c2d77f2e0cdb23fa93e40d13619f662750af33",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "803e8f555a46415416c7667b1d99c02a14e7d5bd4a93f8c868572c3478436edb",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122110",
+      "record_group_key": "hatsune_quest|10122110",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-10",
+      "source_sha256": "b98ef3b8af44ad0f8d62ca957b8d72729ba1abc6af78d4f39fbc15397d991ac7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f91e0fb29af7fc373f4390369fdaed680b888eb4103256ba239b0305cf286d12",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122111",
+      "record_group_key": "hatsune_quest|10122111",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-11",
+      "source_sha256": "c39ee097e511d8895885fc17dcfd4854decd1184c3e789cb5e0271ac919233b3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "47827cdeb2ff1a8f26856d0c07523eacc1e1af78fff08a1055cb57d8ef7c5b14",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122112",
+      "record_group_key": "hatsune_quest|10122112",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-12",
+      "source_sha256": "a8637d5f5f803cec98a427baf31cea82552d1988a3b456da1fca7a8ab123fd82",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122112
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "7beea38e23c01be4331f11636ff40cbf6546c416455b636f03882dcdba53f274",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122113",
+      "record_group_key": "hatsune_quest|10122113",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-13",
+      "source_sha256": "65091b4eb7ef4ac8ee78ec89380542adc338b3cca486376e8125d96949514370",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122113
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "246900e5a144cb0aec4b79a8eefb5ad4edbfba2e37eb9290f8098523b34a2e82",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122114",
+      "record_group_key": "hatsune_quest|10122114",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-14",
+      "source_sha256": "3e78cf3d464236fd8641f1433c7513781b0f37c3f01681bbe57f7bbea353fa5f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d8aacf7c0ef0a3b595db65146bead218fc5da975d10f0c482348857e3a0fcf5b",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122115",
+      "record_group_key": "hatsune_quest|10122115",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-15",
+      "source_sha256": "5b76c9be88e679b9444cf98d3d53e96a79c0a93b7c72381ea3744fc363621442",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bebb90fc5b7e60d17e6aece6605d54798a7bf400a51cc4bb4cc77dc87b2e8168",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122201",
+      "record_group_key": "hatsune_quest|10122201",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-1",
+      "source_sha256": "afc32c0af27357bb12266c34076328a6addf77c55a15f69c50090b6cd5199c8c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "202d0449d513046224cb901cc5a7a5e682b80bf90a59f8bcd9ef4867858be718",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10122202",
+      "record_group_key": "hatsune_quest|10122202",
+      "field_path": "quest_name",
+      "jp": "夏のオーマ 1-2",
+      "source_sha256": "ebf68a8b556bf707f3883cb0af88d44c4b70a61266323a02f138c10f10741901",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10122202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

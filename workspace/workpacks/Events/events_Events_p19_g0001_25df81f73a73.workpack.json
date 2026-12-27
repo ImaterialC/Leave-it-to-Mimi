@@ -1,0 +1,932 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p19_g0001_25df81f73a73",
+  "generation_id": "g0001",
+  "binding_sha256": "25df81f73a73cf63b19eafbdc0ef421a4c8c3b143ea65ef146df4783de5c207c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T05:04:57Z",
+  "entries": [
+    {
+      "entry_id": "7c65770028ded0cc98c309390d51e8f698b210d9a5121db9673c429188f9855d",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10128114",
+      "record_group_key": "hatsune_quest|10128114",
+      "field_path": "quest_name",
+      "jp": "砂漠の国　サラサリア周辺 1-14",
+      "source_sha256": "4c690def6f10bcccc94bffa86e8b3c16fe7f6d89d49c8fc32c5718ae6dd07fae",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10128114
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ace3037ca0016236eca328692abd433102e8829e5e737d236f8ef2f55970d652",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10128115",
+      "record_group_key": "hatsune_quest|10128115",
+      "field_path": "quest_name",
+      "jp": "砂漠の国　サラサリア周辺 1-15",
+      "source_sha256": "524691bc9f7fdfca1928289f7d6abb1b91ffdaee7beea48fc448b4e96e9a118f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10128115
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "2692ef1193b69e50eda028ca3ce1cff9581fa26575dd47f6087c605cbe617235",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10130101",
+      "record_group_key": "event_navi_comment|10130101",
+      "field_path": "character_name",
+      "jp": "リリ",
+      "source_sha256": "2e175f10ddad16ac8934efde7f42307e0d259672bcc4d448c1d09b75d9193ef2",
+      "linked_entry_count": 40,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10130101,
+        "event_id": 10130,
+        "character_id": 125802
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cb35c9717902c94eb20d80dcb6aca1d9000a0251d32e31b0c5d4530ca50c4ed2",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10130107",
+      "record_group_key": "event_navi_comment|10130107",
+      "field_path": "character_name",
+      "jp": "プレシア",
+      "source_sha256": "996245d9068678405cfb576e7429c3337584082a496ba10b3e6deaaacd8b95dd",
+      "linked_entry_count": 36,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10130107,
+        "event_id": 10130,
+        "character_id": 126102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46f8d45face47b7908a99c75c033846885e4dd525d03dd4ecfb73449e98bb932",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10134101",
+      "record_group_key": "hatsune_quest_area|10134101",
+      "field_path": "area_name",
+      "jp": "エルフの森周辺",
+      "source_sha256": "488bf51af895554c2abde846b365a71376cceccf4b2d89d3ab89b4b5c6e3b29d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10134101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4a5ea92931cd89e7870e7605bd1879beffa046e68461b448c63f405d4632ec42",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134101",
+      "record_group_key": "hatsune_quest|10134101",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-1",
+      "source_sha256": "1cf2118697179e1a7714510fbe0e165d90950722851cbb4f3f28f65618b9b66d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "106a8356fa88eeaf3072cbe2bf36de81a653d1057c4767afbb95b97b033f5597",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10134102",
+      "record_group_key": "hatsune_quest_area|10134102",
+      "field_path": "area_name",
+      "jp": "大晦日の王都ランドソル",
+      "source_sha256": "7d1b55f400aac507568afc7b199a518dfc250071a5b7a0c5d3799fb1388d994b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10134102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37a26bcb668861da828e27ce20566c177d20bf20a0a28c35abcc525242761797",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134102",
+      "record_group_key": "hatsune_quest|10134102",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-2",
+      "source_sha256": "68d00247d307f22d5fdd0968e45c03ed3d75c032a67279227a5dcb24e7f31249",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "79c099a5b006390e8d592b262aab7d8df848d6e14b25032ff66111d09aee06a2",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134103",
+      "record_group_key": "hatsune_quest|10134103",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-3",
+      "source_sha256": "73f9a861b426e5c9f31932beccd23ac15f195cf43d670332e90d389b94fb08f0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9664312c65c09cf4de7bc84e100d72566297e389b03e306c233cda51f5e985c8",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134104",
+      "record_group_key": "hatsune_quest|10134104",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-4",
+      "source_sha256": "0f542b8054998835816e3a7fd3085698590bb0f4590b1f1c5dec6b817d1d5e51",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "98921f8ddf43e338d4095b39abd267f7c88770949a6c6b2513ed7cc2eb0d1525",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134105",
+      "record_group_key": "hatsune_quest|10134105",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-5",
+      "source_sha256": "23230457146bfc20328a501e2cbd2b6f340d2d05781b331177602bf762400883",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b54fb443ddfbd5bc29cb5bc95bb3b4be9e2e7a4676f5a98d81960b55e57b61dd",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134106",
+      "record_group_key": "hatsune_quest|10134106",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-6",
+      "source_sha256": "70c41766f2164afb6e8e307d31210608e3f85790a1ce9bec90fe1e44ab37330c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "46f96ab7004a1154976867a4952b81f6ff584baffb06119660124ddaed3bcdc4",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134107",
+      "record_group_key": "hatsune_quest|10134107",
+      "field_path": "quest_name",
+      "jp": "エルフの森周辺 1-7",
+      "source_sha256": "bfaa09e242acc850b2abb27a1dbaf3eb29757211669e2077e09fd78129f512b3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5a25b4e0a0e1486643636c22092433b9f3b79521b1e69baf34fc23b08215256",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134108",
+      "record_group_key": "hatsune_quest|10134108",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-8",
+      "source_sha256": "58b93319ada0064298b778a2d08b2d2c02d08ed94a42e18a140bc9665e233e19",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fee5790b23a024d27eeb61c0da17c4b64d72b3ed864066f41f16287c7f77e7f1",
+      "source_table": "event_navi_comment",
+      "record_key": "comment_id=10134109",
+      "record_group_key": "event_navi_comment|10134109",
+      "field_path": "character_name",
+      "jp": "カスミ（通常）",
+      "source_sha256": "22d786c4fabe914b202573847b2073cd7bac8ce142268e71264a6b5d9a490011",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "comment_id": 10134109,
+        "event_id": 10134,
+        "character_id": 101401
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "57337ed907c1c579abc890b39ddffd84efec62c60e63207c88f6c0c73ecd0b23",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134109",
+      "record_group_key": "hatsune_quest|10134109",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-9",
+      "source_sha256": "37ddc78d42cf9ca94c56c973e2b1d865884a4f136c5a02d01bf766b81e24c05c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6f00d8f0c0e33ab26ac70c823cafc034c2e60238e649a22e12d47bb0f5af7e23",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134110",
+      "record_group_key": "hatsune_quest|10134110",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-10",
+      "source_sha256": "bf099fa9aa2fa8d6c822527ace0d4b54a5ec403bf7a0be158abd07f9b3de6e6d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "abcfa43e265b4852384337a0c160e38b9f2c58a9ed647866c8cf0fad73337497",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134201",
+      "record_group_key": "hatsune_quest|10134201",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-1",
+      "source_sha256": "de1e968a2fa7784b14f4efbb393fcbd3dcfd9ef74440a4afba7be459734531d2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134201
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "33803028cc31e57cfc5aadf6dcc4dbd52c3e953bf7c45524c4e70e95fb364146",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134202",
+      "record_group_key": "hatsune_quest|10134202",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-2",
+      "source_sha256": "8ad4df743e2e48c6eb7b14e8d0c448d5234e1df07321b09f3f293580108790ee",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134202
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "021c5485baffc58b97a7b19995c903439e46ead3c6481acdc46ebf6d3ae127ce",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134203",
+      "record_group_key": "hatsune_quest|10134203",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-3",
+      "source_sha256": "de9a7815026453cc97bf8853123097190aeaba70a90e3fe166a64763aea73ae9",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e355f0035a578c2a68686426b7f0c8cdf79d1fd0f1c1bb1a2de1110bc3e6198a",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134204",
+      "record_group_key": "hatsune_quest|10134204",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-4",
+      "source_sha256": "f022f4ff5b6fec36cecc4e7fb4f86d86c4fc10f4cb62296c539a0c68b3d7e14c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134204
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3603ce8feb94350a9747d15b13169c699ef2303c1ccdd5bf97506319007cbfb3",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10134205",
+      "record_group_key": "hatsune_quest|10134205",
+      "field_path": "quest_name",
+      "jp": "大晦日の王都ランドソル 1-5",
+      "source_sha256": "275a63158aacb2a8fc5a5a99eeb6d079750041ac194614005c10c04485220a29",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10134205
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f114afc08ffd6c49b1100c65d92fe6afd94d81e2a43fa3135fd08af6e50726fa",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10136101",
+      "record_group_key": "hatsune_quest_area|10136101",
+      "field_path": "area_name",
+      "jp": "赤く染まりしランドソル",
+      "source_sha256": "d3b9194138fdd1f76370875eb58cab6bdc75e2f604acbe4a052efdc43187ed1b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10136101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ce9f058520e6620ac6bc6a49ebca3763c27ce3b54a1648d90b9e2e5e2db19de7",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136101",
+      "record_group_key": "hatsune_quest|10136101",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-1",
+      "source_sha256": "5b21855cd6416a5e3a7193c432dedf61846b1b53fa9bba5c97f139c97b35162d",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6851afcd92762730145a5ff41bcd8ba2bacff100483149782173e0b346360c88",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136102",
+      "record_group_key": "hatsune_quest|10136102",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-2",
+      "source_sha256": "f9757419f150091773f04c3666ed4a4ab4396c26b482f04dcb6acb6391204204",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e567c28b3549e6bfba19bfc0b07322f0b113256131e0edb4d891c27bdcd9d7d6",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136103",
+      "record_group_key": "hatsune_quest|10136103",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-3",
+      "source_sha256": "ea902620e726455dafd470d137dfeb7b3ecb90234c58d1650d8d8d48b797d119",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45e1c8ce81bff122e53ecf4496039ed42b4be5dfc12f931954908e3c2c78dc32",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136104",
+      "record_group_key": "hatsune_quest|10136104",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-4",
+      "source_sha256": "88f3c657161f49afdc2d17233dd81791cde47a2996381cd4ef846f8ba0e34212",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4fa0445970eeaf4fb2042189b62e2fe3d12b4c7a37eb9623c27d763757a157d3",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136105",
+      "record_group_key": "hatsune_quest|10136105",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-5",
+      "source_sha256": "58ea008f29d8698cd543f2d2f753e6ee522a226ea967b6687f1f5955ee443908",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c7cb54b17bfab7ef718244a16481071c1fa7fe96a8bec320578d12444fe4f70e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136106",
+      "record_group_key": "hatsune_quest|10136106",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-6",
+      "source_sha256": "9abe314cd3be05ebf3336d961810ce49a5cfee7848f14f7b553a71ac9d7d9a41",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cbb39bf923f10f5e1c514022085a5f5940492df510e0ebb68b816230b6ff3e04",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136107",
+      "record_group_key": "hatsune_quest|10136107",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-7",
+      "source_sha256": "4fb1ee6a86efc03ff2990c00d641b55c8799a96c18758f0d724550a5838f34d2",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "41fa47f62edcbe4bd1d4e247e3a9c08addf3a7bb88c96bab32ed4e07c54c336e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136108",
+      "record_group_key": "hatsune_quest|10136108",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-8",
+      "source_sha256": "bcb5acb7b3d9517f6c091df1d6f1de9588f7571d0c1a4abf9c3ee53b3bbf9c24",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "97991bb79b005a22d011866124f6c67f31aaad06577a09d8867d93fd60224e1e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136109",
+      "record_group_key": "hatsune_quest|10136109",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-9",
+      "source_sha256": "60443e7f49a5e374e0d0f19a82675e7b0672c82eea67e39b87824c88dbc9ffce",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63966b638bcb03cc8bbf1b5244990b1e88c4ce207ee9666fce85caf36dbb34b4",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10136110",
+      "record_group_key": "hatsune_quest|10136110",
+      "field_path": "quest_name",
+      "jp": "赤く染まりしランドソル 1-10",
+      "source_sha256": "c964ff588d5577ca62595bf0fa67e20e8af1d54d3574c553f31782541c815263",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10136110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ac52be67c7b4bc8158605a55820376046d937e86702a22b1bac032e153859b10",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10137101",
+      "record_group_key": "hatsune_quest_area|10137101",
+      "field_path": "area_name",
+      "jp": "黒き薔薇が咲く場所へ",
+      "source_sha256": "e345d75a5b6cb941dcba81228c22940edf5e2df412cdbf52b0d1cd0ac8128b13",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10137101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fa6afb74a4a5d16a1313a19656ee60298d210aecdd580a7367463aa411759a0b",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137101",
+      "record_group_key": "hatsune_quest|10137101",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-1",
+      "source_sha256": "d59c9b21fbf475bfcbd7837d568125feca5dc020f0b599c630341416e40d1c7f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e3a06d1e2e6578ee1a6fcde36239dad6fe1c86da21e5d7f6d94b1254fc241dae",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137102",
+      "record_group_key": "hatsune_quest|10137102",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-2",
+      "source_sha256": "8d41c5e0d47f38249c6b76a8bdd15ec445b48ccc7e3482e9d59b6ecd7b6b5b9c",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a67d2f0cbde2fdcc2f6c2d2b98c60e19126f3245912afbfbf8bf18a3e57cde21",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137103",
+      "record_group_key": "hatsune_quest|10137103",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-3",
+      "source_sha256": "a5364845ae9feff8e090c14eaac4eb608d0fb34cb43028d71c69ef48a75e6cb0",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e5eadaf8366d7a667585980077c85de26caef71d6e1c991a1bf8535750cd6763",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137104",
+      "record_group_key": "hatsune_quest|10137104",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-4",
+      "source_sha256": "8c8c3425224089d79f2820e8c2006257b85f8ee491f8c0733ccbf9d3e1ca1c04",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eddb367b37202b8524f32852455c81adb763859f311aaa1a1962b73acf433ad5",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137105",
+      "record_group_key": "hatsune_quest|10137105",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-5",
+      "source_sha256": "39e4da2a268174d97daebe16b33096023cc3f248cf649661c46bc2abd56b8145",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0f5fe30eef3a40b33bf64049591fb33e6c10c764fb2c848a3ce010408d28b524",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137106",
+      "record_group_key": "hatsune_quest|10137106",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-6",
+      "source_sha256": "f9f40748786a3d6452db828432f233be900ee9c0c47f12e79730e49e6ff2769d",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b16718d3573ca53529ea610cfecb0792b0fb2e0f346ec23bf9e62e0632aa96f4",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137107",
+      "record_group_key": "hatsune_quest|10137107",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-7",
+      "source_sha256": "3ffbacb31fa0ba7c62773d0dd353025e794b7bbc859af33bf8343cfc695d1868",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ae7123c7f7a34df55299587d77765be1d91cffa93c50a51e116e1aef22bde6d0",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137108",
+      "record_group_key": "hatsune_quest|10137108",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-8",
+      "source_sha256": "451700fdf1fb794a5b391a42b1fc40ea3dbe054a563f091259f4d846eeec57e0",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "42a907ee09301d0107909ddd8b4a2d584d16585c6681ae270dd5cf582837c781",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137109",
+      "record_group_key": "hatsune_quest|10137109",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-9",
+      "source_sha256": "3dfca846ac553f084a63059fb8a4287817e6c81a067a88f76e778c1f1f3bcbe3",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6603aa6cda226fce81f51d8b766768569f13e4f84f6c0d4444b6cc1d5a760faa",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10137110",
+      "record_group_key": "hatsune_quest|10137110",
+      "field_path": "quest_name",
+      "jp": "黒き薔薇が咲く場所へ 1-10",
+      "source_sha256": "5611e65870606736983e130571ee8b23d8a8d1da0c20d143cfffc4f4b846a9a8",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10137110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f9b1e54a875e60d7635931e9b8f36fa6e0fb0712ae266deb0ca529ba2eb94de0",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10140101",
+      "record_group_key": "hatsune_quest_area|10140101",
+      "field_path": "area_name",
+      "jp": "テミス銀嶺",
+      "source_sha256": "39a45d6acc10f6758cbb29f82450ece75c328bf5d5d6ff015c56c6d3eeaa793b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10140101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04dbd7a77cd2d94239c61361dad79ecf9be4f2e6383fb4f4077b2b049af5df49",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140101",
+      "record_group_key": "hatsune_quest|10140101",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-1",
+      "source_sha256": "8d7cd2a9d87715155259442ae7686defb897554c023790afbe97f972c9e4dde6",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "63fcf7886b1a6d9bd1d5bfc035b6c076083722bab232ce624b9e1ce6d5eda0e8",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140102",
+      "record_group_key": "hatsune_quest|10140102",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-2",
+      "source_sha256": "da9a181b629ad7d1198e3c461f7ede361a223366bf1b9b3bc9db6ba0e30cc15e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "80629a975aaa398d7cbdf3dfe4a6465bdd4ce31ca2bd62d8562b98becdf42277",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140103",
+      "record_group_key": "hatsune_quest|10140103",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-3",
+      "source_sha256": "3587f5b440b6c5d3f723104816d474ce8be741e995f2bb02d64a7e658e030e66",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "bc11454ab21551fa9514c3c83ed49756c5f1363c30f767413a580adcc5f8b238",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140104",
+      "record_group_key": "hatsune_quest|10140104",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-4",
+      "source_sha256": "20a36de72e55e816b9524db49cb79ed1140abf314846a19386bceb29ec332032",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "88a923962d5f359d7f2b2ab847c8ce7b8254079585e9761cd755c4db4cd677c3",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140105",
+      "record_group_key": "hatsune_quest|10140105",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-5",
+      "source_sha256": "9ff8ee5477662ec27e0591065244285630498c25b28ce86c9cf49dadfa24b76f",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

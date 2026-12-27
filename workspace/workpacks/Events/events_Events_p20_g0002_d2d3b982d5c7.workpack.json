@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "events_Events_p20_g0002_d2d3b982d5c7",
+  "generation_id": "g0002",
+  "binding_sha256": "d2d3b982d5c7ffb86d0efc5f57f922af75cd0f989fd213b9fc090daccbb7858c",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Events",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T11:12:00Z",
+  "entries": [
+    {
+      "entry_id": "73395b8e7ee694fb31999c0d5efce1900dabc4e51f808c3b2fed3a207b265e53",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140106",
+      "record_group_key": "hatsune_quest|10140106",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-6",
+      "source_sha256": "d069e9d133f607cae37ec0b35c4a2bc7b7b0109b79c1834b500d5e95e5377a17",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f6762266289fb81cc73167bb41ebe08598b47150a99e86f92a17c5277be5330d",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10140107",
+      "record_group_key": "hatsune_quest|10140107",
+      "field_path": "quest_name",
+      "jp": "テミス銀嶺 1-7",
+      "source_sha256": "145dfc212a7a3263ab84e5b150b0f12083ecbcfac0fd3f07dd54742c3ea93aa4",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10140107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "67599c72f319ba9b0afbb469fb7335f08fdf13b02c989a18c079d1934dfb5287",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10142101",
+      "record_group_key": "hatsune_quest_area|10142101",
+      "field_path": "area_name",
+      "jp": "訓練キャンプ",
+      "source_sha256": "b4f5b963a387240cb759551a23c59e17c8fe42bdb2597313f0a62c6052633edc",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10142101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a92cf28ab778f27b202e29d6f79840688e28138f71d69aa0d26d57f17cee64e9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142101",
+      "record_group_key": "hatsune_quest|10142101",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-1",
+      "source_sha256": "d4769c6b25d961dd507d9874dcafacbb25a6f72541a48b0f1be5c7e87fe10c68",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f11c7f2e1a52cfe2afd42af48908497e94bc49161d60f2c839fa68d8860e49e1",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142102",
+      "record_group_key": "hatsune_quest|10142102",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-2",
+      "source_sha256": "ff3e7bebf56ea1ce412f03b4c6ed884b421e3b7a67f2a9db2bff5c4a7015ad60",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "4d3355105ae2cfb74edeb035a372a18a47f30c9a6cd823f158e498ec22a17e73",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142103",
+      "record_group_key": "hatsune_quest|10142103",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-3",
+      "source_sha256": "48bf4ad65fa0d45b3c62797fa0d5f602d41a57ccd295c12173b7011345eb0699",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "aa8bb07778d390615f4141e9bb6bdf645a086349c18d28c813e3736729e655dc",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142104",
+      "record_group_key": "hatsune_quest|10142104",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-4",
+      "source_sha256": "dcbc012a9e145e0a978ff7c4c58261c7cf3ca1470602ab658d9d531369b823ce",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0db932a9bd77e267937d67fcd58346338dd727c8e47aadd845406bf23abc6f47",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142105",
+      "record_group_key": "hatsune_quest|10142105",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-5",
+      "source_sha256": "90d0d831803672d240958b0bd0b1c65205a6afa771dbe38c51f75ecd6e14ca0b",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "8d495a9b52b2f0d8002bc0d40efb164175826fc15ecc53f84779c32495346fe7",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142106",
+      "record_group_key": "hatsune_quest|10142106",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-6",
+      "source_sha256": "38f6d7ac5a5d5853dcb384124eaf4141220ec342db227747b8438f4f2143c2f5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "81a4c2d887bf8999d5dc4779ec8872cf8928a91d01b692ec7203f4d40f7eb42e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142107",
+      "record_group_key": "hatsune_quest|10142107",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-7",
+      "source_sha256": "091cd1ef72d6a865490659386c76b615ed39ffeb3b06a00162ed4717c990253b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3c10116fc6c741e7ea675ccc8adf41f26dfe8e29522907bcbc1827e4017084a8",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142108",
+      "record_group_key": "hatsune_quest|10142108",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-8",
+      "source_sha256": "5085b0fb7ac1279dd2acb2f02fdf21a03ade4ed7a711df1bbfbaedae056e8999",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "883ab00757835284299420a3e85d919491650f4f505a5dacc40b53d0f9518a2a",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142109",
+      "record_group_key": "hatsune_quest|10142109",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-9",
+      "source_sha256": "176ff9368573e82493f08cd8f2c18d171535cf266117310511032bfb3ec7105a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a1582e8cd545a0b56d0fd225a9d170b92846d1539a64b3b7c01b9288f4380d0",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10142110",
+      "record_group_key": "hatsune_quest|10142110",
+      "field_path": "quest_name",
+      "jp": "訓練キャンプ 1-10",
+      "source_sha256": "9e0b774e1e15754921b8065e94d8c0f2124211b4056c3218ae0172bfbd889d3b",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10142110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "adec6e5f758ca9fcb94c5b066f07fd7790bacd6963773bf7c9e92f361a980c02",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10144101",
+      "record_group_key": "hatsune_quest_area|10144101",
+      "field_path": "area_name",
+      "jp": "フラワーヴィレッジ周辺",
+      "source_sha256": "70a9d5d5c4f4ed53c23c37fe1c518f62201d0070ab1d2828d9b3c5026cc84aeb",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10144101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "327d15e07f1a9699c672a011935cbbdcb6061a348a23d78a939946cce1584080",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144101",
+      "record_group_key": "hatsune_quest|10144101",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-1",
+      "source_sha256": "d63a61f6113eaa311f0b9ae18df9056f2b88fb45d1ae572de4546019f6646b03",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc257c1b568278b6141a9e03a8fd525a1e76f9f2d827e997da788d828b064b94",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144102",
+      "record_group_key": "hatsune_quest|10144102",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-2",
+      "source_sha256": "d477bfb9feec0b3fde4fdc3d3997b367dd0b8c361a2c901bb267d1fab8e6df39",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b4b0f433e3ea4eda10be85dc0432ef0f8cfc04223a129e7a501dc6760487ecfb",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144103",
+      "record_group_key": "hatsune_quest|10144103",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-3",
+      "source_sha256": "de693b21c245a0472ddec9b1e09129d9d9182baea31b4812eb5e33f9d0a80730",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5ad9ab5aea54b699a52b36eec5f3fa5ac4ea0afec688a510ffdd3586eefe4023",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144104",
+      "record_group_key": "hatsune_quest|10144104",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-4",
+      "source_sha256": "9dd36f2057056c84b9a77e231b80bed94c11cc60bdcebe68f4eded0435611146",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5d43fd39d364fc3ccc6d1bdbed7b92d1de2d2f300c6ac7f7c4d6bda01756e4c3",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144105",
+      "record_group_key": "hatsune_quest|10144105",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-5",
+      "source_sha256": "da7a944156debbd685fe335461bc77bb836003d0fca2404d107474a77f4447a7",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3d08ca967e2389fde63d541182def4b297b87e205a1c64baac519bd6ec8580d9",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144106",
+      "record_group_key": "hatsune_quest|10144106",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-6",
+      "source_sha256": "5e30d0d7de9f2d1b7064900eebd8631a0948b3263d98615c190e438d096a8d21",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3ef15e39f51c67445707053da5dbeba99bed449d325aa13b54f6051afda1044a",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144107",
+      "record_group_key": "hatsune_quest|10144107",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-7",
+      "source_sha256": "d55327c22e86369766bf3120d2ee7695ae349f3201887d47f7cc9fc03dfd96a7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3a12dc3a7af69f01a9a18562ad59a0da1e3673f0e8a5aad25ebc4aed21b76d7f",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144108",
+      "record_group_key": "hatsune_quest|10144108",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-8",
+      "source_sha256": "c9c482102f77ec6897cacfc5a9f73e4730caca1c5a60a40eb582249306f6f07e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "73aafed2621e85f7af8ba1618bc83ab76977412060b6d08b782725b4a1f39d97",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144109",
+      "record_group_key": "hatsune_quest|10144109",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-9",
+      "source_sha256": "2cbeb1daf6dfa440e1805b65cc84bab8a2ed1f4f6cbaabdfccdc9d883cd33ea1",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5f395c78a5f085a36e235f638135bdfa3f797a7b186e7fafa73f188ba08b4e81",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10144110",
+      "record_group_key": "hatsune_quest|10144110",
+      "field_path": "quest_name",
+      "jp": "フラワーヴィレッジ周辺 1-10",
+      "source_sha256": "41d9b0a9f189ad0517ea4eff48ba43301db8e3e7c0a25ce3c222a6187d03d4ce",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10144110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d73bdfe1fdd4c7b1f377237cb5501d3d83b9bf4c3dde471111644069541ede7e",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10146101",
+      "record_group_key": "hatsune_quest_area|10146101",
+      "field_path": "area_name",
+      "jp": "グランドリームパーク",
+      "source_sha256": "56e01ec916a9d85b6bd5a503c18f71ba8017ce22e29fa8f494eb109db81f346c",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10146101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "d94bed00ac7daf3bc834690ef0e0942461cc51a8498cd176d87b8f3db5429f43",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146101",
+      "record_group_key": "hatsune_quest|10146101",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-1",
+      "source_sha256": "4c3dc48839d0526913232d3ddb6cc91686678ba7a225084733137c905efa9d77",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5640ad27cd7eb0f48703088236e890e3647a02b46b93fba7d0df6d4e39ad9729",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146102",
+      "record_group_key": "hatsune_quest|10146102",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-2",
+      "source_sha256": "be1c055f81bdc141b3ae4fece55f1ef91b4c9c5e4a86625304037d6f17182bfa",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1446e3062201e597764d9b6b0ef9340168eac2f76184f926b4ada75a5586c63e",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146103",
+      "record_group_key": "hatsune_quest|10146103",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-3",
+      "source_sha256": "503a19f982725e6e0d0437a196963bc552fa51049aeebc44603b04a3b1116d0f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6b91426cbe8e43271f5c9893ff9796395f62f86022cfa8d0e5e1f3b9474c0e4d",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146104",
+      "record_group_key": "hatsune_quest|10146104",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-4",
+      "source_sha256": "f57911793da1b281717f7150d5d2c79d53c9cb980b1fec1edddfaa5eb8ff462f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "62641e483d9dc03731423079cd0f6ebf685aef85378cddaa4ac82aa99592a5cc",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146105",
+      "record_group_key": "hatsune_quest|10146105",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-5",
+      "source_sha256": "0ee688b1020f5998861993e038a148ccb9186b7381a89c8d237cf98582b85209",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0faa22b0c5a669970f78f920fb9754fa2be9f6e8d56bcced9b08b47fc85c2a11",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146106",
+      "record_group_key": "hatsune_quest|10146106",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-6",
+      "source_sha256": "6f7845f29f4f88de8ad399777ab08c565bc1379ea34ae0a81116b963ac45f254",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "76aea31f138a767d52446bb47cd2f6fb9e0fff24415535c375f77777cadcf2bb",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146107",
+      "record_group_key": "hatsune_quest|10146107",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-7",
+      "source_sha256": "5a892351909972d3a9fe0bade2d99c603c91a7e63e0a4d152290c02dfef676ed",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e859ab3a4e807a08479e2b0a12690dd23437fe76cba2cbb53cdf09fda001a60c",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146108",
+      "record_group_key": "hatsune_quest|10146108",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-8",
+      "source_sha256": "c1ad49794e69e12eded47673095bfe550687533c3561f9bb65ff165e23d5982a",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5a84c0c985e96ec2d863d29125d0a09ea7bf25657b46dc05af4605535e630a41",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146109",
+      "record_group_key": "hatsune_quest|10146109",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-9",
+      "source_sha256": "62b7ea62535d632f456324a6ad84864ee608aba34460603b5923ff6e7e210277",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6f3af59f2509e0ae0ae601875a933b238ae41db448f8f976b91f79667dafd32",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10146110",
+      "record_group_key": "hatsune_quest|10146110",
+      "field_path": "quest_name",
+      "jp": "グランドリームパーク 1-10",
+      "source_sha256": "5f6c737e3c84ca82e2efeea9da3b459a5fe9bad26c47cf71d03569c90ab13e8e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10146110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0b7ad4d00a0f395c569b70a17602816cb2f28b46e5bb67c2a3296b31afabf365",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10148101",
+      "record_group_key": "hatsune_quest_area|10148101",
+      "field_path": "area_name",
+      "jp": "レッツゴー、イイコトクラブ！",
+      "source_sha256": "c51928505d42a0a60ae9fb2787ba4cd42a60950e39131f7dabb97555a7f6a853",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10148101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "acb70ef7af13c34c383b9effd1032acacf3cfb9ccff840ac01fe8bd01f350ec5",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148101",
+      "record_group_key": "hatsune_quest|10148101",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-1",
+      "source_sha256": "0201439947f589b670d294e44e450aa2e667784b403d386544140ad68af25cc0",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "04bfc525e89ff708929540dedfef6591e7235527667854ee13e858381be16b4f",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148102",
+      "record_group_key": "hatsune_quest|10148102",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-2",
+      "source_sha256": "776a6216237e09015b87dbca5072a36713deaad4e8a0710bee4fe7b8891c1e7e",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "44ff9ab8afc9b87a47e323be20aca1b30a1baf507b8e1b178c575c23a99daacf",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148103",
+      "record_group_key": "hatsune_quest|10148103",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-3",
+      "source_sha256": "0c307ef9b675bbee2eb030f90313681254029a748e460db9acc8c41407961058",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "37b42d1d7a753c145dda8ce3dd56f04f31c274ad7132a0a1a95dd10ed66afd70",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148104",
+      "record_group_key": "hatsune_quest|10148104",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-4",
+      "source_sha256": "17ca9340b998461913a1ff27cb8eb33d70a61ee9f93e873030517868aea5f1ee",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148104
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9288343a444696ee63131d9861d8215569ba522531137e7dffeedcacc363d704",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148105",
+      "record_group_key": "hatsune_quest|10148105",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-5",
+      "source_sha256": "7396d4321e57abbd5a9a806786a624cb23fc6314aa46cfe3cbf4600e185a69d2",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148105
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "eeb82a591fa0a7491e698d7727c84c7069db8b5cbf9cb25b425bea6443c54b02",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148106",
+      "record_group_key": "hatsune_quest|10148106",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-6",
+      "source_sha256": "d223756d113ce77565985784df145c49688d827a63ea56bb5582c1c89ce4a88e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148106
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "85ff5424b5d43225b26e78c3bae8c30a298f5a63bed9fb4a498c5205dd59a9c6",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148107",
+      "record_group_key": "hatsune_quest|10148107",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-7",
+      "source_sha256": "96ed4fa4de86c9b83b008b9c3cabc8b3775c79cf015232a151a9360067c513f5",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148107
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "91eee9e398b231921d9455002830305d4801533b3e119134385f4fa2a9b70826",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148108",
+      "record_group_key": "hatsune_quest|10148108",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-8",
+      "source_sha256": "70592c4018108d9f0af5993d4a64aa273ac77015e49a2f0f09df8443a7d06207",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148108
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b1774a9f30b2552deb16c008a19d861fd5439c94f680cbbfe5eea94b0815e0c5",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148109",
+      "record_group_key": "hatsune_quest|10148109",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-9",
+      "source_sha256": "86d486cfca5561d12ddca9d0ec6f10825030febf3f4053c26f8be9329765f8c7",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148109
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3105e2da94f5c09d3178b691ba5b43bb0097678f89d689b9f02c0e7f637a7952",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10148110",
+      "record_group_key": "hatsune_quest|10148110",
+      "field_path": "quest_name",
+      "jp": "レッツゴー、イイコトクラブ！ 1-10",
+      "source_sha256": "df64712d668e9cdd071389cde3f20ee03c20fabf4b97f8f94da1fa66d6b99c3e",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10148110
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ffb4b1d39a02ebb9c9f85342d4211f8d0ad79ffc6e13a10d181d97d4d4d629ae",
+      "source_table": "hatsune_quest_area",
+      "record_key": "area_id=10150101",
+      "record_group_key": "hatsune_quest_area|10150101",
+      "field_path": "area_name",
+      "jp": "水都ランドソル",
+      "source_sha256": "92a2efde1815e920923c8357906343383af650ade68c1b679d99347c429c22b4",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "area_id": 10150101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "942b9e0446058509899b29d2f8a9cd124b801e7672dc7f0f24ef8471df2b48ff",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10150101",
+      "record_group_key": "hatsune_quest|10150101",
+      "field_path": "quest_name",
+      "jp": "水都ランドソル 1-1",
+      "source_sha256": "12eddaa6b0d1e6c5b143375bff624d48282a63ea47fe525d1a2965823d2150c6",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10150101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "fc752046e11a55429cbe0847592576bda95dd168a99186134fe4087196821958",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10150102",
+      "record_group_key": "hatsune_quest|10150102",
+      "field_path": "quest_name",
+      "jp": "水都ランドソル 1-2",
+      "source_sha256": "47f3a0e194fb2fe354a16c708f1a83bf292d4ea2197d9a263ab38ee441575625",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10150102
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ed9b7f544a3e77461068cb423ca9e5aabd8a88534f735b603d5c68f8fdf7959f",
+      "source_table": "hatsune_quest",
+      "record_key": "quest_id=10150103",
+      "record_group_key": "hatsune_quest|10150103",
+      "field_path": "quest_name",
+      "jp": "水都ランドソル 1-3",
+      "source_sha256": "0ce2859c5ab335e6f6386ba7e1fa6c6a728fe04bb6c2313ea81824f41f02c73f",
+      "linked_entry_count": 6,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "quest_id": 10150103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}

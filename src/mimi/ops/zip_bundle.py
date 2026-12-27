@@ -195,9 +195,9 @@ def prompt(
     gh_root = github_root or f"runs/{run}"
     remote_note = (
         f" If you also have GitHub write access to ImaterialC/Mimi, you may alternatively commit only "
-        f"{gh_root}/responses/{worker}/<pack>.response.json to branch worker/{run}/{worker}"
-        + (f" at {publication_sha}" if publication_sha else "")
-        + " and open one PR to main instead of returning a ZIP."
+        f"{gh_root}/responses/{worker}/<pack>.response.json directly to branch main"
+        + (f" (base {publication_sha})" if publication_sha else "")
+        + " instead of returning a ZIP."
         if has_github_lane
         else ""
     )

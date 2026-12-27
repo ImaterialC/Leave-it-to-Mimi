@@ -1,0 +1,926 @@
+{
+  "schema_version": 4,
+  "workpack_id": "enemies_Enemies_p94_g0003_6740601eabcf",
+  "generation_id": "g0003",
+  "binding_sha256": "6740601eabcf61481c2ae5ec8f3bff9f0cc199d1f50e3595e0edb8e1e1bf93e2",
+  "snapshot_binding": {
+    "binding_schema_version": 2,
+    "profile": "v4-safe-external-1",
+    "contract_revision": 3,
+    "snapshot_id": 1,
+    "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
+    "glossary_sha256": "3220dc93feebaabd58db44c24a9eeb8ee1c05899ee8fc6eac67aed1eab16266e",
+    "resolved_units_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+    "matcher_version": "v4-assignment-1:919508d3c56499288c507b5c6feb948af24346ffdceb6a1cf5e09a03e3bf9f3d:5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8",
+    "include_skill_action_regex": false
+  },
+  "parent_workpack_ids": [],
+  "category": "Enemies",
+  "unit_id": null,
+  "owner_scope": "GLOBAL",
+  "speaker_profile": null,
+  "relevant_glossary": [],
+  "created_at": "2026-12-27T21:43:39Z",
+  "entries": [
+    {
+      "entry_id": "721c1e5d2f99c1865574d3c6c8928faafd68ceb91bf05c345346540a897d6e74",
+      "source_table": "acn_enemy_parameter",
+      "record_key": "enemy_id=804100111",
+      "record_group_key": "acn_enemy_parameter|804100111",
+      "field_path": "name",
+      "jp": "宝石蜘蛛A",
+      "source_sha256": "4177d55b3343736c60ccccbb676dc14cb73676ca652a1195df46d1e51fc8ab63",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 804100111
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1da64a58ea73bd3c0d60252dcae81cc7cde02caa0dd14de0e555543d30bb2c2a",
+      "source_table": "acn_enemy_parameter",
+      "record_key": "enemy_id=804100121",
+      "record_group_key": "acn_enemy_parameter|804100121",
+      "field_path": "name",
+      "jp": "宝石蜘蛛B",
+      "source_sha256": "394e4db625015630595945fcfe3223fdb62792f4475bc9d3f4140405c7b02d6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 804100121
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b93bff79e0e9bf9e7235c5cc4f70eb94665fe3d1204ba946cc7ebf55921d8440",
+      "source_table": "acn_enemy_parameter",
+      "record_key": "enemy_id=804100131",
+      "record_group_key": "acn_enemy_parameter|804100131",
+      "field_path": "name",
+      "jp": "宝石蜘蛛C",
+      "source_sha256": "3b00acd1dca8234dde7a03cd91b6e9ad1e8c89996588087a189ad244149f63e6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 804100131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1e27f36192476420d3eefcc593030111df901c91a01ff1dc94308956729922d3",
+      "source_table": "acn_enemy_parameter",
+      "record_key": "enemy_id=804100301",
+      "record_group_key": "acn_enemy_parameter|804100301",
+      "field_path": "name",
+      "jp": "フレイヤ",
+      "source_sha256": "fe5cf6076505f44a2d6410aa59752438f189d3564db9928d60d5f73492ea1f30",
+      "linked_entry_count": 10,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 804100301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c1bb5f641172f3ce5cf49d27b4fe358363ef3967726b663ba8451483bf2b7b08",
+      "source_table": "acn_enemy_parameter",
+      "record_key": "enemy_id=804100501",
+      "record_group_key": "acn_enemy_parameter|804100501",
+      "field_path": "name",
+      "jp": "六凶・魔蜘アラクネ",
+      "source_sha256": "64e9ccca7aed3a362c6d24e2fea2630d118e867796e0b5e385533d80d6af5345",
+      "linked_entry_count": 11,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 804100501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "43d411dc4998b37b30b7164464e75d98404a8ea4407d64b1adf75cde325b989d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805101103",
+      "record_group_key": "enemy_comment_override|805101103",
+      "field_path": "comment",
+      "jp": "【物理】幻境竜后と盟を結び、再び小さき者の\n前に立つ創世者。鋭さを増した瞳で未来を見据え\n因縁に応報すべく終幕の刃を世界に突き立てる。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n・環境効果【マナの流脈】発動\n【マナの流脈】\n・敵味方全体に物理攻撃力アップ\n・対象の物理攻撃力が高いほど：効果量アップ\n・敵味方全体に魔法攻撃力アップ\n・対象の魔法攻撃力が高いほど：効果量アップ\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・自身の物理攻撃力が高いほど：ダメージアップ\n・敵全体に魔法割合ダメージ\n・自身の魔法攻撃力が高いほど：ダメージアップ\n・対象のＨＰ40％未満：ステータスアップ\n　解除（必中）\n【スキル１】\n・前から１番目の敵に物理ダメージ\n・前から１番目の敵と周囲に魔法ダメージ\n・前から１番目の敵と周囲に気絶\n・対象の被ダメージ時：気絶解除\n【スキル２】\n・敵全体に物理／魔法ダメージ",
+      "source_sha256": "9320bd5e09cfa5cb2ba1fb9cd2ed5d0370ea40e536b116bb21ea0648f38c64a8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "c3da74ba98f9c9f621f11cdb806f8842a1c6581a59fe22dcbf76abd0a835d943",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805101203",
+      "record_group_key": "enemy_comment_override|805101203",
+      "field_path": "comment",
+      "jp": "【魔法】冥府にて旧き神と邂逅し狂気に呑まれた\n偽りの救済者。魔法の威力は熾烈を極め、救い手\nの望む世界のため抗う全ての敵を尽滅する。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体にバリア解除\n・敵全体に魔法割合ダメージ\n・敵全体に最大ＨＰダウン\n・最もＨＰ割合が低い敵のＨＰ割合が低いほど：\n　ダウン量アップ\n【スキル１】\n・敵全体に魔法ダメージ\n・敵全体に物理／魔法攻撃力ダウン／ＴＰ上昇ダ\n　ウン／ＨＰ回復量ダウン（必中）\n・自身の魔法攻撃力が高いほど：持続時間アップ\n【スキル２】\n・敵全体に弱体効果数に応じて被ダメアップ\n・敵全体に黒炎\n・敵全体にＨＰ吸収ダウン\n【スキル３】\n・自身にＴＰ上昇アップ\n・自身を中心にＴＰダウンフィールド\n【スキル４】\n・自身に魔法攻撃力アップ\n・自身に行動速度アップ\n【スキル５】\n・前から敵１体に魔法ダメージ",
+      "source_sha256": "7a1edf817060a49503cb53d2a63901f86fd57bc0e3b0da90b58720735965d063",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "743683a065f884343899e894cd042fd32ff4ee50079c99a89c6ba47942568bca",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805101301",
+      "record_group_key": "sre_enemy_parameter|805101301",
+      "field_path": "name",
+      "jp": "アルシャト",
+      "source_sha256": "def7b6b7a84d6df04d5836d0e8770b7f59ce3e147bfb0567e4ddc3d39c7b2229",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101301
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5e8cbfa940e5eb5bf22c67780a8ce959f07eeaedbecf7c85af90b5984d0aa3e5",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805101303",
+      "record_group_key": "enemy_comment_override|805101303",
+      "field_path": "comment",
+      "jp": "【魔法】幻境竜后のプリンセスナイトであり友。\n妖艶かつ陰惨を極めた牝山羊は邪法を用いて\n弱ったココロに付け込み、魂を堕とし絡み合う。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・物理か魔法攻撃力が最も高い敵１体に魔法割合\n　ダメージ（召喚体無視）\n・物理か魔法攻撃力が最も高い敵１体に誘惑（召\n　喚体無視・必中）\n・物理か魔法攻撃力が最も高い敵１体の攻撃力を\n　奪って自身に魔法攻撃力アップ（召喚体無視・\n　必中）\n・自身にＴＰダウンカット\n【スキル１】\n・前から敵１体に魔法ダメージ\n・敵全体に魔法ダメージ\n・前から敵１体に与えたダメージが多いほど：ダ\n　メージ量アップ\n・敵全体に沈黙\n・前から敵１体に与えたダメージが多いほど：沈\n　黙時間アップ\n【スキル２】\n・敵全体に魔法ダメージ\n・敵全体にＴＰダウン（必中）\n・自身にＴＰ回復\n・敵の数が多いほど：ＴＰ回復量アップ\n【スキル３】\n・前から敵１体に魔法ダメージ\n【ＨＰ50％以下時発動】\n・自身に魔法攻撃力アップ\n・自身にＴＰ回復\n・自身にＴＰダウン無効\n・自身に物理／魔法被ダメアップ",
+      "source_sha256": "0fcf433bc70c7154a5b006ee87169e0286994ad3025e441e68cc35edfdfa276a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "233a9ce80fa6674b28d372d3e3db98690ed9fee8376db3d8f94f80486297ac6d",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805101403",
+      "record_group_key": "enemy_comment_override|805101403",
+      "field_path": "comment",
+      "jp": "【物理】冷徹にして悲業の革命者。アストライア\nへの『憤怒』の炎は激しく燃え上がり、自身をも\n焚べながら一切を灰燼に帰すまで猛り続ける。\n\n【特殊効果】\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・自身にＴＰ回復\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に継続物理割合ダメージ（飛行効果無視）\n・このスキルの使用回数が多いほど：ダメージア\n　ップ\n・自身に物理固定ダメージ\n・敵全体に与えたダメージが多いほど：ダメージ\n　アップ\n【スキル１】\n・前から敵２体に魔法割合ダメージ（挑発／召喚\n　体無視）\n・前から敵２体に憤怒の伝播（挑発／召喚体無\n　視）\n・自身に魔法割合ダメージ\n【スキル２】\n・敵全体に魔法割合ダメージ（召喚体無視）\n・自身に物理固定ダメージ\n・敵全体に与えたダメージが多いほど：ダメージ\n　アップ\n【スキル３】\n・前から敵２体に物理ダメージ\n【残り時間45秒で発動】\n・自身に物理攻撃力アップ",
+      "source_sha256": "235ee14ae2a5c8af51d653179d33839de08aeea6b6497c484c25fa4ad9286f9c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5545941c5b7cc1fb90e86cc9e8e4377c2cc240972f299105d2bb0c3c210c3a50",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=805101501",
+      "record_group_key": "enemy_m_parts|805101501",
+      "field_path": "name",
+      "jp": "リーザ 難易度NORMAL",
+      "source_sha256": "4d43426afaa01efc581b56d543131b0caa7bebf64cb8684adf924c216545ee33",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101501
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1c1f04a9af1ac14b4fc3e23a31d1ad79a2e691534c1a9ef3521ec4e510eeb0cb",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805101505",
+      "record_group_key": "sre_enemy_parameter|805101505",
+      "field_path": "name",
+      "jp": "部位D",
+      "source_sha256": "deeb0a4ae4c162addf0c0fb1546296ce7d57cf93d812b6ce254a39d79428f00c",
+      "linked_entry_count": 3,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101505
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f3200d1762fd9ff4add3d83e32b5b5dc11032fea20c0762154dd0524a0386081",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=805101506",
+      "record_group_key": "enemy_m_parts|805101506",
+      "field_path": "name",
+      "jp": "リーザ 難易度HARD",
+      "source_sha256": "3e7336205e6f05056c8ebb604c3d0a8a8d5d03ae5df716cd8e63ebef2cafa0d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101506
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "48d0dc17e77ca1e525af2d5e068ed898d3d02938f30b1767203eec242ee54688",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805101511",
+      "record_group_key": "enemy_comment_override|805101511",
+      "field_path": "comment",
+      "jp": "【物理】身丈を超した『願い』の為、幻境竜后に\nついた元三魔姫属。呪術と弓術で相手を翻弄し、\n『強欲』で未来を、希望を、生命を奪う。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に物理割合ダメージ\n・敵全体に物理／魔法攻撃力ダウン\n・敵全体にＴＰダウン（必中）\n・【苦死の冥咆】の数が多いほど：ダウン量上昇\n・【苦死の冥咆】数が３個以上：対象に物理割合\n　ダメージ\n・敵全体の【苦死の冥咆】をリセット\n【スキル１】\n・前から敵１体がバリア状態ではない：前から敵\n　１体に【苦死の冥咆】を１個追加\n・前から敵１体に物理割合ダメージ\n・前から敵１体に物理／魔法与ダメダウン（召喚\n　体無視・必中）\n【スキル２】\n・敵全体に物理割合ダメージ\n・自身が防御力ダウン状態ではない：敵全体に\n　【苦死の冥咆】を１個追加\n【スキル３】\n・敵全体に物理割合ダメージ\n・自身が継続ダメージ状態ではない：敵全体に\n　【苦死の冥咆】を１個追加\n【ＨＰ50％以下時発動】\n・自身に行動速度アップ\n【全ターゲットブレイク時発動】\n・自身に物理／魔法防御力ダウン",
+      "source_sha256": "3b38fc623d52bbbfb5edc81cff562271dd02e98456f73f8006d65cb5d6464bdc",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "79ffb947076220571bf8bf357a6733de584c0ce0fc489aa2a38f5a44d9ca87a2",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=805101511",
+      "record_group_key": "enemy_m_parts|805101511",
+      "field_path": "name",
+      "jp": "リーザ 難易度VERY HARD",
+      "source_sha256": "f8d62f161b8fcf195524cf166fc1b7cacc6be5142f92f6eca55df2a18593a40d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805101511
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "239d54d220b7a63822f76c99bd3a2aed7e8ee9309311b23e786d6942df50c66d",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805102101",
+      "record_group_key": "sre_enemy_parameter|805102101",
+      "field_path": "name",
+      "jp": "幻境竜后＆ソルドラゴン",
+      "source_sha256": "8cd649d325c44fb82a0663ed6944f679b8b14978d941458c2d892b599cdef352",
+      "linked_entry_count": 17,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805102101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a9ca0fc2f6f8f5443f4f0e17a96d3f375248174be981bc1d6c82f153c886d7e0",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805102103",
+      "record_group_key": "enemy_comment_override|805102103",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ１】実装されることのなかった最強の\n『ラスボス』にして、幻境竜后の切り札の巨竜。\n三つの珠が結ぶ障壁とともに臆病な主を守る。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に最大ＨＰダウン\n【スキル１】\n・敵全体に物理／魔法与ダメダウン\n・敵全体に重複可能の行動速度ダウン\n【スキル２】\n・後ろから敵４体にバリア解除\n・後ろから敵４体に物理割合ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・後ろから敵４体に魔法割合ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n【スキル３】\n・前から敵１体に物理／魔法ダメージ\n・敵全体に火傷（必中）",
+      "source_sha256": "dc9cf43e793d8d5ae60ea98b4dccb07f307f41a76247549b409e3aaa9120bf22",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805102103
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "f40fc8c185e91787f2d82e05c6ea01dbc74100f9d01571b33a4f406ecf15d0c3",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805102203",
+      "record_group_key": "enemy_comment_override|805102203",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ２】実装されることのなかった最強の\n『ラスボス』にして、幻境竜后の切り札の巨竜。\n一の珠は砕け暴走し、黒煙はより闇く世を覆う。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に最大ＨＰダウン\n【スキル１】\n・敵全体に物理／魔法与ダメダウン\n・敵全体に重複可能の行動速度ダウン\n【スキル２】\n・後ろから敵４体にバリア解除\n・後ろから敵４体に物理割合ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・後ろから敵４体に魔法割合ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n【スキル３】\n・前から敵１体に物理／魔法ダメージ\n・敵全体に火傷（必中）",
+      "source_sha256": "674d5fdd265d35226ddb9d3ca90037eaa017f0f16e2c7e72163e6a5af580af76",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805102203
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "204b158c976c2aecfbb513068f7db9a0c54fdacd2308d0d55af402e864ce3e72",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805102303",
+      "record_group_key": "enemy_comment_override|805102303",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ３】実装されることのなかった最強の\n『ラスボス』にして、幻境竜后の切り札の巨竜。\n二の珠は砕け暴走し、波動はより深く地を裂く。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に最大ＨＰダウン\n【スキル１】\n・敵全体に物理／魔法与ダメダウン\n・敵全体に重複可能の行動速度ダウン\n【スキル２】\n・後ろから敵４体にバリア解除\n・後ろから敵４体に物理割合ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・後ろから敵４体に魔法割合ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n【スキル３】\n・前から敵１体に物理／魔法ダメージ\n・敵全体に火傷（必中）",
+      "source_sha256": "f2980e55bb58f78300903deccf227efb7666b055b156a0b57f651ba6d9f31613",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805102303
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "318ca05ad029adec4abdd7bd495821bf87fab8e4cdb57686f993b600ce35bbee",
+      "source_table": "enemy_comment_override",
+      "record_key": "enemy_id=805102403",
+      "record_group_key": "enemy_comment_override|805102403",
+      "field_path": "comment",
+      "jp": "【ＭＯＤＥ４】実装されることのなかった最強の\n『ラスボス』にして、幻境竜后の切り札の巨竜。\n三の珠は砕け暴走し、火球はより熱く空を灼く。\n\n【特殊効果】\n・飛行効果無視\n・自身に物理／魔法防御力アップ（ダウン不可）\n・自身にＴＰダウン無効\n・敵全体にＨＰ吸収ダウン\n・敵全体にＴＰ上昇上限\n・全スキルダメージＴＰ回復不可\n【ユニオンバースト】\n・敵全体に最大ＨＰダウン\n【スキル１】\n・敵全体に物理／魔法与ダメダウン\n・敵全体に重複可能の行動速度ダウン\n【スキル２】\n・後ろから敵４体にバリア解除\n・後ろから敵４体に物理割合ダメージ\n・自身の物理防御力が高いほど：ダメージアップ\n・後ろから敵４体に魔法割合ダメージ\n・自身の魔法防御力が高いほど：ダメージアップ\n【スキル３】\n・前から敵１体に物理／魔法ダメージ\n・敵全体に火傷（必中）",
+      "source_sha256": "aa6122fdc33ab3cd915b3cce9b393569fa5dbdd953ad2f666c9dad67214c50ae",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805102403
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1825dba131dcd0dcbcea7cc17d3935fd7cee0d3ff2e64ba4485e71c42ac37c2c",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103120",
+      "record_group_key": "sre_enemy_parameter|805103120",
+      "field_path": "name",
+      "jp": "汎用バースト1",
+      "source_sha256": "5e19cd32698115585c33a99c0ad00400b333ed7c1aef07e4010ab5339558489f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103120
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "afe7148b12ffe6b8efd89eb85d42e18773667c0df08ee2c9462fda082924efc8",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103121",
+      "record_group_key": "sre_enemy_parameter|805103121",
+      "field_path": "name",
+      "jp": "汎用バースト2",
+      "source_sha256": "224fe22716235ad3c565b7076b8363fde4d4d4fa92db37cf08cebb8b07218dbf",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103121
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e0a648d23eb1c52cb073b6130cbe61d59596f2cd880eae6c7ccf64ccc6ce901c",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103122",
+      "record_group_key": "sre_enemy_parameter|805103122",
+      "field_path": "name",
+      "jp": "汎用バースト3",
+      "source_sha256": "c63bd84851f0c8ea2f0eef40783f1fc8ff266cf52ff3cd4ec91ba800ae876df1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103122
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "e819bbb4d8ab659a6368d25854fc3638813104f973be4269abadb8d433b32115",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103123",
+      "record_group_key": "sre_enemy_parameter|805103123",
+      "field_path": "name",
+      "jp": "汎用バースト4",
+      "source_sha256": "7ecd448ce46cb03f743ac7d87d9bebbec4137c60de988ac4898c9fc7cf28f39a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103123
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b5d5e0b22f33f61f1c234e78ac5e2e0919d171ca1d298bd3d649dccb476a9d9d",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103124",
+      "record_group_key": "sre_enemy_parameter|805103124",
+      "field_path": "name",
+      "jp": "汎用バースト5",
+      "source_sha256": "1eea528d73489b14f08436a9565973739e30f40b62a840e045ee4caffb2a4af6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103124
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cf809346596deed3b307879e9b43471824f9438f5ad0529f75d3d0ca79a8b59d",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103125",
+      "record_group_key": "sre_enemy_parameter|805103125",
+      "field_path": "name",
+      "jp": "汎用バースト6",
+      "source_sha256": "d3f37a786a3e3cd297d0ba27ec1c5063d2e70968dbed6226046fecbfefe4f0a1",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103125
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "3bc47c2d0426fe2ce3acfc8accd57173d938980816310eccf1ca874548f35e69",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103126",
+      "record_group_key": "sre_enemy_parameter|805103126",
+      "field_path": "name",
+      "jp": "汎用バースト7",
+      "source_sha256": "eaddaccee2ba9c56e837832a95b538a65cecdc10266ee9c2b311c696937e6323",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103126
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "27dafb455a5878bc379bdc8616edc282f2b64d5f5d4321fcbdfbb98fb62e3443",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103127",
+      "record_group_key": "sre_enemy_parameter|805103127",
+      "field_path": "name",
+      "jp": "汎用バースト8",
+      "source_sha256": "8a6ccae883cb1bb88ffc20ba084c1719f1fb3828449fd2c82386c7f24d736e6d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103127
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "cd086bbd0602c2837e4a5473c5c87667b0e8d5ccf41a7e2bc108f4cc1b4c4dae",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103128",
+      "record_group_key": "sre_enemy_parameter|805103128",
+      "field_path": "name",
+      "jp": "汎用バースト9",
+      "source_sha256": "7e840de06034710674150ffcbc2b01bbe40741e39c48ae86c40bf84424c7744a",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103128
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b2189408d195e6ce417bb5761185078c6cd48891c377e5416a11e6c006860675",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103129",
+      "record_group_key": "sre_enemy_parameter|805103129",
+      "field_path": "name",
+      "jp": "汎用バースト10",
+      "source_sha256": "4914d9355ae59e69893040ef2eb0e407ab553eee872bf49a57bb295484154c9d",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103129
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a6a95d06f9b9d4cd9743daba21c60976e0a1f5d2b84c717fe3fdf6352924ba7b",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103130",
+      "record_group_key": "sre_enemy_parameter|805103130",
+      "field_path": "name",
+      "jp": "汎用バースト11",
+      "source_sha256": "70e8daa4815c5a5b0f2e991775351cc671fbc37913a3941af7fff4a6ccd103b2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103130
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ab75e91cebc507a751cb128bd5c783b9fa937f47957ae87b2fc952c984f4e9b6",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103131",
+      "record_group_key": "sre_enemy_parameter|805103131",
+      "field_path": "name",
+      "jp": "汎用バースト12",
+      "source_sha256": "50dfa7407c7ec6306a768426cd0fd3a67147dedbc3603e30adc6357201bff8d8",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103131
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "946a72f07e2964e713cebcd9d1b336da74dce3c44888fc95d2f13278d83fdffe",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103132",
+      "record_group_key": "sre_enemy_parameter|805103132",
+      "field_path": "name",
+      "jp": "汎用バースト13",
+      "source_sha256": "13839359d99573b1c0e83fb0e999facf02dc1e9f712b3cd1d538b75a5bc7c173",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103132
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0e6d7c20c0b8a702881e629586ed1708c4c9da52a3dd5dc19cbeaab0c676e006",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103133",
+      "record_group_key": "sre_enemy_parameter|805103133",
+      "field_path": "name",
+      "jp": "汎用バースト14",
+      "source_sha256": "4479f2a5d9ce87a0e4bd13b5f9eff135bacf896ebb647e06a232b2f0a15d670b",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103133
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "5bc247d1a9de84179fdd8e74177d962a9556c755625f0d3b492da4669a81ef07",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103134",
+      "record_group_key": "sre_enemy_parameter|805103134",
+      "field_path": "name",
+      "jp": "汎用バースト15",
+      "source_sha256": "930aee5c063d3afac063e93e76cb520bfd236427af560703fbe81a6d7033d050",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103134
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "61dab6923f3dfef1c1773bf11aac2eb79453cf84b6e3ea09bed5897cb761093a",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103135",
+      "record_group_key": "sre_enemy_parameter|805103135",
+      "field_path": "name",
+      "jp": "汎用バースト16",
+      "source_sha256": "1df3e71dc05d31fa7fc19b65452d48e1a627a83d299dda4ce3ace6575032aa04",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103135
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "0c33e8c1e9abdfecd7cce6b9c201aed7d37746315709b0a9cc35824f83b2bb3e",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103136",
+      "record_group_key": "sre_enemy_parameter|805103136",
+      "field_path": "name",
+      "jp": "汎用バースト17",
+      "source_sha256": "a356108a461461923697744fa8616dfd7bbd557cc1407989bf67096405937e70",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103136
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "ebf7171037ff2e2cf2ddb6089231362dd1ddea5ac82bd077fcec83410f98fbfd",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103137",
+      "record_group_key": "sre_enemy_parameter|805103137",
+      "field_path": "name",
+      "jp": "汎用バースト18",
+      "source_sha256": "03cae8d1bb8dddef855c56eb1f9e17e48223d975e3a99cad87f346cb8acbce1f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103137
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "1be2e0a60aa747f0ce02cfa69783de6aaf6fd00cd3a53149cd7404235bdee922",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103138",
+      "record_group_key": "sre_enemy_parameter|805103138",
+      "field_path": "name",
+      "jp": "覇瞳皇帝環境効果",
+      "source_sha256": "e0b867bd805c5921b7f3011c1e993fa432fa68ff5912b01b9b5476fbf48700d6",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103138
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "940d61350419180447b27d0983ddee9d4eceeaa89a42cba72027cbca38af9476",
+      "source_table": "sre_enemy_parameter",
+      "record_key": "enemy_id=805103139",
+      "record_group_key": "sre_enemy_parameter|805103139",
+      "field_path": "name",
+      "jp": "汎用バースト19",
+      "source_sha256": "92f4db7e5a4949d0500acfb0386b282563ef9efa85aab7a72917f5ad531f3a3f",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805103139
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "6cfd0e901e57265c81a8fb31fc6b5960cc56f95f842cf3927d0e8784b1787047",
+      "source_table": "empress_enemy_parameter",
+      "record_key": "enemy_id=805104101",
+      "record_group_key": "empress_enemy_parameter|805104101",
+      "field_path": "name",
+      "jp": "幻境竜后",
+      "source_sha256": "f2edaaf713e87d983aa584078a218405583a1f36d247e6267d4212c3d5e87bc6",
+      "linked_entry_count": 8,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 805104101
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "248ca79f9f6b2e4f367912bb5e79dac1b2b2544565ddbdde17cb15e1c66f02de",
+      "source_table": "talent_quest_enemy_parameter",
+      "record_key": "enemy_id=810100100",
+      "record_group_key": "talent_quest_enemy_parameter|810100100",
+      "field_path": "name",
+      "jp": "アドバンスブースト",
+      "source_sha256": "0f4d49fd678021ea77edb9e63d64086a2500edbd7cc78a2b900112569ad25edb",
+      "linked_entry_count": 2,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 810100100
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "49cef95ff2766bef736f3e75271c6cc0b51ff071223c89ff19c1a283b7a6f551",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=820103001",
+      "record_group_key": "enemy_m_parts|820103001",
+      "field_path": "name",
+      "jp": "深域ティタノタートル",
+      "source_sha256": "bc5361e6c5a09a5542ff568770560241bf6d9bad84e1613f912d5cd4b8327727",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 820103001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "b9d6361b62bc00f9c784fdb102d8c952e5cae7438c0b11561bb100926bd97dd8",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=820104001",
+      "record_group_key": "enemy_m_parts|820104001",
+      "field_path": "name",
+      "jp": "深域ネプテリオン",
+      "source_sha256": "fba90da3fb1e2af147dba63fc0af5ed3e584da803de3be341d5274de435d761c",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 820104001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "127fd045fa1efe3826c1f6bc96d64fed14522ffa03794e994a106337e7524e91",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=820108001",
+      "record_group_key": "enemy_m_parts|820108001",
+      "field_path": "name",
+      "jp": "深域カースドメイル・ロクス",
+      "source_sha256": "d8fe1eefcea4d44895517e018aab63acbb299962c5c879f68d14b375e6844ad2",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 820108001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "83909e847a621f427d7dc104fa6ecb428de16573f0be508591c79be428ac12e7",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=830102001",
+      "record_group_key": "enemy_m_parts|830102001",
+      "field_path": "name",
+      "jp": "深域ゴブリンライダー",
+      "source_sha256": "867dee914d9af6acb0760faf6ae1a16437e89ac9d6729f3aa911857a14311821",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 830102001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "9f1d04ccef08d00a30d949879cf0206414391d7eff18ce6f14ef44199ce779ee",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=830107001",
+      "record_group_key": "enemy_m_parts|830107001",
+      "field_path": "name",
+      "jp": "深域タフガイスト",
+      "source_sha256": "3a74982048b2aa8e04d39e9e7b0daa4a543ad886906572e0ba00786798c67729",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 830107001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "45c0dd964acfd8a35cd56c9fa165b01592dd568c8e84c5921f34d0c3a64dc8b8",
+      "source_table": "talent_quest_enemy_parameter",
+      "record_key": "enemy_id=830109001",
+      "record_group_key": "talent_quest_enemy_parameter|830109001",
+      "field_path": "name",
+      "jp": "キョウオウショウジョウ",
+      "source_sha256": "f96a13e9a3adb5cb4b4afab9c7b998e78ef6e15263d117fd68dcedab3b318ba0",
+      "linked_entry_count": 7,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 830109001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "a2896423157412a046e2367b8c390ca2d75b7bd3937f24e7ca53d4077a9eb979",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=840102001",
+      "record_group_key": "enemy_m_parts|840102001",
+      "field_path": "name",
+      "jp": "深域フロストハウンド",
+      "source_sha256": "e7cca20a523b83b2e15c868f5107776cfb1be63860b8a64165ec8ea66371ca2e",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 840102001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    },
+    {
+      "entry_id": "971bc8173ba21493ef8abaa73ece10e4b52b0e2714ff82d09d351f16ef299c6d",
+      "source_table": "enemy_m_parts",
+      "record_key": "enemy_id=840105001",
+      "record_group_key": "enemy_m_parts|840105001",
+      "field_path": "name",
+      "jp": "深域トライロッカー",
+      "source_sha256": "e0268f5016bfa321ded63ca6b33e94e75ae8c730b57d6f9fc66cf352353f1001",
+      "linked_entry_count": 1,
+      "placeholders": [],
+      "tags": [],
+      "context": {
+        "enemy_id": 840105001
+      },
+      "prior_en": "",
+      "validation_errors": [],
+      "en": ""
+    }
+  ]
+}
