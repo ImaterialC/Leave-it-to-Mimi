@@ -67,19 +67,15 @@ from .capacity import (
 from .isolation import ledger_available
 from .protocol import lock
 
-GITHUB_SAFE_MAX_PACKS = 1800
-GITHUB_MAX_PUBLISH_FILES = 3000
-GITHUB_MAX_WALK_FILES = 4000
+GITHUB_SAFE_MAX_PACKS = github.SHARD_MAX_PACKS
+GITHUB_MAX_PUBLISH_FILES = github.MAX_PUBLISH_FILES
+GITHUB_MAX_WALK_FILES = github.MAX_WALK_FILES
 AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
 
 
 def _exceeds_github_board_limit(pack_count: int, worker_count: int) -> bool:
-    """Return True if a run would exceed github.py's publish (3,000) or walk (4,000) file ceilings."""
-    return (
-        pack_count > GITHUB_SAFE_MAX_PACKS
-        or (1 + worker_count + pack_count) > GITHUB_MAX_PUBLISH_FILES
-        or (1 + worker_count + 2 * pack_count) > GITHUB_MAX_WALK_FILES
-    )
+    """Return True if a single GitHub shard would exceed github.py's publish or walk ceilings."""
+    return github.exceeds_shard_limit(pack_count, worker_count)
 
 
 def _select_bounded_skill_state(
@@ -603,7 +599,7 @@ def auto_start(
       - agent:  single unbounded autonomous job (w01 = 100% backlog; opt-in --workers N splits evenly)
       - hybrid: parallel Agent batches (b01..bM) each subdivided into Web AI segments (w01..wN)
       - zip:    Web AI upload/download bundles (w01..wN)
-      - github: private board PR lane (bounded cleanly by GitHub's 1,800-pack / 4,000-file ceiling)
+      - github: private board PR lane (automatically sharded across safe per-shard limits when needed)
     """
     if mode not in ("agent", "zip", "github", "hybrid"):
         raise ValueError(f"Unsupported worker mode: {mode!r}")
@@ -660,7 +656,7 @@ def auto_start(
     active_lanes: list[str] | None = None
     board = None
     if is_hybrid:
-        # Defer network github.Board.verify() until after partitioning confirms GitHub fits.
+        # Defer network github.Board.verify() until after verifying there is pending work.
         active_lanes, board, warnings = _resolve_hybrid_lanes(cfg, lanes, verify_board=False)
     elif mode == "github":
         board = wizard.selected_board(cfg)
@@ -963,35 +959,18 @@ def auto_start(
         kept_pids = {pack["workpack_id"] for pack in selected_packs}
         selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
         selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
-        seg_count = sum(len(batch["segments"]) for batch in nested_batches)
-        if "github" in active_lanes:
-            if _exceeds_github_board_limit(len(selected_packs), seg_count):
+        if "github" in active_lanes and board is not None:
+            try:
+                github.Board(cfg.ops.credential_name).verify(board)
+            except (ValueError, OSError) as exc:
                 if hybrid_cfg.require_github_board or active_lanes == ["github"]:
-                    raise ValueError(
-                        f"Hybrid dispatch has {len(selected_packs)} packs across {seg_count} segments, "
-                        f"exceeding GitHub's board limit ({GITHUB_SAFE_MAX_PACKS} packs / "
-                        f"{GITHUB_MAX_WALK_FILES} files). Pass --batches N or omit 'github' from --lanes."
-                    )
+                    raise
                 warnings.append(
-                    f"GitHub lane skipped for this run ({len(selected_packs)} packs / {seg_count} segments "
-                    f"exceed GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / {GITHUB_MAX_WALK_FILES}-file "
-                    "board limit). Agent and ZIP lanes published the full backlog; pass --batches N "
-                    "to include GitHub."
+                    f"GitHub lane disabled for this run (board unavailable: {exc}). "
+                    "Continuing with remaining lanes."
                 )
                 active_lanes = [item for item in active_lanes if item != "github"]
                 board = None
-            elif board is not None:
-                try:
-                    github.Board(cfg.ops.credential_name).verify(board)
-                except (ValueError, OSError) as exc:
-                    if hybrid_cfg.require_github_board or active_lanes == ["github"]:
-                        raise
-                    warnings.append(
-                        f"GitHub lane disabled for this run (board unavailable: {exc}). "
-                        "Continuing with remaining lanes."
-                    )
-                    active_lanes = [item for item in active_lanes if item != "github"]
-                    board = None
         capacity = agent_capacity(initial_cap, selected_packs)
     elif mode == "agent":
         if target_workers is not None and target_workers > 1:
@@ -1024,27 +1003,6 @@ def auto_start(
             max_packet_bytes=ws.max_packet_bytes,
             max_packs=ws.max_packs,
         )
-        if _exceeds_github_board_limit(len(selected_packs), len(worker_groups)):
-            trimmed_groups: list[list[dict[str, Any]]] = []
-            trimmed_packs = 0
-            for grp in worker_groups:
-                if trimmed_groups and _exceeds_github_board_limit(
-                    trimmed_packs + len(grp), len(trimmed_groups) + 1
-                ):
-                    break
-                trimmed_groups.append(grp)
-                trimmed_packs += len(grp)
-            omitted = len(selected_packs) - trimmed_packs
-            worker_groups = trimmed_groups
-            selected_packs = [pack for grp in worker_groups for pack in grp]
-            kept_pids = {pack["workpack_id"] for pack in selected_packs}
-            selected_packets = {k: v for k, v in selected_packets.items() if k in kept_pids}
-            selected_assignments = {k: v for k, v in selected_assignments.items() if k in kept_pids}
-            warnings.append(
-                f"GitHub board capped this run at {len(selected_packs)} packs ({len(worker_groups)} workers; "
-                f"{omitted} remaining pack(s) deferred to stay within GitHub's {GITHUB_SAFE_MAX_PACKS}-pack / "
-                f"{GITHUB_MAX_WALK_FILES}-file board ceiling)."
-            )
         capacity = agent_capacity(initial_cap, selected_packs)
 
     with (nullcontext() if _retry else lock(manifest.operation_lock(cfg), wait_seconds=30.0)):
@@ -1097,6 +1055,13 @@ def auto_start(
             agent_extra["inbox_dir"] = str(manifest.root(cfg) / "inbox")
         if state.get("publication_sha"):
             agent_extra["publication_sha"] = state["publication_sha"]
+        if state.get("github_shards"):
+            agent_extra["github_shards"] = list(state["github_shards"].keys())
+    elif mode == "github":
+        if state.get("publication_sha"):
+            agent_extra["publication_sha"] = state["publication_sha"]
+        if state.get("github_shards"):
+            agent_extra["github_shards"] = list(state["github_shards"].keys())
     elif mode == "agent":
         jobs_root = manifest.agent_jobs_run_dir(cfg, directory, run)
         job_dir = jobs_root / run["workers"][0]["worker_id"]

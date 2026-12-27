@@ -277,6 +277,7 @@ if(!view.run){
       const sb=el("p","",sCard);
       const sHealthBadge=el("span",healthLabel(seg.health),sb,"badge "+(seg.health||"healthy"));
       el("span",seg.scopeLabel||"Ordinary Text",sb,"badge");
+      if(seg.githubShard)el("span","GitHub "+seg.githubShard,sb,"badge");
       const sActiveBadge=el("span","Active in "+batch.id+" Agent",sb,"badge running"+(seg.activeInAgent?"":" hidden"));
       const sOverlapBadge=el("span","Overlap",sb,"badge overlap"+(seg.overlap?"":" hidden"));
       const ev=el("p",seg.status,sCard,"meta"); cards[seg.id]=ev;
@@ -285,12 +286,12 @@ if(!view.run){
       const sPromptNodes=[];
       if(seg.agentPrompt||seg.zipPrompt||seg.githubPrompt||seg.githubDisabledLabel){
         const bar=el("div","",sCard,"prompt-bar");
-        if(seg.agentPrompt)copy("Copy Agent Prompt",seg.agentPrompt,bar,"primary");
-        else button("Copy Agent Prompt (N/A)",()=>{},bar,"primary",true);
-        if(seg.zipPrompt)copy("Copy ZIP Prompt",seg.zipPrompt,bar,"secondary");
-        else button("Copy ZIP Prompt (N/A)",()=>{},bar,"secondary",true);
-        if(seg.githubPrompt)copy("Copy GitHub Prompt",seg.githubPrompt,bar,"github-btn");
-        else button(seg.githubDisabledLabel||"GitHub (Not enrolled)",()=>{},bar,"github-btn",true);
+        if(seg.agentPrompt)copy("Copy Local Agent Prompt (Codex PC)",seg.agentPrompt,bar,"primary");
+        else button("Copy Local Agent Prompt (Codex PC) (N/A)",()=>{},bar,"primary",true);
+        if(seg.zipPrompt)copy("Copy Web AI ZIP Prompt",seg.zipPrompt,bar,"secondary");
+        else button("Copy Web AI ZIP Prompt (N/A)",()=>{},bar,"secondary",true);
+        if(seg.githubPrompt)copy("Copy Web AI GitHub MCP Prompt",seg.githubPrompt,bar,"github-btn");
+        else button(seg.githubDisabledLabel||"GitHub (Run: mimi dispatch --setup-board)",()=>{},bar,"github-btn",true);
         sPromptNodes.push(bar);
       }
       if(seg.zipPath)el("p","ZIP: "+seg.zipPath,sCard,"meta");
@@ -306,9 +307,9 @@ if(!view.run){
         }
       }
       const sDet=renderPromptDetails([
-        {label:"Agent Prompt (--segment "+seg.id+" inside "+batch.id+")",text:seg.agentPrompt},
-        {label:"ZIP Prompt ("+seg.id+")",text:seg.zipPrompt},
-        {label:"GitHub MCP Prompt ("+seg.id+")",text:seg.githubPrompt},
+        {label:"Local Agent Prompt (Codex PC · --segment "+seg.id+" inside "+batch.id+")",text:seg.agentPrompt},
+        {label:"Web AI ZIP Prompt ("+seg.id+")",text:seg.zipPrompt},
+        {label:"Web AI GitHub MCP Prompt ("+seg.id+(seg.githubShard?" · shard "+seg.githubShard:"")+")",text:seg.githubPrompt},
       ],sCard);
       if(sDet)sPromptNodes.push(sDet);
       if(seg.health==="collected"){for(const pn of sPromptNodes)pn.classList.add("hidden");}
@@ -326,6 +327,7 @@ if(!view.run){
     el("span",worker.scopeLabel||"Ordinary Text",badges,"badge");
     const wHealthBadge=el("span",healthLabel(worker.health),badges,"badge "+(worker.health||"healthy"));
     el("span","Built-In Self-Audit",badges,"badge");
+    if(worker.githubShard)el("span","GitHub "+worker.githubShard,badges,"badge");
     const wOverlapBadge=el("span","Overlap",badges,"badge overlap"+(worker.overlap?"":" hidden"));
     const evidence=el("p",worker.status,card,"meta"); cards[worker.id]=evidence;
     const wIssuesEl=el("ul","",card,"issues"+(worker.issues&&worker.issues.length?"":" hidden"));
@@ -477,7 +479,7 @@ const runHealthCheck=async(deep=false)=>{
     if(deep)params.push("deep=1");
     const qs=params.length?"?"+params.join("&"):"";
     const signal=typeof AbortSignal.any==="function"&&typeof AbortSignal.timeout==="function"
-      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(15000)])
+      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(ghToggle.checked?60000:15000)])
       :ctrl.signal;
     const res=await fetch(liveCfg.apiUrl+qs,{
       method:"GET",
@@ -588,7 +590,15 @@ if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSE
       const main=await tree(commit.tree.sha,epoch);
       const runs=await sub(main,"runs",epoch);
       const run=await sub(runs,view.run,epoch);
-      const responses=await sub(run,"responses",epoch);
+      const shardResponses=new Map();
+      const getResponses=async shardId=>{
+        const key=shardId||"";
+        if(shardResponses.has(key))return shardResponses.get(key);
+        const baseTree=shardId?await sub(run,shardId,epoch):run;
+        const respTree=await sub(baseTree,"responses",epoch);
+        shardResponses.set(key,respTree);
+        return respTree;
+      };
       const updated={};
       for(const worker of view.workers){
         if(view.mode==="hybrid"&&!worker.githubEnabled)continue;
@@ -596,6 +606,7 @@ if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSE
         const list=await get("/pulls?state=all&base=main&per_page=100&head="+encodeURIComponent("ImaterialC:"+branch),epoch);
         if(!Array.isArray(list)||list.length>=100)throw Error("PR listing incomplete");
         const prs=list.filter(p=>p.head.ref===branch&&p.head.repo?.id===view.board&&p.base.repo?.id===view.board);
+        const responses=await getResponses(worker.githubShard||"");
         const files=await sub(responses,worker.id,epoch);
         const names=new Set(files.filter(f=>f.type==="blob"&&f.mode==="100644").map(f=>f.path));
         const n=worker.packs.filter(pack=>names.has(pack.id+".response.json")).length;
@@ -673,9 +684,7 @@ def build_view(
     pub_lanes = list(state.get("published_lanes") or manifest.get("lanes") or (mode,))
     has_agent = mode == "agent" or (is_hybrid and "agent" in pub_lanes)
     has_zip = mode == "zip" or (is_hybrid and "zip" in pub_lanes)
-    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(
-        state.get("publication_sha")
-    )
+    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and github.is_published(state)
     jobs_root = agent_jobs_run_dir(cfg, directory, manifest) if has_agent else None
     total_batches = len(manifest.get("batches") or ()) if is_hybrid else len(manifest["workers"])
     can_prompt = bool(state.get("published")) and state["status"] != "CLOSED" and not stale
@@ -750,6 +759,8 @@ def build_view(
         if not is_hybrid:
             health_counts[health] += 1
         via = _collected_via_label(packs, receipts)
+        gh_shard_id, gh_root, gh_pub_sha = github.worker_shard_info(run, wid, state)
+        worker_has_github = has_github and bool(gh_pub_sha)
         info = {
             "id": wid,
             "scopeLabel": scope_label,
@@ -765,7 +776,8 @@ def build_view(
             "health": health,
             "issues": issues,
             "overlap": overlap,
-            "githubEnabled": has_github,
+            "githubEnabled": worker_has_github,
+            "githubShard": gh_shard_id,
         }
         if hr_w is None:
             if received_n == len(packs) and packs:
@@ -813,20 +825,19 @@ def build_view(
                     info["zipPrompt"] = zip_bundle.prompt(
                         run, wid, zip_name, inbox_dir,
                         rules_name=rules_name,
-                        has_github_lane=has_github,
-                        publication_sha=state.get("publication_sha"),
+                        has_github_lane=worker_has_github,
+                        publication_sha=gh_pub_sha if worker_has_github else None,
                         pack_count=len(packs),
                         has_skills=has_skills,
+                        github_root=gh_root if worker_has_github else None,
                     )
-                if has_github:
+                if worker_has_github:
                     info["githubPrompt"] = github.prompt(
-                        run, wid, state["publication_sha"], len(packs),
-                        has_skills=has_skills, zip_name=zip_name,
+                        run, wid, gh_pub_sha, len(packs),
+                        has_skills=has_skills, zip_name=zip_name, shard_id=gh_shard_id,
                     )
-                elif "github" in (manifest.get("lanes") or ()):
-                    info["githubDisabledLabel"] = "GitHub (Board not enrolled)"
                 else:
-                    info["githubDisabledLabel"] = "GitHub (Lane disabled)"
+                    info["githubDisabledLabel"] = "GitHub (Run: mimi dispatch --setup-board)"
             elif mode == "agent":
                 job_dir = jobs_root / wid
                 if observed.get("pending", 1):
@@ -850,10 +861,12 @@ def build_view(
                     ),
                 )
             else:
-                info["prompt"] = github.prompt(
-                    run, wid, state["publication_sha"], len(packs),
-                    has_skills=("skill_effects" in ptypes),
-                )
+                if gh_pub_sha:
+                    info["prompt"] = github.prompt(
+                        run, wid, gh_pub_sha, len(packs),
+                        has_skills=("skill_effects" in ptypes),
+                        shard_id=gh_shard_id,
+                    )
         view["workers"].append(info)
 
     if is_hybrid:

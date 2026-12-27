@@ -4,7 +4,9 @@ import ctypes
 import os
 import re
 from base64 import b64decode
+from copy import deepcopy
 from ctypes import wintypes
+from hashlib import sha1
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -14,6 +16,10 @@ from .protocol import MAX_RESPONSE, check_response, decode, digest, encode, iden
 REPO = "ImaterialC/Mimi"
 API = "https://api.github.com/repos/" + REPO
 MARKER = "MIMI_WORKER_BOARD.json"
+SHARD_MAX_PACKS = 1500
+MAX_PUBLISH_FILES = 3000
+MAX_WALK_FILES = 4000
+TREE_BATCH_MAX_ENTRIES = 300
 GIT_ID = re.compile(r"[a-f0-9]{40}")
 ENDPOINT = re.compile(
     r"(?:/git/(?:ref/heads/main|refs/heads/main|commits(?:/[a-f0-9]{40})?|"
@@ -91,8 +97,9 @@ class Board:
         request.add_header("Accept", "application/vnd.github+json")
         request.add_header("Content-Type", "application/json")
         request.add_header("X-GitHub-Api-Version", "2022-11-28")
+        timeout = 60 if method in {"POST", "PATCH"} else 15
         try:
-            with self._http.open(request, timeout=15) as response:
+            with self._http.open(request, timeout=timeout) as response:
                 raw = response.read(24 * 1024 * 1024 + 1)
         except HTTPError as exc:
             exc.close()
@@ -160,7 +167,7 @@ class Board:
                 entries.update({f"{name}/{key}": value for key, value in self.walk(child, depth=depth + 1).items()})
             else:
                 entries[name] = child
-            if len(entries) > 4000:
+            if len(entries) > MAX_WALK_FILES:
                 raise BoardError("Run exceeds board file limit")
         return entries
 
@@ -182,19 +189,41 @@ class Board:
             raise BoardError("Board enrollment pins changed")
         return identity, head, sha, tree
 
-    def publish(self, manifest, workers, attempts, remember):
-        run = identifier(manifest["run_id"], label="run_id")
+    def _publish_root(
+        self,
+        manifest,
+        run,
+        workers,
+        *,
+        root_parts,
+        attempts,
+        remember,
+        commit_message,
+        allowed_siblings=None,
+    ):
         files = public_inputs(workers)
-        if len(files) > 3000:
+        if len(files) > MAX_PUBLISH_FILES:
             raise BoardError("Run exceeds board file limit")
+        prefix = "/".join(root_parts)
         for _attempt in range(2):
             _, parent, tree_sha, tree = self.verify(manifest["board"])
-            existing = self.path(tree, "runs", run)
+            if allowed_siblings is not None:
+                run_row = self.path(tree, "runs", run)
+                if run_row is not None:
+                    if (run_row["type"], run_row["mode"]) != ("tree", "040000"):
+                        raise BoardError("Unexpected board subtree type")
+                    run_entries = self.tree(run_row["sha"])
+                    if any(
+                        name not in allowed_siblings or (child["type"], child["mode"]) != ("tree", "040000")
+                        for name, child in run_entries.items()
+                    ):
+                        raise BoardError("Unexpected board run paths")
+            existing = self.path(tree, *root_parts)
             if existing is not None:
                 verify_inputs(self, existing, files, allow_responses=True)
                 for commit in attempts:
                     if self.ancestor(commit, parent):
-                        published = self.path(self.tree(self.commit_tree(commit)), "runs", run)
+                        published = self.path(self.tree(self.commit_tree(commit)), *root_parts)
                         if published is not None:
                             verify_inputs(self, published, files, allow_responses=False)
                             return commit
@@ -203,12 +232,12 @@ class Board:
             entries = []
             size = 0
             for rel, raw in files.items():
-                entry = {"path": f"runs/{run}/{rel}", "mode": "100644", "type": "blob",
+                entry = {"path": f"{prefix}/{rel}", "mode": "100644", "type": "blob",
                          "content": raw.decode("utf-8")}
                 nbytes = len(encode(entry))
                 if nbytes > 4 * 1024 * 1024:
                     raise BoardError("A workpack exceeds the board request limit")
-                if entries and size + nbytes > 4 * 1024 * 1024:
+                if entries and (size + nbytes > 4 * 1024 * 1024 or len(entries) >= TREE_BATCH_MAX_ENTRIES):
                     tree_sha = git_id(self.request("/git/trees", method="POST",
                                                    data={"base_tree": tree_sha, "tree": entries})["sha"])
                     entries, size = [], 0
@@ -218,25 +247,109 @@ class Board:
                 tree_sha = git_id(self.request("/git/trees", method="POST",
                                                data={"base_tree": tree_sha, "tree": entries})["sha"])
             commit = git_id(self.request("/git/commits", method="POST", data={
-                "message": f"Publish worker run {run}", "parents": [parent], "tree": tree_sha,
+                "message": commit_message, "parents": [parent], "tree": tree_sha,
             })["sha"])
             _, now, current_tree, _ = self.verify(manifest["board"])
             if now != parent or current_tree != original_tree:
                 continue
-            remember(commit)
+            if remember is not None:
+                remember(commit)
             try:
                 self.request("/git/refs/heads/main", method="PATCH", data={"sha": commit, "force": False})
             except BoardError as exc:
                 if exc.status not in {None, 409, 422}:
                     raise
             _, landed, _, landed_tree = self.verify(manifest["board"])
-            row = self.path(landed_tree, "runs", run)
+            row = self.path(landed_tree, *root_parts)
             if row is not None:
                 verify_inputs(self, row, files, allow_responses=True)
                 if self.ancestor(commit, landed):
                     return commit
                 raise BoardError("Run landed without the recorded publication commit")
         raise BoardError("Board head changed during publication; resume the prepared run")
+
+    def publish(self, manifest, workers, attempts=None, remember=None, *, shard_state=None, on_shard_update=None):
+        run = identifier(manifest["run_id"], label="run_id")
+        attempt_list = list(attempts or ())
+        plan = _resolve_shard_plan(workers, batches=manifest.get("batches"), shard_state=shard_state)
+        if len(plan) == 1 and plan[0][0] is None:
+            return self._publish_root(
+                manifest,
+                run,
+                plan[0][1],
+                root_parts=("runs", run),
+                attempts=attempt_list,
+                remember=remember,
+                commit_message=f"Publish worker run {run}",
+            )
+
+        existing_shards = deepcopy(shard_state) if isinstance(shard_state, dict) else {}
+        shards_meta = {}
+        worker_map = {}
+        for shard_id, shard_workers in plan:
+            sid = identifier(shard_id, label="shard_id")
+            prev = existing_shards.get(sid) if isinstance(existing_shards.get(sid), dict) else {}
+            wids = [job["worker_id"] for _, job, _ in shard_workers]
+            pack_count = sum(len(job["packs"]) for _, job, _ in shard_workers)
+            shards_meta[sid] = {
+                "shard_id": sid,
+                "root": f"runs/{run}/{sid}",
+                "worker_ids": wids,
+                "pack_count": pack_count,
+                "publication_attempts": list(prev.get("publication_attempts") or ()),
+                "publication_sha": prev.get("publication_sha"),
+            }
+            for wid in wids:
+                worker_map[wid] = sid
+
+        allowed_siblings = set(shards_meta)
+        if on_shard_update is not None:
+            on_shard_update(deepcopy(shards_meta), dict(worker_map))
+
+        last_commit = None
+        for shard_id, shard_workers in plan:
+            sid = identifier(shard_id, label="shard_id")
+            rec = shards_meta[sid]
+            shard_attempts = list(
+                dict.fromkeys(
+                    [
+                        *(rec["publication_attempts"]),
+                        *([rec["publication_sha"]] if rec.get("publication_sha") else ()),
+                        *attempt_list,
+                    ]
+                )
+            )
+
+            def remember_shard(commit, *, _rec=rec):
+                if commit not in _rec["publication_attempts"]:
+                    _rec["publication_attempts"].append(commit)
+                if commit not in attempt_list:
+                    attempt_list.append(commit)
+                if on_shard_update is not None:
+                    on_shard_update(deepcopy(shards_meta), dict(worker_map))
+                if remember is not None:
+                    remember(commit)
+
+            shard_commit = self._publish_root(
+                manifest,
+                run,
+                shard_workers,
+                root_parts=("runs", run, sid),
+                attempts=shard_attempts,
+                remember=remember_shard,
+                commit_message=f"Publish worker run {run} shard {sid}",
+                allowed_siblings=allowed_siblings,
+            )
+            rec["publication_sha"] = shard_commit
+            if shard_commit not in rec["publication_attempts"]:
+                rec["publication_attempts"].append(shard_commit)
+            if on_shard_update is not None:
+                on_shard_update(deepcopy(shards_meta), dict(worker_map))
+            last_commit = shard_commit
+
+        if last_commit is None:
+            raise BoardError("Cannot publish an empty worker run")
+        return last_commit
 
     def ancestor(self, base, head):
         if base == head:
@@ -310,22 +423,25 @@ class Board:
             blobs[name.removeprefix(root + "/")] = merged_blob
         return merge, blobs
 
-    def observe(self, manifest, state, workers, *, target_worker_ids=None):
-        run = identifier(manifest["run_id"], label="run_id")
-        _, head, _, tree = self.verify(manifest["board"])
-        published = git_id(state["publication_sha"])
-        if not self.ancestor(published, head):
-            raise BoardError("Published board commit is outside main history")
-        row = self.path(tree, "runs", run)
-        if row is None:
-            raise BoardError("Published run is missing")
-        landed = verify_inputs(self, row, public_inputs(workers), allow_responses=True)
-        known_workers = {job["worker_id"] for _, job, _ in workers}
+    def _observe_root(
+        self,
+        run,
+        repo_id,
+        head,
+        published,
+        root_row,
+        root_prefix,
+        shard_workers,
+        target_set,
+        *,
+        shard_id=None,
+    ):
+        landed = verify_inputs(self, root_row, public_inputs(shard_workers), allow_responses=True)
+        known_workers = {job["worker_id"] for _, job, _ in shard_workers}
         if any(path.startswith("responses/") and path.split("/")[1] not in known_workers for path in landed):
             raise BoardError("Unexpected worker response directory")
-        target_set = set(target_worker_ids) if target_worker_ids is not None else known_workers
         candidates, statuses = {}, {}
-        for _, job, packets in workers:
+        for _, job, packets in shard_workers:
             worker = job["worker_id"]
             if worker not in target_set:
                 continue
@@ -335,24 +451,28 @@ class Board:
             expected = {prefix + packet["workpack_id"] + ".response.json": packet for packet in packets}
             if set(actual) - set(expected):
                 raise BoardError(f"{worker}: unexpected response paths")
-            pr, open_pr = self.delivery_pr(branch, worker, manifest["board"]["repo_id"])
+            pr, open_pr = self.delivery_pr(branch, worker, repo_id)
             if pr is None and not actual:
-                statuses[worker] = (
+                status = (
                     {"delivery": "PR open", "pr": open_pr} if open_pr
                     else {"delivery": "Awaiting verified delivery"}
                 )
+                if shard_id is not None:
+                    status["shard_id"] = shard_id
+                statuses[worker] = status
                 continue
             if pr is None:
                 raise BoardError(f"{worker}: response files lack merged PR provenance")
-            root = f"runs/{run}"
-            merge, blobs = self.landed_pr(pr, published, head, root, expected)
+            merge, blobs = self.landed_pr(pr, published, head, root_prefix, expected)
             correction, correction_open = self.delivery_pr(
-                branch + "-correction", worker, manifest["board"]["repo_id"],
+                branch + "-correction", worker, repo_id,
             )
             fixes = {}
             corrected_merge = None
             if correction is not None:
-                corrected_merge, fixes = self.landed_pr(correction, merge, head, root, expected, correction=True)
+                corrected_merge, fixes = self.landed_pr(
+                    correction, merge, head, root_prefix, expected, correction=True,
+                )
                 blobs.update(fixes)
             for rel, packet in expected.items():
                 blob = blobs[rel]
@@ -365,15 +485,255 @@ class Board:
                     reply = check_response(raw, packet)
                 except (ValueError, KeyError, TypeError) as exc:
                     raise BoardError(f"PR #{number}, {rel}: {exc}") from exc
-                candidates[packet["workpack_id"]] = [(raw, reply, {
+                prov = {
                     "worker_id": worker, "main_sha": head, "pr": number, "correction": fixed,
                     "merge_sha": corrected_merge if fixed else merge,
-                })]
-            statuses[worker] = {
+                }
+                if shard_id is not None:
+                    prov["shard_id"] = shard_id
+                candidates[packet["workpack_id"]] = [(raw, reply, prov)]
+            status = {
                 "delivery": "Correction PR open" if correction_open else "Landed and verified",
                 "pr": correction_open or (correction or pr)["number"], "complete_packs": len(expected),
             }
+            if shard_id is not None:
+                status["shard_id"] = shard_id
+            statuses[worker] = status
         return candidates, statuses
+
+    def observe(self, manifest, state, workers, *, target_worker_ids=None):
+        run = identifier(manifest["run_id"], label="run_id")
+        _, head, _, tree = self.verify(manifest["board"])
+        known_workers = {job["worker_id"] for _, job, _ in workers}
+        target_set = set(target_worker_ids) if target_worker_ids is not None else known_workers
+        shards_meta = state.get("github_shards") if isinstance(state, dict) else None
+        if not shards_meta:
+            published = git_id(state["publication_sha"])
+            if not self.ancestor(published, head):
+                raise BoardError("Published board commit is outside main history")
+            row = self.path(tree, "runs", run)
+            if row is None:
+                raise BoardError("Published run is missing")
+            return self._observe_root(
+                run,
+                manifest["board"]["repo_id"],
+                head,
+                published,
+                row,
+                f"runs/{run}",
+                workers,
+                target_set,
+            )
+
+        if not isinstance(shards_meta, dict):
+            raise BoardError("Invalid GitHub shard state")
+        if state.get("publication_sha"):
+            top_published = git_id(state["publication_sha"])
+            if not self.ancestor(top_published, head):
+                raise BoardError("Published board commit is outside main history")
+        run_row = self.path(tree, "runs", run)
+        if run_row is None:
+            raise BoardError("Published run is missing")
+        if (run_row["type"], run_row["mode"]) != ("tree", "040000"):
+            raise BoardError("Unexpected board subtree type")
+        run_entries = self.tree(run_row["sha"])
+
+        by_wid = {item[1]["worker_id"]: item for item in workers}
+        seen_workers = set()
+        shard_specs = []
+        for raw_sid, rec in shards_meta.items():
+            sid = identifier(raw_sid, label="shard_id")
+            if not isinstance(rec, dict) or not isinstance(rec.get("worker_ids"), list) or not rec["worker_ids"]:
+                raise BoardError(f"Invalid GitHub shard record for {sid}")
+            shard_workers = []
+            for wid in rec["worker_ids"]:
+                if wid not in by_wid or wid in seen_workers:
+                    raise BoardError(f"GitHub shard {sid} references unknown or duplicate worker {wid!r}")
+                seen_workers.add(wid)
+                shard_workers.append(by_wid[wid])
+            expected_root = f"runs/{run}/{sid}"
+            if rec.get("root") not in (None, expected_root):
+                raise BoardError(f"GitHub shard {sid} root differs from expected path")
+            shard_specs.append((sid, rec, shard_workers, expected_root))
+        if seen_workers != known_workers:
+            raise BoardError("GitHub shard state does not cover all assigned workers")
+
+        expected_sids = {sid for sid, _, _, _ in shard_specs}
+        if any(
+            name not in expected_sids or (child["type"], child["mode"]) != ("tree", "040000")
+            for name, child in run_entries.items()
+        ):
+            raise BoardError("Unexpected board run paths")
+
+        candidates, statuses = {}, {}
+        for sid, rec, shard_workers, expected_root in shard_specs:
+            shard_wids = {job["worker_id"] for _, job, _ in shard_workers}
+            if not (shard_wids & target_set):
+                continue
+            shard_published = git_id(rec.get("publication_sha"))
+            if not self.ancestor(shard_published, head):
+                raise BoardError(f"Published board commit for shard {sid} is outside main history")
+            shard_row = run_entries.get(sid)
+            if shard_row is None:
+                raise BoardError(f"Published run shard {sid} is missing")
+            s_cands, s_statuses = self._observe_root(
+                run,
+                manifest["board"]["repo_id"],
+                head,
+                shard_published,
+                shard_row,
+                expected_root,
+                shard_workers,
+                target_set,
+                shard_id=sid,
+            )
+            candidates.update(s_cands)
+            statuses.update(s_statuses)
+        return candidates, statuses
+
+
+def exceeds_shard_limit(pack_count: int, worker_count: int) -> bool:
+    """Return True if a single shard exceeds safe pack, publish-file, or walk-file limits."""
+    return (
+        pack_count > SHARD_MAX_PACKS
+        or (1 + worker_count + pack_count) > MAX_PUBLISH_FILES
+        or (1 + worker_count + 2 * pack_count) > MAX_WALK_FILES
+    )
+
+
+def plan_shards(workers, *, batches=None):
+    """Partition workers into contiguous GitHub shards within safe per-shard limits.
+
+    Returns ``[(None, list(workers))]`` when the entire dispatch fits within a single
+    shard (preserving the classic ``runs/<run_id>/`` layout), or
+    ``[("g01", [...]), ("g02", [...]), ...]`` when sharding is required.
+    """
+    ordered = list(workers)
+    if not ordered:
+        raise BoardError("Cannot publish an empty worker run")
+    total_packs = sum(len(job["packs"]) for _, job, _ in ordered)
+    if not exceeds_shard_limit(total_packs, len(ordered)):
+        return [(None, ordered)]
+
+    units = []
+    if batches:
+        by_wid = {item[1]["worker_id"]: item for item in ordered}
+        seen = set()
+        for batch in batches:
+            wids = [wid for wid in (batch.get("worker_ids") or ()) if wid in by_wid and wid not in seen]
+            if not wids:
+                continue
+            seen.update(wids)
+            batch_items = [by_wid[wid] for wid in wids]
+            batch_packs = sum(len(job["packs"]) for _, job, _ in batch_items)
+            if not exceeds_shard_limit(batch_packs, len(batch_items)):
+                units.append(batch_items)
+            else:
+                for item in batch_items:
+                    units.append([item])
+        for item in ordered:
+            if item[1]["worker_id"] not in seen:
+                units.append([item])
+    else:
+        units = [[item] for item in ordered]
+
+    for unit in units:
+        u_packs = sum(len(job["packs"]) for _, job, _ in unit)
+        if exceeds_shard_limit(u_packs, len(unit)):
+            wid = unit[0][1]["worker_id"]
+            raise BoardError(
+                f"{wid}: worker has {u_packs} pack(s), exceeding the per-shard GitHub board limit "
+                f"({SHARD_MAX_PACKS} packs / {MAX_WALK_FILES} files)"
+            )
+
+    grouped = []
+    cur = []
+    cur_packs = 0
+    for unit in units:
+        u_packs = sum(len(job["packs"]) for _, job, _ in unit)
+        if cur and exceeds_shard_limit(cur_packs + u_packs, len(cur) + len(unit)):
+            grouped.append(cur)
+            cur = []
+            cur_packs = 0
+        cur.extend(unit)
+        cur_packs += u_packs
+    if cur:
+        grouped.append(cur)
+
+    if len(grouped) == 1:
+        return [(None, grouped[0])]
+    return [(f"g{idx:02d}", grp) for idx, grp in enumerate(grouped, 1)]
+
+
+def _resolve_shard_plan(workers, *, batches=None, shard_state=None):
+    ordered = list(workers)
+    if not ordered:
+        raise BoardError("Cannot publish an empty worker run")
+    if not shard_state:
+        return plan_shards(ordered, batches=batches)
+    if not isinstance(shard_state, dict):
+        raise BoardError("Invalid GitHub shard state")
+    by_wid = {item[1]["worker_id"]: item for item in ordered}
+    seen = set()
+    plan = []
+    for raw_sid, rec in shard_state.items():
+        sid = identifier(raw_sid, label="shard_id")
+        if not isinstance(rec, dict) or not isinstance(rec.get("worker_ids"), list) or not rec["worker_ids"]:
+            raise BoardError(f"Invalid GitHub shard record for {sid}")
+        shard_workers = []
+        for wid in rec["worker_ids"]:
+            if wid not in by_wid or wid in seen:
+                raise BoardError(f"GitHub shard {sid} references unknown or duplicate worker {wid!r}")
+            seen.add(wid)
+            shard_workers.append(by_wid[wid])
+        pack_count = sum(len(job["packs"]) for _, job, _ in shard_workers)
+        if exceeds_shard_limit(pack_count, len(shard_workers)):
+            raise BoardError(f"GitHub shard {sid} exceeds per-shard board limit")
+        plan.append((sid, shard_workers))
+    if seen != set(by_wid):
+        raise BoardError("GitHub shard state does not cover all assigned workers")
+    return plan
+
+
+def is_published(state) -> bool:
+    """Return True if GitHub publication completed (unsharded or all shards landed)."""
+    if not isinstance(state, dict):
+        return False
+    shards = state.get("github_shards")
+    if isinstance(shards, dict) and shards:
+        return all(
+            isinstance(rec, dict) and bool(rec.get("publication_sha"))
+            for rec in shards.values()
+        )
+    return bool(state.get("publication_sha"))
+
+
+def worker_shard_info(run_id, worker_id, state):
+    """Return (shard_id_or_None, root_path, publication_sha_or_None) for a worker."""
+    run = identifier(run_id, label="run_id")
+    worker = identifier(worker_id, label="worker_id")
+    shards = state.get("github_shards") if isinstance(state, dict) else None
+    if isinstance(shards, dict) and shards:
+        worker_map = state.get("worker_github_shards") or {}
+        shard_id = worker_map.get(worker)
+        if shard_id is None:
+            for sid, rec in shards.items():
+                if isinstance(rec, dict) and worker in (rec.get("worker_ids") or ()):
+                    shard_id = sid
+                    break
+        if shard_id is not None and shard_id in shards and isinstance(shards[shard_id], dict):
+            sid = identifier(shard_id, label="shard_id")
+            rec = shards[shard_id]
+            root = rec.get("root") or f"runs/{run}/{sid}"
+            return sid, root, rec.get("publication_sha")
+        return None, f"runs/{run}", None
+    pub_sha = state.get("publication_sha") if isinstance(state, dict) else None
+    return None, f"runs/{run}", pub_sha
+
+
+def git_blob_sha(raw: bytes) -> str:
+    """Compute the standard Git blob SHA-1 object ID for raw bytes."""
+    return sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
 
 
 def public_inputs(workers):
@@ -389,14 +749,24 @@ def public_inputs(workers):
 def verify_inputs(board, row, files, *, allow_responses):
     paths = board.walk(row)
     for path, raw in files.items():
-        if path not in paths or digest(board.blob(paths[path])) != digest(raw):
+        entry = paths.get(path)
+        if (
+            entry is None
+            or entry.get("mode") != "100644"
+            or entry.get("type") != "blob"
+            or entry.get("size") != len(raw)
+            or entry.get("sha") != git_blob_sha(raw)
+        ):
             raise BoardError("Board published inputs differ from frozen bytes")
     if any(name not in files and (not allow_responses or not name.startswith("responses/")) for name in paths):
         raise BoardError("Unexpected board run paths")
     return paths
 
 
-def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None):
+def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None, shard_id=None):
+    run_id = identifier(run, label="run_id")
+    worker_id = identifier(worker, label="worker_id")
+    root = f"runs/{run_id}/{identifier(shard_id, label='shard_id')}" if shard_id else f"runs/{run_id}"
     skill_note = (
         ' For skill_effects packs, return {"id":"<ID>","clause_en":["..."]} '
         "(ordered clauses — Mimi assembles Cast time, bullets, and DB metrics on collection)."
@@ -409,11 +779,12 @@ def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None):
         else ""
     )
     return (
+        "@GitHub MCP Server\n"
         f"MODE: TRANSLATION ONLY. Do NOT write code, helper scripts, plans, or external reports. "
-        f"Use GitHub MCP in {REPO} at {publication}. Read runs/{run}/WORKER_RULES.md "
-        f"and runs/{run}/assignments/{worker}.json.{zip_note} Create or resume worker/{run}/{worker} "
+        f"Use GitHub MCP in {REPO} at {publication}. Read {root}/WORKER_RULES.md "
+        f"and {root}/assignments/{worker_id}.json.{zip_note} Create or resume worker/{run_id}/{worker_id} "
         f"at the pinned commit. Translate exactly {count} assigned packs.{skill_note} Commit only "
-        f"runs/{run}/responses/{worker}/<pack>.response.json. Check all bindings, IDs and "
+        f"{root}/responses/{worker_id}/<pack>.response.json. Check all bindings, IDs and "
         "the full branch diff. Open or reuse one PR to main for this assignment. "
         "Leave it open for the maintainer to review and merge. Report the PR link and any blocker. "
         "Never push directly to main, force-push, edit other jobs or bypass checks."

@@ -1531,9 +1531,7 @@ def inspect_dispatch_health_with_context(
     pub_lanes = list(state.get("published_lanes") or run.get("lanes") or (mode,))
     has_agent = mode == "agent" or (is_hybrid and "agent" in pub_lanes)
     has_zip = mode == "zip" or (is_hybrid and "zip" in pub_lanes)
-    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and bool(
-        state.get("publication_sha")
-    )
+    has_github = (mode == "github" or (is_hybrid and "github" in pub_lanes)) and github.is_published(state)
     is_published = bool(state.get("published")) and state.get("status") != "CLOSED"
 
     global_issues: list[str] = []

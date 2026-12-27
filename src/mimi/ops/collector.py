@@ -114,6 +114,8 @@ def _merge_hybrid_progress(manifest, target_segs, agent_prog, zip_prog, gh_prog,
             info["pr"] = gp["pr"]
         if gp and gp.get("delivery"):
             info["github_delivery"] = gp["delivery"]
+        if gp and gp.get("shard_id"):
+            info["github_shard"] = gp["shard_id"]
         if zp and zp.get("delivery"):
             info["zip_delivery"] = zp["delivery"]
         if ap and (ap.get("running") or ap.get("busy")):
@@ -237,7 +239,7 @@ def observe(
                     "delivery": "ZIP ready in inbox" if count else "Awaiting ZIP",
                 }
 
-        if "github" in active_lanes and state.get("publication_sha"):
+        if "github" in active_lanes and github.is_published(state):
             try:
                 g_cands, gh_prog = github.Board(cfg.ops.credential_name).observe(
                     manifest, state, workers, target_worker_ids=target_segs,

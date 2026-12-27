@@ -183,6 +183,7 @@ def prompt(
     publication_sha=None,
     pack_count=0,
     has_skills=False,
+    github_root=None,
 ):
     returned = f"{run}_{worker}_responses.zip"
     skill_note = (
@@ -191,9 +192,10 @@ def prompt(
         if has_skills
         else ""
     )
+    gh_root = github_root or f"runs/{run}"
     remote_note = (
         f" If you also have GitHub write access to ImaterialC/Mimi, you may alternatively commit only "
-        f"runs/{run}/responses/{worker}/<pack>.response.json to branch worker/{run}/{worker}"
+        f"{gh_root}/responses/{worker}/<pack>.response.json to branch worker/{run}/{worker}"
         + (f" at {publication_sha}" if publication_sha else "")
         + " and open one PR to main instead of returning a ZIP."
         if has_github_lane
