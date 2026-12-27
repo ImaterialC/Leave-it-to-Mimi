@@ -105,7 +105,7 @@ def release(cfg):
 def selected_board(cfg):
     path = safe_path(manifest.root(cfg), "dispatch", "board.json")
     if not path.exists():
-        raise ValueError("Enroll the private worker board with dispatch --setup-board")
+        raise ValueError("Enroll the worker board with dispatch --setup-board")
     pinned = decode(read(path))
     if cfg.ops.board_id is not None and cfg.ops.board_id != pinned["repo_id"]:
         raise ValueError("Configured board repository ID differs from local enrollment")
@@ -113,12 +113,17 @@ def selected_board(cfg):
 
 
 def setup_board(cfg, args):
-    identity, _, _, _ = github.Board(cfg.ops.credential_name).verify()
-    if cfg.ops.board_id is not None and cfg.ops.board_id != identity["repo_id"]:
-        raise ValueError("Configured board ID differs from authenticated repository ID")
-    if not (args.yes or confirm(f"Enroll {github.REPO} repository ID {identity['repo_id']}?")):
+    if cfg.ops.board_id is not None and cfg.ops.board_id != github.REPO_ID:
+        raise ValueError("Configured board ID differs from pinned repository ID")
+    question = (
+        f"Enroll {github.REPO} (ID {github.REPO_ID}) and create {github.MARKER} "
+        "on main if missing? Published workpacks may be publicly visible."
+    )
+    if not (args.yes or confirm(question)):
         return 0, {"status": "Cancelled"}
-    atomic(safe_path(manifest.root(cfg), "dispatch", "board.json"), encode(identity))
+    path = safe_path(manifest.root(cfg), "dispatch", "board.json")
+    identity, _, _, _ = github.Board(cfg.ops.credential_name).verify(create_missing=True)
+    atomic(path, encode(identity))
     return 0, {"status": "Enrolled", "board_id": identity["repo_id"]}
 
 

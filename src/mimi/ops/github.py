@@ -1,9 +1,10 @@
-"""Fixed private board publication and merged-PR intake."""
+"""Pinned worker board publication and merged-PR intake."""
 
 import ctypes
 import os
 import re
-from base64 import b64decode
+import subprocess
+from base64 import b64decode, b64encode
 from copy import deepcopy
 from ctypes import wintypes
 from hashlib import sha1
@@ -14,8 +15,12 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 from .protocol import MAX_RESPONSE, check_response, decode, digest, encode, identifier, read
 
 REPO = "ImaterialC/Mimi"
+REPO_ID = 1487799275
 API = "https://api.github.com/repos/" + REPO
 MARKER = "MIMI_WORKER_BOARD.json"
+MARKER_V1 = {"protocol": "mimi-worker-board", "version": 1}
+TOKEN = re.compile(r"[A-Za-z0-9_]{20,300}")
+TOKEN_ENV = ("MIMI_GITHUB_TOKEN", "GITHUB_TOKEN", "GH_TOKEN")
 SHARD_MAX_PACKS = 1500
 MAX_PUBLISH_FILES = 3000
 MAX_WALK_FILES = 4000
@@ -39,9 +44,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def credential(name):
+def _windows_credential(name):
     if os.name != "nt" or not name:
-        raise BoardError("Set a dedicated Windows Credential Manager credential name")
+        return ""
 
     class Credential(ctypes.Structure):
         _fields_ = [
@@ -60,21 +65,61 @@ def credential(name):
     advapi.CredFree.argtypes = [ctypes.c_void_p]
     advapi.CredFree.restype = None
     if not advapi.CredReadW(name, 1, 0, ctypes.byref(ptr)):
-        raise BoardError("Board credential is unavailable")
+        return ""
     try:
         blob = ctypes.string_at(ptr.contents.CredentialBlob, ptr.contents.CredentialBlobSize)
-        try:
-            token = blob.decode("ascii")
-            if "\x00" in token:
-                token = blob.decode("utf-16le")
-        except UnicodeError:
-            raise BoardError("Board credential encoding is invalid") from None
-        token = token.rstrip("\x00")
-        if not re.fullmatch(r"[A-Za-z0-9_]{20,300}", token):
-            raise BoardError("Board credential format is invalid")
-        return token
+        return blob.decode("utf-16le" if b"\x00" in blob else "ascii").rstrip("\x00")
     finally:
         advapi.CredFree(ptr)
+
+
+def _auth_output(command, payload=b""):
+    env = os.environ.copy()
+    # Invalid overrides must not mask stored credentials or reach helpers.
+    for key in (*TOKEN_ENV, "GIT_ASKPASS", "SSH_ASKPASS", "GH_DEBUG"):
+        env.pop(key, None)
+    for key in tuple(env):
+        if key.startswith(("GIT_TRACE", "GCM_TRACE")):
+            del env[key]
+    env.update(GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never", GH_PROMPT_DISABLED="1")
+    try:
+        result = subprocess.run(
+            command, input=payload, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            env=env, timeout=15, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return b""
+    return result.stdout if result.returncode == 0 else b""
+
+
+def credential(name):
+    try:
+        token = _windows_credential(name)
+    except (OSError, UnicodeError):
+        token = ""
+    if TOKEN.fullmatch(token):
+        return token
+    for key in TOKEN_ENV:
+        token = os.environ.get(key, "")
+        if TOKEN.fullmatch(token):
+            return token
+    output = _auth_output(
+        ["git", "-c", "core.askPass=", "credential", "fill"],
+        b"protocol=https\nhost=github.com\n\n",
+    )
+    for line in output.splitlines():
+        if line.startswith(b"password="):
+            token = line.removeprefix(b"password=").decode("ascii", "replace")
+            if TOKEN.fullmatch(token):
+                return token
+    output = _auth_output(["gh", "auth", "token", "--hostname", "github.com"])
+    token = output.rstrip(b"\r\n").decode("ascii", "replace")
+    if TOKEN.fullmatch(token):
+        return token
+    raise BoardError(
+        "Board credential is unavailable. Sign in to Git for github.com, run gh auth login, "
+        "or set MIMI_GITHUB_TOKEN with access to ImaterialC/Mimi."
+    )
 
 
 def git_id(value):
@@ -89,7 +134,9 @@ class Board:
         self._http = build_opener(ProxyHandler({}), NoRedirect())
 
     def request(self, endpoint="", *, query=None, method="GET", data=None):
-        if not ENDPOINT.fullmatch(endpoint):
+        if not ENDPOINT.fullmatch(endpoint) and not (
+            method == "PUT" and endpoint == "/contents/" + MARKER
+        ):
             raise BoardError("Endpoint is outside the worker-board allowlist")
         url = API + endpoint + ("?" + urlencode(query) if query else "")
         request = Request(url, data=None if data is None else encode(data), method=method)
@@ -97,7 +144,7 @@ class Board:
         request.add_header("Accept", "application/vnd.github+json")
         request.add_header("Content-Type", "application/json")
         request.add_header("X-GitHub-Api-Version", "2022-11-28")
-        timeout = 60 if method in {"POST", "PATCH"} else 15
+        timeout = 60 if method in {"POST", "PATCH", "PUT"} else 15
         try:
             with self._http.open(request, timeout=timeout) as response:
                 raw = response.read(24 * 1024 * 1024 + 1)
@@ -113,12 +160,14 @@ class Board:
     def identity(self, pinned=None):
         repo = self.request()
         if (
-            repo.get("full_name") != REPO or repo.get("private") is not True
-            or repo.get("visibility") != "private" or repo.get("archived") is not False
+            repo.get("full_name") != REPO or repo.get("id") != REPO_ID
+            or repo.get("visibility") not in ("public", "private")
+            or repo.get("private") is not (repo["visibility"] == "private")
+            or repo.get("archived") is not False
             or repo.get("default_branch") != "main" or type(repo.get("id")) is not int
             or pinned is not None and repo["id"] != pinned["repo_id"]
         ):
-            raise BoardError("Board is not the enrolled private repository on main")
+            raise BoardError("Board identity differs from the pinned repository on main")
         return repo["id"]
 
     def head(self):
@@ -171,20 +220,31 @@ class Board:
                 raise BoardError("Run exceeds board file limit")
         return entries
 
-    def verify(self, pinned=None):
+    def verify(self, pinned=None, *, create_missing=False):
         repo_id = self.identity(pinned)
         head = self.head()
         sha = self.commit_tree(head)
         tree = self.tree(sha)
-        if not {"README.md", MARKER} <= tree.keys() or set(tree) - {"README.md", MARKER, "runs"}:
-            raise BoardError("Board root requires a reviewed README, marker and optional runs directory")
         if "runs" in tree and (tree["runs"]["type"], tree["runs"]["mode"]) != ("tree", "040000"):
             raise BoardError("Board runs must be a regular directory")
+        readme = digest(self.blob(tree["README.md"])) if "README.md" in tree else None
+        if MARKER not in tree:
+            if not create_missing or pinned is not None:
+                raise BoardError(f"Missing {MARKER}. Run dispatch --setup-board")
+            if any(path.casefold() == MARKER.casefold() for path in tree):
+                raise BoardError("Board marker path has conflicting capitalization")
+            raw = encode(MARKER_V1)
+            # Omitting sha makes this create-only, even if another setup wins the race.
+            self.request("/contents/" + MARKER, method="PUT", data={
+                "message": "Initialize Mimi worker board", "branch": "main",
+                "content": b64encode(raw).decode("ascii"),
+            })
+            return self.verify({"repo_id": repo_id, "marker_sha256": digest(raw), "readme_sha256": readme})
         marker = self.blob(tree[MARKER], 32768)
-        if decode(marker) != {"protocol": "mimi-worker-board", "version": 1}:
+        content = decode(marker)
+        if content != MARKER_V1 or type(content["version"]) is not int:
             raise BoardError("Board marker content is invalid")
-        identity = {"repo_id": repo_id, "marker_sha256": digest(marker),
-                    "readme_sha256": digest(self.blob(tree["README.md"], 32768))}
+        identity = {"repo_id": repo_id, "marker_sha256": digest(marker), "readme_sha256": readme}
         if pinned is not None and identity != pinned:
             raise BoardError("Board enrollment pins changed")
         return identity, head, sha, tree
@@ -378,7 +438,7 @@ class Board:
             full = self.request(f"/pulls/{number}")
             if (
                 full["head"]["ref"] != branch or (full["head"].get("repo") or {}).get("id") != repo_id
-                or full["base"]["ref"] != "main" or full["base"]["repo"]["id"] != repo_id
+                or full["base"]["ref"] != "main" or (full["base"].get("repo") or {}).get("id") != repo_id
             ):
                 raise BoardError(f"{worker}: PR repository or ref differs from assignment")
             if full.get("merged_at"):
@@ -391,14 +451,16 @@ class Board:
 
     def landed_pr(self, pr, base, head, root, expected, *, correction=False):
         number = pr["number"]
+        merger = pr.get("merged_by")
+        login = merger.get("login") if isinstance(merger, dict) else None
+        if not isinstance(login, str) or login.casefold() != "imaterialc":
+            raise BoardError(f"PR #{number}: delivery requires a maintainer merge by ImaterialC")
         merge = git_id(pr["merge_commit_sha"])
         tip = git_id(pr["head"]["sha"])
         if merge == base or not all((
             self.ancestor(merge, head), self.ancestor(base, tip), self.ancestor(base, merge),
         )):
             raise BoardError(f"PR #{number}: outside the pinned histories")
-        if correction and (pr.get("merged_by") or {}).get("login", "").casefold() != "imaterialc":
-            raise BoardError(f"PR #{number}: correction requires a maintainer merge")
         diff = list(self.pages(f"/pulls/{number}/files", {}, 31))
         names = {item["filename"] for item in diff}
         allowed = {f"{root}/{name}" for name in expected}
