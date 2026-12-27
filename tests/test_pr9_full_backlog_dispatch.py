@@ -151,10 +151,10 @@ def test_partition_nested_hybrid_none_is_truly_unlimited_and_even_workers() -> N
     assert [p["workpack_id"] for g in even for p in g] == [p["workpack_id"] for p in packs]
 
 
-def test_github_board_limit_helper_catches_walk_file_ceiling() -> None:
-    assert not auto_flow._exceeds_github_board_limit(1686, 144)
-    assert auto_flow._exceeds_github_board_limit(1801, 10)
-    assert auto_flow._exceeds_github_board_limit(1790, 450)
+def test_github_board_limit_helper_uses_shard_ceiling() -> None:
+    assert not auto_flow._exceeds_github_board_limit(1500, 144)
+    assert auto_flow._exceeds_github_board_limit(1501, 10)
+    assert auto_flow._exceeds_github_board_limit(1500, 1500)
     assert auto_flow._exceeds_github_board_limit(1500, 1500)
 
 
@@ -273,7 +273,7 @@ def test_auto_start_hybrid_full_backlog_scoped_collect_and_health_caches(
             assert body["overall"] == "healthy"
 
 
-def test_auto_start_zip_full_backlog_and_hybrid_github_autoskip(
+def test_auto_start_zip_full_backlog_and_hybrid_github_lane_stays_enabled(
     pr9_cfg, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     cfg = pr9_cfg
@@ -289,15 +289,33 @@ def test_auto_start_zip_full_backlog_and_hybrid_github_autoskip(
         json.dumps({"repo_id": 12345, "marker_sha256": "a" * 64, "readme_sha256": "b" * 64}),
         encoding="utf-8",
     )
-    monkeypatch.setattr(auto_flow, "_exceeds_github_board_limit", lambda p, w: True)
+    class ReachableBoard:
+        def __init__(self, _credential_name):
+            pass
 
+        def verify(self, pinned=None):
+            return pinned, "head", "tree", {}
+
+        def publish(self, _run, _workers, *_args, **_kwargs):
+            return "f" * 40
+
+    monkeypatch.setattr(auto_flow.github, "Board", ReachableBoard)
     hres = auto_flow.auto_start(cfg, mode="hybrid", lanes=["agent", "zip", "github"], open_browser=False)
-    assert hres["lanes"] == ["agent", "zip"]
-    assert any("GitHub lane skipped" in w for w in hres["warnings"])
+    assert hres["lanes"] == ["agent", "zip", "github"]
+    assert hres["publication_sha"] == "f" * 40
+    assert not any("GitHub lane skipped" in w for w in hres["warnings"])
+    dashboard_path = Path(hres["dashboard"])
+    rendered = dashboard_path.read_text(encoding="utf-8")
+    assert "Copy Local Agent Prompt (Codex PC)" in rendered
+    assert "Copy Web AI ZIP Prompt" in rendered
+    assert "Copy Web AI GitHub MCP Prompt" in rendered
+    report = health.inspect_dispatch_health(cfg, check_github=False)
+    assert report["overall"] == "healthy"
 
     wizard.release(cfg)
     strict_cfg = replace(cfg, ops=replace(cfg.ops, hybrid=replace(cfg.ops.hybrid, require_github_board=True)))
-    with pytest.raises(ValueError, match="exceeding GitHub's board limit"):
+    monkeypatch.setattr(auto_flow.github, "Board", Mock(side_effect=auto_flow.github.BoardError("offline")))
+    with pytest.raises(ValueError, match="offline"):
         auto_flow.auto_start(strict_cfg, mode="hybrid", lanes=["agent", "zip", "github"], open_browser=False)
 
 

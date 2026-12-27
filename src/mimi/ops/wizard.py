@@ -122,14 +122,46 @@ def setup_board(cfg, args):
     return 0, {"status": "Enrolled", "board_id": identity["repo_id"]}
 
 
+def _publish_github_lane(cfg, directory, run, workers, state_box):
+    def remember(commit):
+        cur = state_box[0]
+        previous = list(cur.get("publication_attempts", []))
+        if commit not in previous:
+            previous.append(commit)
+        state_box[0] = save_state(directory, cur, publication_attempts=previous)
+
+    def update_shards(shards_meta, worker_map):
+        state_box[0] = save_state(
+            directory,
+            state_box[0],
+            github_shards=shards_meta,
+            worker_github_shards=worker_map,
+        )
+
+    pub_sha = github.Board(cfg.ops.credential_name).publish(
+        run,
+        workers,
+        list(state_box[0].get("publication_attempts", [])),
+        remember,
+        shard_state=state_box[0].get("github_shards"),
+        on_shard_update=update_shards,
+    )
+    changes: dict[str, Any] = {"publication_sha": pub_sha}
+    if state_box[0].get("github_shards"):
+        changes["github_shards"] = state_box[0]["github_shards"]
+        changes["worker_github_shards"] = state_box[0].get("worker_github_shards") or {}
+    return changes
+
+
 def publish(cfg, directory, run, state):
     if state.get("published"):
         return state
     workers = [manifest.frozen_worker_header(directory, worker) for worker in run["workers"]]
+    state_box = [state]
     try:
         if run["mode"] == "hybrid":
             active_lanes = list(run.get("lanes") or ("agent", "zip", "github"))
-            published_lanes = list(state.get("published_lanes") or ())
+            published_lanes = list(state_box[0].get("published_lanes") or ())
             changes: dict[str, Any] = {}
             if "agent" in active_lanes and "agent" not in published_lanes:
                 b_assigns = [manifest.frozen_batch_header(directory, batch) for batch in (run.get("batches") or ())]
@@ -142,26 +174,20 @@ def publish(cfg, directory, run, state):
                     hybrid_mode=True,
                 )
                 published_lanes.append("agent")
-                state = save_state(directory, state, published_lanes=published_lanes)
+                state_box[0] = save_state(directory, state_box[0], published_lanes=published_lanes)
             if "zip" in active_lanes and "zip" not in published_lanes:
                 artifacts = zip_bundle.publish(directory, workers)
                 safe_path(manifest.root(cfg), "inbox").mkdir(parents=True, exist_ok=True)
                 published_lanes.append("zip")
                 changes["artifacts"] = artifacts
-                state = save_state(directory, state, published_lanes=published_lanes, artifacts=artifacts)
+                state_box[0] = save_state(directory, state_box[0], published_lanes=published_lanes, artifacts=artifacts)
             if "github" in active_lanes and "github" not in published_lanes:
                 if selected_board(cfg) != run["board"]:
                     raise ValueError("Local board enrollment changed")
-                def remember_hybrid(commit):
-                    nonlocal state
-                    previous = state.get("publication_attempts", [])
-                    state = save_state(directory, state, publication_attempts=[*previous, commit])
-                pub_sha = github.Board(cfg.ops.credential_name).publish(
-                    run, workers, state.get("publication_attempts", []), remember_hybrid,
-                )
+                gh_changes = _publish_github_lane(cfg, directory, run, workers, state_box)
                 published_lanes.append("github")
-                changes["publication_sha"] = pub_sha
-                state = save_state(directory, state, published_lanes=published_lanes, publication_sha=pub_sha)
+                changes.update(gh_changes)
+                state_box[0] = save_state(directory, state_box[0], published_lanes=published_lanes, **gh_changes)
             changes["published_lanes"] = published_lanes
         elif run["mode"] == "agent":
             agent_job.publish(
@@ -178,18 +204,13 @@ def publish(cfg, directory, run, state):
         else:
             if selected_board(cfg) != run["board"]:
                 raise ValueError("Local board enrollment changed")
-            def remember(commit):
-                nonlocal state
-                previous = state.get("publication_attempts", [])
-                state = save_state(directory, state, publication_attempts=[*previous, commit])
-
-            changes = {"publication_sha": github.Board(cfg.ops.credential_name).publish(
-                run, workers, state.get("publication_attempts", []), remember,
-            )}
+            changes = _publish_github_lane(cfg, directory, run, workers, state_box)
     except (ValueError, OSError) as exc:
-        save_state(directory, state, "BLOCKED", publication_error=str(exc))
+        save_state(directory, state_box[0], "BLOCKED", publication_error=str(exc))
         raise
-    return save_state(directory, state, "PUBLISHED", published=True, **changes)
+    clean_state = dict(state_box[0])
+    clean_state.pop("publication_error", None)
+    return save_state(directory, clean_state, "PUBLISHED", published=True, **changes)
 
 
 def open_dashboard(path, requested, *, url=None):
