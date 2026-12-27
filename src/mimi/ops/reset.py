@@ -16,10 +16,11 @@ from mimi.config import MimiConfig
 from mimi.db.store import WorkspaceStore
 from mimi.extract.readonly import assert_workspace_not_aliasing_sources
 from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.workpack.binding import WORKPACK_BINDING_META_PREFIX
 from mimi.xuat.archiver import assert_archive_outside_tl_root
 from mimi.xuat.ownership import MANAGED_ROOT
 
-from . import manifest
+from . import manifest, protocol
 from .protocol import lock as ops_lock
 
 RESET_SCOPES: tuple[str, ...] = ("db", "jobs", "masterdb", "all")
@@ -27,7 +28,6 @@ DESTRUCTIVE_CONFIRM_SCOPES: frozenset[str] = frozenset({"masterdb", "all"})
 
 _RUN_ID_DIR_RE = re.compile(r"^\d{8}T\d{6}Z_[0-9a-f]{12}$")
 _WORKER_DIR_RE = re.compile(r"^[wb]\d{2,}$")
-_WORKER_MARKER_FILES: tuple[str, ...] = ("ASSIGNMENT.json", "worker.py", "PROMPT.txt", "README_WORKER.md")
 _SQLITE_SIDECAR_SUFFIXES: tuple[str, ...] = ("-wal", "-shm", "-journal")
 _WORKPACK_ARTIFACT_CHILDREN: tuple[tuple[str, str], ...] = (
     ("dispatch", "dir"),
@@ -56,6 +56,7 @@ class ResetTarget:
     label: str
     path: Path
     exists: bool
+    agent_job: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -226,95 +227,68 @@ def _resolve_managed_masterdb_dir(cfg: MimiConfig) -> Path:
     return target_res
 
 
-def _discover_dispatch_records(cfg: MimiConfig) -> tuple[set[str], set[Path]]:
-    """Collect known dispatch run_ids and any recorded external agent_jobs_dir roots."""
-    run_ids: set[str] = set()
-    extra_job_roots: set[Path] = set()
-    dispatch_dir = cfg.workpack_dir.resolve() / "dispatch"
-    if not dispatch_dir.is_dir() or dispatch_dir.is_symlink():
-        return run_ids, extra_job_roots
-    for child in sorted(dispatch_dir.iterdir(), key=lambda p: p.name):
-        if not child.is_dir() or child.is_symlink():
-            continue
-        run_ids.add(child.name)
-        mpath = child / "manifest.json"
-        if mpath.is_file() and not mpath.is_symlink():
-            try:
-                doc = json.loads(mpath.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                continue
-            if isinstance(doc, dict):
-                rid = doc.get("run_id")
-                if isinstance(rid, str) and rid:
-                    run_ids.add(rid)
-                raw_jobs = doc.get("agent_jobs_dir")
-                if isinstance(raw_jobs, str) and raw_jobs.strip():
-                    extra_job_roots.add(Path(raw_jobs.strip()))
-    return run_ids, extra_job_roots
-
-
-def _is_verified_mimi_job_run_dir(child: Path, known_run_ids: set[str]) -> bool:
-    """Return True only if child is a verified Mimi agent job run directory."""
-    if not child.is_dir() or child.is_symlink():
-        return False
-    if child.name in known_run_ids:
-        return True
+def _is_verified_mimi_job_run_dir(child: Path) -> bool:
+    """Require a bound assignment for every worker before removing an entire external run."""
     if not _RUN_ID_DIR_RE.fullmatch(child.name):
         return False
     try:
-        entries = list(child.iterdir())
-    except OSError:
+        if not protocol.safe_path(child).is_dir():
+            return False
+        workers = list(child.iterdir())
+        for worker in workers:
+            if not _WORKER_DIR_RE.fullmatch(worker.name) or not protocol.safe_path(worker).is_dir():
+                return False
+            raw = protocol.read(worker / "ASSIGNMENT.json", protocol.MAX_TOTAL)
+            job = protocol.decode(raw)
+            if (
+                not isinstance(job, dict)
+                or job.get("run_id") != child.name
+                or job.get("worker_id") != worker.name
+                or type(job.get("version")) is not int
+                or job["version"] not in (protocol.PROTOCOL_VERSION_V1, protocol.PROTOCOL_VERSION_V2)
+                or not isinstance(job.get("assignment_id"), str)
+                or not job["assignment_id"]
+                or not isinstance(job.get("packs"), list)
+                or not job["packs"]
+            ):
+                return False
+            # manifest._bind_agent_helper freezes this exact line into the exported worker.
+            binding = f'FROZEN_ASSIGNMENT_SHA256 = "{protocol.digest(raw)}"'.encode()
+            if binding not in protocol.read(worker / "worker.py").splitlines():
+                return False
+        return bool(workers)
+    except (OSError, ValueError, RecursionError):
         return False
-    if not entries:
-        return True
-    for sub in entries:
-        if sub.is_dir() and not sub.is_symlink() and _WORKER_DIR_RE.fullmatch(sub.name):
-            if any((sub / marker).is_file() for marker in _WORKER_MARKER_FILES):
-                return True
-    return False
 
 
-def _collect_agent_job_targets(
-    cfg: MimiConfig,
-    known_run_ids: set[str],
-    extra_job_roots: set[Path],
-) -> tuple[list[ResetTarget], list[str]]:
-    """Find verified Mimi job run folders under ops.agent_jobs_dir without wiping unrelated files."""
+def _collect_agent_job_targets(cfg: MimiConfig) -> tuple[list[ResetTarget], list[str]]:
+    """Only the configured jobs root grants deletion authority, never a dispatch manifest."""
     targets: list[ResetTarget] = []
     preserved: list[str] = []
-    roots_to_scan: list[Path] = []
-    seen_roots: set[Path] = set()
+    job_root = manifest.agent_jobs_root(cfg)
+    if job_root is None:
+        return targets, preserved
+    if _is_dangerous_root(job_root) or job_root.resolve() == cfg.project_root.resolve():
+        raise ResetSafetyError(f"Refusing to scan dangerous agent_jobs_dir: {job_root}")
+    if not job_root.is_dir():
+        return targets, preserved
 
-    candidates: list[Path | None] = [cfg.ops.agent_jobs_dir, *sorted(extra_job_roots)]
-    for raw_root in candidates:
-        if raw_root is None:
+    for child in sorted(job_root.iterdir(), key=lambda p: p.name):
+        if not _is_verified_mimi_job_run_dir(child):
+            preserved.append(f"Unverified item in agent_jobs_dir (preserved): {child}")
             continue
-        validated = manifest.agent_jobs_root(cfg, raw_root)
-        if validated is None:
-            continue
-        res = validated.resolve()
-        if _is_dangerous_root(res) or res == cfg.project_root.resolve():
-            raise ResetSafetyError(f"Refusing to scan dangerous agent_jobs_dir: {res}")
-        if res not in seen_roots:
-            seen_roots.add(res)
-            roots_to_scan.append(res)
-
-    for job_root in roots_to_scan:
-        if not job_root.is_dir():
-            continue
-        for child in sorted(job_root.iterdir(), key=lambda p: p.name):
-            if _is_verified_mimi_job_run_dir(child, known_run_ids):
-                safe_child = _assert_safe_delete_target(child, cfg, label=f"agent job {child.name}")
-                targets.append(
-                    ResetTarget(
-                        kind="dir",
-                        label=f"Agent job folder ({child.name})",
-                        path=safe_child,
-                        exists=True,
-                    )
-                )
-            else:
-                preserved.append(f"Non-Mimi item in agent_jobs_dir (preserved): {child}")
+        safe_child = _assert_safe_delete_target(child, cfg, label=f"agent job {child.name}")
+        if safe_child.parent != job_root.resolve():
+            raise ResetSafetyError(f"Agent job escaped configured root: {child}")
+        targets.append(
+            ResetTarget(
+                kind="dir",
+                label=f"Agent job folder ({child.name})",
+                path=safe_child,
+                exists=True,
+                agent_job=True,
+            )
+        )
     return targets, preserved
 
 
@@ -508,7 +482,6 @@ def plan_reset(
 
     # Scope 2: worker queries & job artifacts
     if scope in ("jobs", "all"):
-        known_run_ids, extra_job_roots = _discover_dispatch_records(cfg)
         wp_root = manifest.root(cfg).resolve()
         for rel_name, kind in _WORKPACK_ARTIFACT_CHILDREN:
             child = wp_root / rel_name
@@ -526,7 +499,7 @@ def plan_reset(
             for cache_file in sorted(gv4_cache.glob("resolved_units_*.json")):
                 _add_target("file", f"Glossary v4 resolved cache ({cache_file.name})", cache_file)
 
-        job_targets, job_preserved = _collect_agent_job_targets(cfg, known_run_ids, extra_job_roots)
+        job_targets, job_preserved = _collect_agent_job_targets(cfg)
         for t in job_targets:
             if t.path not in seen_paths:
                 seen_paths.add(t.path)
@@ -641,6 +614,8 @@ def _delete_target(target: ResetTarget) -> tuple[str, str | None]:
         if target.kind == "dir":
             if not p.is_dir():
                 return "error", f"Expected directory but found non-directory: {p}"
+            if target.agent_job and not _is_verified_mimi_job_run_dir(p):
+                return "error", f"Refusing to delete agent job that failed revalidation: {p}"
             shutil.rmtree(p)
         else:
             if not p.is_file():
@@ -671,7 +646,7 @@ def _clear_jobs_in_db(db_path: Path) -> dict[str, int]:
                 # workpack_items cascades via ON DELETE CASCADE (PRAGMA foreign_keys = ON)
                 cur = conn.execute("DELETE FROM workpacks WHERE status = 'OPEN'")
                 cleared["open_workpacks"] = cur.rowcount
-                binding_keys = [f"workpack_binding:v1:{wid}" for wid in open_ids]
+                binding_keys = [f"{WORKPACK_BINDING_META_PREFIX}{wid}" for wid in open_ids]
                 for i in range(0, len(binding_keys), 500):
                     chunk = binding_keys[i : i + 500]
                     ph = ",".join("?" for _ in chunk)

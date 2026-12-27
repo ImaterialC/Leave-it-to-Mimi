@@ -200,7 +200,7 @@ class WorkspaceStore:
             self._conn.execute("BEGIN IMMEDIATE")
             yield self._conn
             self._conn.commit()
-        except Exception:
+        except BaseException:
             self._conn.rollback()
             raise
 

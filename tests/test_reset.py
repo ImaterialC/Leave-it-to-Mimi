@@ -12,8 +12,9 @@ import pytest
 from mimi.cli import main as cli_main
 from mimi.config import MimiConfig, load_config
 from mimi.db.store import WorkspaceStore
-from mimi.ops import auto_flow, manifest, reset
+from mimi.ops import auto_flow, manifest, protocol, reset
 from mimi.skill.state import skill_state_path
+from mimi.workpack.binding import WORKPACK_BINDING_META_PREFIX
 from mimi.xuat.ownership import MANAGED_ROOT
 
 
@@ -109,8 +110,8 @@ def _seed_workspace_db(cfg: MimiConfig) -> None:
             conn.execute(
                 "INSERT INTO meta(key, value) VALUES (?, ?), (?, ?), (?, ?), (?, ?)",
                 (
-                    "workpack_binding:v1:wp_open", "{}",
-                    "workpack_binding:v1:wp_done", "{}",
+                    f"{WORKPACK_BINDING_META_PREFIX}wp_open", "{}",
+                    f"{WORKPACK_BINDING_META_PREFIX}wp_done", "{}",
                     "workpack_latest_generation", '{"generation_id":"gen1"}',
                     "ops_receipt:v1:run1:wp_open", '{"ok":true}',
                 ),
@@ -213,12 +214,30 @@ def _seed_jobs_and_staging(cfg: MimiConfig) -> dict[str, Path]:
     pointer.parent.mkdir(parents=True, exist_ok=True)
     pointer.write_text(json.dumps({"active": True, "run_id": run_id}), encoding="utf-8")
 
-    # Verified Mimi job folder (from dispatch manifest)
+    # Verified Mimi job folder (bound ASSIGNMENT.json + worker.py SHA-256)
+    verified_run_id = "20261223T010203Z_112233445566"
+    job_verified = cfg.ops.agent_jobs_dir / verified_run_id
+    (job_verified / "w01").mkdir(parents=True)
+    assn_bytes = protocol.encode(
+        {
+            "version": protocol.PROTOCOL_VERSION_V2,
+            "run_id": verified_run_id,
+            "worker_id": "w01",
+            "assignment_id": f"{verified_run_id}_w01",
+            "packs": [{"workpack_id": "wp_open"}],
+        }
+    )
+    (job_verified / "w01" / "ASSIGNMENT.json").write_bytes(assn_bytes)
+    helper_bytes = Path(protocol.__file__).read_bytes()
+    (job_verified / "w01" / "worker.py").write_bytes(
+        manifest._bind_agent_helper(helper_bytes, assn_bytes)
+    )
+
+    # Unbound / malformed job folders (MUST be preserved as negatives)
     job_known = cfg.ops.agent_jobs_dir / run_id
     (job_known / "w01").mkdir(parents=True)
     (job_known / "w01" / "ASSIGNMENT.json").write_text("{}", encoding="utf-8")
 
-    # Verified Mimi job folder (from naming pattern + marker file)
     job_marked = cfg.ops.agent_jobs_dir / "20261221T112233Z_001122334455"
     (job_marked / "w01").mkdir(parents=True)
     (job_marked / "w01" / "PROMPT.txt").write_text("hi", encoding="utf-8")
@@ -236,6 +255,7 @@ def _seed_jobs_and_staging(cfg: MimiConfig) -> dict[str, Path]:
         "staged_master": staged_master,
         "stage_manifest": stage_manifest,
         "pointer": pointer,
+        "job_verified": job_verified,
         "job_known": job_known,
         "job_marked": job_marked,
         "unrelated_file": unrelated_file,
@@ -330,8 +350,9 @@ def test_scope_jobs_cleans_artifacts_and_open_rows_only(tmp_path: Path) -> None:
     assert not paths["staged_master"].exists()
     assert not paths["stage_manifest"].exists()
     assert not paths["pointer"].exists()
-    assert not paths["job_known"].exists()
-    assert not paths["job_marked"].exists()
+    assert not paths["job_verified"].exists()
+    assert paths["job_known"].is_dir()
+    assert paths["job_marked"].is_dir()
 
     # Non-Mimi items in agent_jobs_dir and agent_jobs_dir itself remain
     assert cfg.ops.agent_jobs_dir is not None and cfg.ops.agent_jobs_dir.is_dir()
@@ -356,8 +377,13 @@ def test_scope_jobs_cleans_artifacts_and_open_rows_only(tmp_path: Path) -> None:
         wi = [r[0] for r in store.conn.execute("SELECT workpack_id FROM workpack_items").fetchall()]
         assert wi == ["wp_done"]
         assert store.conn.execute(
-            "SELECT COUNT(*) FROM meta WHERE key = 'workpack_binding:v1:wp_done'"
+            "SELECT COUNT(*) FROM meta WHERE key = ?",
+            (f"{WORKPACK_BINDING_META_PREFIX}wp_done",),
         ).fetchone()[0] == 1
+        assert store.conn.execute(
+            "SELECT COUNT(*) FROM meta WHERE key = ?",
+            (f"{WORKPACK_BINDING_META_PREFIX}wp_open",),
+        ).fetchone()[0] == 0
     _assert_readonly_assets_intact(cfg)
 
 
@@ -412,8 +438,9 @@ def test_scope_all_full_clean_reset_keeps_gitkeep_and_readonly_assets(tmp_path: 
     assert not managed_arch.exists()
     assert not unmanaged_arch.exists()
     assert (cfg.archive_dir / ".gitkeep").is_file()
-    assert not paths["job_known"].exists()
-    assert not paths["job_marked"].exists()
+    assert not paths["job_verified"].exists()
+    assert paths["job_known"].is_dir()
+    assert paths["job_marked"].is_dir()
     assert paths["unrelated_file"].is_file()
     _assert_readonly_assets_intact(cfg)
 

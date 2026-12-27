@@ -308,7 +308,7 @@ WINDOW_MAX_WIRE_BYTES = 7500
 AGENT_WIRE_ADVISORY_BYTES = 200_000
 WINDOW_MAX_GLOSSARY = 60
 WINDOW_MAX_SPEAKERS = 4
-_UNIT_ID_FROM_WP_RE = re.compile(r"_(\d{6})_p\d+_")
+_UNIT_ID_FROM_WP_RE = re.compile(r"_u?(\d{6})_p\d+_")
 _SHORT_WP_SUFFIX_RE = re.compile(r"_g\d+_[0-9a-f]{12}$")
 
 
@@ -833,18 +833,32 @@ _WIRE_ECHO_RE = re.compile(
     r'\s*(?:,|\]|$)|[1-9]\d*\s*,\s*(?:"|\{))',
     re.IGNORECASE,
 )
+_WIRE_WRAPPER_RE = re.compile(
+    rf"(?i:{UNITY.pattern}|\x60{{3}}(?:jsonl?|ndjson)?)|{NGUI.pattern}|[\s\x60'\"“‘”’]"
+)
 
 
 def detect_wire_echo_leak(jp: str, en: str) -> str | None:
+    """Ignore only recognized outer markup, preserving literal brackets and tags inside the payload."""
     for line in en.splitlines():
-        raw = line.strip()
-        inner = re.sub(r"^\x60{3}(?:jsonl?|ndjson)?\s*", "", raw, flags=re.I)
-        inner = inner.lstrip("\x60'\"“‘ \t").rstrip("\x60'”’ \t")
-        if inner.endswith(']"'):
-            inner = inner[:-1]
-        for candidate in (raw, inner):
-            if _WIRE_ECHO_RE.match(candidate) and candidate not in jp:
-                return "Worker protocol wire array leaked into English translation"
+        start = 0
+        while wrapper := _WIRE_WRAPPER_RE.match(line, start):
+            start = wrapper.end()
+        candidate = line[start:]
+        prefix = _WIRE_ECHO_RE.match(candidate)
+        if not prefix:
+            continue
+        # Only a contiguous suffix after the array can be excluded from the verbatim JP check.
+        end = len(candidate)
+        previous = 0
+        for wrapper in _WIRE_WRAPPER_RE.finditer(candidate, prefix.end()):
+            if wrapper.start() != previous:
+                end = wrapper.start()
+            previous = wrapper.end()
+        if previous == len(candidate) and candidate[end - 1] == "]":
+            candidate = candidate[:end]
+        if candidate not in jp:
+            return "Worker protocol wire array leaked into English translation"
     return None
 
 
@@ -870,9 +884,9 @@ def check_answer(
             raise ValueError(
                 f"Preserve placeholders (expected {sorted(entry['placeholders'])}, got {sorted(placeholders)})"
             )
-        if tags != entry["tags"]:
+        if Counter(tags) != Counter(entry["tags"]):
             raise ValueError(
-                f"Preserve ordered tags (expected {entry['tags']}, got {tags})"
+                f"Preserve tags (expected {entry['tags']}, got {tags})"
             )
         if not _is_rhs_newline_strip_entry(entry, rhs_newline_strip_fields):
             jp_nl = entry["jp"].count("\n")

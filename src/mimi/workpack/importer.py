@@ -24,9 +24,13 @@ from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.isolation import effective_key_rank, record_isolation_case
-from mimi.ops.protocol import detect_batch_collapse, response_digest, validate_isolation
+from mimi.ops.protocol import (
+    detect_batch_collapse,
+    detect_wire_echo_leak,
+    response_digest,
+    validate_isolation,
+)
 from mimi.workpack.materialize import parse_v4_name_entry_meta
-from mimi.workpack.validator import detect_wire_echo_leak
 from mimi.workpack.warning_review import delete_warning_ack
 from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
 from mimi.xuat.codec import escape_xuat_field, unescape_xuat_field

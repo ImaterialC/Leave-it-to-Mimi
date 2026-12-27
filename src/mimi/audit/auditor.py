@@ -22,7 +22,7 @@ from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.workpack.validator import evaluate_v4_avoid_rules
-from mimi.xuat.codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
+from mimi.xuat.codec import find_unescaped_equals, parse_mimi_header, parse_xuat_line, split_xuat_lines
 from mimi.xuat.indexer import should_skip_text_file
 from mimi.xuat.lookup_forms import compute_four_forms
 from mimi.xuat.ownership import MANAGED_ROOT
@@ -267,7 +267,7 @@ def audit_priconnere_tl(
                 val = parsed.decoded_value
 
                 # Check unescaped '=' on RHS (e.g. <color=#FF5500> instead of <color%3D#FF5500>)
-                if "=" in parsed.raw_value:
+                if find_unescaped_equals(parsed.raw_value) >= 0:
                     findings.append(
                         AuditFinding(
                             "ERROR",

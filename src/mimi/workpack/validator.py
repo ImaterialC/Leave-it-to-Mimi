@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -20,7 +19,7 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.ops.protocol import detect_dummy_translation, has_unexpected_brackets
+from mimi.ops.protocol import detect_dummy_translation, detect_wire_echo_leak, has_unexpected_brackets
 from mimi.workpack.warning_review import (
     WarningAck,
     WarningAckError,
@@ -41,26 +40,6 @@ from mimi.xuat.rhs_scanner import (
 )
 
 _DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
-_WIRE_ECHO_RE = re.compile(
-    r'^\s*\[\s*(?:"(?:batch|rule|speakers|tok|glossary|section|sec|status|partial|ok|err|end|item)"'
-    r'\s*(?:,|\]|$)|[1-9]\d*\s*,\s*(?:"|\{))',
-    re.IGNORECASE,
-)
-
-
-def detect_wire_echo_leak(jp: str, en: str) -> str | None:
-    for line in en.splitlines():
-        raw = line.strip()
-        inner = re.sub(r"^\x60{3}(?:jsonl?|ndjson)?\s*", "", raw, flags=re.I)
-        inner = inner.lstrip("\x60'\"“‘ \t").rstrip("\x60'”’ \t")
-        if inner.endswith(']"'):
-            inner = inner[:-1]
-        for candidate in (raw, inner):
-            if _WIRE_ECHO_RE.match(candidate) and candidate not in jp:
-                return "Worker protocol wire array leaked into English translation"
-    return None
-
-
 _detect_wire_echo_leak = detect_wire_echo_leak
 
 

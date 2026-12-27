@@ -475,7 +475,9 @@ def compute_global_import_fingerprint(
         "exclude_fields": sorted({f.strip() for f in exclude_fields if f.strip()}),
         "propagate_shared_keys": bool(propagate_shared_keys),
         "skip_semantic_drift": bool(skip_semantic_drift),
-        "rhs_strip_fields": sorted(newline_strip.rhs_fields) if newline_strip.enabled else [],
+        "newline_strip_enabled": newline_strip.enabled,
+        "lhs_strip_fields": sorted(newline_strip.lhs_fields),
+        "rhs_strip_fields": sorted(newline_strip.rhs_fields),
         "global_quality_filter_version": GLOBAL_QUALITY_FILTER_VERSION,
     }
 

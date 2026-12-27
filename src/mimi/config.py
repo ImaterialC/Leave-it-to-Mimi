@@ -132,6 +132,8 @@ def load_lexicon(path: Path | None = None) -> Lexicon:
     raw = b""
     try:
         raw = (path or repo_root() / "config/mimi_lexicon.json").read_bytes()
+        # Bind the same UTF-8 content on LF and CRLF checkouts, including disabled lexicons.
+        raw = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
         return _parse_lexicon(raw)
     except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
         logging.getLogger(__name__).error("Mimi lexicon disabled: %s", exc)
@@ -342,7 +344,6 @@ class GlossaryV4Config:
     cache_dir: Path = field(default_factory=lambda: repo_root() / "data" / "glossary_v4")
     pinned_revision: str = ""
     pinned_tree_sha256: str = ""
-    require_clean_staged_validation: bool = True
 
 
 @dataclass(slots=True)
@@ -621,15 +622,11 @@ def load_config(
     else:
         if type(gv4_raw) is not dict:
             raise ValueError("glossary_v4 must be a JSON object")
-        req_clean = gv4_raw.get("require_clean_staged_validation", True)
-        if type(req_clean) is not bool:
-            raise ValueError("glossary_v4.require_clean_staged_validation must be a boolean")
         glossary_v4 = GlossaryV4Config(
             cache_dir=_resolve_path(root, gv4_raw.get("cache_dir", "data/glossary_v4"))
             or (root / "data" / "glossary_v4"),
             pinned_revision=str(gv4_raw.get("pinned_revision", "") or "").strip(),
             pinned_tree_sha256=str(gv4_raw.get("pinned_tree_sha256", "") or "").strip().lower(),
-            require_clean_staged_validation=req_clean,
         )
     raw_inc_sa_literals = data.get("include_skill_action_literals", False)
     if type(raw_inc_sa_literals) is not bool:

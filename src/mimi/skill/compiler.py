@@ -166,12 +166,12 @@ def en_to_dotnet_replacement(
 
 def dotnet_replacement_to_en(replacement: str) -> str:
     """Invert a compiled .NET skill replacement (${n}, $$) back into flat Mimi skill EN ({n}, $)."""
-    # Protect literal $$ with a private sentinel before expanding ${n} -> {n}
-    sentinel = "\x00MIMI_DOLLAR\x00"
-    text = replacement.replace("$$", sentinel)
-    text = re.sub(r"\$\{(\d+)\}", r"{\1}", text)
-    text = re.sub(r"\$(\d+)", r"{\1}", text)
-    return text.replace(sentinel, "$")
+    def expand(match: re.Match[str]) -> str:
+        if match[0] == "$$":
+            return "$"
+        return "{" + (match[1] or match[2]) + "}"
+
+    return re.sub(r"\$(?:\$|\{(\d+)\}|(\d+))", expand, replacement)
 
 
 def rewrite_skill_en_placeholders(

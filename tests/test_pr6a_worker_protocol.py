@@ -117,9 +117,9 @@ def test_block_reply_fail_closed_and_bom_json(tmp_path: Path) -> None:
     step = _run(worker, "step", "_out.txt")
     assert step.returncode == 0, step.stderr
     assert not out.exists()
-    saved = list((tmp_path / "job" / "results").glob("*.json"))
-    assert saved
-    record = json.loads(saved[0].read_text(encoding="utf-8"))
+    saved = tmp_path / "job" / "results" / protocol.checkpoint_name_for("p1", "e1")
+    assert saved.is_file()
+    record = json.loads(saved.read_text(encoding="utf-8"))
     assert "First line\n\nSecond line\n@literal" in record["en"]
     invalid = [f"@batch {token}\n@1\na\n@1\nb\n@end", f"@batch {token}\n@1\na\n@end\nstray",
                f"@batch {token}\n@1\na\n@single\n@end"]

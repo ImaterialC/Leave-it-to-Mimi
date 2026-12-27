@@ -813,6 +813,8 @@ def _plan_undo_actions(
                 else:
                     action = "external_drift"
             elif metadata_only:
+                if force and dest.exists() and not exists:
+                    raise RuntimeError(f"Unexpected non-file at restore destination: {rel}")
                 action = "external_drift" if dest.exists() else "noop"
                 if force and exists:
                     action = "unlink"
@@ -891,7 +893,7 @@ def _execute_undo_actions(
         if act == "external_drift" and not force:
             continue
 
-        if sec in ("created_managed_files", "recreated_managed_files"):
+        if act == "unlink" or sec in ("created_managed_files", "recreated_managed_files"):
             if dest.is_file():
                 dest.unlink()
                 files_removed += 1

@@ -103,7 +103,7 @@ def _fragment_setup(store):
 
 def test_shipped_lexicon_loads_with_expected_digest_and_scope():
     assert LEXICON.error == ""
-    assert LEXICON.digest == "39212227cfaee42bce01ced1ce7dd6b6b4f168c27e4121ed488b554d7ad26380"
+    assert LEXICON.digest == "5b714de221b4d04e3bc14ad7e6af221d51a7d78819de30bd2d6250da7c3c12e8"
     assert len(LEXICON_DATA["entries"]) == 29
     assert len(LEXICON.forms) == 96
     for entry in LEXICON_DATA["entries"]:

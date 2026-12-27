@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from mimi.config import AgentWaveConfig, HybridConfig, SplitConfig
 
-_UNIT_ID_FROM_WP_RE = re.compile(r"_(\d{6})_p\d+_")
+_UNIT_ID_FROM_WP_RE = re.compile(r"_u?(\d{6})_p\d+_")
 
 
 @dataclass(frozen=True, slots=True)
