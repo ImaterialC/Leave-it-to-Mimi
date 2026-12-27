@@ -1,0 +1,202 @@
+I'll start by fetching the slice map and all direct-read target files at the pinned commit, then work through the pre-split slices. Let me first test whether the sandbox can fetch raw GitHub files directly (exact bytes, no tarball).
+The sandbox has no direct network egress, so I'll read the raw files through the web extractor instead, then mirror them into the sandbox for repro work.
+# Adversarial Code Audit — Segment 4
+**Repo:** `ImaterialC/Leave-it-to-Mimi` · **Branch:** `ai-slices` @ `ab62732a6c5fcce89ac5dd061881abb531882539` (mirrors `main` @ `0f453a8d…`)
+**Auditor role:** independent, adversarial senior Python reviewer
+**Deliverable:** clean Markdown in chat (file export unavailable — see *Tooling & limits*). Suggested filename: `segment4_audit_ab62732.md`.
+
+---
+
+## 0. Method, integrity proofs, and hard limits
+
+### 0.1 How source was obtained (and why it matters)
+- The Python sandbox has **no route to `raw.githubusercontent.com`** (connection reset). `github.com` and `api.github.com` are reachable.
+- The `web_extractor` tool **silently mangles regex literals** (eats backslashes and bracket groups). This was **REPRODUCED** and is itself a critical methodological finding:
+
+| Symbol | `web_extractor` rendering (WRONG) | Byte-exact source (CORRECT) |
+|---|---|---|
+| `pattern_scan._SHIELD` | `r"(?:u[0-9a-fA-F]{4}\|.)"` (would shield *every* char) | `r"\\(?:u[0-9a-fA-F]{4}\|.)"` (shields escape sequences) |
+| `pattern_scan._QUOTED` | `r"「『[」』]"` (no capture group → `m[1]` crash) | `r"[「『](.+?)[」』]"` (group 1 present) |
+
+  Had I trusted the extractor, I would have filed two false P0s. **All findings below are grounded in byte-exact fetches** (GitHub Contents API base64, cross-checked against `github.com` blob `rawLines` reconstructed to the identical git blob SHA‑1, e.g. `pattern_scan.py` → `1367e4ca28f02bcee93eb46f51fb2dc24dfd45e8`).
+
+- **REPRODUCED — slice integrity:** for all five large targets, concatenating the `ai-code-slices/*.py.txt` slices yields bytes **IDENTICAL** to the original source file:
+  `deterministic_rules` (25 574 B), `importer` (64 567 B), `materialize` (30 350 B), `splitter` (47 510 B), `validator` (27 406 B). Reading the slices is therefore equivalent to reading the originals.
+
+### 0.2 Hard limits (read this before trusting any claim)
+- **Tool quota was exhausted during source acquisition.** I fetched and byte-verified all 16 target files plus dependencies, and fully read most of them, but I was **unable to execute the planned behavioral reproduction scripts** (wire-echo evasion, `verified_wording` period mismatch, `parse_comment` `\x1c`, `plan_graph` cost, hash-seed determinism). Consequently:
+  - **[REPRODUCED]** = actually executed in sandbox (only the two integrity proofs above).
+  - **[VERIFIED IN CODE]** = static analysis of byte-exact source; the trigger is derived by inspection, **not** executed. I flag this on every finding.
+  - **[UNVERIFIED]** = fetched but not reviewed, or depends on a module I could not read. **No claims are made about unseen code.**
+- Files **fetched but NOT reviewed** before quota exhaustion (no findings claimed about their internals): `splitter.py` L1–322 helpers and **L867–1150 `split_workpacks` body**, `global_masterdb.py` (`validate_global_translation`), `rhs_scanner.py`, `glossary/assignment.py` (`from_local_state`/`finish`/`fix_name`), `db/store.py` (`upsert_translation`/`transaction`), `glossary/contexts.py`, `extract/readonly.py`, `config/mimi_lexicon.json`.
+
+### 0.3 Severity legend
+`P0` data-loss/security/corruption · `P1` guard bypass or wrong output admitted · `P2` functional defect / contract gap · `P3` hardening/consistency/maintainability.
+
+---
+
+## 1. `importer.py` + `validator.py` + `warning_review.py`
+
+### F-1.1 — Wire-echo guard has **no NGUI wrapper hardening** (claimed hardening absent) — **P1** · [VERIFIED IN CODE]
+- **Where:** `src/mimi/workpack/validator.py` L44–61 (`_WIRE_ECHO_RE`, `detect_wire_echo_leak`); identical twin in `src/mimi/ops/protocol.py` L831–848. Consumed by `importer.py` L29, L1057, L1156 and `boss.py` (`validate_answer`).
+- **Fact:** the regex is
+  `^\s*\[\s*(?:"(?:batch|rule|speakers|tok|glossary|section|sec|status|partial|ok|err|end|item)"\s*(?:,|\]|$)|[1-9]\d*\s*,\s*(?:"|\{))` (13 keywords ✔, `[1,…]` head ✔, verbatim-JP exemption `candidate not in jp` ✔). The body strips only code fences / quote chars. **There is no `[FF0000]` / `[-]` NGUI wrapper stripping anywhere in either copy**, and the importer calls it on raw text with no NGUI pre-strip. The audit brief's "NGUI `[FF0000]` wrappers" hardening is **not present at this commit**.
+- **Concrete evasion triggers (static):**
+  1. `[FF0000]["status","ok"][/FF0000]` — after `\[` the next char is `F`, not `"`/digit → no match. Gate 3 tag-parity catches this **only when the JP source lacks the color tag**; Priconne JP frequently carries `[FF0000]…[/FF0000]`, so tags match and Gate 4 admits the echo.
+  2. `[-]["batch",…]` — same evasion via the reset tag.
+- **Impact:** a worker protocol array wrapped in source-present NGUI color tags passes Gate 4 and can be imported as a translation.
+- **Fix:** strip NGUI/Unity wrappers (reuse `protocol._strip_markup`) from each line **before** matching, and match the stripped form; keep the verbatim-JP exemption on the stripped candidate. Add a regression test with a color-wrapped echo whose tags exist in JP.
+- **Note:** `boss.validate_answer` independently rejects any EN starting with `[`, so boss spans are shielded; the gap is the general validator/importer path.
+
+### F-1.2 — Wire-echo regex narrowness (unquoted keys, `0`/numeric arrays, mid-line) — **P2** · [VERIFIED IN CODE]
+- **Where:** same regex as F-1.1.
+- **Triggers (static):** `[status,"ok"]` (keyword must be quoted → evades); `[0,"status"]` (`[1-9]` excludes `0`); `[1,2]` (second element must be `"`/`{`); `Hello ["status","ok"]` (anchored `^\s*` per line → mid-line echo evades).
+- **Impact:** partial coverage of the echo family; combined with F-1.1 the guard is evadable without exotic input.
+- **Fix:** broaden to unquoted keys and any `[<digit>,` head; consider a non-anchored search for the quoted-keyword form. Keep the JP-substring exemption to avoid false positives.
+
+### F-1.3 — Duplicated wire-echo implementation (drift risk) — **P3** · [VERIFIED IN CODE]
+- `validator.detect_wire_echo_leak` and `protocol.detect_wire_echo_leak` are byte-identical copies; `validator._detect_wire_echo_leak` is an alias. Two maintenance points for one security guard. **Fix:** single source of truth imported by both.
+
+### F-1.4 — Stage 1 precedence ladder + monotonic fan-out recheck: core protection holds; **seed/empty-origin REVIEWED is downgradable** — **P2** · [VERIFIED IN CODE]
+- **Where:** `src/mimi/ops/isolation.py` L135–155 (`effective_key_rank`); `importer.py` Phase 2 L739–826, Phase 3 L1030–1151.
+- **Verified good:** rank 0 = current-source `APPROVED`/`human`; ranks 1–4 = `REVIEWED` by origin; `protected = rank <= 4`. Phase 3 re-fetches `live`, rechecks `source_sha256` (raises *"Target changed during fan-out"*), recomputes rank, and the protected branch **never upserts** (only `isolate(...)` or `INDEPENDENTLY_RESOLVED`). Non-protected upsert uses `allow_overwrite_protected=False`. Cross-pack target collisions reject all touching packs (L926–944); `require_complete_packs` returns **zero writes** on any error (L955–967). This satisfies "never downgrading valid current-source APPROVED/human" and authoritative REVIEWED.
+- **Gap (exact trigger):** `effective_key_rank` returns **6** for `REVIEWED` with `origin == "seed"` or `""` (L155). Such a row is **unprotected**. If it was already `REVIEWED(seed)` at dispatch (so the Phase-2 prior-baseline check matches), Phase 3 overwrites it with `DRAFT` when `promote_clean=False` → a **REVIEWED→DRAFT downgrade**. The brief's "never downgrading … REVIEWED" is true only for rank ≤ 4 origins.
+- **Recommendation:** decide explicitly whether seed-origin REVIEWED is trusted; if the contract says "any current-source REVIEWED is monotonic", extend protection to it (or document the seed exception). Add a fan-out regression: dispatch over a `REVIEWED(seed)` slot, import with `promote_clean=False`, assert status not downgraded.
+
+### F-1.5 — Local `Assignment` digest check is **conditional** (manual-import gap) — **P2** · [VERIFIED IN CODE, partially UNVERIFIED]
+- **Where:** `importer.py` L844–908.
+- **Verified good:** symlink / path-escape / `is_file` fail-closed; `Assignment.from_local_state(..., verify_canonical=True, expected_glossary/db/units/binding sha)`; per-representative source-key match (`orig[0] != expected_xuat_key` → reject), regex reps (`r:`/`sr:`) skipped, fan-out targets skipped (handled via `finish` per rep).
+- **Gap:** `expected_assn_sha = active_ops_receipts[wp_id].get("assignment_sha256") if active_ops_receipts is not None else None` (L860–864); the file-digest comparison runs **only `if expected_assn_sha`**. For a manual import that passes `assignments_dir` but **no ops receipts**, the ledger file digest is **not** verified — integrity rests entirely on `from_local_state`'s canonical check.
+- **UNVERIFIED:** I could not read `glossary/assignment.py` (`from_local_state`/`verify_canonical`) before quota exhaustion, so I cannot confirm the canonical check compensates. **Recommendation:** when `assignments_dir` is supplied, require and verify a digest unconditionally (fail-closed), independent of ops receipts; add a tampered-ledger test for the manual path.
+
+### F-1.6 — Isolation mislabeling when evidence lacks `code`/`reason` — **P3** · [VERIFIED IN CODE]
+- `importer.py` L1057–1059: `isolate(evidence.get("code","WIRE_ECHO_LEAK"), evidence.get("reason", echo))`. If `evidence` exists without `"code"`, the case is labeled `WIRE_ECHO_LEAK` even when `echo is None`; `reason` can be `None`. Cosmetic ledger-quality issue; default code should be evidence-derived, not wire-echo.
+
+### F-1.7 — Boss-group key uses raw `key_collapsed_sha` while isolation uses `effective_ksha` — **P3** · [VERIFIED IN CODE]
+- `importer.py` L1040 (`key_sha = effective_ksha(...)`) vs L1111–1114 (`tgt_ksha` from raw `key_collapsed_sha` / unstripped `compute_four_forms`). Boss fields are newline-protected (`config.NewlineStripConfig.__post_init__` invariant), so the two coincide in practice; flag as a latent inconsistency if protection ever changes.
+
+### F-1.8 — `warning_review.py` ledger: sound — **INFO** · [VERIFIED IN CODE]
+- `compute_warning_digest` canonically sorts hits; `compute_warning_fingerprint` binds profile/revision/entry/source/en/glossary/context/digest; `_validate_ack_dict` recomputes digest **and** fingerprint (fail-closed); `verify_warning_ack` compares every live field; `approve_translations` preflights all rows before any write and external AI never acks (`importer` passes `ack_warnings=False`). Minor redundancy: `compute_warning_digest`'s `if payload else …{"warnings": []}` branches are equivalent (P3 informational).
+
+---
+
+## 2. `deterministic_rules.py` + `materialize.py` + `splitter.py`
+
+### F-2.1 — `literal:v2` identity hash is **not verified on read** (`_intact`) — **P3** · [VERIFIED IN CODE]
+- **Where:** `materialize.py` L257–260 (`_intact`), used at L481–482 / L533 / L646.
+- `_intact` checks the `literal:v2:<64hex>:<64hex>` shape and that the **last** hash equals `sha256(en_text)`, but never recomputes the **identity** hash (`sha256(json.dumps(identity))` binding `RULE_VERSION`, `RULE_DIGEST`, family, `source_sha256`, `ctx.binding`, lexicon digest). A ref with a correct en-sha but stale/wrong identity hash passes `_intact` and is treated as refreshable. Low risk (the EN is recomputed anyway) but the "hash proof" is weaker than advertised. **Fix:** verify the identity hash against current context before granting `refreshable`.
+
+### F-2.2 — `literal:v1` read-only compatibility: correct — **INFO** · [VERIFIED IN CODE]
+- `_apply` L527–528 treats `origin_ref in (ref, "literal:v1")` as `already_current`; the refresh path requires `_intact` (v2-only), so differing v1 rows are **skipped, never rewritten**; `rejected_generated` L646 accepts `"literal:v1"`. Read-only compat holds.
+
+### F-2.3 — Raw vs effective codec round-trip is **asymmetric** between `materialize` and `boss` — **P3** · [VERIFIED IN CODE]
+- **Where:** `materialize.literal_error` L225–229 vs `boss.assemble` (literal round-trip) and `codec.escape_xuat_field` L306–311.
+- `escape_xuat_field(is_key=True)` **strips outer .NET whitespace** from the key. `boss.assemble` correctly compares `check.decoded_key != strip_dotnet_whitespace(parent.jp)`. But `materialize.literal_error` compares `line.decoded_key != key` for `key in {jp, effective_lhs(row, policy)}` **without** accounting for the strip → any `decoded_jp` with outer .NET whitespace fails `"codec"` and can never materialize. This is **fail-closed** (no unsafe output) but over-strict and inconsistent with the boss path. **Fix:** compare against `strip_dotnet_whitespace(key)` in `literal_error`, or document the exclusion.
+
+### F-2.4 — Zero-residual-JP proof: covers kana/kanji; misses non-JP fullwidth forms — **P3** · [VERIFIED IN CODE]
+- `materialize._RESIDUE` L203–206 covers `\u3005-\u3007`, `\u3040-\u30ff` (incl. ・ U+30FB), `\u31f0-\u31ff`, `\u3400-\u9fff`, `\uf900-\ufaff`, `\uff66-\uff9f`, plus CJK Ext blocks. It does **not** cover U+301C (〜) or fullwidth alphanumerics U+FF10–FF5A. These are not kana/kanji, so the JP-leak proof holds for Japanese scripts; templates emit ASCII anyway. Informational hardening note.
+
+### F-2.5 — `_shadow_effect` 1–6 segmentation & 6★ wrap: sound — **INFO** · [VERIFIED IN CODE]
+- `deterministic_rules.py` L288–355. `_ACTION` greedy subject takes the **last** のシャドウ so repeated-suffix lists parse; `_subjects` caps at 6 subjects and **fail-closes on ambiguity** (`len(parses)==1`); 6★ wrap `が★[6６]にな\n?る` and equipment-number `_DIGITS` translation handled; `len(jp)>2048`/`\r`/subject>256 → `None`. Templates are pure English. No residual-JP or segmentation defect found by inspection.
+
+### F-2.6 — `match_literal` raid base not strip-checked — **P3** · [VERIFIED IN CODE]
+- L376–382: raid returns `Literal(..., jp[:hit.end(1)])` without the `base.strip() != base` guard applied to `_RULES` bases (L392). A trailing-space subject yields a cosmetic double space in EN. Low risk.
+
+### F-2.7 — `plan_workpacks()` vs `split_workpacks()` parity — **UNVERIFIED**
+- I read `plan_workpacks` (L398–864) and `_defer_derivatives` (L322–382) but **did not review `split_workpacks` (L867–1150)** before quota exhaustion. **No parity claim is made.** This is the single biggest open item in Segment 4 and must be re-run: diff the selection/dedup/defer/chunking logic and assert identical `packed_entries` membership/order for the same inputs. `plan_workpacks` itself is read-only (no generation allocation, no pack writes) and uses `effective_ksha`/`effective_lhs` consistently for dedup and speaker-safety.
+
+---
+
+## 3. `boss.py` + `boss_graph.py` + `boss_pilot.py`
+
+### F-3.1 — **Root cause of `verified=0` across 587 aligned candidates** — **P2 (feature dead; fail-closed direction is safe)** · [VERIFIED IN CODE]
+- **Where:** `boss.py` (`_WITNESSES`, `verified_wording`, `align_reviewed`), `boss_pilot.mine_reviewed`, `boss_desc._signature` L267–270.
+- **Mechanism (exact):**
+  - `align_reviewed` appends `(span.key, line[2:])` **unstripped** → a reviewed donor bullet `► Deals physical damage to all enemies.` yields the value **with a trailing period**.
+  - `_WITNESSES` values carry **no trailing period** (e.g. `"敵全体に物理ダメージ": "Deals physical damage to all enemies"`).
+  - `verified_wording = bool(heading and _WITNESSES.get(jp) == en and _numbers(jp)==_numbers(en) and _signature(jp)==_signature(en))`.
+  - Crucially, `_signature` returns **sorted tag/placeholder/glossary-token matches — not punctuation**. So a trailing `.` affects **neither** `_signature` **nor** `_numbers`; the **exact string equality** `_WITNESSES.get(jp) == en` is the *sole* period-sensitive gate. A period-suffixed donor therefore fails → `verified=0`.
+  - Secondary contributor: `heading` must be truthy; **unheaded** witness bullets (`heading == ""`) fail regardless of punctuation.
+- **Impact:** donor mining admits nothing; verified bullets never become `fixed` in `_pending`, so parents keep them as translatable slots (higher cost). `plan_graph` still shares the `_DEFENSE` clause, and the `after > before` guard still holds — **no unsafe output**, just dead savings.
+- **Is relaxing it safe? (analysis):**
+  - `assemble()` **re-checks** `verified_wording(span.key, value)` for fixed bullets. Relaxing only `mine_reviewed` while storing the period-suffixed donor value would still be rejected at `assemble` (`invalid_reuse`). Any relaxation must be consistent in **both** sites, or the admitted value must be canonicalized to the witness form.
+  - The Rev‑4 formatter does **not** add/remove periods; both forms are idempotent and pass `_passes_parity_guard` (tag-only `_signature`). So **normalizing exactly one trailing ASCII `.` for the comparison, and storing the canonical no-period witness string as the fixed value, is semantically safe** — all whole-EN guards (`_signature`/`_numbers`/format parity/`align_reviewed`) remain satisfied for these plain bullets.
+  - **Do NOT relax further** (casefold, whitespace collapse, dropping "(Sure Hit)", number-word substitution): `_WITNESSES` is the *only* semantic admission; `_numbers` catches digit changes but not "all enemies"→"1 enemy" paraphrases. Keep the `heading` requirement (unheaded effects must not become shared/fixed reuse).
+- **Recommendation:** add a single-trailing-period normalization **paired with canonical-value storage**, plus a regression that mines a period-suffixed reviewed donor and asserts `verified >= 1` and `assemble` succeeds. Otherwise leave strict and document that donors must match witness punctuation exactly.
+
+### F-3.2 — `parse_comment` line-break guard misses `\x1c \x1d \x1e` — **P3** · [VERIFIED IN CODE]
+- **Where:** `boss.parse_comment` (guard `any(ch in line for ch in "\r\v\f\x85\u2028\u2029")`).
+- `str.splitlines(keepends=True)` also splits on `\x1c/\x1d/\x1e`, which the guard does not reject. Losslessness (`"".join(s.raw)==jp`) still holds, but `assemble`'s `►`-count parity uses `parent.jp.split("\n")` (not `splitlines`), so a `\x1c`-bearing source mismatches the bullet count → `format_parity` raise (**fail-closed**). Net: no corruption; guard is inconsistent with Python's actual line-boundary set. **Fix:** add `\x1c\x1d\x1e` to the guard (or use `split("\n")` consistently).
+
+### F-3.3 — `parse_comment` / `align_reviewed` / `assemble` lossless & literal-only: strong — **INFO** · [VERIFIED IN CODE]
+- `parse_comment` accumulates `pos` and asserts `"".join(s.raw)==jp` + bullet presence + `empty_section`; continuations merge into the preceding bullet/lore. `assemble` enforces exact non-fixed span-id set, per-span `start`/`startswith` lossless recheck, `verified_wording` on fixed bullets, whole-EN format idempotence + `_signature`/`_numbers` + `►` count + residue, per-owner `decoded_jp`/wire-echo/`validate_global_translation`, and a literal round-trip consistent with the codec's key-strip. No literal-only violation found by inspection. (`validate_global_translation` internals **UNVERIFIED** — module not read.)
+
+### F-3.4 — `plan_graph` marginal cost & `after > before`: sound; two library-level sharp edges — **P3** · [VERIFIED IN CODE]
+- **Where:** `boss_graph.plan_graph`, `replay`; `boss_pilot._project` (`if after > before: raise ValueError("Invalid boss request cost")`).
+- **Verified good:** loop terminates (each pass deletes a share/parent or breaks); marginal gain = `_bundle(without)[3] - bundles[pid][3]` vs child cost; ceil charge `(cost+n-1)//n`; fallback when `size + charges >= whole_cost`. `before = Σ originals whole_cost`, `after = cost + Σ fallback whole_cost`; `after < before` holds by construction. `replay` accepts **at most one repair** (`attempts[rid] > 2 or rid in accepted` → raise), fail-closed binding (`envelope["binding"] != binding` → raise), unknown request ids → raise.
+- **Sharp edges (not reachable via `boss_pilot`, which uses unique `p{n}` pids):**
+  1. `active = {p.pid: p for p in parents}` **silently collapses duplicate pids**.
+  2. Child ids are `s{i}`; a `Parent.pid == "s0"` collides with a child cid, misrouting `replay`'s `rid in examples` vs `slots[rid]` dispatch and collapsing the `required` union.
+- **Fix:** assert unique pids and a disjoint `p`/`s` namespace (or prefix cids uniquely) at `plan_graph` entry.
+
+### F-3.5 — `boss_pilot` provenance / binding: strict — **INFO** · [VERIFIED IN CODE]
+- `_managed` verifies registry `min_status=REVIEWED` + file sha + literal count; `_owners` rejects mixed/transformed groups, key drift, source/owner drift, `WHOLE_ONLY`; `mine_reviewed` requires donor `tl_origin` in an allow-list, `tl_origin_ref`, `_validated` (`ok is True` and required→acknowledged), render parity and `validate_global_translation`; `_project` re-reads inputs/enemies bytes after projection and raises on change. Fail-closed throughout. (Depends on `validate_global_translation` — **UNVERIFIED** internals.)
+
+---
+
+## 4. `mine_patterns.py` + `mining_inventory.py` + `mining_baseline.py` + `pattern_scan.py`
+
+### F-4.1 — Read-only safety: strong — **INFO** · [VERIFIED IN CODE]
+- `mining_inventory.snapshot` opens `mode=ro` (+`immutable=1` only when no WAL), sets `query_only/trusted_schema=OFF/temp_store=MEMORY`, `BEGIN` read tx, fingerprints main+WAL before/after, rejects rollback-journal presence, asymmetric WAL/SHM, and WAL-appeared-during-open. `mining_baseline._skill` re-hashes the state file after projection and raises on change; `count_windows` raises on duplicate/coverage drift. `mine_patterns` re-checks `_inputs()` and glossary sha after mining. No file writes in the mining path.
+
+### F-4.2 — `inventory()` mutates the caller's `sources` dict — **P3 (informational)** · [VERIFIED IN CODE]
+- `mining_inventory._table` inserts `sources["raw:"+eid] = Source(..., raw_only=True)`. This is intentional augmentation (raw-only rows feed `pattern_scan.scan`), not a file/DB write, but it is a side effect on an input argument; document it or pass a copy.
+
+### F-4.3 — `workspace_sources` JOIN could be nondeterministic if `translations` is multi-row — **P2 (conditional)** · [VERIFIED IN CODE / UNVERIFIED schema]
+- `mining_inventory.workspace_sources` does `LEFT JOIN translations … ORDER BY e.entry_id` and builds a dict keyed by `entry_id`. If `translations` ever holds >1 matching row per entry, the kept `verified`/`en` row is arbitrary (no tie-break) → byte-instability across runs. **UNVERIFIED:** `db/schema.sql`/`store.py` not read; `translations` is likely PK `entry_id` (single row), in which case this is moot. **Fix:** add a deterministic tie-break (e.g. `t.updated_at DESC`) or assert uniqueness.
+
+### F-4.4 — `pattern_scan` byte-stable determinism: holds by construction — **INFO** · [VERIFIED IN CODE; runtime hash-seed repro NOT executed]
+- Output paths avoid set-iteration ordering: `scan` iterates `sorted(sources)`; `_dictionary` trie terminal uses `next(iter(options))` **only when `len==1`** else `"collision"`; collisions `sorted`; `groups` keys carry `tuple(sorted(issues))`; `families.sort(key=(-residual,-representatives,id))`; `_coverage` sorts events; Counters materialize in deterministic insertion order; `mine_patterns.digest`/`markdown` use canonical JSON / `_cell` escaping. **No determinism bug found by inspection.** The extractor-mangled `_SHIELD`/`_QUOTED` (see §0.1) are **not** bugs in the real source. A two-process `PYTHONHASHSEED` diff of `scan(...)` JSON remains to be run (quota).
+
+---
+
+## 5. Consolidated finding table
+
+| ID | Severity | Status | File / symbol | One-line |
+|---|---|---|---|---|
+| F-1.1 | **P1** | VERIFIED IN CODE | validator.py L44–61 / protocol.py L831–848 | No NGUI `[FF0000]`/`[-]` strip → color-wrapped wire echo evades Gate 4 when JP has the tag |
+| F-1.2 | P2 | VERIFIED IN CODE | `_WIRE_ECHO_RE` | Unquoted keys / `[0,…]` / numeric arrays / mid-line echo evade |
+| F-1.4 | P2 | VERIFIED IN CODE | isolation.py L155 + importer.py Phase 3 | `REVIEWED(seed/"")` rank 6 → REVIEWED→DRAFT downgrade possible |
+| F-1.5 | P2 | VERIFIED/UNVERIFIED | importer.py L860–870 | Assignment file digest checked only with ops receipts; manual path relies on unread `from_local_state` |
+| F-3.1 | P2 | VERIFIED IN CODE | boss.py `verified_wording`/`_WITNESSES` + boss_pilot | Trailing-period exact-match (and empty heading) → `verified=0`; safe narrow relaxation exists |
+| F-4.3 | P2* | VERIFIED/UNVERIFIED | mining_inventory.workspace_sources | Nondeterministic row pick **if** translations multi-row (schema unread) |
+| F-1.3 | P3 | VERIFIED IN CODE | validator + protocol | Duplicated wire-echo guard |
+| F-1.6 | P3 | VERIFIED IN CODE | importer.py L1057–1059 | Isolation mislabel when evidence lacks code/reason |
+| F-1.7 | P3 | VERIFIED IN CODE | importer.py L1040 vs L1111 | raw ksha vs effective_ksha inconsistency (boss protected today) |
+| F-2.1 | P3 | VERIFIED IN CODE | materialize._intact | v2 identity hash not verified on read |
+| F-2.3 | P3 | VERIFIED IN CODE | materialize.literal_error L228 vs codec L307 | Key-strip asymmetry → whitespace-padded sources fail "codec" (fail-closed) |
+| F-2.4 | P3 | VERIFIED IN CODE | materialize._RESIDUE | Misses non-JP fullwidth forms (kana/kanji covered) |
+| F-2.6 | P3 | VERIFIED IN CODE | deterministic_rules.match_literal raid | Base not strip-checked (cosmetic) |
+| F-3.2 | P3 | VERIFIED IN CODE | boss.parse_comment | Guard misses `\x1c\x1d\x1e` (fail-closed downstream) |
+| F-3.4 | P3 | VERIFIED IN CODE | boss_graph.plan_graph/replay | Duplicate-pid collapse + `p`/`s` namespace collision (unreachable via pilot) |
+| F-4.2 | P3 | VERIFIED IN CODE | mining_inventory._table | Mutates input `sources` dict (by design) |
+| F-2.7 | — | **UNVERIFIED** | splitter.split_workpacks L867–1150 | plan/split parity **not reviewed** |
+| §0.1 | — | **REPRODUCED** | pattern_scan._SHIELD/_QUOTED | Extractor mangling disproven via git-sha-verified bytes |
+| §0.1 | — | **REPRODUCED** | ai-code-slices | Slice concatenation == original bytes (all 5) |
+
+\* conditional on unread schema.
+
+---
+
+## 6. Explicit UNVERIFIED / COULD-NOT-REVIEW register (no guesses)
+1. **`splitter.split_workpacks` (L867–1150) and L1–322 helpers** — fetched, not read; **plan/split parity unverified**. Highest-priority follow-up.
+2. **`global_masterdb.validate_global_translation`**, **`rhs_scanner.scan_translation_rhs` / `validate_rich_tag_nesting`**, **`glossary/assignment.from_local_state` / `finish` / `fix_name`**, **`db/store.upsert_translation` / `transaction`**, **`glossary/contexts.resolve_entry_context` / `is_literal_name_field`**, **`extract/readonly.sha256_file`**, **`config/mimi_lexicon.json`** — fetched, not reviewed. Findings F-1.5, F-3.3, F-3.5, F-4.3 depend on these and are qualified accordingly.
+3. **All behavioral sandbox repros** (wire-echo evasion, `verified_wording` period, `parse_comment` `\x1c`, `plan_graph` cost invariant, hash-seed determinism, `snapshot` sidecar behavior) — **not executed**; tool quota exhausted during acquisition. Triggers above are static derivations from byte-exact source, labeled [VERIFIED IN CODE], not [REPRODUCED].
+
+## 7. Bottom line
+- The **safety-critical direction is fail-closed** across importer fan-out, boss assembly, deterministic materialization, and mining: I found **no P0** and no path that admits corrupt/JP-leaking output by inspection.
+- The **one genuine guard bypass (P1, F-1.1)** is the missing NGUI-wrapper hardening in `detect_wire_echo_leak` — the brief claims it exists; at this commit it does not, in either copy.
+- The **headline functional defect (F-3.1)** fully explains `verified=0`: exact-equality against period-less `_WITNESSES` (punctuation-insensitive `_signature`/`_numbers` cannot rescue it), compounded by the truthy-`heading` requirement. A *narrow* trailing-period normalization with canonical-value storage is safe; broader relaxation is not.
+- **Re-run with restored tool quota** to (a) execute the behavioral repros, (b) review `split_workpacks` for parity, and (c) read the dependency modules in §6 to close the conditional findings.
+
+*Report ends. Export note: a downloadable `.md` could not be written because the sandbox/tool quota was exhausted; this chat Markdown is the complete report and can be saved verbatim as `segment4_audit_ab62732.md`.*

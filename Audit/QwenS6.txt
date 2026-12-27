@@ -1,0 +1,189 @@
+I'll start by mapping the codebase via the slice map files as instructed.
+I have the map. Now let me check whether the Python sandbox has network access — if so, I can fetch raw files directly (no tarball) and do real code-level verification.
+Since the sandbox doesn't have direct network access, I'll fetch the raw files via the web tool and paste the code into the sandbox to reproduce. First, I'll grab the launcher/runner candidate and the slice index of the large file.
+Network access from the sandbox is blocked, so I'll fetch via the extractor and paste code into the sandbox for reproductions. Mapping the big modules first, plus the small pipeline files.
+Good progress. Now fetching the worker protocol chunks (the wire contract core) and re-fetching `boss_pilot.py` which the extractor mangled.
+# Cross-Cutting Architectural Review — `ImaterialC/Leave-it-to-Mimi`
+**Revision:** `ai-slices` @ `ab62732a6c5fcce89ac5dd061881abb531882539` (mirrors `main` @ `0f453a8df6e50a754b4309f7f4c7b41fbdbfaa10`)
+**Stance:** independent, pragmatic principal architect · pre‑Slice‑5 (cap tuning + final A/B replay) whole‑repo synthesis
+
+> **Deliverable note:** I saved a marker file in the sandbox, but the full-report file write hit a sandbox execution error and this environment exposes no download URL. Per your output rules, the **complete report is below as clean Markdown**.
+
+---
+
+## 0. Method, verification legend, and a critical tooling caveat
+
+Reading rules honored: started from `ai-code-slices/00_MAP.md` + `01_UNSPLIT_SYMBOLS.md`, then fetched **specific raw files / pre-split chunks only** (no tarball/ZIP, no pushes, no Google Drive). Suspected mismatches were exercised in the Python sandbox.
+
+**Legend**
+- **[V] VERIFIED IN CODE** — read the actual source (file + symbol + line span cited).
+- **[R] REPRODUCED** — executed the logic in the sandbox (outputs in §6).
+- **[U] UNVERIFIED / COULD NOT FETCH** — body not read; claim rests on call sites, symbol index, or test names.
+
+**Tooling caveat that changed conclusions — read first.** Text crawled from `raw.githubusercontent.com` is **not byte-faithful for backslash-heavy sequences**: it drops/alters `\\`, `\[`, `\]`, `\n` inside regex/string literals. My first pass therefore "found" several catastrophic-looking bugs (a protected-span regex matching bare `n`, a block-reply guard rejecting the letter `n`, `decode()` checking `b"u"`). **All were fetch-layer artifacts.** I re-fetched exact bytes via the GitHub Contents API (base64) and decoded them in the sandbox; the source is correct. Claims about *exact regex/escape text* below are base64-verified; logic/structure claims are from raw chunk reads. See §7. **Do not trust a raw-text crawl of this repo for backslash-sensitive code.**
+
+**Read [V]:** `cli.py`(02–03), `ops/auto_flow.py`(01–03), `ops/agent_job.py`(01–02), `ops/protocol.py`(01–09; 01 base64-verified), `ops/collector.py`(01–02), `ops/retry_isolated.py`, `ops/mine_patterns.py`, `ops/boss_pilot.py`, `ops/isolation.py`, `ops/capacity.py`, `ops/rescue.py`(01+index), `ops/manifest.py`(02+index), `ops/wizard.py`(entry points), `ops/github.py`(Board), `workpack/materialize.py`(01–02), `workpack/deterministic_rules.py`(01–02), `workpack/binding.py`, `workpack/boss.py`, `workpack/boss_graph.py`, `workpack/splitter.py`(02–03+index), `workpack/validator.py`(01), `workpack/env_builder.py`, `xuat/exporter.py`(01–03), `xuat/ownership.py`(02–03+index), `xuat/lookup_forms.py`, `xuat/patterns.py`, `xuat/seeder.py`(head), `glossary/staged.py`, `config.py`, `config/default_config.json`, `config/mimi_lexicon.json`, `mimi.bat`, `mimi.ps1`, `runner/*`, test indexes slice2a/2b/3/4 + worker_protocol_v2.
+
+**Not read (bodies) [U]:** `xuat/archiver.py`, `xuat/codec.py`, `xuat/rhs_scanner.py`, `xuat/indexer.py`, `xuat/simulator.py`, `ops/health.py`, `ops/dashboard.py`, `workpack/importer.py`, `extract/global_masterdb.py`, `skill/assembly.py` (host assembler), `skill/state.py`, `db/store.py`, `glossary/placeholder.py`, `ownership.py` chunk 01. Flagged where relevant.
+
+**Root `AGENTS.md` / `PROMPT.txt`: 404 [V].** Generated per job by `agent_job.agents_md()` / `agent_job.prompt()`, written by `agent_job.publish()`. No checked-in root copy.
+
+---
+
+## 1. End-to-end pipeline trace (contract checkpoints)
+
+`mimi.bat` → `py -3.12 -P -m mimi launcher` [V] → `cli.main` → `auto_flow.run_launcher` [V 1543-1714]:
+
+1. **Sync** `auto_sync` [V 257-542]: Kyouka update *before* opening `derived_db_path`; extract on DB/schema/glossary change; `sync_skill_state`; cold-reset bootstrap from `0_MasterDB/` only; `MaterializationContext` → `materialize_v4_unit_names` + `materialize_v4_shadow_names` → optional Global import (shares `ctx`) → `materialize_literals`. Active dispatch + changed DB ⇒ extraction deferred (fail-closed).
+2. **Start** `auto_start` [V 582-1118]: `split_workpacks` + `build_skill_workpacks`/`_interleave_agent_skills` → `manifest.verify_generation` → partition → `manifest.freeze` → `wizard.publish` → `dashboard.render` → `agent_job.prompt` + clipboard.
+3. **Freeze** [V manifest 705-941]: `helper.py` = `protocol.py`; agent helper bound via `_bind_agent_helper` (`FROZEN_ASSIGNMENT_SHA256`); `manifest["version"]=VERSION=2`. **Every new dispatch is v2.**
+4. **Worker** `protocol.main` [V 09]: `batch`→`_v2_view`/`_build_turn_window`; `step`→`_step_v2` (intent journal + replay); `finish`→`_finish` shells `mimi auto-collect-apply`.
+5. **Collect** `auto_collect_apply`→`_collect_apply_locked` [V 1169-1361] → `collector.collect` [V 511-922] → `import_responses` / `commit_skill_answers` + v2 skill journal → `materialize_literals` → `export_translations`.
+6. **Export/apply** [V exporter 994-1558]: `build_export_plans`→`resolve_corpus_ownership` (hard-fail `ExportConflictError`) → write-ahead manifest → atomic writes → single SQLite commit → `COMMITTED`. Undo/recover via `archiver` [U bodies; V call sites + tests].
+7. **Retry** `retry_isolated` [V]: selects OPEN/RESERVED cases, decorates untrusted repair context, reserves under lock, re-enters `auto_start(_retry=…)`.
+8. **Reset** `reset.run_reset_menu`/`execute_reset` [V index; U bodies; covered by tests/test_reset.py].
+
+The spine is coherent and consistently **fail-closed**. Findings below concern *drift risk, dead surface area, friction* — not a broken spine.
+
+---
+
+## 2. Cross-Slice Contract Drift
+
+**2.1 Wire-echo guard duplicated verbatim across host/worker — drift risk, not a current bug [V].** `protocol.detect_wire_echo_leak` (+`_WIRE_ECHO_RE`, ~L831-850) and `validator.detect_wire_echo_leak` (L51-61) are byte-identical; `validator` imports `detect_dummy_translation, has_unexpected_brackets` from `protocol`; `rescue` imports `validator._detect_wire_echo_leak`. Host (2A/3) and worker (2B) agree today. **Risk:** two copies of a security guard, no parity test. **Recommend:** single source of truth (host imports the stdlib-only protocol impl) or a parity regression.
+
+**2.2 Newline contract asymmetric between lanes — undocumented [V].** Agent checkpoints use `adaptive_newlines=True` (`en_nl ≤ jp_nl+1`, no `\n\n\n`; `en_nl==0` when `jp_nl==0`) [V protocol 02/03/07]. ZIP/GitHub `build_return`→`check_response`→`check_answer` **without** adaptive ⇒ **strict `en_nl==jp_nl`** [V 03/09]. Host `validator.validate_translation` does **not** re-check parity (Gate 6 only warns) [V validator 01]. So an EN the agent accepts (one extra break) is rejected by ZIP/GitHub, and the host wouldn't catch a parity violation itself. Plausibly intentional, but **unasserted**. **Recommend:** boundary regression + contract comment.
+
+**2.3 Skill popup assembly exists twice; parity not cross-tested [V dup / U host body].** `collector._resolve_skill_item_en` uses `skill.assembly.assemble_popup_v2` to re-assemble `clause_en`-only ZIP replies [V collector 463-474]; worker uses `protocol.assemble_popup_v2` [V 03]. v2 agent replies store both `en`+`clause_en` (host takes `en`); `clause_en`-only ZIP replies use the **host** assembler. I reproduced the worker assembler (§6.4) but **did not fetch `skill/assembly.py`** ⇒ host↔worker parity **[U]**. No randomized cross-parity test in the indexes read. **Recommend:** add one before release.
+
+**2.4 Slice 3 `effective_lhs`/`effective_ksha` ↔ Slice 4 boss — healthy, enforced [R].** `boss_pilot._owners` requires `effective_lhs(r,ctx.nl)==r["decoded_jp"]` [V]. Cannot be violated by config: `NewlineStripConfig.__post_init__` **raises** if `BOSS_DESC_NEWLINE_PROTECTED_FIELDS={unit_enemy_data.comment, enemy_comment_override.comment, skill_data.description}` appears in lhs/rhs fields [V config.py]. Reproduced §6.1. **Verdict:** sound deliberate guard. Keep.
+
+**2.5 Slice 3 `matcher_version` coupling — sound, implicit invariant [R].** `plan_workpacks` returns `current_matcher_version(owners.lexicon.digest)` (scoped); `split_workpacks` asserts `== current_matcher_version()` (no arg → shipped digest) [V splitter 02/03, binding 26-31]. Works only because `Lexicon.scoped()` returns `Lexicon(self.digest,…)` — digest preserved [V config.py]. Reproduced §6.3. **Recommend:** explicit "scoped digest == shipped digest" assertion/test.
+
+**2.6 Slice 3 lexicon ↔ glossary hard-ID bindings — fragile [V].** `materialize._TERMS={4008:Shadow,4011:Memory Shard,4012:Pure Memory Shard,4014:Unique Equipment}`; 4011 admitted only if `4012.jp ∈ term4011.jp_exclude`; `_check` rejects `v4_term_drift` [V materialize 01/02]. `mimi_lexicon.json` binds `heading.union_burst`→`v4_id:4007`; `_parse_lexicon` hard-requires `value==4007` [V]. Magic glossary IDs coupling finite productions to upstream wording; guarded but brittle. **Recommend:** contract test pinning IDs/exclusions + explanatory comment.
+
+**2.7 `retry_isolated` ↔ `rescue` ↔ `auto_start` — symbols resolve; lock discipline correct [V].** Every `rescue.*` name used resolves via definition/import [V rescue 01]. `_Selection.decorate` keys `id`/`entry_id` matching `protocol.id_field_for`. `retry_isolated` holds the lock; `auto_start` uses `nullcontext() if _retry else lock(...)` (no double-lock). Reservation CAS fails closed. Well covered by slice2b tests. **Verdict:** sound.
+
+**2.8 `boss_pilot` ↔ splitter/capacity/materialize — signatures match [V].** All `plan_workpacks` kwargs exist [V splitter 02]. `ActiveGlossaryV4(root,root,tree,files,rev,data,units)` positional order matches the dataclass [V staged.py]. `MaterializationContext.by_id` rows are **dicts** ⇒ `boss_pilot._project` `digest([group,…])` JSON-safe [V materialize 02]. **Verdict:** sound.
+
+**2.9 exporter ↔ ownership — signature + plan fields match [V].** `resolve_corpus_ownership` accepts every exporter kwarg [V ownership 03 / exporter 01]; all used `OwnershipPlan` fields exist [V ownership 02]. `template_regex` on `ENEMIES_REL_PATH` raises; enemy `{0}` expansion guarded by `INVALID_ENEMY_SLOT` (first lines `【スキル{0}】`/`[Skill {0}]`) [V exporter 02]. **Verdict:** sound.
+
+**2.10 Retired false alarm: `preflight_pattern_rules(store=…)` vs `(conn=…)` [V].** Signature accepts **both** (raises only if both None) [V patterns.py]. cli `status` uses `store`, `auto_sync` uses `conn`. **Not a bug.**
+
+**2.11 Minor: `agent_job.format_handoff` defaults `version=run.get("version",1)` [V].** `publish`/`prompt` use `job["version"]` (always 2); `format_handoff` falls back to **1**. Harmless today (freeze always writes 2) but a trap for synthetic/legacy manifests. **Recommend:** default 2 / read `VERSION`.
+
+**2.12 Lane disposition asymmetry (by design) [V].** `collector.inventory` v2 requires agent replies `protocol_version==2`+`isolated` list; **rejects** `isolated` on zip/github [V collector 01]. Only agent lane delivers isolations; `retry_isolated` recovers. **Document it.**
+
+---
+
+## 3. Dead code / obsolete shims / overengineering (classified)
+
+| Component | Class | Evidence |
+|---|---|---|
+| `protocol.py` v1 surface: `_step_agent` v1 branch, `_render_batch_view`, `_resolve_counts` v1, `_read/_write_counts_cache`, `_valid_batch_receipt`(v1), `save`/`save-pack`/`next`/`next-pack`, `_save_agent`, `PROTOCOL_VERSION_V1` | **Simplify/Deprecate** | freeze always `version=2` [V manifest 02]; new jobs never use v1. Est. ~600L kept only for in-flight pre-2B jobs. **Keep (Justified)** until migration window closes. |
+| `exporter._build_skill_action_regex` (L221-223, "Backward-compatible wrapper") | **Safe to Delete** | Sole regex producer (`build_export_plans`, chunk 02) calls `patterns.build_skill_action_regex` **directly**; wrapper unreferenced [V exporter 02]. Private. Grep repo-wide, then delete. |
+| `ownership.resolve_corpus_ownership(populated_skill_units=…)` + exporter's computation | **Simplify** | Resolver ends `_ = populated_skill_units` ("sparse-unit folding … intentionally disabled") [V ownership 03]; exporter still builds the set [V exporter 01]. Dead computation + param. |
+| `protocol._read_collected_pack_ids = read_collected_pack_ids` alias | **Safe to Delete (verify)** | Appears unused; `agent_job` wrapper calls the public name [V protocol 04, agent_job 01]. Grep first. |
+| `runner/` (backends/pipeline) | **Keep (Justified) + deprecation banner** | Wired via cli `run`/`finish` [V cli 03]. Legacy $0 local-CLI path; `PrepareOnlyBackend` no-op; duplicates auto_flow orchestration. |
+| `wizard.start/dispatch/choose/_choose_agent` | **Keep → Simplify** | cli `dispatch/collect`→`wizard.execute`→`dispatch`→`start` (own split/verify/assign/freeze/publish) [V]. **Second dispatch orchestrator** parallel to `auto_start`, lacking hybrid/retry/skill-interleave. Converge. |
+| `env_builder.build_translation_environment` | **Keep (Justified)** | cli `env-init` only [V cli 02]; 91L, harmless. |
+| `seeder.seed_from_corpus` | **Keep (Justified)** | cli `seed` [V cli 03]; `auto_sync` deliberately never seeds [V]. |
+| `github.Board` | **Keep (Justified)** | Active github/hybrid lane [V]. |
+| `mimi.bat` / `mimi.ps1` | **Keep; optional Simplify** | Thin [V]; ps1 no-arg re-invokes bat (double hop) — could call `py … launcher` directly. |
+| `validator._detect_wire_echo_leak` / `lookup_forms._dotnet_strip` aliases | **Keep** | Internal consumers; optionally refactor to public names. |
+
+**Net:** largest reducible surface = **v1 worker path** + **wizard↔auto_start duplication**. Clear delete-now: unused exporter wrapper, (grep-confirmed) protocol alias, dead `populated_skill_units` plumbing.
+
+---
+
+## 4. Remaining token / turn / UX friction (Slice 5 targets)
+
+**Worker wire.** `_render_window_lines` re-emits every window: merged glossary (≤60 terms), **full speaker profiles** ("Q4: always full per turn"), `tok` legend [V protocol 05]. `rule` row already suppressed on same-ptype, re-emitted on transition/recovery [V 07] — good, tested. Caps: `WINDOW_ORD_MAX_ENTRIES=60`, `WINDOW_ORD_MAX_JP_CHARS=3500`, `WINDOW_SKILL_MAX_ENTRIES=14`, `WINDOW_SKILL_MAX_JP_CHARS=2500`, `WINDOW_MAX_WIRE_BYTES=7500`, `AGENT_WIRE_ADVISORY_BYTES=200_000` [V 01, base64-verified]; `BATCH_RULE`/`SKILL_BATCH_RULE` ≈450 chars. **Measure:** cumulative glossary/speaker bytes across a full backlog (cache already accumulates `wire_bytes`, advisory at 200 KB). Candidate trim: delta-glossary/speaker reuse across same-unit windows. A/B should compare **total wire bytes + turn count**, not per-window size.
+
+**Prompts.** v2 `PROMPT.txt` compact (~700 chars), `AGENTS.md` per job [V agent_job 02]. **v1 prompt branch** is large; `github.prompt` a third variant [V]. Trim v1 when retired.
+
+**Turn friction.** `step` prints next batch; stale-token errors actionable; `finish` blocked by holds/pending — good/tested [V]. **Skill lane requires PowerShell** on the worker: `_verify_skill_dotnet_cases` raises `ValidatorUnavailableError` if absent (fail-closed) [V protocol 03; slice2b test]. Surface this prerequisite in prompt/README.
+
+**Launcher UX (concrete).**
+- Option 5 prints the **raw `retry_isolated` dict** [V auto_flow ~1660]. Format it.
+- `run_launcher` re-runs full `auto_sync(check_kyouka=False)` after **every** action [V ~1700] — heavy. Cheapen.
+- `InterruptedApplyError` mid-session recoverable only via **startup** prompt; Option 2 errors until restart [V 1169-1191]. Add in-loop recovery.
+- `_print_banner` reads `sync_info["open_isolations"]` (loop-set) and `ord_info["open_isolations"]` — dual source; unify.
+
+**Cap knobs.** `capacity.PRESETS` (precision 25/2500/60, standard 50/4500/60, bulk-zip 80/6000/60), `config.split` 80/6000/60, `ops.agent_wave` (2000/2400/300/320), `ops.hybrid.web_segment` (250/320/45/60000/40), protocol `WINDOW_*` [V]. **Three ordinary batch sizes** (split 80 / preset 50 / window 60) interact — A/B should record which binds per mode.
+
+---
+
+## 5. High-value missing tests
+
+Coverage is strong (slice2a/2b/3/4 + worker_protocol_v2). Gaps:
+1. **Host↔worker `assemble_popup_v2` parity** (randomized; `clause_en`-only ZIP vs agent). None found (§2.3).
+2. **Newline lane boundary** regression or documented intent (§2.2).
+3. **Boss full round-trip:** `pilot_boss`(envelopes)→`export_translations` writes `Enemies.txt`→ownership→`undo` byte-parity. Slice 4 stops at `preview`.
+4. **`boss_pilot` input-changed-during-projection** fail-closed (re-checks inputs/bytes at end [V]); mine has a drift test, boss doesn't appear to.
+5. **v2 `save`/`save-pack`** legacy commands (if kept): no v2 coverage found. Test or retire with v1.
+6. **`_interleave_agent_skills` absorb-tail boundary** (`pack_size-2`/`>2` owners) [V auto_flow 115-190]; basic case tested, branch not.
+7. **`matcher_version` scoped-digest invariant** explicit assertion (§2.5).
+8. **`populated_skill_units` removal guard** once simplified (§3).
+
+Already covered (don't duplicate): v2 skill-journal roll-forward/drift, pending-batch replay/conflict/tamper, wire-echo isolation, dotnet unavailable/mismatch, retry reservation/supersede, export equal-rank conflict isolation, undo byte-parity.
+
+---
+
+## 6. Sandbox reproductions (actual outputs)
+
+**6.1 Key binding + boss config guard:**
+```
+1a boss effective_lhs==decoded_jp: True
+1b config guard raised OK: BossDescFixup newline-preservation invariant violated (lhs=[…
+1c' double-NL: effective_lhs='ab' | eff_ksha != stored raw ksha: True | eff==sha('ab'): True
+1c'' non-strip field uses stored ksha: True
+1d collapsed: 'ab\n\nc' (single->join, double kept)
+```
+**6.2 Window alias fail-safe + expansion guard (base64-verified regexes):**
+```
+2a aliases {'[[G_M_1001]]':'[[1]]','[[G_F_1002]]':'[[2]]'} | legend {'[[1]]':'Yuuki (M)','[[2]]':'Pecorine (F)'}
+2a wire JP: やあ、[[1]]！[[2]]だよ | expanded EN roundtrip ok: True
+2b fail-safe aliases disabled (raw JP has literal [[1]]): True | wire keeps canonical
+2c guard rejected: Unknown token alias '[[9]]'
+2c guard rejected: Unexpected token alias '[[2]]'
+```
+**6.3 matcher_version coupling:**
+```
+3a scoped.digest == shipped.digest: True
+3b plan matcher == split matcher (no false drift): True
+3c scoped resolved v4 ref 4007 -> Union Burst
+3d counterfactual digest change would break split: True
+```
+**6.4 Worker assemble_popup_v2 determinism/idempotency:**
+```
+Cast time: 1.5s.
+If the target is poisoned:
+► Deals physical damage to all enemies (18s, 300 radius)
+idempotent re-assembly of already-tagged clause: True
+```
+
+---
+
+## 7. False alarms retired (transparency)
+
+Looked severe on first raw-text pass; **correct in source** (base64-verified). Crawler backslash-mangling artifacts:
+- `_PROTECTED_NORM_SPLIT_RE` real first alt `\[\[(?:[^\[\]]|\[(?!\[)|\](?!\]))*\]\]`, last `|\\n|%3D` — does **not** match bare `n`.
+- `decode()` guard is `if b"\\u" in raw or b"\\U" in raw:` (not `b"u"`).
+- Block-reply guards check the two-char sequence `"\\n"` (not letter `n`).
+- `XU003` is a **real literal sentinel** in `LEGACY_TOKEN_LEAK_RE`/`XU003_RE`/`rhs_scanner.has_xu003`, not a mangled `\u003`.
+
+**Lesson:** AI handoffs that crawl raw text of this repo corrupt backslash-sensitive code. The on-disk `ai-code-slices` chunks are faithful; the *transport* is not. Prefer base64/API or local reads for regex/escape audits.
+
+---
+
+## 8. Bottom line / release recommendation
+
+**No release-blocking cross-slice contract bug found in the traced paths.** The spine is coherent, fail-closed, and well-tested. Pre-release work:
+1. **Close drift-risk gaps with tests:** host↔worker skill-assembly parity (§2.3), newline lane boundary (§2.2), boss pilot→export→undo round-trip (§5.3). Highest value.
+2. **Reduce surface area:** retire v1 worker path post-migration; delete unused `_build_skill_action_regex` + (grep-confirmed) `_read_collected_pack_ids` alias; remove dead `populated_skill_units` plumbing; converge wizard/auto_start dispatch duplication.
+3. **Polish UX:** format Option 5; in-loop interrupted-apply recovery; surface skill-lane PowerShell prerequisite; cheapen per-action launcher refresh.
+4. **Slice 5 A/B replay:** measure *cumulative* wire bytes + turn count across a full backlog (glossary/speaker re-emission is the remaining token leak); record which cap binds per mode (split 80 / preset 50 / window 60).
+
+Proceed to Slice 5 once 1–2 are addressed; 3–4 can ride along with cap tuning.
+
+*— End of report —*
