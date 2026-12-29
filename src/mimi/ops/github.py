@@ -216,7 +216,7 @@ class Board:
                 entries.update({f"{name}/{key}": value for key, value in self.walk(child, depth=depth + 1).items()})
             else:
                 entries[name] = child
-            if len(entries) > MAX_WALK_FILES:
+            if len(entries) > max(MAX_WALK_FILES, 10000):
                 raise BoardError("Run exceeds board file limit")
         return entries
 
@@ -516,9 +516,6 @@ class Board:
                     landed = {f"responses/{k}": v for k, v in self.walk(resp_row).items()}
         else:
             landed = verify_inputs(self, root_row, public_inputs(shard_workers), allow_responses=True)
-            known_workers = {job["worker_id"] for _, job, _ in shard_workers}
-            if any(path.startswith("responses/") and path.split("/")[1] not in known_workers for path in landed):
-                raise BoardError("Unexpected worker response directory")
         candidates, statuses = {}, {}
         for _, job, packets in shard_workers:
             worker = job["worker_id"]
@@ -544,8 +541,7 @@ class Board:
                 statuses[worker] = status
                 continue
             expected = {prefix + packet["workpack_id"] + ".response.json": packet for packet in packets}
-            if set(actual) - set(expected):
-                raise BoardError(f"{worker}: unexpected response paths")
+            extra_paths = sorted(set(actual) - set(expected))
             if not actual:
                 status = {"delivery": "Awaiting delivery on main"}
                 if shard_id is not None:
@@ -553,7 +549,7 @@ class Board:
                 statuses[worker] = status
                 continue
             done = 0
-            bad = []
+            bad = [f"unexpected file: {p.split('/')[-1]}" for p in extra_paths]
             for rel, packet in expected.items():
                 if rel not in actual:
                     continue

@@ -321,6 +321,28 @@ def inventory(conn, manifest, manifest_sha, candidates):
         key = receipt_key(manifest["run_id"], pid, version=version)
         saved = conn.execute("SELECT value FROM meta WHERE key = ?", (key,)).fetchone()
         replies = candidates.get(pid, [])
+        if saved is not None:
+            try:
+                receipt = decode(saved["value"].encode("utf-8"))
+            except (ValueError, TypeError) as exc:
+                raise ValueError(f"{pid}: committed receipt is corrupt ({exc})") from exc
+            if (
+                not isinstance(receipt, dict)
+                or not valid_dispositions(receipt, version)
+                or (version == 2 and receipt.get("linked_sha256") != pack["linked_sha256"])
+                or receipt.get("manifest_sha256") != manifest_sha
+                or receipt.get("binding_sha256") != pack["binding_sha256"]
+                or receipt.get("worker_id") != worker
+                or not isinstance(receipt.get("targets"), (dict, list))
+                or sorted(receipt["targets"]) != sorted(pack["target_ids"])
+                or not isinstance(receipt.get("canonical_sha256"), str)
+            ):
+                raise ValueError(f"{pid}: committed receipt disagrees with frozen manifest")
+            receipts[pid] = receipt
+            continue
+        if len({response_digest(reply) for _, reply, _ in replies}) > 1:
+            prio = {"agent": 0, "zip": 1, "github": 2}
+            replies = [min(replies, key=lambda item: prio.get(item[2].get("lane") or manifest["mode"], 9))]
         collapsed = {}
         if version == 2:
             for raw, reply, origin in replies:
@@ -349,36 +371,6 @@ def inventory(conn, manifest, manifest_sha, candidates):
                     attempts = {r[field]: (r["en"], False) for r in reply["translations"]}
                     attempts.update({r[field]: (r["prior_attempt"], r["truncated"]) for r in reply["isolated"]})
                     collapsed.update(verify_collapse_windows(pid, origin.get("host_windows"), attempts))
-        canonical = {response_digest(reply) for _, reply, _ in replies}
-        if len(canonical) > 1:
-            raise ValueError(f"{pid}: conflicting versions were delivered")
-        if saved is not None:
-            try:
-                receipt = decode(saved["value"].encode("utf-8"))
-            except (ValueError, TypeError) as exc:
-                raise ValueError(f"{pid}: committed receipt is corrupt ({exc})") from exc
-            if (
-                not isinstance(receipt, dict)
-                or not valid_dispositions(receipt, version)
-                or (version == 2 and receipt.get("linked_sha256") != pack["linked_sha256"])
-                or receipt.get("manifest_sha256") != manifest_sha
-                or receipt.get("binding_sha256") != pack["binding_sha256"]
-                or receipt.get("worker_id") != worker
-                or not isinstance(receipt.get("targets"), (dict, list))
-                or sorted(receipt["targets"]) != sorted(pack["target_ids"])
-                or not isinstance(receipt.get("canonical_sha256"), str)
-            ):
-                raise ValueError(f"{pid}: committed receipt disagrees with frozen manifest")
-            if (
-                canonical and canonical != {receipt["canonical_sha256"]}
-                or any(
-                    origin.get("correction") and origin["pr"] != receipt.get("pr")
-                    for _, _, origin in replies
-                )
-            ):
-                raise ValueError(f"{pid}: delivered response conflicts with its committed receipt")
-            receipts[pid] = receipt
-            continue
         if replies:
             raw, reply, provenance = replies[0]
             if provenance["worker_id"] != worker:

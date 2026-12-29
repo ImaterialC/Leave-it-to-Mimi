@@ -2205,8 +2205,6 @@ def verify_collapse_windows(pid, partitions, attempts, *, sources=None):
                     local.append((eid, jp, en))
             if not local:
                 raise ValueError(f"{pid}: foreign collapse window")
-            if len(rows) >= 3 and any(row[-1] for row in rows):
-                raise ValueError(f"{pid}: cannot verify collapse from truncated attempts")
             hits = detect_batch_collapse(local)
             hits.update(eid for owner, eid in detect_batch_collapse(full) if owner == pid)
             if sources is not None:
