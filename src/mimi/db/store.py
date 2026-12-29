@@ -486,3 +486,109 @@ def compute_ordinary_mimi_delta(
         "manual_review_deferred": manual_review_deferred,
         "pending_by_category": dict(sorted(pending_by_category.items())),
     }
+
+
+def prune_old_workpack_generations(
+    store: WorkspaceStore,
+    *,
+    keep_generations: int = 2,
+    dry_run: bool = False,
+    vacuum: bool = False,
+) -> dict[str, Any]:
+    """Prune closed historical workpack_items/workpacks/workpack_binding rows to shrink mimi.db.
+
+    Never deletes entries, translations, archive_runs, managed_files, snapshots, ops_receipt:*,
+    the latest ``keep_generations`` generations, or any generation with remaining OPEN packs.
+    """
+    if keep_generations < 1:
+        raise ValueError("keep_generations must be >= 1")
+    db_path = store.db_path
+    size_before = db_path.stat().st_size if db_path.is_file() else 0
+
+    binding_rows = store.conn.execute(
+        "SELECT key, value FROM meta WHERE key LIKE 'workpack_binding:%'"
+    ).fetchall()
+    wp_by_gen: dict[str, list[str]] = {}
+    for row in binding_rows:
+        wp_id = str(row["key"]).removeprefix("workpack_binding:")
+        try:
+            doc = json.loads(str(row["value"]))
+            gen = str(doc.get("generation_id") or "")
+        except ValueError:
+            gen = ""
+        if gen:
+            wp_by_gen.setdefault(gen, []).append(wp_id)
+
+    latest_row = store.conn.execute(
+        "SELECT value FROM meta WHERE key = 'workpack_latest_generation'"
+    ).fetchone()
+    latest_gen = ""
+    if latest_row is not None:
+        try:
+            latest_gen = str(json.loads(str(latest_row["value"])).get("generation_id") or "")
+        except ValueError:
+            latest_gen = ""
+
+    def _gen_sort_key(gen: str) -> tuple[int, str]:
+        digits = "".join(ch for ch in gen if ch.isdigit())
+        return (int(digits) if digits else 0, gen)
+
+    all_gens = sorted(wp_by_gen.keys(), key=_gen_sort_key)
+    protected_gens = set(all_gens[-keep_generations:])
+    if latest_gen:
+        protected_gens.add(latest_gen)
+
+    prune_gens = [g for g in all_gens if g not in protected_gens]
+    prune_wp_ids = [wp for g in prune_gens for wp in wp_by_gen[g]]
+
+    pruned_items = 0
+    pruned_wps = 0
+    pruned_bindings = 0
+    if prune_wp_ids:
+        if dry_run:
+            for i in range(0, len(prune_wp_ids), 500):
+                chunk = prune_wp_ids[i : i + 500]
+                ph = ",".join("?" for _ in chunk)
+                pruned_items += int(
+                    store.conn.execute(
+                        f"SELECT count(*) FROM workpack_items WHERE workpack_id IN ({ph})", chunk
+                    ).fetchone()[0]
+                )
+                pruned_wps += int(
+                    store.conn.execute(
+                        f"SELECT count(*) FROM workpacks WHERE workpack_id IN ({ph})", chunk
+                    ).fetchone()[0]
+                )
+                pruned_bindings += len(chunk)
+        else:
+            with store.transaction() as conn:
+                for i in range(0, len(prune_wp_ids), 500):
+                    chunk = prune_wp_ids[i : i + 500]
+                    ph = ",".join("?" for _ in chunk)
+                    pruned_items += conn.execute(
+                        f"DELETE FROM workpack_items WHERE workpack_id IN ({ph})", chunk
+                    ).rowcount
+                    pruned_wps += conn.execute(
+                        f"DELETE FROM workpacks WHERE workpack_id IN ({ph})", chunk
+                    ).rowcount
+                    bkeys = [f"workpack_binding:{wp}" for wp in chunk]
+                    bph = ",".join("?" for _ in bkeys)
+                    pruned_bindings += conn.execute(
+                        f"DELETE FROM meta WHERE key IN ({bph})", bkeys
+                    ).rowcount
+            if vacuum:
+                store.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                store.conn.execute("VACUUM")
+
+    size_after = db_path.stat().st_size if db_path.is_file() else 0
+    return {
+        "dry_run": dry_run,
+        "vacuum": bool(vacuum and not dry_run),
+        "kept_generations": sorted(protected_gens, key=_gen_sort_key),
+        "pruned_generations": prune_gens,
+        "pruned_workpacks": pruned_wps,
+        "pruned_workpack_items": pruned_items,
+        "pruned_bindings": pruned_bindings,
+        "size_before_mb": round(size_before / 1048576.0, 2),
+        "size_after_mb": round(size_after / 1048576.0, 2),
+    }

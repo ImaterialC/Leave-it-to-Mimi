@@ -69,8 +69,16 @@ class Lexicon:
                     continue
                 form = owners[0]["en"]
             elif owners:
-                blocked.add(key[2])
-                continue
+                # Allow when Glossary v4 unambiguously agrees with the lexicon atom's English form.
+                # Still fail closed on any spelling conflict or ambiguous multi-owner match.
+                active_ens = {
+                    str(o.get("en") or "").strip()
+                    for o in owners
+                    if str(o.get("en") or "").strip()
+                }
+                if len(active_ens) != 1 or next(iter(active_ens)) != form:
+                    blocked.add(key[2])
+                    continue
             forms[key] = form
         if blocked:
             logging.getLogger(__name__).warning("Disabled %d contested or missing v4 atoms", len(blocked))

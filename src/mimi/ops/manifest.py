@@ -290,7 +290,10 @@ def project_glossary(terms):
                 for spec in item["swap_avoids"]
             ]
         if type(item.get("notes")) is str and item["notes"]:
-            projection["notes"] = item["notes"][:240]
+            note_s = item["notes"].strip()
+            # Never project provenance/appearance catalogs onto the lean worker wire.
+            if note_s and not note_s.startswith("Appears in:") and len(note_s) <= 120:
+                projection["notes"] = note_s
         if type(item.get("matched_surfaces")) is list:
             projection["matched_surfaces"] = [
                 surface for surface in item["matched_surfaces"] if type(surface) is str
@@ -373,6 +376,53 @@ def packet_assignment(pack, glossary, confirmed_mentions_map):
     return batch
 
 
+_PURE_KATAKANA_RE = re.compile(r"^[\u30a1-\u30fa\u30fc\u30fb]+$")
+_GENERIC_ADVISORY_WIRE_SKIP_EN = frozenset({
+    "monster", "stamina", "golem", "spirit", "demon", "zombie",
+})
+
+
+def _should_suppress_wire_term(rule_entry, entries):
+    """Filter high-noise prompt_only glossary hints that burden/confuse workers without changing validation."""
+    if not isinstance(rule_entry, dict):
+        return False
+    mode = rule_entry.get("mode") or "prompt_only"
+    if mode != "prompt_only":
+        return False
+    jp = str(rule_entry.get("jp") or "").strip()
+    en = str(rule_entry.get("en") or "").strip()
+    cat = str(rule_entry.get("category") or "")
+    sub = str(rule_entry.get("subtype") or "")
+    enforce = rule_entry.get("enforce")
+    has_avoid = bool(rule_entry.get("avoid"))
+
+    # 1. Suppress short non-katakana real-world names / <=2-char prompt_only character names
+    #    (e.g. える->Lyrael, より->Yori, 望->Nozomi, 純->Jun, 智->Tomo, 碧->Aoi, 鈴->Rin, 宙->Sora Natsume)
+    #    from prose/UI/skill batches where they substring-match everyday Japanese verbs/particles/compounds.
+    if sub == "real_world_given_name" or (
+        cat == "character" and len(jp) <= 2 and not _PURE_KATAKANA_RE.fullmatch(jp)
+    ):
+        has_name_ctx = any(
+            e.get("ctx") in ("profile", "unit_name")
+            or str(e.get("source_table") or "") in ("actual_unit_background", "unit_profile")
+            or str(e.get("jp") or "").strip() == jp
+            for e in entries
+        )
+        if not has_name_ctx:
+            return True
+
+    # 2. Suppress zero-avoid advisory generic dictionary words (e.g. 魔物->Monster, スタミナ->Stamina).
+    if (
+        enforce in (None, False, "advisory")
+        and not has_avoid
+        and not rule_entry.get("plural_en")
+        and cat == "term"
+        and en.casefold() in _GENERIC_ADVISORY_WIRE_SKIP_EN
+    ):
+        return True
+    return False
+
+
 def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip_fields=(), swap_index=None):
     rhs_strip_set = set(rhs_newline_strip_fields or ())
     payload = batch.payload_dict()
@@ -448,8 +498,15 @@ def project_packet(doc, linked, *, batch, resolved_units=None, rhs_newline_strip
         key = (term.get("jp", ""), term.get("en", term.get("preferred_en", "")))
         by_pair.setdefault(key, term)
     rules = payload.get("term_rules") or {}
+    engine_entries = getattr(getattr(batch, "engine", None), "entries_by_id", None) or {}
     for term_id, pair in (payload.get("terms") or {}).items():
         if isinstance(pair, (list, tuple)) and len(pair) == 2:
+            try:
+                rule_entry = engine_entries.get(int(term_id))
+            except (TypeError, ValueError):
+                rule_entry = None
+            if _should_suppress_wire_term(rule_entry, entries):
+                continue
             key = (str(pair[0]), str(pair[1]))
             term = by_pair.setdefault(key, {"jp": key[0], "en": key[1]})
             if term_id in rules:

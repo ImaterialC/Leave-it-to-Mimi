@@ -227,7 +227,7 @@ In `mimi.bat` Option `1`, choose from 4 distinct worker modes (**100% of remaini
 
 ## 5. Complete CLI Reference & Exit Codes
 
-### 29 Top-Level Subcommands + `skill` Group
+### 32 Top-Level Subcommands + `skill` Group
 
 | Command | Purpose | Writes `mimi.db`? | Writes `PriconneRe-TL`? |
 | --- | --- | --- | --- |
@@ -238,6 +238,9 @@ In `mimi.bat` Option `1`, choose from 4 distinct worker modes (**100% of remaini
 | `dashboard` | Inspect dispatch health (`--json`), refresh static HTML, or serve live `127.0.0.1` UI (`--serve --open [--port] [--github]`) | No | No |
 | `auto-collect-apply` | Collect verified worker outputs incrementally (`--worker`, `--lane`, `--finalize-partial`) & apply `0_MasterDB/` | Yes | Yes |
 | `materialize-names` | Materialize v4 unit names, Shadow names & deterministic literals as `REVIEWED` | Yes | No |
+| `reconcile-drafts` | Re-validate existing `DRAFT` rows under fixed name/advisory rules & promote clean rows to `REVIEWED` (`--dry-run`) | Unless `--dry-run` | No |
+| `align-glossary-v4` | Deterministically align non-`APPROVED`/non-human exact-match rows to canonical Glossary v4 spellings (`--dry-run`) | Unless `--dry-run` | No |
+| `prune-db` | Prune closed historical workpack generations from `mimi.db` (`--keep-generations N`, `--dry-run`, `--vacuum`) | Unless `--dry-run` | No |
 | `validate-glossary` | Read-only Glossary v4 tree validation & MasterDB unit resolution check | No | No |
 | `extract` | Extract `master_cdb_derived.db` (up to 345 tables) into `data/mimi.db` | Yes | No |
 | `index-tl` | Index `PriconneRe-TL/Text/` (3-state ownership awareness) | Yes | No |

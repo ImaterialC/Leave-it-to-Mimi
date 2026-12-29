@@ -37,6 +37,7 @@ from mimi.skill.workflow import (
 from mimi.workpack.materialize import (
     ALL_DETERMINISTIC_ORIGINS,
     MaterializationContext,
+    align_glossary_v4_exact,
     materialize_literals,
     materialize_v4_shadow_names,
     materialize_v4_unit_names,
@@ -70,7 +71,7 @@ from .protocol import lock
 GITHUB_SAFE_MAX_PACKS = github.SHARD_MAX_PACKS
 GITHUB_MAX_PUBLISH_FILES = github.MAX_PUBLISH_FILES
 GITHUB_MAX_WALK_FILES = github.MAX_WALK_FILES
-AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED", "DRAFT"]
+AUTO_ORDINARY_STATUSES: list[str] = ["UNTRANSLATED", "STALE", "FLAGGED", "SEEDED"]
 
 
 def _exceeds_github_board_limit(pack_count: int, worker_count: int) -> bool:
@@ -718,6 +719,7 @@ def auto_start(
                     "AND e.field_path IN ('description', 'level_up_disp'))"
                 )
             )
+            det_ph = ", ".join("?" for _ in ALL_DETERMINISTIC_ORIGINS)
             with open_workspace_readonly(cfg.workspace_db_path) as ro:
                 for r in ro.execute(
                     f"""
@@ -727,7 +729,7 @@ def auto_start(
                     WHERE e.presence_status = 'ACTIVE'
                       AND e.primary_unit_id IS NOT NULL
                       AND t.status IN ('REVIEWED', 'APPROVED')
-                      AND COALESCE(t.origin, '') NOT IN ('seed', '', ?, ?, ?)
+                      AND COALESCE(t.origin, '') NOT IN ('seed', '', {det_ph})
                       AND t.source_sha256 = e.source_sha256
                       AND COALESCE(t.en_text, '') != ''
                       {sa_lit_filter}
@@ -1300,9 +1302,13 @@ def _collect_apply_locked(
     # Apply unified 0_MasterDB/ tree (ordinary literals + pattern rules + compiled skill effects)
     # Zero unmanaged file reads or retirement (retire_duplicates="none", skip_unmanaged_scan=True)
     sk_path = skill_state_path(cfg)
+    has_new_commits = bool(
+        collect_summary
+        and (collect_summary.get("committed") or collect_summary.get("partial_ordinary_committed"))
+    )
     with WorkspaceStore(cfg.workspace_db_path) as store:
         literal_summary = None
-        if should_close:
+        if should_close or has_new_commits:
             ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
             literal_summary = materialize_literals(
                 store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
@@ -1351,6 +1357,201 @@ def _collect_apply_locked(
             or (collect_summary and collect_summary.get("isolated"))
         ) else {}),
     }
+
+
+def reconcile_drafts(
+    cfg: MimiConfig,
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Re-evaluate existing DRAFT translations under refined fix_name & non-blocking unc policy.
+
+    Rows that pass all 7 validation gates with zero hard errors and zero blocking soft_flags
+    (avoid warnings / conflicting name mismatches) are promoted to REVIEWED and unlocked
+    for immediate export + dependent deterministic literal materialization (0 LLM tokens).
+    """
+    import json as _json
+
+    from mimi.db.store import utc_now_iso
+    from mimi.glossary.assignment import Assignment
+    from mimi.glossary.contexts import is_literal_name_field
+    from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+    from mimi.workpack.validator import validate_translation
+
+    glossary = _load_active_glossary(cfg)
+    v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+    fixer = Assignment(glossary.active_dir, rule_view_data=glossary.rule_view_data)
+    resolved_display_by_jp: dict[str, set[str]] = {}
+    if glossary.resolved_units is not None:
+        for uinfo in (glossary.resolved_units.units or {}).values():
+            if isinstance(uinfo, dict) and uinfo.get("name") and uinfo.get("display"):
+                resolved_display_by_jp.setdefault(str(uinfo["name"]).strip(), set()).add(
+                    str(uinfo["display"]).strip()
+                )
+
+    promoted = 0
+    kept_draft = 0
+    hard_failed = 0
+    samples_promoted: list[dict[str, Any]] = []
+    samples_kept: list[dict[str, Any]] = []
+    literal_summary: dict[str, Any] | None = None
+
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            rows = store.conn.execute(
+                """
+                SELECT e.*, t.en_text, t.status AS tl_status, t.origin AS tl_origin,
+                       t.origin_ref AS tl_origin_ref, t.source_sha256 AS tl_source_sha256,
+                       t.validation_json AS tl_validation_json
+                FROM entries e
+                JOIN translations t ON t.entry_id = e.entry_id
+                WHERE e.presence_status = 'ACTIVE'
+                  AND t.status = 'DRAFT'
+                  AND t.source_sha256 = e.source_sha256
+                  AND TRIM(COALESCE(t.en_text, '')) != ''
+                ORDER BY e.source_table, e.field_path, e.entry_id
+                """
+            ).fetchall()
+
+            to_promote: list[tuple[dict[str, Any], str, dict[str, Any]]] = []
+            for raw in rows:
+                row = dict(raw)
+                tbl = str(row["source_table"])
+                fld = str(row["field_path"])
+                jp = str(row["decoded_jp"])
+                en_text = str(row["en_text"]).strip()
+
+                prior_v4_flags: list[str] = []
+                try:
+                    old_val = _json.loads(str(row.get("tl_validation_json") or "{}"))
+                    if isinstance(old_val, dict):
+                        prior_v4_flags = [str(f) for f in (old_val.get("v4_flags") or ()) if str(f)]
+                except ValueError:
+                    prior_v4_flags = []
+
+                blocking_flags: list[str] = []
+                advisory_flags: list[str] = []
+                for flg in prior_v4_flags:
+                    if flg.startswith("Review ambiguous reference:") or flg == "fix_name: ambiguous or unknown name":
+                        advisory_flags.append(flg)
+                    elif flg.startswith("fix_name:"):
+                        # Re-evaluate fix_name live against current Glossary v4.
+                        continue
+                    else:
+                        blocking_flags.append(flg)
+
+                if is_literal_name_field(tbl, fld):
+                    canonical_displays = resolved_display_by_jp.get(jp.strip())
+                    if not (canonical_displays and en_text in canonical_displays):
+                        fn_res = fixer.fix_name(str(row["entry_id"]), jp, en_text)
+                        if fn_res.before is not None:
+                            en_text = fn_res.value
+                        elif fn_res.flag == "ambiguous or unknown name":
+                            if f"fix_name: {fn_res.flag}" not in advisory_flags:
+                                advisory_flags.append(f"fix_name: {fn_res.flag}")
+                        elif fn_res.flag is not None:
+                            blocking_flags.append(f"fix_name: {fn_res.flag}")
+
+                vres = validate_translation(
+                    entry=row,
+                    en_text=en_text,
+                    glossary=glossary,
+                    val_config=cfg.validation,
+                    newline_strip=cfg.newline_strip,
+                    store=store,
+                    expected_source_sha=str(row["source_sha256"]),
+                    engine=v4_engine,
+                    ack_warnings=False,
+                    v4_flags=blocking_flags or None,
+                )
+                if not vres.ok:
+                    hard_failed += 1
+                    if len(samples_kept) < 15:
+                        samples_kept.append(
+                            {"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40], "reason": vres.errors[0].message}
+                        )
+                    continue
+                if vres.soft_flags:
+                    kept_draft += 1
+                    if len(samples_kept) < 15:
+                        samples_kept.append(
+                            {
+                                "field": f"{tbl}.{fld}",
+                                "jp": jp[:40],
+                                "en": en_text[:40],
+                                "reason": vres.soft_flags[0].message,
+                            }
+                        )
+                    continue
+
+                val_doc = vres.to_dict()
+                if advisory_flags:
+                    val_doc["v4_advisories"] = advisory_flags
+                to_promote.append((row, en_text, val_doc))
+                if len(samples_promoted) < 15:
+                    samples_promoted.append({"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40]})
+
+            promoted = len(to_promote)
+            if not dry_run and to_promote:
+                now = utc_now_iso()
+                with store.transaction():
+                    for row, en_text, val_doc in to_promote:
+                        store.upsert_translation(
+                            entry_id=str(row["entry_id"]),
+                            source_sha256=str(row["source_sha256"]),
+                            en_text=en_text,
+                            status="REVIEWED",
+                            origin=str(row["tl_origin"] or "worker_agent"),
+                            origin_ref=str(row["tl_origin_ref"] or "reconcile_drafts"),
+                            validation=val_doc,
+                            now_iso=now,
+                            commit=False,
+                            allow_overwrite_protected=False,
+                        )
+                snap_row = store.latest_snapshot()
+                if snap_row is not None:
+                    sid = int(snap_row["snapshot_id"])
+                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+                    materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                    literal_summary = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
+                    del ctx
+
+    return {
+        "dry_run": dry_run,
+        "scanned_drafts": len(rows),
+        "promoted" if not dry_run else "would_promote": promoted,
+        "kept_draft": kept_draft,
+        "hard_failed": hard_failed,
+        "literals": literal_summary,
+        "samples_promoted": samples_promoted,
+        "samples_kept": samples_kept,
+    }
+
+
+def align_glossary_v4(
+    cfg: MimiConfig,
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Deterministically align exact-match rows to canonical Glossary v4 spellings (0 LLM tokens)."""
+    glossary = _load_active_glossary(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            res = align_glossary_v4_exact(
+                store,
+                glossary=glossary,
+                newline_strip=cfg.newline_strip,
+                dry_run=dry_run,
+            )
+            if not dry_run and res.get("aligned", 0) > 0:
+                snap_row = store.latest_snapshot()
+                if snap_row is not None:
+                    sid = int(snap_row["snapshot_id"])
+                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+                    res["unit_names"] = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx).to_dict()
+                    res["literals"] = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
+                    del ctx
+    return res
 
 
 def _format_kyouka_banner_line(ks: dict[str, Any]) -> str | None:
@@ -1404,13 +1605,19 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
             f"  Literals      :  {literals['materialized']:,} written, "
             f"{literals['waiting_for_base']:,} waiting for a base"
         )
+    if ord_info.get("drafts"):
+        print(
+            f"  Drafts        :  {ord_info['drafts']:,} awaiting review/reconcile "
+            "(not auto-re-dispatched; run 'mimi reconcile-drafts')"
+        )
     if ord_info.get("flagged") or sk_info.get("held"):
         print(
             f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, "
             f"{int(sk_info.get('held', 0)):,} held skills"
         )
-    if ord_info.get("open_isolations"):
-        print(f"  Open isolations   {ord_info['open_isolations']:,}")
+    open_iso = int(sync_info.get("open_isolations") or ord_info.get("open_isolations") or 0)
+    if open_iso:
+        print(f"  Open Isolations: {open_iso:,} (run Option 5 or 'mimi retry-isolated')")
     if ord_info.get("manual_review_deferred"):
         print(
             f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review "
@@ -1452,8 +1659,6 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     print("  3. Undo Last Apply              (safe LIFO rollback)")
     print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
     print("  5. Retry Isolated Entries")
-    if sync_info.get("open_isolations", 0):
-        print(f"  Open Isolations: {sync_info['open_isolations']} (run Option 5 or 'mimi retry-isolated')")
     print("  0. Exit")
     print("=" * 68)
 
@@ -1530,6 +1735,53 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
                 print(warning)
     else:
         print("Apply skipped due to collection errors. Resolve errors and retry.")
+
+
+def _refresh_launcher_summary(cfg: MimiConfig, prev: dict[str, Any]) -> dict[str, Any]:
+    """Fast read-only summary refresh for launcher redraws (<100ms, zero DB re-hash/glossary reload)."""
+    out = dict(prev)
+    out["warnings"] = []
+    out["extracted_now"] = False
+    out["global_import"] = None
+    out["bootstrap"] = None
+    if cfg.workspace_db_path.is_file():
+        rules = load_pattern_rules(cfg.pattern_rules_path)
+        with open_workspace_readonly(cfg.workspace_db_path) as ro:
+            covered_ids: set[str] = set()
+            if rules:
+                known_shas = compute_pattern_known_literal_shas(
+                    ro,
+                    allowed_statuses=("REVIEWED", "APPROVED"),
+                    newline_strip=cfg.newline_strip,
+                )
+                pf = preflight_pattern_rules(
+                    conn=ro,
+                    rules=rules,
+                    known_literal_shas=known_shas,
+                    newline_strip=cfg.newline_strip,
+                )
+                covered_ids = set(pf.covered_entry_ids.keys())
+            ordinary_delta = compute_ordinary_mimi_delta(
+                ro,
+                is_v3=True,
+                include_skill_action_literals=cfg.include_skill_action_literals,
+                covered_entry_ids=covered_ids,
+            )
+            open_iso = (
+                int(ro.execute("SELECT count(*) FROM isolation_ledger WHERE state='OPEN'").fetchone()[0])
+                if ledger_available(ro)
+                else 0
+            )
+        out["ordinary"] = ordinary_delta
+        out["open_isolations"] = open_iso
+    sk_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
+    sk_summary = dict(sk_state.get("summary") or {})
+    out["skills"] = sk_summary
+    ord_info = out.get("ordinary") or {}
+    out["total_done_by_mimi"] = int(ord_info.get("done_by_mimi", 0)) + int(sk_summary.get("done_by_mimi", 0))
+    out["total_pending"] = int(ord_info.get("pending", 0)) + int(sk_summary.get("pending", 0))
+    out["active_dispatch"] = _active_dispatch_summary(cfg)
+    return out
 
 
 def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
@@ -1693,9 +1945,12 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
             except Exception as exc:
                 print(f"\n[ERROR] {exc}")
 
-            # Refresh fast cached summary before redrawing menu (never re-invoke Kyouka in loop)
+            # Refresh lightweight read-only summary before redrawing menu (only re-sync fully after reset)
             try:
-                sync_info = auto_sync(cfg, check_kyouka=False, progress=prog)
+                if choice == "4":
+                    sync_info = auto_sync(cfg, check_kyouka=False, progress=prog)
+                else:
+                    sync_info = _refresh_launcher_summary(cfg, sync_info)
             except Exception as exc:
                 print(f"\n[WARN] Status refresh failed: {exc}")
     except KeyboardInterrupt:

@@ -995,6 +995,15 @@ def import_responses(
             ksha: is_boss_description_group(rows_for_k, newline_strip=nl_cfg)
             for ksha, rows_for_k in active_siblings_by_ksha.items()
         }
+        # Precompute canonical resolved unit display names (JP -> {EN}) so seasonal
+        # variants like 'ペコリーヌ（サマー）' -> 'Pecorine (Summer)' are recognized cleanly
+        # without triggering false-positive bare fix_name 'ambiguous or unknown name' flags.
+        resolved_display_by_jp: dict[str, set[str]] = defaultdict(set)
+        if glossary.resolved_units is not None:
+            for uinfo in (glossary.resolved_units.units or {}).values():
+                if isinstance(uinfo, dict) and uinfo.get("name") and uinfo.get("display"):
+                    resolved_display_by_jp[str(uinfo["name"]).strip()].add(str(uinfo["display"]).strip())
+
         for pack in ready_packs:
             files_processed += 1
             if not pack.complete:
@@ -1028,6 +1037,7 @@ def import_responses(
                 decoded_jp = str(tgt.entry_dict["decoded_jp"])
                 candidate_en = tgt.en_text.strip()
                 v4_finish_flags: list[str] = []
+                v4_advisory_flags: list[str] = []
                 fix_name_before: str | None = None
 
                 live = dict(conn.execute("""
@@ -1088,29 +1098,43 @@ def import_responses(
                         continue
                     assert fres.value is not None
                     candidate_en, _ = unescape_xuat_field(fres.value)
-                    v4_finish_flags = list(fres.flags)
+                    # Separate non-blocking ambiguous-reference cautions (unc) from blocking
+                    # soft flags so clean translations still export while remaining auditable.
+                    for flg in fres.flags:
+                        if str(flg).startswith("Review ambiguous reference:"):
+                            v4_advisory_flags.append(str(flg))
+                        else:
+                            v4_finish_flags.append(str(flg))
 
                 # 2. Standalone literal character-name fix_name() (NEVER prose; zero AI retries)
                 if is_literal_name_field(tbl, fld):
-                    fixer = local_assignment or Assignment(
-                        glossary.active_dir, rule_view_data=glossary.rule_view_data
-                    )
-                    fn_res = fixer.fix_name(target_eid, decoded_jp, candidate_en)
-                    if fn_res.before is not None:
-                        fix_name_before = fn_res.before
-                        candidate_en = fn_res.value
-                        fix_name_logs.append(
-                            {
-                                "entry_id": target_eid,
-                                "source": decoded_jp,
-                                "before": fn_res.before,
-                                "after": fn_res.value,
-                                "glossary_sha256": glossary.tree_sha256,
-                                "at": now,
-                            }
+                    canonical_displays = resolved_display_by_jp.get(decoded_jp.strip())
+                    if canonical_displays and candidate_en in canonical_displays:
+                        pass  # Exact match to resolved Glossary v4 unit/variant display name.
+                    else:
+                        fixer = local_assignment or Assignment(
+                            glossary.active_dir, rule_view_data=glossary.rule_view_data
                         )
-                    elif fn_res.flag is not None:
-                        v4_finish_flags.append(f"fix_name: {fn_res.flag}")
+                        fn_res = fixer.fix_name(target_eid, decoded_jp, candidate_en)
+                        if fn_res.before is not None:
+                            fix_name_before = fn_res.before
+                            candidate_en = fn_res.value
+                            fix_name_logs.append(
+                                {
+                                    "entry_id": target_eid,
+                                    "source": decoded_jp,
+                                    "before": fn_res.before,
+                                    "after": fn_res.value,
+                                    "glossary_sha256": glossary.tree_sha256,
+                                    "at": now,
+                                }
+                            )
+                        elif fn_res.flag == "ambiguous or unknown name":
+                            # Unlisted NPCs, seasonal variants, or real-world full names in mixed
+                            # name fields are advisory only; never trap them in DRAFT.
+                            v4_advisory_flags.append(f"fix_name: {fn_res.flag}")
+                        elif fn_res.flag is not None:
+                            v4_finish_flags.append(f"fix_name: {fn_res.flag}")
 
                 # 2b. Group-atomic host-side Boss Description formatting (Rev 4 alignment)
                 tgt_ksha = (
@@ -1186,6 +1210,16 @@ def import_responses(
                 val_doc = vres.to_dict()
                 if v4_finish_flags:
                     val_doc["v4_flags"] = v4_finish_flags
+                if v4_advisory_flags:
+                    val_doc["v4_advisories"] = v4_advisory_flags
+                    review_queue_items.append(
+                        {
+                            "workpack_id": pack.wp_id,
+                            "entry_id": target_eid,
+                            "kind": "v4_advisory",
+                            "flags": list(v4_advisory_flags),
+                        }
+                    )
                 if fix_name_before is not None:
                     val_doc["fix_name_before"] = fix_name_before
 

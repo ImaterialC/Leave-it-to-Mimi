@@ -338,6 +338,20 @@ def inventory(conn, manifest, manifest_sha, candidates):
                 or not isinstance(receipt.get("canonical_sha256"), str)
             ):
                 raise ValueError(f"{pid}: committed receipt disagrees with frozen manifest")
+            same_lane_replies = [
+                (raw, reply, origin)
+                for raw, reply, origin in replies
+                if (origin.get("lane") or manifest["mode"]) == receipt.get("mode", manifest["mode"])
+            ]
+            canonical = {response_digest(reply) for _, reply, _ in same_lane_replies}
+            if (
+                canonical and canonical != {receipt["canonical_sha256"]}
+                or any(
+                    origin.get("correction") and origin["pr"] != receipt.get("pr")
+                    for _, _, origin in same_lane_replies
+                )
+            ):
+                raise ValueError(f"{pid}: delivered response conflicts with its committed receipt")
             receipts[pid] = receipt
             continue
         if len({response_digest(reply) for _, reply, _ in replies}) > 1:

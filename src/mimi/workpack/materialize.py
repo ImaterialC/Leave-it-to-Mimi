@@ -21,6 +21,7 @@ from mimi.xuat.lookup_forms import compute_four_forms, effective_ksha, effective
 
 V4_DETERMINISTIC_ORIGIN = "glossary_v4_deterministic"
 V4_SHADOW_DETERMINISTIC_ORIGIN = "glossary_v4_shadow_deterministic"
+V4_ALIGNED_ORIGIN = "glossary_v4_aligned"
 
 _FULLWIDTH_TO_ASCII_DIGITS = str.maketrans("０１２３４５６７８９", "0123456789")
 _SHADOW_PLAIN_RE = re.compile(r"^(.+)のシャドウ$")
@@ -186,7 +187,7 @@ def _match_shadow_enemy_en(decoded_jp: str, avatar_jp_to_en: dict[str, str]) -> 
     return None
 
 
-V4_AUTHORITATIVE_ORIGINS = frozenset({V4_DETERMINISTIC_ORIGIN, V4_SHADOW_DETERMINISTIC_ORIGIN})
+V4_AUTHORITATIVE_ORIGINS = frozenset({V4_DETERMINISTIC_ORIGIN, V4_SHADOW_DETERMINISTIC_ORIGIN, V4_ALIGNED_ORIGIN})
 MIMI_DETERMINISTIC_LITERAL_ORIGIN = "mimi_deterministic_literal"
 ALL_DETERMINISTIC_ORIGINS = V4_AUTHORITATIVE_ORIGINS | {MIMI_DETERMINISTIC_LITERAL_ORIGIN}
 Row = dict[str, Any]
@@ -420,7 +421,17 @@ class MaterializationContext:
             if not name or re.match(r"\d+\.", name) or re.search(r"\d+-\d+$", name):
                 return None
             values.add(name)
-        if self.reserved.get(atom_view(jp), set()) - values:
+        v4_exact = self.reserved.get(atom_view(jp), set())
+        if target["source_table"] in (
+            "quest_data",
+            "hatsune_quest",
+            "shiori_quest",
+            "stationary_mission_data",
+            "labyrinth_mission",
+            "labyrinth_summon_unit",
+        ) and len(v4_exact) == 1:
+            return next(iter(v4_exact))
+        if v4_exact - values:
             return None
         return next(iter(values)) if len(values) == 1 else None
 
@@ -472,7 +483,19 @@ def _proofs(ctx, origin, candidates):
             oid = other["entry_id"]
             peer = proposals.get(oid)
             meta = ctx.meta[oid]
-            if (peer is None or peer.en != decision.en or other["export_key"] in ctx.expanded
+            if peer is None:
+                if (
+                    origin == V4_DETERMINISTIC_ORIGIN
+                    and _accepted(other)
+                    and (other["en_text"] or "").strip() == decision.en
+                    and other["export_key"] not in ctx.expanded
+                    and other["key_collapsed_sha"] not in ctx.expanded
+                    and not (meta and meta.requires_manual_review)
+                ):
+                    continue
+                yield row, Decision(decision.family, None, "owner_scope")
+                break
+            if (peer.en != decision.en or other["export_key"] in ctx.expanded
                     or other["key_collapsed_sha"] in ctx.expanded
                     or (meta and (meta.requires_manual_review or
                                   (meta.reserved_from_llm_workpack and meta.candidate_en != decision.en)))):
@@ -554,6 +577,18 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
                 origin=origin, origin_ref=ref, validation={"ok": status == "REVIEWED", "source": origin},
                 now_iso=now, commit=False,
             )
+            if origin == V4_DETERMINISTIC_ORIGIN and status == "REVIEWED":
+                conn.execute(
+                    """
+                    UPDATE isolation_ledger
+                    SET state='RESOLVED', resolved_at=?, updated_at=?,
+                        reserved_dispatch_id=NULL, resolution_note='Materialized canonical v4 unit name'
+                    WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
+                      AND state IN ('OPEN', 'REVIEW', 'RESERVED')
+                      AND reason_code='CONFLICT_UNRESOLVABLE'
+                    """,
+                    (now, now, eid, row["source_sha256"]),
+                )
             row.update(tl_status=status, tl_origin=origin, tl_origin_ref=ref,
                        tl_source_sha256=row["source_sha256"], en_text=en)
     result.deferred_manual_review_keys = len(manual)
@@ -564,17 +599,200 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
 def materialize_v4_unit_names(
     store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
 ):
+    from mimi.glossary.contexts import resolve_entry_context
+
     ctx = ctx or MaterializationContext(
         store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
     )
-    candidates = (
-        (ctx.by_id[eid], "unit_name", meta.candidate_en if not meta.requires_manual_review else None)
-        for eid, meta in ctx.meta.items()
-        if meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)
-        and not ctx.is_preserved(ctx.by_id[eid]["source_table"], ctx.by_id[eid]["field_path"])
-        and ctx.by_id[eid]["export_mode"] == "literal"
-    )
+    candidates: list[tuple[Row, str, str | None]] = []
+    seen_eids: set[str] = set()
+    # First collect all reserved/manual-review unit_name entries, and propagate clean
+    # canonical v4 display names across identical-key sibling unit_name rows so
+    # owner_scope never deadlocks unit_data/unit_profile/unit_background.
+    for eid, meta in ctx.meta.items():
+        if not (meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)):
+            continue
+        row = ctx.by_id[eid]
+        if ctx.is_preserved(row["source_table"], row["field_path"]) or row["export_mode"] != "literal":
+            continue
+        cand_en = meta.candidate_en if not meta.requires_manual_review else None
+        if eid not in seen_eids:
+            seen_eids.add(eid)
+            candidates.append((row, "unit_name", cand_en))
+        if not cand_en:
+            continue
+        sibs = list(ctx.siblings(row))
+        constraints = summarize_v4_key_name_constraints(sibs, ctx.meta)
+        if constraints.manual_review_entry_ids or len(constraints.reserved_candidates) != 1:
+            continue
+        for other in sibs:
+            oid = other["entry_id"]
+            if oid in seen_eids:
+                continue
+            if ctx.is_preserved(other["source_table"], other["field_path"]) or other["export_mode"] != "literal":
+                continue
+            if resolve_entry_context(other["source_table"], other["field_path"], other["category"]) != "unit_name":
+                continue
+            if other["tl_status"] == "APPROVED" or (other["tl_origin"] or "") == "human":
+                continue
+            seen_eids.add(oid)
+            candidates.append((other, "unit_name", cand_en))
     return _apply(store, snapshot_id, ctx, V4_DETERMINISTIC_ORIGIN, candidates)
+
+
+_ALIGN_EXACT_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("unit_profile", "race"),
+        ("unit_role_type", "unit_role_name"),
+        ("quest_area_data", "area_name"),
+        ("quest_area_data", "area_display_name"),
+        ("dungeon_area", "dungeon_name"),
+        ("dungeon_area_data", "dungeon_name"),
+        ("travel_area_data", "travel_area_name"),
+        ("mirage_nemesis_area", "nemesis_area_name"),
+        ("hatsune_quest_area", "area_name"),
+        ("shiori_quest_area", "area_name"),
+        ("guild", "guild_name"),
+        ("labyrinth_enter_guild", "guild_name"),
+        ("sfc_group_name", "group_name"),
+        ("unit_enemy_data", "unit_name"),
+        ("enemy_parameter", "name_jp"),
+        ("tower_enemy_parameter", "name"),
+        ("labyrinth_enemy_parameter", "name"),
+        ("talent_quest_enemy_parameter", "name"),
+        ("abyss_enemy_parameter", "name"),
+        ("seven_enemy_parameter", "name"),
+        ("mirage_enemy_parameter", "name"),
+        ("sre_enemy_parameter", "name"),
+        ("emblem_data", "emblem_name"),
+        ("glossary_detail", "title"),
+    }
+)
+_NUMBERED_AREA_RE = re.compile(r"^([0-9０-９]+\.)\s*(.+)$")
+
+
+def align_glossary_v4_exact(
+    store: WorkspaceStore,
+    *,
+    glossary: Any,
+    newline_strip: NewlineStripConfig | None = None,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Deterministically align non-APPROVED/non-human exact-match rows to canonical Glossary v4 spellings.
+
+    Covers exact canonical matches in locations, terms (races/roles/lore), guilds, and NPCs
+    plus numbered quest_area_data entries (e.g. '62.プロピーナ岬' -> '62. Propina Cape') at 0 LLM tokens.
+    """
+    nl = newline_strip or NewlineStripConfig()
+    ctx = MaterializationContext(store, newline_strip=nl, glossary=glossary)
+    if ctx.snapshot is None:
+        raise ValueError("No workspace snapshot available for align-glossary-v4")
+    if not ctx.catalog_available:
+        raise ValueError("Active Glossary v4 catalog unavailable")
+
+    snap_id = ctx.snapshot.snapshot_id
+    entries = glossary.rule_view_data.get("entries", ())
+    canonical_by_jp: dict[str, set[str]] = defaultdict(set)
+    for item in entries:
+        if item.get("status", "active") != "active":
+            continue
+        cat = str(item.get("category") or "")
+        sub = str(item.get("subtype") or "")
+        if cat == "variant" or sub in ("protagonist_nickname", "kinship", "real_world_given_name", "catchphrase"):
+            continue
+        en_val = str(item.get("en") or "").strip()
+        jp_val = str(item.get("jp") or "").strip()
+        if not jp_val or not en_val or " / " in en_val:
+            continue
+        canonical_by_jp[atom_view(jp_val)].add(en_val)
+        for alias in item.get("aliases_jp") or ():
+            if isinstance(alias, str) and alias.strip():
+                canonical_by_jp[atom_view(alias)].add(en_val)
+
+    unique_v4 = {k: next(iter(v)) for k, v in canonical_by_jp.items() if len(v) == 1}
+    updates: list[tuple[Row, str]] = []
+    skipped_protected = 0
+    already_aligned = 0
+    samples: list[dict[str, Any]] = []
+
+    for table, fld in sorted(_ALIGN_EXACT_FIELDS):
+        for row in ctx.by_field.get(f"{table}.{fld}", ()):
+            jp = row["decoded_jp"].strip()
+            target_en: str | None = None
+            if table == "quest_area_data":
+                m = _NUMBERED_AREA_RE.fullmatch(jp)
+                if m:
+                    prefix = m.group(1).translate(_FULLWIDTH_TO_ASCII_DIGITS)
+                    base_en = unique_v4.get(atom_view(m.group(2)))
+                    if base_en:
+                        target_en = f"{prefix} {base_en}"
+            if target_en is None:
+                target_en = unique_v4.get(atom_view(jp))
+            if not target_en:
+                continue
+            if literal_error(row, target_en, nl) is not None:
+                continue
+            if row["tl_status"] == "APPROVED" or (row["tl_origin"] or "") == "human":
+                skipped_protected += 1
+                continue
+            cur_en = (row["en_text"] or "").strip()
+            if _accepted(row) and cur_en == target_en:
+                already_aligned += 1
+                continue
+            # Never conflict with an APPROVED/human sibling sharing the same key.
+            if any(
+                (other["tl_status"] == "APPROVED" or (other["tl_origin"] or "") == "human")
+                and (other["en_text"] or "").strip() != target_en
+                for other in ctx.siblings(row)
+            ):
+                skipped_protected += 1
+                continue
+            updates.append((row, target_en))
+            if len(samples) < 25:
+                samples.append(
+                    {
+                        "field": f"{table}.{fld}",
+                        "jp": jp,
+                        "before": cur_en,
+                        "after": target_en,
+                        "prior_status": row["tl_status"] or "UNTRANSLATED",
+                        "prior_origin": row["tl_origin"] or "",
+                    }
+                )
+
+    aligned = 0
+    if not dry_run and updates:
+        now = utc_now_iso()
+        ref = f"glossary_v4:{glossary.tree_sha256[:16]}"
+        with store.transaction() as conn:
+            for row, target_en in updates:
+                eid = row["entry_id"]
+                delete_warning_ack(conn, eid)
+                store.upsert_translation(
+                    entry_id=eid,
+                    source_sha256=row["source_sha256"],
+                    en_text=target_en,
+                    status="REVIEWED",
+                    origin=V4_ALIGNED_ORIGIN,
+                    origin_ref=ref,
+                    validation={"ok": True, "source": V4_ALIGNED_ORIGIN},
+                    now_iso=now,
+                    commit=False,
+                    allow_overwrite_protected=False,
+                )
+                aligned += 1
+    else:
+        aligned = len(updates)
+
+    return {
+        "dry_run": dry_run,
+        "snapshot_id": snap_id,
+        "glossary_tree_sha256": glossary.tree_sha256,
+        "aligned" if not dry_run else "would_align": aligned,
+        "already_aligned": already_aligned,
+        "skipped_protected": skipped_protected,
+        "samples": samples,
+    }
 
 
 def _shadow_candidates(ctx):

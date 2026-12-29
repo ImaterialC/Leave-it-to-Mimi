@@ -32,6 +32,7 @@ WINDOWS_DEVICE = re.compile(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(
 JP_CHAR = re.compile(
     r"[\u3040-\u309f\u30a0-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9d]"
 )
+_JP_QUIZ_ALLOW_TABLES = frozenset({"taq_data", "asm_data", "asm_4_choice_data", "asm_many_answers_data"})
 PLACEHOLDER = re.compile(r"\{(?:\d+|playername)\}|%%|(?<![0-9%])%(?:[+-0#]?\d*(?:\.\d+)?)?[sdifuxX]", re.ASCII)
 SKILL_CAPTURE_RE = re.compile(r"\{(\d+)\}")
 RAW_DOTNET_CAPTURE_RE = re.compile(r"(?<!\$)(?:\$\$)*\$(?!\$)(?:\{\d+\}|\d+)")
@@ -306,8 +307,9 @@ WINDOW_SKILL_MAX_ENTRIES = 14
 WINDOW_SKILL_MAX_JP_CHARS = 2500
 WINDOW_MAX_WIRE_BYTES = 7500
 AGENT_WIRE_ADVISORY_BYTES = 200_000
-WINDOW_MAX_GLOSSARY = 60
+WINDOW_MAX_GLOSSARY = 25
 WINDOW_MAX_SPEAKERS = 4
+RULE_REFRESH_INTERVAL = 8
 _UNIT_ID_FROM_WP_RE = re.compile(r"_u?(\d{6})_p\d+_")
 _SHORT_WP_SUFFIX_RE = re.compile(r"_g\d+_[0-9a-f]{12}$")
 
@@ -898,7 +900,11 @@ def check_answer(
                     raise ValueError(f"Too many line breaks (source has {jp_nl}, got {en_nl})")
             elif en_nl != jp_nl:
                 raise ValueError(f"Preserve explicit line breaks (expected {jp_nl}, got {en_nl})")
-        if JP_CHAR.search(entry["jp"]) and JP_CHAR.search(answer):
+        if (
+            str(entry.get("source_table") or "") not in _JP_QUIZ_ALLOW_TABLES
+            and JP_CHAR.search(entry["jp"])
+            and JP_CHAR.search(answer)
+        ):
             raise ValueError("Japanese characters remain in English translation")
         if TL_NOTE_RE.search(answer):
             raise ValueError("Translator note ('TL Note:') is forbidden")
@@ -1823,7 +1829,20 @@ def _merge_window_glossary(packets, *, sections=None, ptype="ordinary"):
                 for f in item.get("observed_forms") or ():
                     if f not in cur.setdefault("observed_forms", []):
                         cur["observed_forms"].append(f)
-    return [merged[k] for k in order]
+    merged_list = [merged[k] for k in order]
+
+    def _gloss_priority(item):
+        enf = item.get("enforce")
+        if enf is True or enf == "error":
+            return 0
+        if enf == "warning":
+            return 1
+        if item.get("avoid"):
+            return 2
+        return 3
+
+    merged_list.sort(key=_gloss_priority)
+    return merged_list
 
 
 def _collect_window_speakers(sections):
@@ -2065,7 +2084,7 @@ def _compact_skill_row(slot_idx, entry):
     return [slot_idx, obj]
 
 
-def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections, counts, canon_to_alias=None, *, include_rule=True):
+def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections, counts, canon_to_alias=None, *, include_rule=True, prior_speaker_hashes=None):
     total_items = sum(len(entries) for _, _, entries in sections)
     lines = [[
         "batch", token, ptype, total_items,
@@ -2076,7 +2095,18 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
     if include_rule:
         lines.append(["rule", SKILL_BATCH_RULE if ptype == "skill_effects" else BATCH_RULE])
     if speakers:
-        lines.append(["speakers", speakers])
+        wire_speakers = {}
+        for sid, prof in speakers.items():
+            if (
+                prior_speaker_hashes
+                and prior_speaker_hashes.get(sid) == digest(encode(prof))
+                and isinstance(prof, dict)
+                and prof.get("en")
+            ):
+                wire_speakers[sid] = {"en": prof["en"], "same": True}
+            else:
+                wire_speakers[sid] = prof
+        lines.append(["speakers", wire_speakers])
     if tok_legend:
         lines.append(["tok", tok_legend])
     if glossary:
@@ -2084,6 +2114,7 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
         for start in range(0, len(tuples), 10):
             lines.append(["glossary", *tuples[start : start + 10]])
     slot_idx = 0
+    prev_sec_key = None
     for spec, packet, entries in sections:
         if ptype == "ordinary":
             rhs_strip = packet.get("rhs_newline_strip_fields") or ()
@@ -2102,9 +2133,15 @@ def _render_window_lines(ptype, token, speakers, tok_legend, glossary, sections,
                          "text": "text", "comment": "msg"}.get(defaults.get("field"))
                 if field and field != label:
                     label += "/" + field
-                lines.append(["sec", label, defaults])
+                sec_key = ("sec", label, encode(defaults))
+                if sec_key != prev_sec_key:
+                    lines.append(["sec", label, defaults])
+                    prev_sec_key = sec_key
             else:
-                lines.append(["section", label, defaults] if defaults else ["section", label])
+                sec_key = ("section", label, encode(defaults))
+                if sec_key != prev_sec_key:
+                    lines.append(["section", label, defaults] if defaults else ["section", label])
+                    prev_sec_key = sec_key
             win_sibs = {
                 (str(e.get("field_path") or ""), str(e["jp"])[:240])
                 for e in entries
@@ -2217,7 +2254,7 @@ def verify_collapse_windows(pid, partitions, attempts, *, sources=None):
 
 
 def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, collected_pack_ids=None,
-                       packet_reader=None, include_rule=True):
+                       packet_reader=None, include_rule=True, prior_speaker_hashes=None):
     if packet_reader is None:
         packet_reader = _load_packet
     pack_list = job["packs"] if active_packs is None else active_packs
@@ -2263,6 +2300,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
         c2a, _a2c, leg = _build_window_aliases(cand_sec, ptype)
         _, cand_bytes = _render_window_lines(
             ptype, "00000000", cand_speakers, leg, cand_gloss, cand_sec, counts, c2a,
+            include_rule=include_rule, prior_speaker_hashes=prior_speaker_hashes,
         )
         if cand_bytes > WINDOW_MAX_WIRE_BYTES:
             break
@@ -2303,6 +2341,7 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
             c2a, _a2c, leg = _build_window_aliases(cand_sections, ptype)
             _, cand_bytes = _render_window_lines(
                 ptype, "00000000", cand_speakers, leg, cand_glossary, cand_sections, counts, c2a,
+                include_rule=include_rule, prior_speaker_hashes=prior_speaker_hashes,
             )
             if cand_bytes > WINDOW_MAX_WIRE_BYTES:
                 break
@@ -2322,7 +2361,8 @@ def _build_turn_window(root, job, saved_by_eid, counts, *, active_packs=None, co
     token_seed = [slot_pairs, alias_to_canon] if alias_to_canon else slot_pairs
     token = digest(encode(token_seed))[:8]
     lines, wire_bytes = _render_window_lines(
-        ptype, token, cur_speakers, tok_legend, cur_glossary, sections, counts, canon_to_alias, include_rule=include_rule,
+        ptype, token, cur_speakers, tok_legend, cur_glossary, sections, counts, canon_to_alias,
+        include_rule=include_rule, prior_speaker_hashes=prior_speaker_hashes,
     )
     json_view = {
         "status": "Pending",
@@ -2963,10 +3003,22 @@ def _v2_view(root, job, segment, collected, *, receipt=None, recovery=False):
     else:
         counts = _v2_counts(root, job, results, items, remaining, segment, skipped, not first)
     active = None
+    turn_count = int(cache.get("turn_count") or 0) + (1 if receipt else 0)
+    next_speaker_hashes = {}
     if first:
-        include_rule = recovery or not receipt or receipt["ptype"] != packet_type(first[0])
+        refresh_due = (turn_count > 0 and turn_count % RULE_REFRESH_INTERVAL == 0)
+        include_rule = recovery or not receipt or receipt["ptype"] != packet_type(first[0]) or refresh_due
+        prior_spk = (
+            None
+            if (recovery or not receipt or refresh_due)
+            else (cache.get("last_speakers") if isinstance(cache.get("last_speakers"), dict) else None)
+        )
         win = _build_turn_window(root, job, saved, counts, active_packs=packs,
-                                 collected_pack_ids=collected, include_rule=include_rule)
+                                 collected_pack_ids=collected, include_rule=include_rule,
+                                 prior_speaker_hashes=prior_spk)
+        next_speaker_hashes = {
+            sid: digest(encode(prof)) for sid, prof in (win.get("speakers") or {}).items()
+        }
         active = dict(token=win["token"], aliases=win["aliases"], wire_bytes=win["wire_bytes"],
                       slots=[[sp["workpack_id"], eid] for sp, _, _, eid in win["slots"]])
         view = {"lines": win["lines"], "json": win["json"]}
@@ -2980,6 +3032,7 @@ def _v2_view(root, job, segment, collected, *, receipt=None, recovery=False):
                total=len(items), held=counts["held"], isolated=counts["isolated"],
                last_batch=last, last_ptype=last["ptype"] if last else None,
                pending_batch=None, active_window=active,
+               turn_count=turn_count, last_speakers=next_speaker_hashes,
                wire_bytes=cache.get("wire_bytes", 0) + (receipt["wire_bytes_delta"] if receipt else 0))
     _store_v2(root, job, segment, doc)
     return view

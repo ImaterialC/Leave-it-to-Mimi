@@ -118,7 +118,7 @@ const formatTotalsLine=(received,total,review)=>
 function renderIsolation(review={}) {
   document.querySelector("#isolated").textContent="Isolated "+(review.isolated||0);
   document.querySelector("#open-isolations").textContent="Open Isolations "+(review.open_isolations||0);
-  document.querySelector("#retry-hint").textContent=review.open_isolations>0?"mimi retry-isolated coming in Slice 2B":"";
+  document.querySelector("#retry-hint").textContent=review.open_isolations>0?"Run Option 5 or: mimi retry-isolated":"";
 }
 const formatHealthBanner=(checked,hs,elapsedMs,suffix)=>
   "Health ("+checked+(typeof elapsedMs==="number"?" · "+elapsedMs+"ms":"")+"): "+
@@ -367,21 +367,48 @@ if(!view.run){
   }
 }
 
-let isLive=Boolean(liveCfg&&liveCfg.live&&liveCfg.apiUrl&&liveCfg.token);
+const hasLiveEndpoint=Boolean(liveCfg&&liveCfg.live&&liveCfg.apiUrl&&liveCfg.token);
+let isLive=hasLiveEndpoint;
 let pollTimer=null;
 let activeCtrl=null;
+let consecutiveFailures=0;
 
 const stopAutoRefresh=()=>{
   if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
   autoToggle.checked=false;
 };
+const startAutoRefresh=()=>{
+  if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
+  if(autoToggle.checked&&isLive){
+    pollTimer=setInterval(()=>{
+      if(document.visibilityState==="visible"&&!activeCtrl&&isLive)runHealthCheck();
+    },30000);
+  }
+};
+const setLiveMode=()=>{
+  isLive=true;
+  consecutiveFailures=0;
+  autoToggle.disabled=false;
+  checkBtn.disabled=false;
+  checkBtn.textContent="Check Batch Health";
+  ghToggle.disabled=false;
+  modePillEl.textContent="Live (127.0.0.1)";
+  modePillEl.className="badge live";
+  copyServeBtn.classList.add("hidden");
+};
 const setOfflineMode=reason=>{
   isLive=false;
   stopAutoRefresh();
   autoToggle.disabled=true;
-  checkBtn.disabled=true;
   ghToggle.disabled=true;
-  modePillEl.textContent=reason==="stopped"?"Offline (Server stopped)":"Offline Snapshot (file://)";
+  if(reason==="stopped"&&hasLiveEndpoint){
+    checkBtn.disabled=false;
+    checkBtn.textContent="Reconnect & Check";
+    modePillEl.textContent="Offline (Server unreachable)";
+  }else{
+    checkBtn.disabled=true;
+    modePillEl.textContent="Offline Snapshot (file://)";
+  }
   modePillEl.className="badge offline";
   copyServeBtn.classList.remove("hidden");
 };
@@ -414,9 +441,10 @@ const applyHealth=report=>{
   if(report.github_error)extra.push("GitHub check unavailable: "+report.github_error);
   renderGlobalIssues(extra,{warn:report.overall==="attention"&&!(report.global_issues&&report.global_issues.length)});
   if(report.summary){
+    const suffixParts=[report.github_checked?"(incl. GitHub)":"(local)"];
+    if(report.refresh_in_progress)suffixParts.push("(refreshing in background...)");
     bannerEl.textContent=formatHealthBanner(
-      report.checked_at,report.summary,report.elapsed_ms,
-      report.github_checked?"(incl. GitHub)":"(local)"
+      report.checked_at,report.summary,report.elapsed_ms,suffixParts.join(" ")
     );
   }
   if(report.batches){
@@ -466,20 +494,21 @@ const applyHealth=report=>{
 };
 
 const runHealthCheck=async(deep=false)=>{
-  if(!isLive)return;
+  if(!hasLiveEndpoint)return;
   if(activeCtrl)activeCtrl.abort();
   const ctrl=new AbortController();
   activeCtrl=ctrl;
   checkBtn.disabled=true;
-  const origLabel=checkBtn.textContent;
+  const origLabel=isLive?"Check Batch Health":"Reconnect & Check";
   checkBtn.textContent=deep?"Deep Checking...":"Checking...";
   try{
     const params=[];
     if(ghToggle.checked)params.push("github=1");
     if(deep)params.push("deep=1");
     const qs=params.length?"?"+params.join("&"):"";
+    const timeoutMs=ghToggle.checked?90000:45000;
     const signal=typeof AbortSignal.any==="function"&&typeof AbortSignal.timeout==="function"
-      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(ghToggle.checked?60000:15000)])
+      ?AbortSignal.any([ctrl.signal,AbortSignal.timeout(timeoutMs)])
       :ctrl.signal;
     const res=await fetch(liveCfg.apiUrl+qs,{
       method:"GET",
@@ -492,39 +521,53 @@ const runHealthCheck=async(deep=false)=>{
     if(res.status===401||res.status===403){
       throw new Error("auth");
     }
+    if(res.status===503){
+      bannerEl.textContent="Health server busy — click Check Batch Health to retry.";
+      return;
+    }
     if(!res.ok)throw new Error("HTTP "+res.status);
     const data=await res.json();
-    if(activeCtrl===ctrl)applyHealth(data);
+    if(activeCtrl===ctrl){
+      if(!isLive)setLiveMode();
+      consecutiveFailures=0;
+      applyHealth(data);
+    }
   }catch(err){
     if(err&&err.name==="AbortError")return;
-    setOfflineMode("stopped");
-    bannerEl.textContent=
-      "Server stopped or unreachable — showing last known snapshot. Restart mimi.bat or run: "+serveCmd;
+    if(err&&err.name==="TimeoutError"){
+      bannerEl.textContent="Health check timed out (DB/disk busy) — click Check Batch Health to retry.";
+      return;
+    }
+    consecutiveFailures+=1;
+    if(consecutiveFailures>=3||(err&&err.message==="auth")){
+      setOfflineMode("stopped");
+      bannerEl.textContent=
+        "Server unreachable — showing last known snapshot. Click Reconnect & Check, or restart mimi.bat / run: "+serveCmd;
+    }else{
+      bannerEl.textContent=
+        "Transient check error ("+consecutiveFailures+"/3) — click Check Batch Health to retry.";
+    }
   }finally{
     if(activeCtrl===ctrl){
       activeCtrl=null;
-      checkBtn.textContent=origLabel;
-      if(isLive)checkBtn.disabled=false;
+      checkBtn.textContent=isLive?"Check Batch Health":"Reconnect & Check";
+      if(hasLiveEndpoint)checkBtn.disabled=false;
     }
   }
 };
 
-if(isLive){
-  modePillEl.textContent="Live (127.0.0.1)";
-  modePillEl.className="badge live";
+if(hasLiveEndpoint){
+  setLiveMode();
   if((view.mode==="github"||view.mode==="hybrid")&&view.board&&view.state!=="CLOSED"){
     ghWrap.classList.remove("hidden");
   }
   checkBtn.title="Click for fast health check; Shift+Click for full cold SHA-256 and DB re-scan.";
   checkBtn.onclick=ev=>runHealthCheck(Boolean(ev&&ev.shiftKey));
-  autoToggle.onchange=()=>{
-    if(pollTimer!==null){clearInterval(pollTimer); pollTimer=null;}
-    if(autoToggle.checked&&isLive){
-      pollTimer=setInterval(()=>{
-        if(document.visibilityState==="visible"&&!activeCtrl&&isLive)runHealthCheck();
-      },30000);
-    }
-  };
+  autoToggle.onchange=startAutoRefresh;
+  if(view.run&&view.state!=="CLOSED"&&view.state!=="RECEIVED"){
+    autoToggle.checked=true;
+    startAutoRefresh();
+  }
 }else{
   setOfflineMode("file");
   checkBtn.title="Start mimi.bat or run mimi dashboard --serve --open to enable live checks.";

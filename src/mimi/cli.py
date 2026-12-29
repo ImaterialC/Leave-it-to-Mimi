@@ -23,7 +23,7 @@ from mimi.db.readonly_snapshot import (
     require_workspace_snapshot_profile_readonly,
     validate_glossary_profile,
 )
-from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.db.store import WorkspaceStore, prune_old_workpack_generations, utc_now_iso
 from mimi.extract.extractor import SchemaDriftError, extract_derived_db
 from mimi.extract.global_masterdb import (
     GLOBAL_MASTERDB_ORIGIN,
@@ -37,10 +37,12 @@ from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
 from mimi.glossary.units import resolve as resolve_v4_units
 from mimi.glossary.validator import validate_tree
 from mimi.ops.auto_flow import (
+    align_glossary_v4,
     auto_collect_apply,
     auto_start,
     auto_status,
     auto_sync,
+    reconcile_drafts,
     run_launcher,
 )
 from mimi.ops.health import DashboardHealthServer, inspect_dispatch_health
@@ -570,6 +572,26 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub.add_parser("materialize-names", help="Materialize clean v4 resolved deterministic unit names as REVIEWED")
 
+    p_rd = sub.add_parser(
+        "reconcile-drafts",
+        help="Re-validate existing DRAFT rows under fixed name/unc rules and promote clean rows to REVIEWED",
+    )
+    p_rd.add_argument("--dry-run", action="store_true", help="Preview promotions without mutating mimi.db")
+
+    p_ag = sub.add_parser(
+        "align-glossary-v4",
+        help="Deterministically align non-APPROVED/non-human exact-match rows to canonical Glossary v4 spellings",
+    )
+    p_ag.add_argument("--dry-run", action="store_true", help="Preview alignments without mutating mimi.db")
+
+    p_pr = sub.add_parser(
+        "prune-db",
+        help="Prune closed historical workpack generations from mimi.db to reclaim disk space",
+    )
+    p_pr.add_argument("--keep-generations", type=int, default=2, help="Number of latest generations to keep (default: 2)")
+    p_pr.add_argument("--dry-run", action="store_true", help="Preview rows to prune without deleting")
+    p_pr.add_argument("--vacuum", action="store_true", help="Run WAL checkpoint and SQLite VACUUM after pruning")
+
     register_ops(sub)
     register_skill(sub)
     return parser
@@ -808,6 +830,44 @@ def main(argv: Sequence[str] | None = None) -> int:
                 or bool(col.get("skill_errors"))
             ):
                 return 5
+            return 0
+
+        if cmd == "reconcile-drafts":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            res = reconcile_drafts(cfg, dry_run=bool(args.dry_run))
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "align-glossary-v4":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            res = align_glossary_v4(cfg, dry_run=bool(args.dry_run))
+            _emit(res, as_json=args.as_json)
+            return 0
+
+        if cmd == "prune-db":
+            assert_workspace_not_aliasing_sources(
+                cfg.workspace_db_path,
+                (cfg.derived_db_path, cfg.ref_master_db_path, cfg.resolved_glossary_dir),
+            )
+            if not args.dry_run:
+                guard_active_dispatch(cfg)
+            with ops_lock(operation_lock(cfg), wait_seconds=30.0):
+                if not args.dry_run:
+                    guard_active_dispatch(cfg)
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    res = prune_old_workpack_generations(
+                        store,
+                        keep_generations=int(args.keep_generations),
+                        dry_run=bool(args.dry_run),
+                        vacuum=bool(args.vacuum),
+                    )
+            _emit(res, as_json=args.as_json)
             return 0
 
         if cmd == "audit-boss-coverage":

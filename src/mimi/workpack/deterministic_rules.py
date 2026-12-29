@@ -210,6 +210,10 @@ _rule("album_unlock", "album_production_list.title", r"解放演出([0-9]+)", "U
 _rule("album_star", "album_production_list.title", r"★([0-9]+)才能開花演出", "{0}★ Ascension Scene")
 _rule("episode", "story_detail.title event_story_detail.title seven_story_data.title tower_story_detail.title",
       r"([\s\S]+) 第([0-9]+)話", "@ Episode {1}", "base")
+_rule("story_opening", "event_story_detail.title seven_story_data.title",
+      r"([\s\S]+) オープニング", "@ Opening", "base")
+_rule("story_ending", "event_story_detail.title seven_story_data.title",
+      r"([\s\S]+) エンディング", "@ Ending", "base")
 _rule("first_dream", "nyd_story_data.title", r"(.+)の初夢", "@'s First Dream of the Year", "unit")
 for _table, _jp, _en in (
     ("asb", r"(\d+)番目のメッセージ", "Message {0}"),

@@ -328,8 +328,9 @@ def test_auto_sync_order_extraction_toctou_and_launcher_ctrl_c(
     )
     assert auto_flow.run_launcher(cfg, check_kyouka=True) == 0
 
-    # run_launcher runs check_kyouka=True once at startup, then check_kyouka=False on redraw.
+    # run_launcher runs check_kyouka=True once at startup, then lightweight summary refresh on redraw.
     sync_flags: list[bool] = []
+    refresh_calls: list[int] = []
 
     def _fake_auto_sync(_cfg: Any, *, check_kyouka: bool = True, **_kw: Any) -> dict[str, Any]:
         sync_flags.append(check_kyouka)
@@ -346,6 +347,10 @@ def test_auto_sync_order_extraction_toctou_and_launcher_ctrl_c(
             "warnings": [],
         }
 
+    def _fake_refresh(_cfg: Any, prev: dict[str, Any]) -> dict[str, Any]:
+        refresh_calls.append(1)
+        return prev
+
     class _DummyServer:
         def __init__(self, _cfg: Any) -> None:
             pass
@@ -358,12 +363,14 @@ def test_auto_sync_order_extraction_toctou_and_launcher_ctrl_c(
 
     inputs2 = iter(["3", "0"])
     monkeypatch.setattr(auto_flow, "auto_sync", _fake_auto_sync)
+    monkeypatch.setattr(auto_flow, "_refresh_launcher_summary", _fake_refresh)
     monkeypatch.setattr(auto_flow.health, "DashboardHealthServer", _DummyServer)
     monkeypatch.setattr("builtins.input", lambda _prompt="": next(inputs2))
     monkeypatch.setattr(auto_flow, "list_archive_runs", lambda _store: [])
     rc = auto_flow.run_launcher(cfg, check_kyouka=True)
     assert rc == 0
-    assert sync_flags == [True, False]
+    assert sync_flags == [True]
+    assert refresh_calls == [1]
 
 
 def test_cli_kyouka_flags_parsing() -> None:

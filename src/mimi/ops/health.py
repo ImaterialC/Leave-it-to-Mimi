@@ -43,6 +43,7 @@ from .protocol import (
     MAX_RESPONSE,
     MAX_TOTAL,
     checkpoint_name_for,
+    decode,
     encode,
     id_field_for,
     packet_type,
@@ -95,28 +96,8 @@ def _utc_now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def _unique_json_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    out: dict[str, Any] = {}
-    for key, value in pairs:
-        if key in out:
-            raise ValueError(f"Duplicate JSON key: {key!r}")
-        out[key] = value
-    return out
-
-
-def _reject_nonfinite(token: str) -> Any:
-    raise ValueError(f"Non-finite JSON token: {token!r}")
-
-
 def _loads_strict(raw: bytes) -> Any:
-    parsed = json.loads(
-        raw.decode("utf-8"),
-        object_pairs_hook=_unique_json_pairs,
-        parse_constant=_reject_nonfinite,
-    )
-    if b"\\u" in raw or b"\\U" in raw:
-        encode(parsed)  # Reject escaped unpaired surrogates identically to protocol.decode().
-    return parsed
+    return decode(raw)
 
 
 def _is_reparse_or_symlink(info: os.stat_result) -> bool:
@@ -2071,6 +2052,7 @@ class _LoopbackHTTPServer(ThreadingHTTPServer):
         self.cfg = cfg
         self.token = token
         self.inspect_lock = threading.Lock()
+        self.last_report: dict[str, Any] | None = None
         super().__init__(address, handler_cls)
         self.bound_port = int(self.server_address[1])
 
@@ -2199,8 +2181,20 @@ class _HealthRequestHandler(BaseHTTPRequestHandler):
             check_github = any(v.lower() in ("1", "true", "yes") for v in gh_vals)
             deep_vals = qs.get("deep") or []
             deep = any(v.lower() in ("1", "true", "yes") for v in deep_vals)
-            with self.server.inspect_lock:
+            acquired = self.server.inspect_lock.acquire(timeout=2.0)
+            if not acquired:
+                cached_report = self.server.last_report
+                if not deep and not check_github and cached_report is not None:
+                    self._send_json(200, {**cached_report, "refresh_in_progress": True, "cached": True})
+                    return
+                self._send_json(503, {"error": "busy", "refresh_in_progress": True})
+                return
+            try:
                 report = inspect_dispatch_health(self.server.cfg, check_github=check_github, deep=deep)
+                if not check_github:
+                    self.server.last_report = report
+            finally:
+                self.server.inspect_lock.release()
             self._send_json(200, report)
             return
 

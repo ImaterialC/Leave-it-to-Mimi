@@ -19,7 +19,12 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.ops.protocol import detect_dummy_translation, detect_wire_echo_leak, has_unexpected_brackets
+from mimi.ops.protocol import (
+    _JP_QUIZ_ALLOW_TABLES,
+    detect_dummy_translation,
+    detect_wire_echo_leak,
+    has_unexpected_brackets,
+)
 from mimi.workpack.warning_review import (
     WarningAck,
     WarningAckError,
@@ -290,7 +295,7 @@ def validate_translation(
     _check_nesting(jp, cleaned_en, errors)
 
     # Gate 4: Untranslated / Half-Translated JP Leak & dummy/sabotage guard
-    if contains_japanese(cleaned_en):
+    if source_table not in _JP_QUIZ_ALLOW_TABLES and contains_japanese(cleaned_en):
         errors.append(
             ValidationFinding(
                 4,
@@ -524,7 +529,7 @@ def _validate_glossary_free_row(
 
     _check_nesting(jp, cleaned_en, errors)
     _check_shared_rhs(jp, cleaned_en, escaped_rhs, errors)
-    if contains_japanese(cleaned_en):
+    if str(entry.get("source_table") or "") not in _JP_QUIZ_ALLOW_TABLES and contains_japanese(cleaned_en):
         errors.append(
             ValidationFinding(
                 4,

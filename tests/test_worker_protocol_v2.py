@@ -220,7 +220,7 @@ def test_windowing_unit_isolation_hoisting_escaping_and_glossary_dedup(tmp_path:
     item4 = next(r for r in rows if isinstance(r[0], int) and r[0] == 4)
     assert len(item3) == 2 and len(item4) == 2
     secs = [r for r in rows if r[0] == "sec"]
-    assert [s[1] for s in secs] == ["char", "home/desc", "home/desc"]
+    assert [s[1] for s in secs] == ["char", "home/desc"]
     assert secs[1][2]["field"] == "description" and secs[1][2]["table"] == "unit_comments"
 
     # Reject non-canonical slot key, overlap, missing slot, stale token, duplicate JSON keys (all zero-write)
