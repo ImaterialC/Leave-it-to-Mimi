@@ -37,7 +37,7 @@ This guide explains how to configure, run, verify, and recover **Leave-it-to-Mim
     "auto_import_on_sync": true
   },
   "ops": {
-    "agent_jobs_dir": "D:/Mimi/jobs",
+    "agent_jobs_dir": "D:/Leave-it-to-Mimi/workspace/agent_jobs",
     "agent_wave": {
       "workers_per_wave": null,
       "soft_ordinary_entries": 2000,

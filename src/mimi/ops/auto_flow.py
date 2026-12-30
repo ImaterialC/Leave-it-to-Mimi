@@ -447,11 +447,6 @@ def auto_sync(
                     if snap_row is None:
                         raise RuntimeError("No workspace snapshot after extraction")
                     sid = int(snap_row["snapshot_id"])
-                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
-                    with prog.stage("Materializing canonical v4 names"):
-                        mat = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
-                        shadow = materialize_v4_shadow_names(store, snapshot_id=sid, ctx=ctx)
-                        materialized_count = mat.materialized + shadow.materialized
                     if gm_cfg.auto_import_on_sync and gm_cfg.en_db_path and gm_cfg.en_db_path.is_file():
                         gm_tag = derive_global_source_tag(gm_cfg.en_db_path, gm_cfg.source_tag)
                         fp = compute_global_import_fingerprint(
@@ -469,6 +464,7 @@ def auto_sync(
                         )
                         if not is_global_import_current(store.conn, fp):
                             with prog.stage(f"Auto-importing Global MasterDB ({gm_tag})"):
+                                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
                                 gm_res = import_global_masterdb(
                                     store=store,
                                     ctx=ctx,
@@ -486,14 +482,21 @@ def auto_sync(
                                     dry_run=False,
                                     copy_snapshot=copy_snapshot,
                                 )
+                                del ctx
                             global_import_summary = gm_res.to_dict()
-                    literals = materialize_literals(store, snapshot_id=sid, ctx=ctx)
-                    materialization = {
-                        "names": mat.to_dict(),
-                        "shadows": shadow.to_dict(),
-                        "literals": literals.to_dict(),
-                    }
-                    del ctx
+                    conv = _converge_zero_token_unlocked(
+                        cfg,
+                        store=store,
+                        glossary=glossary,
+                        snapshot_id=sid,
+                        include_stage0_isolations=True,
+                        progress=prog,
+                    )
+                    materialized_count = (
+                        int(conv["names"].get("materialized", 0))
+                        + int(conv["shadows"].get("materialized", 0))
+                    )
+                    materialization = conv
 
     rules = load_pattern_rules(cfg.pattern_rules_path)
     with open_workspace_readonly(cfg.workspace_db_path) as ro:
@@ -513,6 +516,7 @@ def auto_sync(
             include_skill_action_literals=cfg.include_skill_action_literals,
             covered_entry_ids=covered_ids,
         )
+        unexported_updates = _count_unexported_updates(ro)
 
     sk_summary = dict(skill_state.get("summary") or {})
     sk_done = int(sk_summary.get("done_by_mimi", 0))
@@ -535,6 +539,7 @@ def auto_sync(
         "skills": sk_summary,
         "total_done_by_mimi": int(ordinary_delta["done_by_mimi"]) + sk_done,
         "total_pending": int(ordinary_delta["pending"]) + sk_pending,
+        "unexported_updates": unexported_updates,
         "active_dispatch": active,
         "warnings": warnings,
     }
@@ -758,7 +763,7 @@ def auto_start(
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
                     split_config=initial_cap.split, newline_strip=cfg.newline_strip,
-                    statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
+                    statuses=AUTO_ORDINARY_STATUSES + (["DRAFT", "REVIEWED", "APPROVED"] if _retry else []),
                     entry_ids=list(_retry.ordinary) if _retry else None,
                     include_isolated=_retry is not None,
                     categories=categories,
@@ -849,7 +854,7 @@ def auto_start(
                     workpack_dir=cfg.workpack_dir,
                     glossary=glossary,
                     split_config=initial_cap.split, newline_strip=cfg.newline_strip,
-                    statuses=AUTO_ORDINARY_STATUSES + (["REVIEWED", "APPROVED"] if _retry else []),
+                    statuses=AUTO_ORDINARY_STATUSES + (["DRAFT", "REVIEWED", "APPROVED"] if _retry else []),
                     entry_ids=list(_retry.ordinary) if _retry else None,
                     include_isolated=_retry is not None,
                     categories=categories,
@@ -1085,6 +1090,15 @@ def auto_start(
             agent_extra["job_dirs"] = [str(jobs_root / w["worker_id"]) for w in run["workers"]]
             agent_extra["workers"] = [w["worker_id"] for w in run["workers"]]
 
+    if (mode == "agent" or (is_hybrid and "agent" in (agent_extra.get("lanes") or ()))) and cfg.ops.agent_jobs_dir is not None:
+        jobs_base = cfg.ops.agent_jobs_dir.resolve()
+        if not jobs_base.is_relative_to(cfg.project_root.resolve()):
+            warnings.append(
+                f"ops.agent_jobs_dir ({jobs_base}) is outside {cfg.project_root.resolve()}; "
+                "IDE agents restricted to this workspace may report 'workspace inaccessible'. "
+                "Set ops.agent_jobs_dir inside 'workspace/agent_jobs' or open the job folder directly."
+            )
+
     if is_hybrid:
         should_open_browser = open_browser and hybrid_cfg.auto_open_dashboard
     else:
@@ -1308,12 +1322,28 @@ def _collect_apply_locked(
     )
     with WorkspaceStore(cfg.workspace_db_path) as store:
         literal_summary = None
-        if should_close or has_new_commits:
-            ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
-            literal_summary = materialize_literals(
-                store, snapshot_id=int(store.latest_snapshot()["snapshot_id"]), ctx=ctx,
-            ).to_dict()
-            del ctx
+        convergence_summary = None
+        snap_row = store.latest_snapshot()
+        has_drafts_or_open = bool(
+            store.conn.execute(
+                "SELECT 1 FROM entries e JOIN translations t ON t.entry_id=e.entry_id "
+                "WHERE e.presence_status='ACTIVE' AND t.status='DRAFT' AND t.source_sha256=e.source_sha256 LIMIT 1"
+            ).fetchone()
+        ) or (
+            ledger_available(store.conn)
+            and bool(store.conn.execute("SELECT 1 FROM isolation_ledger WHERE state='OPEN' LIMIT 1").fetchone())
+        )
+        can_self_heal_iso = (not bool(manifest.get_pointer(cfg).get("active"))) or should_close
+        if snap_row is not None and (should_close or has_new_commits or has_drafts_or_open):
+            convergence_summary = _converge_zero_token_unlocked(
+                cfg,
+                store=store,
+                glossary=glossary,
+                snapshot_id=int(snap_row["snapshot_id"]),
+                include_stage0_isolations=can_self_heal_iso,
+                progress=prog,
+            )
+            literal_summary = convergence_summary.get("literals")
         exp_res = export_translations(
             isolate_defects=True,
             store=store,
@@ -1352,6 +1382,7 @@ def _collect_apply_locked(
         "collected": collect_summary,
         "applied": exp_res.to_dict(),
         "literals": literal_summary,
+        "convergence": convergence_summary,
         **({"next_action": "mimi retry-isolated"} if (
             exp_res.outcome in ("partial_success", "all_isolated")
             or (collect_summary and collect_summary.get("isolated"))
@@ -1359,26 +1390,62 @@ def _collect_apply_locked(
     }
 
 
-def reconcile_drafts(
+def _count_unexported_updates(conn) -> int:
+    """Count active REVIEWED/APPROVED literal rows updated in mimi.db after the last export."""
+    row = conn.execute("SELECT MAX(updated_at) FROM managed_files").fetchone()
+    last_export = str(row[0] or "") if row else ""
+    if not last_export:
+        return int(
+            conn.execute(
+                """
+                SELECT COUNT(*)
+                FROM entries e
+                JOIN translations t ON t.entry_id = e.entry_id AND t.source_sha256 = e.source_sha256
+                WHERE e.presence_status = 'ACTIVE'
+                  AND e.export_mode = 'literal'
+                  AND t.status IN ('REVIEWED', 'APPROVED')
+                  AND TRIM(COALESCE(t.en_text, '')) != ''
+                """
+            ).fetchone()[0]
+        )
+    return int(
+        conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id AND t.source_sha256 = e.source_sha256
+            WHERE e.presence_status = 'ACTIVE'
+              AND e.export_mode = 'literal'
+              AND t.status IN ('REVIEWED', 'APPROVED')
+              AND TRIM(COALESCE(t.en_text, '')) != ''
+              AND t.updated_at > ?
+            """,
+            (last_export,),
+        ).fetchone()[0]
+    )
+
+
+def _reconcile_drafts_unlocked(
     cfg: MimiConfig,
+    store: WorkspaceStore,
+    glossary: Any,
     *,
     dry_run: bool = False,
+    run_post_materialize: bool = True,
 ) -> dict[str, Any]:
-    """Re-evaluate existing DRAFT translations under refined fix_name & non-blocking unc policy.
-
-    Rows that pass all 7 validation gates with zero hard errors and zero blocking soft_flags
-    (avoid warnings / conflicting name mismatches) are promoted to REVIEWED and unlocked
-    for immediate export + dependent deterministic literal materialization (0 LLM tokens).
-    """
+    """Re-evaluate & script-auto-fix existing DRAFT rows inside an already-locked WorkspaceStore."""
     import json as _json
 
     from mimi.db.store import utc_now_iso
     from mimi.glossary.assignment import Assignment
-    from mimi.glossary.contexts import is_literal_name_field
+    from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
     from mimi.glossary.placeholder import GlossaryPlaceholderEngine
-    from mimi.workpack.validator import validate_translation
+    from mimi.workpack.validator import (
+        auto_fix_v4_avoid_en,
+        normalize_latin_middot_en,
+        validate_translation,
+    )
 
-    glossary = _load_active_glossary(cfg)
     v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
     fixer = Assignment(glossary.active_dir, rule_view_data=glossary.rule_view_data)
     resolved_display_by_jp: dict[str, set[str]] = {}
@@ -1390,142 +1457,275 @@ def reconcile_drafts(
                 )
 
     promoted = 0
+    auto_fixed = 0
     kept_draft = 0
     hard_failed = 0
     samples_promoted: list[dict[str, Any]] = []
     samples_kept: list[dict[str, Any]] = []
     literal_summary: dict[str, Any] | None = None
 
-    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
-        with WorkspaceStore(cfg.workspace_db_path) as store:
-            rows = store.conn.execute(
-                """
-                SELECT e.*, t.en_text, t.status AS tl_status, t.origin AS tl_origin,
-                       t.origin_ref AS tl_origin_ref, t.source_sha256 AS tl_source_sha256,
-                       t.validation_json AS tl_validation_json
-                FROM entries e
-                JOIN translations t ON t.entry_id = e.entry_id
-                WHERE e.presence_status = 'ACTIVE'
-                  AND t.status = 'DRAFT'
-                  AND t.source_sha256 = e.source_sha256
-                  AND TRIM(COALESCE(t.en_text, '')) != ''
-                ORDER BY e.source_table, e.field_path, e.entry_id
-                """
-            ).fetchall()
+    rows = store.conn.execute(
+        """
+        SELECT e.*, t.en_text, t.status AS tl_status, t.origin AS tl_origin,
+               t.origin_ref AS tl_origin_ref, t.source_sha256 AS tl_source_sha256,
+               t.validation_json AS tl_validation_json
+        FROM entries e
+        JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+          AND t.status = 'DRAFT'
+          AND t.source_sha256 = e.source_sha256
+          AND TRIM(COALESCE(t.en_text, '')) != ''
+        ORDER BY e.source_table, e.field_path, e.entry_id
+        """
+    ).fetchall()
 
-            to_promote: list[tuple[dict[str, Any], str, dict[str, Any]]] = []
-            for raw in rows:
-                row = dict(raw)
-                tbl = str(row["source_table"])
-                fld = str(row["field_path"])
-                jp = str(row["decoded_jp"])
-                en_text = str(row["en_text"]).strip()
+    to_promote: list[tuple[dict[str, Any], str, dict[str, Any]]] = []
+    for raw in rows:
+        row = dict(raw)
+        tbl = str(row["source_table"])
+        fld = str(row["field_path"])
+        jp = str(row["decoded_jp"])
+        en_text = str(row["en_text"]).strip()
+        row_auto_fixes: list[dict[str, Any]] = []
 
-                prior_v4_flags: list[str] = []
-                try:
-                    old_val = _json.loads(str(row.get("tl_validation_json") or "{}"))
-                    if isinstance(old_val, dict):
-                        prior_v4_flags = [str(f) for f in (old_val.get("v4_flags") or ()) if str(f)]
-                except ValueError:
-                    prior_v4_flags = []
+        prior_v4_flags: list[str] = []
+        try:
+            old_val = _json.loads(str(row.get("tl_validation_json") or "{}"))
+            if isinstance(old_val, dict):
+                prior_v4_flags = [str(f) for f in (old_val.get("v4_flags") or ()) if str(f)]
+        except ValueError:
+            prior_v4_flags = []
 
-                blocking_flags: list[str] = []
-                advisory_flags: list[str] = []
-                for flg in prior_v4_flags:
-                    if flg.startswith("Review ambiguous reference:") or flg == "fix_name: ambiguous or unknown name":
-                        advisory_flags.append(flg)
-                    elif flg.startswith("fix_name:"):
-                        # Re-evaluate fix_name live against current Glossary v4.
-                        continue
-                    else:
-                        blocking_flags.append(flg)
+        blocking_flags: list[str] = []
+        advisory_flags: list[str] = []
+        for flg in prior_v4_flags:
+            if (
+                flg.startswith(("Review ambiguous reference:", "Self-reference drop"))
+                or flg == "fix_name: ambiguous or unknown name"
+            ):
+                advisory_flags.append(flg)
+            elif flg.startswith("fix_name:"):
+                # Re-evaluate fix_name live against current Glossary v4.
+                continue
+            else:
+                blocking_flags.append(flg)
 
-                if is_literal_name_field(tbl, fld):
-                    canonical_displays = resolved_display_by_jp.get(jp.strip())
-                    if not (canonical_displays and en_text in canonical_displays):
-                        fn_res = fixer.fix_name(str(row["entry_id"]), jp, en_text)
-                        if fn_res.before is not None:
-                            en_text = fn_res.value
-                        elif fn_res.flag == "ambiguous or unknown name":
-                            if f"fix_name: {fn_res.flag}" not in advisory_flags:
-                                advisory_flags.append(f"fix_name: {fn_res.flag}")
-                        elif fn_res.flag is not None:
-                            blocking_flags.append(f"fix_name: {fn_res.flag}")
+        if is_literal_name_field(tbl, fld):
+            canonical_displays = resolved_display_by_jp.get(jp.strip())
+            if not (canonical_displays and en_text in canonical_displays):
+                fn_res = fixer.fix_name(str(row["entry_id"]), jp, en_text)
+                if fn_res.before is not None:
+                    row_auto_fixes.append(
+                        {"kind": "fix_name", "before": fn_res.before, "after": fn_res.value}
+                    )
+                    en_text = fn_res.value
+                elif fn_res.flag == "ambiguous or unknown name":
+                    if f"fix_name: {fn_res.flag}" not in advisory_flags:
+                        advisory_flags.append(f"fix_name: {fn_res.flag}")
+                elif fn_res.flag is not None:
+                    blocking_flags.append(f"fix_name: {fn_res.flag}")
 
-                vres = validate_translation(
-                    entry=row,
-                    en_text=en_text,
-                    glossary=glossary,
-                    val_config=cfg.validation,
-                    newline_strip=cfg.newline_strip,
-                    store=store,
-                    expected_source_sha=str(row["source_sha256"]),
-                    engine=v4_engine,
-                    ack_warnings=False,
-                    v4_flags=blocking_flags or None,
+        pre_autofix_en = en_text
+        en_text, middot_fixes = normalize_latin_middot_en(en_text)
+        row_auto_fixes.extend(middot_fixes)
+        entry_gctx = resolve_entry_context(tbl, fld, str(row["category"]))
+        en_text, avoid_fixes = auto_fix_v4_avoid_en(
+            jp, en_text, engine=v4_engine, context=entry_gctx
+        )
+        row_auto_fixes.extend(avoid_fixes)
+
+        vres = validate_translation(
+            entry=row,
+            en_text=en_text,
+            glossary=glossary,
+            val_config=cfg.validation,
+            newline_strip=cfg.newline_strip,
+            store=store,
+            expected_source_sha=str(row["source_sha256"]),
+            engine=v4_engine,
+            ack_warnings=False,
+            v4_flags=blocking_flags or None,
+        )
+        if (middot_fixes or avoid_fixes) and not vres.ok:
+            orig_vres = validate_translation(
+                entry=row,
+                en_text=pre_autofix_en,
+                glossary=glossary,
+                val_config=cfg.validation,
+                newline_strip=cfg.newline_strip,
+                store=store,
+                expected_source_sha=str(row["source_sha256"]),
+                engine=v4_engine,
+                ack_warnings=False,
+                v4_flags=blocking_flags or None,
+            )
+            if orig_vres.ok:
+                en_text = pre_autofix_en
+                vres = orig_vres
+                row_auto_fixes = [f for f in row_auto_fixes if f.get("kind") == "fix_name"]
+
+        if not vres.ok:
+            hard_failed += 1
+            if len(samples_kept) < 15:
+                samples_kept.append(
+                    {"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40], "reason": vres.errors[0].message}
                 )
-                if not vres.ok:
-                    hard_failed += 1
-                    if len(samples_kept) < 15:
-                        samples_kept.append(
-                            {"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40], "reason": vres.errors[0].message}
-                        )
-                    continue
-                if vres.soft_flags:
-                    kept_draft += 1
-                    if len(samples_kept) < 15:
-                        samples_kept.append(
-                            {
-                                "field": f"{tbl}.{fld}",
-                                "jp": jp[:40],
-                                "en": en_text[:40],
-                                "reason": vres.soft_flags[0].message,
-                            }
-                        )
-                    continue
+            continue
+        if vres.soft_flags:
+            kept_draft += 1
+            if len(samples_kept) < 15:
+                samples_kept.append(
+                    {
+                        "field": f"{tbl}.{fld}",
+                        "jp": jp[:40],
+                        "en": en_text[:40],
+                        "reason": vres.soft_flags[0].message,
+                    }
+                )
+            continue
 
-                val_doc = vres.to_dict()
-                if advisory_flags:
-                    val_doc["v4_advisories"] = advisory_flags
-                to_promote.append((row, en_text, val_doc))
-                if len(samples_promoted) < 15:
-                    samples_promoted.append({"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40]})
+        val_doc = vres.to_dict()
+        if advisory_flags:
+            val_doc["v4_advisories"] = advisory_flags
+        if row_auto_fixes:
+            val_doc["auto_fixes"] = row_auto_fixes
+            auto_fixed += 1
+        to_promote.append((row, en_text, val_doc))
+        if len(samples_promoted) < 15:
+            samples_promoted.append({"field": f"{tbl}.{fld}", "jp": jp[:40], "en": en_text[:40]})
 
-            promoted = len(to_promote)
-            if not dry_run and to_promote:
-                now = utc_now_iso()
-                with store.transaction():
-                    for row, en_text, val_doc in to_promote:
-                        store.upsert_translation(
-                            entry_id=str(row["entry_id"]),
-                            source_sha256=str(row["source_sha256"]),
-                            en_text=en_text,
-                            status="REVIEWED",
-                            origin=str(row["tl_origin"] or "worker_agent"),
-                            origin_ref=str(row["tl_origin_ref"] or "reconcile_drafts"),
-                            validation=val_doc,
-                            now_iso=now,
-                            commit=False,
-                            allow_overwrite_protected=False,
-                        )
-                snap_row = store.latest_snapshot()
-                if snap_row is not None:
-                    sid = int(snap_row["snapshot_id"])
-                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
-                    materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
-                    literal_summary = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
-                    del ctx
+    promoted = len(to_promote)
+    if not dry_run and to_promote:
+        now = utc_now_iso()
+        with store.transaction() as conn:
+            for row, en_text, val_doc in to_promote:
+                eid = str(row["entry_id"])
+                sha = str(row["source_sha256"])
+                store.upsert_translation(
+                    entry_id=eid,
+                    source_sha256=sha,
+                    en_text=en_text,
+                    status="REVIEWED",
+                    origin=str(row["tl_origin"] or "worker_agent"),
+                    origin_ref=str(row["tl_origin_ref"] or "reconcile_drafts"),
+                    validation=val_doc,
+                    now_iso=now,
+                    commit=False,
+                    allow_overwrite_protected=False,
+                )
+                if ledger_available(conn):
+                    conn.execute(
+                        """
+                        UPDATE isolation_ledger
+                        SET state='RESOLVED', resolved_at=?, updated_at=?,
+                            reserved_dispatch_id=NULL, resolution_note='Reconciled clean draft'
+                        WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
+                          AND state='OPEN'
+                        """,
+                        (now, now, eid, sha),
+                    )
+        if run_post_materialize:
+            snap_row = store.latest_snapshot()
+            if snap_row is not None:
+                sid = int(snap_row["snapshot_id"])
+                ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+                materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx)
+                literal_summary = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
+                del ctx
 
     return {
         "dry_run": dry_run,
         "scanned_drafts": len(rows),
         "promoted" if not dry_run else "would_promote": promoted,
+        "auto_fixed": auto_fixed,
         "kept_draft": kept_draft,
         "hard_failed": hard_failed,
         "literals": literal_summary,
         "samples_promoted": samples_promoted,
         "samples_kept": samples_kept,
     }
+
+
+def _converge_zero_token_unlocked(
+    cfg: MimiConfig,
+    *,
+    store: WorkspaceStore,
+    glossary: Any,
+    snapshot_id: int,
+    include_stage0_isolations: bool = True,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Run deterministic 5-stage zero-token self-healing convergence inside an already-locked store."""
+    from .retry_isolated import recover_open_isolations_stage0
+
+    prog = progress or ProgressReporter(enabled=False)
+
+    # Stage 1: Reconcile & script-auto-fix DRAFT rows
+    has_drafts = bool(
+        store.conn.execute(
+            "SELECT 1 FROM entries e JOIN translations t ON t.entry_id=e.entry_id "
+            "WHERE e.presence_status='ACTIVE' AND t.status='DRAFT' AND t.source_sha256=e.source_sha256 LIMIT 1"
+        ).fetchone()
+    )
+    if has_drafts:
+        with prog.stage("Reconciling & auto-fixing drafts"):
+            drafts_res = _reconcile_drafts_unlocked(
+                cfg, store, glossary, dry_run=False, run_post_materialize=False
+            )
+    else:
+        drafts_res = {"scanned_drafts": 0, "promoted": 0, "auto_fixed": 0, "kept_draft": 0, "hard_failed": 0}
+
+    # Stage 2: Align canonical Glossary v4 exact-match fields
+    with prog.stage("Aligning Glossary v4 exact terms"):
+        align_res = align_glossary_v4_exact(
+            store, glossary=glossary, newline_strip=cfg.newline_strip, dry_run=False
+        )
+
+    # Stage 3: Materialize canonical v4 unit names & shadows (unlocking sibling deadlocks)
+    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+    with prog.stage("Materializing canonical v4 names"):
+        mat = materialize_v4_unit_names(store, snapshot_id=snapshot_id, ctx=ctx)
+        shadow = materialize_v4_shadow_names(store, snapshot_id=snapshot_id, ctx=ctx)
+
+    # Stage 4 (before literals): Stage-0 zero-token recovery of OPEN isolations
+    iso_res: dict[str, Any] = {"stage0_recovered": 0, "stage1_repaired": 0, "auto_resolved": 0}
+    if (
+        include_stage0_isolations
+        and ledger_available(store.conn)
+        and store.conn.execute("SELECT 1 FROM isolation_ledger WHERE state='OPEN' LIMIT 1").fetchone()
+    ):
+        del ctx
+        with prog.stage("Recovering open isolations (Stage-0)"):
+            iso_res = recover_open_isolations_stage0(cfg, store=store, glossary=glossary, dry_run=False)
+        ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+
+    # Stage 5: Materialize deterministic derived literals
+    with prog.stage("Materializing deterministic literals"):
+        literals = materialize_literals(store, snapshot_id=snapshot_id, ctx=ctx)
+    del ctx
+
+    return {
+        "drafts": drafts_res,
+        "aligned": align_res,
+        "names": mat.to_dict(),
+        "shadows": shadow.to_dict(),
+        "isolations": iso_res,
+        "literals": literals.to_dict(),
+    }
+
+
+def reconcile_drafts(
+    cfg: MimiConfig,
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Re-evaluate & script-auto-fix existing DRAFT translations and promote clean rows to REVIEWED."""
+    glossary = _load_active_glossary(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            return _reconcile_drafts_unlocked(
+                cfg, store, glossary, dry_run=dry_run, run_post_materialize=True
+            )
 
 
 def align_glossary_v4(
@@ -1608,7 +1808,13 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     if ord_info.get("drafts"):
         print(
             f"  Drafts        :  {ord_info['drafts']:,} awaiting review/reconcile "
-            "(not auto-re-dispatched; run 'mimi reconcile-drafts')"
+            "(auto-reconciled on Option 2 Apply)"
+        )
+    unexported = int(sync_info.get("unexported_updates") or 0)
+    if unexported:
+        print(
+            f"  Unexported    :  {unexported:,} updated REVIEWED row(s) not yet written "
+            "(run Option 2 to update 0_MasterDB/)"
         )
     if ord_info.get("flagged") or sk_info.get("held"):
         print(
@@ -1772,8 +1978,10 @@ def _refresh_launcher_summary(cfg: MimiConfig, prev: dict[str, Any]) -> dict[str
                 if ledger_available(ro)
                 else 0
             )
+            unexported_updates = _count_unexported_updates(ro)
         out["ordinary"] = ordinary_delta
         out["open_isolations"] = open_iso
+        out["unexported_updates"] = unexported_updates
     sk_state = load_skill_state(skill_state_path(cfg)) or {"groups": {}, "summary": {}}
     sk_summary = dict(sk_state.get("summary") or {})
     out["skills"] = sk_summary
@@ -1936,9 +2144,71 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                         if resync_ans != "y":
                             return 0
                 elif choice == "5":
-                    from .retry_isolated import retry_isolated
+                    from .retry_isolated import recover_open_isolations_stage0, retry_isolated
 
-                    print(retry_isolated(cfg, progress=ProgressReporter()))
+                    active = _active_dispatch_summary(cfg)
+                    if active is not None:
+                        print(f"\nActive job {active['run_id']} ({active['mode']}) must be closed before retrying isolated entries.")
+                        _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
+                        continue
+                    s0 = recover_open_isolations_stage0(cfg, dry_run=False)
+                    recovered_total = (
+                        int(s0.get("stage0_recovered", 0))
+                        + int(s0.get("stage1_repaired", 0))
+                        + int(s0.get("auto_resolved", 0))
+                    )
+                    if recovered_total:
+                        print(
+                            f"\nZero-token recovery resolved {recovered_total:,} isolation case(s) "
+                            f"(stage0={s0.get('stage0_recovered', 0)}, "
+                            f"stage1={s0.get('stage1_repaired', 0)}, "
+                            f"auto={s0.get('auto_resolved', 0)})."
+                        )
+                    rem_total = int(s0.get("remaining_ordinary", 0)) + int(s0.get("remaining_skills", 0))
+                    if rem_total == 0:
+                        if recovered_total:
+                            ans_apply = input("Apply recovered translations to 0_MasterDB/ now? [Y/n]: ").strip().lower()
+                            if ans_apply in ("", "y"):
+                                _run_collect_ui(cfg)
+                        else:
+                            print("\nNo open isolated entries need retry.")
+                        continue
+                    print(f"\n{rem_total:,} isolated target(s) still require worker retry. Select worker mode:")
+                    print("  1. Agent   (local worker folder inside workspace)")
+                    print("  2. GitHub  (Web AI via private board PR / GitHub MCP)")
+                    print("  3. ZIP     (Web AI upload/download bundle)")
+                    print("  4. Hybrid  (parallel Agent + Web AI segments)")
+                    print("  0. Cancel")
+                    m_choice = input("Worker mode [1-4]: ").strip()
+                    mode_map = {"1": "agent", "2": "github", "3": "zip", "4": "hybrid"}
+                    if m_choice not in mode_map:
+                        continue
+                    r_res = retry_isolated(
+                        cfg,
+                        mode=mode_map[m_choice],
+                        open_browser=True,
+                        progress=prog,
+                    )
+                    if not r_res.get("job_created"):
+                        print(
+                            f"\nNo retry job needed (auto_resolved={r_res.get('auto_resolved', 0)}, "
+                            f"stage0={r_res.get('stage0_recovered', 0)}, "
+                            f"stage1={r_res.get('stage1_repaired', 0)}, "
+                            f"routed_review={r_res.get('routed_review', 0)})."
+                        )
+                    else:
+                        print(
+                            f"\nRetry job ready: {r_res['dispatch_id']} ({r_res['mode']}, "
+                            f"{r_res['packs']} pack(s), {r_res.get('entries', 0):,} item(s))"
+                        )
+                        if r_res.get("job_dir"):
+                            print(f"Agent Job Dir : {r_res['job_dir']}")
+                        if r_res.get("job_dirs"):
+                            print(f"Agent Folders : {', '.join(r_res['job_dirs'][:4])}")
+                        if r_res.get("clipboard_copied"):
+                            print("Clipboard     : Prompt copied! Paste Ctrl+V directly into your Agent.")
+                        for w in r_res.get("warnings", ()):
+                            print(f"  [!] {w}")
                 else:
                     print("Invalid choice. Enter 0, 1, 2, 3, 4, or 5.")
                     continue

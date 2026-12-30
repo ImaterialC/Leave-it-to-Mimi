@@ -503,7 +503,12 @@ def _proofs(ctx, origin, candidates):
                 break
             refreshable = (origin == MIMI_DETERMINISTIC_LITERAL_ORIGIN and other["tl_origin"] == origin
                            and _intact(other) and other["tl_status"] in ("REVIEWED", "STALE"))
-            if (not refreshable and
+            v4_supersedes = (
+                origin == V4_DETERMINISTIC_ORIGIN
+                and other["tl_status"] != "APPROVED"
+                and (other["tl_origin"] or "") != "human"
+            )
+            if (not refreshable and not v4_supersedes and
                     (ctx.protected(other) or _accepted(other) or other["tl_status"] == "FLAGGED"
                      or (other["tl_origin"] or "").startswith("worker_"))
                     and (not _current(other) or other["en_text"] != decision.en)):
@@ -552,10 +557,18 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
                 counts["already_current"] += 1
                 result.already_current += 1
                 continue
-            if (ctx.protected(row) or (row["tl_origin"] or "").startswith("worker_")
-                    or (finite and own and (not _intact(row) or row["tl_status"] not in ("REVIEWED", "STALE")))
-                    or (not own and
-                        (_accepted(row) or row["tl_status"] == "FLAGGED" or row["tl_origin"] == "global_masterdb"))):
+            v4_row_supersedes = (
+                origin == V4_DETERMINISTIC_ORIGIN
+                and bool(en)
+                and row["tl_status"] != "APPROVED"
+                and (row["tl_origin"] or "") != "human"
+            )
+            if not v4_row_supersedes and (
+                ctx.protected(row) or (row["tl_origin"] or "").startswith("worker_")
+                or (finite and own and (not _intact(row) or row["tl_status"] not in ("REVIEWED", "STALE")))
+                or (not own and
+                    (_accepted(row) or row["tl_status"] == "FLAGGED" or row["tl_origin"] == "global_masterdb"))
+            ):
                 counts["skipped_existing_or_protected"] += 1
                 if (row["tl_origin"] or "").startswith("worker_"):
                     result.skipped_worker_owned += 1
@@ -599,7 +612,7 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
 def materialize_v4_unit_names(
     store, *, snapshot_id, preserved_optional_tables=None, preserved_optional_fields=None, ctx=None
 ):
-    from mimi.glossary.contexts import resolve_entry_context
+    from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
 
     ctx = ctx or MaterializationContext(
         store, preserved_optional_tables, preserved_optional_fields=preserved_optional_fields
@@ -607,7 +620,7 @@ def materialize_v4_unit_names(
     candidates: list[tuple[Row, str, str | None]] = []
     seen_eids: set[str] = set()
     # First collect all reserved/manual-review unit_name entries, and propagate clean
-    # canonical v4 display names across identical-key sibling unit_name rows so
+    # canonical v4 display names across identical-key sibling literal name rows so
     # owner_scope never deadlocks unit_data/unit_profile/unit_background.
     for eid, meta in ctx.meta.items():
         if not (meta and (meta.reserved_from_llm_workpack or meta.requires_manual_review)):
@@ -631,7 +644,10 @@ def materialize_v4_unit_names(
                 continue
             if ctx.is_preserved(other["source_table"], other["field_path"]) or other["export_mode"] != "literal":
                 continue
-            if resolve_entry_context(other["source_table"], other["field_path"], other["category"]) != "unit_name":
+            if not (
+                resolve_entry_context(other["source_table"], other["field_path"], other["category"]) == "unit_name"
+                or is_literal_name_field(other["source_table"], other["field_path"])
+            ):
                 continue
             if other["tl_status"] == "APPROVED" or (other["tl_origin"] or "") == "human":
                 continue
@@ -666,6 +682,10 @@ _ALIGN_EXACT_FIELDS: frozenset[tuple[str, str]] = frozenset(
         ("sre_enemy_parameter", "name"),
         ("emblem_data", "emblem_name"),
         ("glossary_detail", "title"),
+        ("event_navi_comment", "character_name"),
+        ("caravan_navi_comment", "character_name"),
+        ("seven_navi_comment", "character_name"),
+        ("gacha_pickup", "name"),
     }
 )
 _NUMBERED_AREA_RE = re.compile(r"^([0-9０-９]+\.)\s*(.+)$")

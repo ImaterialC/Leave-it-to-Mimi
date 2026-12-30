@@ -46,7 +46,12 @@ from .binding import (
     parse_json_unique_object,
     supported_matcher_version,
 )
-from .validator import ValidationFinding, validate_translation
+from .validator import (
+    ValidationFinding,
+    auto_fix_v4_avoid_en,
+    normalize_latin_middot_en,
+    validate_translation,
+)
 
 MAX_RESPONSE_BYTES = 16 * 1024 * 1024  # 16 MiB
 _FENCED_JSON_RE = re.compile(
@@ -1098,10 +1103,10 @@ def import_responses(
                         continue
                     assert fres.value is not None
                     candidate_en, _ = unescape_xuat_field(fres.value)
-                    # Separate non-blocking ambiguous-reference cautions (unc) from blocking
-                    # soft flags so clean translations still export while remaining auditable.
+                    # Separate non-blocking cautions (ambiguous-reference & self-ref style) from
+                    # blocking soft flags so clean translations export while remaining auditable.
                     for flg in fres.flags:
-                        if str(flg).startswith("Review ambiguous reference:"):
+                        if str(flg).startswith(("Review ambiguous reference:", "Self-reference drop")):
                             v4_advisory_flags.append(str(flg))
                         else:
                             v4_finish_flags.append(str(flg))
@@ -1144,6 +1149,20 @@ def import_responses(
                 if boss_group_by_ksha.get(tgt_ksha, False):
                     candidate_en = format_boss_description_en(candidate_en)
 
+                # 2c. Deterministic host-side script auto-fix (Latin middot + proven Gate 5 avoid swaps)
+                auto_fixes: list[dict[str, Any]] = []
+                pre_autofix_en = candidate_en
+                candidate_en, middot_fixes = normalize_latin_middot_en(candidate_en)
+                auto_fixes.extend(middot_fixes)
+                entry_gctx = resolve_entry_context(tbl, fld, str(tgt.entry_dict["category"]))
+                candidate_en, avoid_fixes = auto_fix_v4_avoid_en(
+                    decoded_jp,
+                    candidate_en,
+                    engine=v4_engine,
+                    context=entry_gctx,
+                )
+                auto_fixes.extend(avoid_fixes)
+
                 # 3. 7-gate validation on restored candidate (external AI may never ack warnings)
                 vres = validate_translation(
                     entry=tgt.entry_dict,
@@ -1157,6 +1176,24 @@ def import_responses(
                     ack_warnings=False,
                     v4_flags=v4_finish_flags or None,
                 )
+                if auto_fixes and not vres.ok:
+                    # Roll back auto-fix only if it unexpectedly introduced a hard validation error.
+                    orig_vres = validate_translation(
+                        entry=tgt.entry_dict,
+                        en_text=pre_autofix_en,
+                        glossary=glossary,
+                        val_config=val_config,
+                        newline_strip=newline_strip,
+                        store=store,
+                        expected_source_sha=tgt.expected_source_sha,
+                        engine=v4_engine,
+                        ack_warnings=False,
+                        v4_flags=v4_finish_flags or None,
+                    )
+                    if orig_vres.ok:
+                        candidate_en = pre_autofix_en
+                        vres = orig_vres
+                        auto_fixes = []
                 if tgt.rep_eid in collapsed_reps:
                     vres.errors.append(
                         ValidationFinding(
@@ -1222,6 +1259,8 @@ def import_responses(
                     )
                 if fix_name_before is not None:
                     val_doc["fix_name_before"] = fix_name_before
+                if auto_fixes:
+                    val_doc["auto_fixes"] = auto_fixes
 
                 store.upsert_translation(
                     entry_id=target_eid,

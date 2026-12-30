@@ -326,6 +326,9 @@ class WorkspaceStore:
             SELECT
                 e.category,
                 COUNT(*) AS total,
+                SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') IN ('REVIEWED','APPROVED') THEN 1 ELSE 0 END) AS exported_ready,
+                SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') = 'DRAFT' THEN 1 ELSE 0 END) AS draft,
+                SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') IN ('UNTRANSLATED','SEEDED') THEN 1 ELSE 0 END) AS untranslated,
                 SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') IN ('SEEDED','DRAFT','REVIEWED','APPROVED') THEN 1 ELSE 0 END) AS translated,
                 SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') = 'FLAGGED' THEN 1 ELSE 0 END) AS flagged,
                 SUM(CASE WHEN COALESCE(t.status, 'UNTRANSLATED') = 'STALE' THEN 1 ELSE 0 END) AS stale

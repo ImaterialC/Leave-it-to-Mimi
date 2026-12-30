@@ -309,6 +309,9 @@ class Assignment:
         row = matches[0]
         if value == row["en"]:
             return FixNameResult(line_id=line_id, value=value)
+        if row.get("enforce") == "advisory":
+            # Advisory entries (e.g. real_world_given_name) must not trap valid translations in DRAFT.
+            return FixNameResult(line_id=line_id, value=value)
         competing = any(
             other["en"].casefold() == value.casefold()
             or (
@@ -323,10 +326,8 @@ class Assignment:
             and row.get("mode") == "auto"
             and row.get("enforce") == "error"
             and "entity_id" not in row
-            and row["jp"] == source
-            and value in row.get("avoid", [])
+            and source in (row["jp"], *row.get("aliases_jp", []))
             and not competing
-            and all(word.isalpha() for word in (value, row["en"]))
         ):
             checked = self.fix_name(line_id, source, row["en"])
             if checked.flag is None:

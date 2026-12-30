@@ -49,13 +49,12 @@ STRUCTURAL_PROTECTED_RE = re.compile(
     r"<(?:color|size|b|i|rub|/color|/size|/b|/i|/rub)(?:[^<>]*)?>"
     r"|\[(?:[0-9A-Fa-f]{6,8}(?:[,-][0-9A-Fa-f]{6,8})?|-)\]"
     r"|\[rub:[^\]\r\n]*\]|\[/rub\]"
-    r"|\[/?size(?:=[^\]\r\n]*)?\]"
-    r"|\[url=[^\]\r\n]*\]|\[/url\]"
+    r"|\[/?size(?:(?:=|%3D)[^\]\r\n]*)?\]"
+    r"|\[url(?:=|%3D)[^\]\r\n]*\]|\[/url\]"
     r"|\[/\]"
     r"|\[/?(?:b|i|u|s|sub|sup|c)\]"
     r"|\{[A-Za-z0-9_]+\}"
-    r"|%[sd]"
-    r"|%3D",
+    r"|%[sd]",
     re.IGNORECASE,
 )
 KATAKANA_STUTTER_RE = re.compile(r"([ァ-ヶ]{1,2})[ーッっ]?([、・… \t\u3000]+)$")

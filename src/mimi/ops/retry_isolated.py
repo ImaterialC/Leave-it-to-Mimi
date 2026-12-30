@@ -6,11 +6,30 @@ from types import SimpleNamespace
 
 from mimi.db.readonly_snapshot import open_workspace_readonly
 from mimi.db.store import WorkspaceStore
+from mimi.glossary.assignment import Assignment
+from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
+from mimi.glossary.placeholder import (
+    ANY_BRACKET_TOKEN_RE,
+    STRUCTURAL_PROTECTED_RE,
+    GlossaryPlaceholderEngine,
+)
 from mimi.skill.state import load_skill_state, skill_state_path
+from mimi.workpack.validator import (
+    auto_fix_v4_avoid_en,
+    normalize_latin_middot_en,
+    validate_translation,
+)
+from mimi.xuat.boss_desc import format_boss_description_en, is_boss_description_group
+from mimi.xuat.codec import XuatCodecError, escape_xuat_field
 
 from . import manifest, rescue
 from .isolation import ledger_available
-from .protocol import decode, digest, encode, lock
+from .protocol import decode, detect_wire_echo_leak, digest, encode, lock
+
+STAGE0_HOST_REVALIDATED_ORIGIN = "stage0_host_revalidated"
+_STAGE0_ELIGIBLE_REASON_CODES: frozenset[str] = frozenset(
+    {"ASSIGNMENT_HOLD", "JP_LEAK", "VALIDATION_FAILED"}
+)
 
 
 @dataclass
@@ -99,17 +118,154 @@ def _ordinary(row, group):
     return None, None
 
 
-def _select(cfg, store, dry_run, categories, counts):
+def _try_stage0_recover_ordinary(
+    cfg,
+    store,
+    row,
+    pending,
+    group,
+    *,
+    glossary,
+    v4_engine,
+    fixer,
+    resolved_display_by_jp,
+):
+    """Deterministically recover an OPEN ordinary isolation when a fixed host rule makes a stored attempt clean."""
+    if not pending or glossary is None:
+        return None
+    if not any(
+        str(c.get("reason_code") or "") in _STAGE0_ELIGIBLE_REASON_CODES
+        or str(c.get("reason_code") or "").startswith("GLOSSARY_V4_")
+        for c in pending
+    ):
+        return None
+    if row["tl_status"] == "APPROVED" or (row["tl_origin"] or "") == "human":
+        return None
+
+    tbl = str(row["source_table"])
+    fld = str(row["field_path"])
+    decoded_jp = str(row["decoded_jp"])
+    candidates: list[str] = []
+    if (
+        row["tl_status"] == "DRAFT"
+        and row["tl_source_sha256"] == row["source_sha256"]
+        and (row["en_text"] or "").strip()
+    ):
+        candidates.append(str(row["en_text"]).strip())
+    for case in reversed(pending):
+        if case.get("prior_attempt_truncated"):
+            continue
+        excerpt = str(case.get("prior_attempt_excerpt") or "").strip()
+        if excerpt and excerpt not in candidates:
+            candidates.append(excerpt)
+
+    if not candidates:
+        return None
+
+    is_boss = bool(group) and is_boss_description_group(group, newline_strip=cfg.newline_strip)
+    strip_rhs = cfg.newline_strip.should_strip_rhs(tbl, fld)
+    gctx = resolve_entry_context(tbl, fld, str(row["category"]))
+
+    try:
+        xuat_key = escape_xuat_field(decoded_jp, is_key=True)
+    except XuatCodecError:
+        return None
+    expected_spans = STRUCTURAL_PROTECTED_RE.findall(xuat_key)
+
+    for raw_cand in candidates:
+        if ANY_BRACKET_TOKEN_RE.search(raw_cand):
+            continue
+        if detect_wire_echo_leak(decoded_jp, raw_cand) is not None:
+            continue
+
+        cand = raw_cand
+        auto_fixes: list[dict] = []
+        cand, middot_fixes = normalize_latin_middot_en(cand)
+        auto_fixes.extend(middot_fixes)
+
+        if is_literal_name_field(tbl, fld):
+            canonical_displays = resolved_display_by_jp.get(decoded_jp.strip())
+            if not (canonical_displays and cand in canonical_displays):
+                fn_res = fixer.fix_name(str(row["entry_id"]), decoded_jp, cand)
+                if fn_res.before is not None:
+                    cand = fn_res.value
+                    auto_fixes.append(
+                        {"kind": "fix_name", "before": fn_res.before, "after": fn_res.value}
+                    )
+                elif fn_res.flag and fn_res.flag != "ambiguous or unknown name":
+                    continue
+
+        if is_boss:
+            cand = format_boss_description_en(cand)
+
+        cand, avoid_fixes = auto_fix_v4_avoid_en(
+            decoded_jp, cand, engine=v4_engine, context=gctx
+        )
+        auto_fixes.extend(avoid_fixes)
+
+        try:
+            xuat_val = escape_xuat_field(cand, is_key=False)
+        except XuatCodecError:
+            continue
+        if strip_rhs and ("\\n" in xuat_val or "\n" in cand or "\r" in cand):
+            continue
+        if STRUCTURAL_PROTECTED_RE.findall(xuat_val) != expected_spans:
+            continue
+
+        # Never introduce a conflicting translation against an accepted or protected sibling.
+        if any(
+            (rescue._is_protected(sib) or sib["tl_status"] in ("REVIEWED", "APPROVED"))
+            and sib["entry_id"] != row["entry_id"]
+            and (sib["en_text"] or "").strip()
+            and (sib["en_text"] or "").strip() != cand
+            for sib in group
+        ):
+            continue
+
+        vres = validate_translation(
+            entry=row,
+            en_text=cand,
+            glossary=glossary,
+            val_config=cfg.validation,
+            newline_strip=cfg.newline_strip,
+            store=store,
+            expected_source_sha=str(row["source_sha256"]),
+            engine=v4_engine,
+            ack_warnings=False,
+        )
+        if not vres.ok or vres.soft_flags:
+            continue
+
+        val_doc = vres.to_dict()
+        val_doc["source"] = STAGE0_HOST_REVALIDATED_ORIGIN
+        if auto_fixes:
+            val_doc["auto_fixes"] = auto_fixes
+        return cand, val_doc
+    return None
+
+
+def _select(
+    cfg,
+    store,
+    dry_run,
+    categories,
+    counts,
+    *,
+    release_reserved=True,
+    glossary=None,
+):
     conn = store.conn
     selection = _Selection()
+    counts.setdefault("stage0_recovered", 0)
     if not ledger_available(conn):
         return selection
     now = manifest.timestamp()
-    if not dry_run:
+    if not dry_run and release_reserved:
         conn.execute("""UPDATE isolation_ledger SET state='OPEN', reserved_dispatch_id=NULL,
                         updated_at=? WHERE state='RESERVED'""", (now,))
     cases = defaultdict(list)
-    for case in conn.execute("""SELECT * FROM isolation_ledger WHERE state!='RESOLVED'
+    state_filter = "state!='RESOLVED'" if release_reserved else "state IN ('OPEN','REVIEW')"
+    for case in conn.execute(f"""SELECT * FROM isolation_ledger WHERE {state_filter}
                                 ORDER BY created_at, rowid"""):
         cases[case["target_type"], case["target_id"], case["source_sha256"]].append(dict(case))
     if not cases:
@@ -123,7 +279,8 @@ def _select(cfg, store, dry_run, categories, counts):
         groups = state["groups"]
     rows = {}
     siblings = defaultdict(list)
-    if any(k[0] == "ordinary" for k in cases):
+    has_ordinary = any(k[0] == "ordinary" for k in cases)
+    if has_ordinary:
         latest = conn.execute("SELECT MAX(snapshot_id) FROM snapshots").fetchone()[0]
         for row in rescue._load_active_rows(store, include_skill_action_literals=cfg.include_skill_action_literals):
             if row["last_snapshot_id"] != latest:
@@ -131,6 +288,28 @@ def _select(cfg, store, dry_run, categories, counts):
             rows[row["entry_id"]] = row
             if row["export_mode"] == "literal":
                 siblings[rescue._effective_ksha(row, cfg.newline_strip)].append(row)
+
+    v4_engine = None
+    fixer = None
+    resolved_display_by_jp: dict[str, set[str]] = {}
+    if has_ordinary:
+        if glossary is None:
+            try:
+                from .auto_flow import _load_active_glossary
+
+                glossary = _load_active_glossary(cfg)
+            except Exception:
+                glossary = None
+        if glossary is not None:
+            v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+            fixer = Assignment(glossary.active_dir, rule_view_data=glossary.rule_view_data)
+            if glossary.resolved_units is not None:
+                for uinfo in (glossary.resolved_units.units or {}).values():
+                    if isinstance(uinfo, dict) and uinfo.get("name") and uinfo.get("display"):
+                        resolved_display_by_jp.setdefault(str(uinfo["name"]).strip(), set()).add(
+                            str(uinfo["display"]).strip()
+                        )
+
     for (kind, target, sha), history in cases.items():
         pending = [c for c in history if c["state"] != "REVIEW"]
         if not pending:
@@ -140,6 +319,7 @@ def _select(cfg, store, dry_run, categories, counts):
         if categories and row and ("SkillEffects" if skill else row["category"]) not in categories:
             continue
         winner = None
+        stage0_val_doc = None
         if not row or row.get("removed") or row["group_content_sha256" if skill else "source_sha256"] != sha:
             note = "source_changed_or_inactive"
         elif len(pending) != len(history):
@@ -151,26 +331,97 @@ def _select(cfg, store, dry_run, categories, counts):
         else:
             group = siblings[rescue._effective_ksha(row, cfg.newline_strip)] if row["export_mode"] == "literal" else []
             note, winner = _ordinary(row, group)
+            if not note and glossary is not None and v4_engine is not None and fixer is not None:
+                recovered = _try_stage0_recover_ordinary(
+                    cfg,
+                    store,
+                    row,
+                    pending,
+                    group,
+                    glossary=glossary,
+                    v4_engine=v4_engine,
+                    fixer=fixer,
+                    resolved_display_by_jp=resolved_display_by_jp,
+                )
+                if recovered is not None:
+                    winner, stage0_val_doc = recovered
+                    note = "stage0_revalidated_after_host_fix"
         if not note:
             (selection.skills if skill else selection.ordinary)[target] = pending
             continue
         review = note == "protected_conflict"
-        counts["routed_review" if review else "stage1_repaired" if winner else "auto_resolved"] += len(pending)
+        if stage0_val_doc is not None:
+            counts["stage0_recovered"] += len(pending)
+        else:
+            counts["routed_review" if review else "stage1_repaired" if winner else "auto_resolved"] += len(pending)
         if dry_run:
             continue
         if winner:
             rescue.delete_warning_ack(conn, target)
-            store.upsert_translation(
-                entry_id=target, source_sha256=sha, en_text=winner, status="REVIEWED",
-                origin=rescue.RESCUE_SHARED_SYNC_ORIGIN, origin_ref=f"snapshot:{row['last_snapshot_id']}",
-                validation={"ok": True, "source": rescue.RESCUE_SHARED_SYNC_ORIGIN},
-                now_iso=now, commit=False, allow_overwrite_protected=False,
-            )
+            if stage0_val_doc is not None:
+                store.upsert_translation(
+                    entry_id=target, source_sha256=sha, en_text=winner, status="REVIEWED",
+                    origin=STAGE0_HOST_REVALIDATED_ORIGIN,
+                    origin_ref=f"snapshot:{row['last_snapshot_id']}",
+                    validation=stage0_val_doc,
+                    now_iso=now, commit=False, allow_overwrite_protected=False,
+                )
+            else:
+                store.upsert_translation(
+                    entry_id=target, source_sha256=sha, en_text=winner, status="REVIEWED",
+                    origin=rescue.RESCUE_SHARED_SYNC_ORIGIN, origin_ref=f"snapshot:{row['last_snapshot_id']}",
+                    validation={"ok": True, "source": rescue.RESCUE_SHARED_SYNC_ORIGIN},
+                    now_iso=now, commit=False, allow_overwrite_protected=False,
+                )
         for case in pending:
             conn.execute("""UPDATE isolation_ledger SET state=?, resolution_note=?, updated_at=?,
                             resolved_at=? WHERE case_id=? AND state='OPEN'""",
                          ("REVIEW" if review else "RESOLVED", note, now, None if review else now, case["case_id"]))
     return selection
+
+
+def recover_open_isolations_stage0(cfg, *, store=None, glossary=None, dry_run=False):
+    """Non-dispatching Stage-0/Stage-1 zero-token recovery of OPEN isolations (never touches RESERVED)."""
+    counts = dict(
+        auto_resolved=0,
+        stage0_recovered=0,
+        stage1_repaired=0,
+        routed_review=0,
+        dry_run=dry_run,
+    )
+    if store is not None:
+        if dry_run:
+            selection = _select(
+                cfg, store, True, None, counts, release_reserved=False, glossary=glossary
+            )
+        else:
+            with store.transaction():
+                selection = _select(
+                    cfg, store, False, None, counts, release_reserved=False, glossary=glossary
+                )
+        counts.update(
+            remaining_ordinary=len(selection.ordinary),
+            remaining_skills=len(selection.skills),
+        )
+        return counts
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        if dry_run:
+            with open_workspace_readonly(cfg.workspace_db_path) as conn:
+                conn.execute("BEGIN")
+                selection = _select(
+                    cfg, SimpleNamespace(conn=conn), True, None, counts,
+                    release_reserved=False, glossary=glossary,
+                )
+        else:
+            with WorkspaceStore(cfg.workspace_db_path) as st, st.transaction():
+                selection = _select(
+                    cfg, st, False, None, counts, release_reserved=False, glossary=glossary
+                )
+        counts.update(
+            remaining_ordinary=len(selection.ordinary),
+            remaining_skills=len(selection.skills),
+        )
+        return counts
 
 
 def retry_isolated(cfg, *, mode="agent", categories=None, max_packs=None, dry_run=False,
@@ -179,8 +430,8 @@ def retry_isolated(cfg, *, mode="agent", categories=None, max_packs=None, dry_ru
 
     if mode not in ("agent", "zip", "github", "hybrid") or (max_packs is not None and max_packs < 1):
         raise ValueError("Invalid retry mode or pack limit")
-    counts = dict(auto_resolved=0, stage1_repaired=0, routed_review=0, reserved_skipped=0,
-                  job_created=False, dry_run=dry_run)
+    counts = dict(auto_resolved=0, stage0_recovered=0, stage1_repaired=0, routed_review=0,
+                  reserved_skipped=0, job_created=False, dry_run=dry_run)
     with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
         if manifest.get_pointer(cfg).get("active"):
             raise ValueError("Close the active dispatch before retrying isolated entries")

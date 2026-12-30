@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
@@ -17,7 +18,7 @@ from mimi.extract.text_utils import (
 )
 from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
-from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.placeholder import PROTECTED_SPAN_RE, GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
 from mimi.ops.protocol import (
     _JP_QUIZ_ALLOW_TABLES,
@@ -162,6 +163,99 @@ def evaluate_v4_avoid_rules(
         advisory_findings=tuple(advisory_findings),
         warning_hits=tuple(warning_hits),
     )
+
+
+_LATIN_MIDDOT_RE = re.compile(r"(?<=[A-Za-z])・(?=[A-Za-z])")
+
+
+def normalize_latin_middot_en(en_text: str) -> tuple[str, list[dict[str, Any]]]:
+    """Replace katakana middle dot U+30FB flanked by ASCII letters (e.g. M・A・O -> M·A·O) outside protected spans."""
+    if "・" not in en_text:
+        return en_text, []
+    protected = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(en_text)]
+    spans: list[tuple[int, int]] = []
+    for m in _LATIN_MIDDOT_RE.finditer(en_text):
+        s, e = m.start(), m.end()
+        if any(ps < e and s < pe for ps, pe in protected):
+            continue
+        spans.append((s, e))
+    if not spans:
+        return en_text, []
+    out = en_text
+    for s, e in reversed(spans):
+        out = out[:s] + "·" + out[e:]
+    return out, [{"kind": "latin_middot", "count": len(spans)}]
+
+
+def auto_fix_v4_avoid_en(
+    jp_text: str,
+    en_text: str,
+    *,
+    engine: GlossaryPlaceholderEngine,
+    context: GlossaryContext,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Deterministically replace context-proven Glossary v4 error/warning avoid spans with recommended_en.
+
+    Never touches protected markup spans, overlapping spans, or multi-option (' / ') recommendations.
+    """
+    try:
+        avoid_eval = evaluate_v4_avoid_rules(jp_text, en_text, engine=engine, context=context)
+    except (GlossaryV4Error, ValueError):
+        return en_text, []
+
+    candidates: list[tuple[int, int, str, dict[str, Any]]] = []
+    for finding in (*avoid_eval.error_findings, *avoid_eval.warning_findings):
+        det = finding.details or {}
+        span = det.get("en_span")
+        rec = str(det.get("recommended_en") or "").strip()
+        if (
+            not isinstance(span, (list, tuple))
+            or len(span) != 2
+            or not rec
+            or " / " in rec
+        ):
+            continue
+        s, e = int(span[0]), int(span[1])
+        if s < 0 or e <= s or e > len(en_text):
+            continue
+        if en_text[s:e] == rec:
+            continue
+        candidates.append((s, e, rec, det))
+
+    if not candidates:
+        return en_text, []
+
+    protected = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(en_text)]
+    # Prefer longest non-overlapping spans outside protected markup.
+    candidates.sort(key=lambda item: (-(item[1] - item[0]), item[0]))
+    chosen: list[tuple[int, int, str, dict[str, Any]]] = []
+    for s, e, rec, det in candidates:
+        if any(ps < e and s < pe for ps, pe in protected):
+            continue
+        if any(cs < e and s < ce for cs, ce, _, _ in chosen):
+            continue
+        chosen.append((s, e, rec, det))
+
+    if not chosen:
+        return en_text, []
+
+    chosen.sort(key=lambda item: item[0], reverse=True)
+    fixed = en_text
+    applied: list[dict[str, Any]] = []
+    for s, e, rec, det in chosen:
+        before = fixed[s:e]
+        fixed = fixed[:s] + rec + fixed[e:]
+        applied.append(
+            {
+                "kind": "glossary_v4_avoid",
+                "glossary_entry_id": int(det.get("glossary_entry_id", -1)),
+                "jp": str(det.get("jp") or ""),
+                "before": before,
+                "after": rec,
+            }
+        )
+    applied.reverse()
+    return fixed, applied
 
 
 def _check_nesting(jp: str, cleaned_en: str, errors: list[ValidationFinding]) -> None:
