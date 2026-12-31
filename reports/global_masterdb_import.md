@@ -2,7 +2,7 @@
 
 - **Source Tag:** `global_master.db_20230330`
 - **Dry Run:** `False`
-- **Snapshot ID:** `1`
+- **Snapshot ID:** `3`
 - **Global EN DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230330\redive_en_mask.db`
 - **Archive JP Ref DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230220\redive_jp_mask10025900_CB36.db`
 
@@ -11,206 +11,38 @@
 | Metric | Count |
 |---|---:|
 | PK-matched eligible candidates | 34,464 |
-| Imported / updated (PK) | 30,163 |
-| Propagated to `key_collapsed_sha` siblings | 28,497 |
+| Imported / updated (PK) | 0 |
+| Propagated to `key_collapsed_sha` siblings | 101 |
 | Overrode existing AI/seed/draft rows | 0 |
-| Already current (idempotent skip) | 0 |
-| Entries normalized by glossary swap | 272 (276 replacement(s)) |
+| Already current (idempotent skip) | 57,798 |
+| Entries normalized by glossary swap | 299 (303 replacement(s)) |
 | Kept Global wording after failed swap | 3 |
 | Cosmetic JP drift allowed | 202 |
 | Skipped: semantic JP-revamp drift | 220 |
 | Skipped: confirmed Global quality exclusions | 145 |
 | Reverted prior excluded `global_masterdb` rows | 0 |
 | Skipped: internal Global shared-key conflict | 117 |
-| Skipped: protected APPROVED/human conflict | 3,406 |
+| Skipped: protected APPROVED/human conflict | 3,739 |
 | Skipped: v4 reserved/manual-review name constraint | 0 |
-| Skipped: technical validation error | 54 |
+| Skipped: technical validation error | 0 |
 
 ## Written Entries by Field
 
 | Field | Count |
 |---|---:|
-| `enemy_parameter.name_jp` | 14,276 |
-| `room_unit_comments.description` | 3,615 |
-| `album_production_list.title` | 3,224 |
-| `album_voice_list.title` | 3,182 |
-| `hatsune_stationary_mission_data.description` | 2,739 |
-| `tower_enemy_parameter.name` | 1,700 |
-| `hatsune_quest.quest_name` | 1,622 |
-| `shiori_stationary_mission_data.description` | 1,615 |
-| `unit_comments.description` | 1,383 |
-| `gacha_data.gacha_name` | 1,360 |
-| `labyrinth_enemy_parameter.name` | 1,286 |
-| `story_detail.sub_title` | 1,016 |
-| `gacha_data.description` | 1,002 |
-| `story_detail.title` | 999 |
-| `talent_quest_enemy_parameter.name` | 935 |
-| `hatsune_description.description` | 896 |
-| `stationary_mission_data.description` | 874 |
-| `unit_enemy_data.unit_name` | 815 |
-| `shiori_quest.quest_name` | 729 |
-| `skill_data.name` | 682 |
-| `notif_data.comment` | 665 |
-| `chara_story_status.unlock_story_name` | 625 |
-| `quest_data.quest_name` | 617 |
-| `room_item_detail.item_detail` | 568 |
-| `item_data.description` | 555 |
-| `hatsune_boss.quest_name` | 528 |
-| `equipment_data.description` | 521 |
-| `equipment_data.equipment_name` | 521 |
-| `item_data.item_name` | 473 |
-| `unit_enemy_data.comment` | 456 |
-| `hatsune_special_mission_data.description` | 407 |
-| `room_item.name` | 407 |
-| `emblem_mission_data.description` | 386 |
-| `abyss_enemy_parameter.name` | 335 |
-| `emblem_data.emblem_name` | 332 |
-| `odds_name_data.name` | 291 |
-| `unit_profile.race` | 271 |
-| `unit_profile.voice` | 271 |
-| `enemy_m_parts.name` | 269 |
-| `unit_profile.favorite` | 264 |
-| `unit_profile.catch_copy` | 262 |
-| `dear_story_detail.title` | 260 |
-| `shiori_boss.quest_name` | 249 |
-| `unit_profile.guild` | 234 |
-| `hatsune_daily_mission_data.description` | 213 |
-| `event_story_detail.sub_title` | 210 |
-| `dear_story_detail.sub_title` | 208 |
-| `hatsune_quest_area.area_name` | 205 |
-| `seven_enemy_parameter.name` | 179 |
-| `hatsune_diary_script.diary_text` | 172 |
-| `story_data.title` | 153 |
-| `unit_background.bg_name` | 153 |
-| `invasion_enemy_parameter.name` | 126 |
-| `gacha_data.description_2` | 125 |
-| `music_content.detail` | 120 |
-| `unit_profile.self_text` | 120 |
-| `music_content.name` | 113 |
-| `music_list.list_name` | 113 |
-| `clan_battle_period.period_detail` | 106 |
-| `unit_data.comment` | 105 |
-| `shiori_quest_area.area_name` | 92 |
-| `gift_message.discription` | 88 |
-| `quest_area_data.area_display_name` | 86 |
-| `quest_area_data.area_name` | 86 |
-| `glossary_detail.description` | 81 |
-| `unique_equipment_data.equipment_name` | 80 |
-| `glossary_detail.title` | 78 |
-| `unique_equipment_data.description` | 77 |
-| `tips.title` | 72 |
-| `tower_story_detail.sub_title` | 66 |
-| `tower_story_detail.title` | 66 |
-| `hunt_enemy_parameter.name` | 59 |
-| `limited_mission_detail.description` | 58 |
-| `hatsune_emblem_mission.description` | 55 |
-| `navi_comment.description` | 55 |
-| `secret_dungeon_enemy_info.enemy_name` | 53 |
-| `event_gacha_data.gacha_name` | 52 |
-| `srt_top_talk.talk_text` | 45 |
-| `zodiac_enemy_parameter.name` | 43 |
-| `character_love_rankup_text.serif_2` | 42 |
-| `character_love_rankup_text.serif_3` | 42 |
-| `character_love_rankup_text.serif_1` | 41 |
-| `shiori_description.description` | 41 |
-| `login_bonus_message_data.message` | 39 |
-| `sre_enemy_parameter.name` | 36 |
-| `ailment_data.unknown_3` | 35 |
-| `odds_name_data.description` | 33 |
-| `stamp.description` | 32 |
-| `srt_action.talk_text` | 30 |
-| `sfc_group_name.group_name` | 28 |
-| `clanprofile_content.name` | 26 |
-| `event_story_data.title` | 25 |
-| `asm_4_choice_data.choice_1` | 23 |
-| `asm_4_choice_data.choice_3` | 23 |
-| `content_release_data.dialog` | 23 |
-| `login_bonus_data.name` | 22 |
-| `sekai_top_data.name` | 22 |
-| `asm_4_choice_data.choice_4` | 21 |
-| `mirage_enemy_parameter.name` | 21 |
-| `asm_4_choice_data.choice_2` | 20 |
-| `fke_happening_list.happening_name` | 20 |
-| `training_quest_data.quest_name` | 18 |
-| `guild.description` | 17 |
-| `myprofile_content.name` | 17 |
-| `asm_many_answers_data.choice_1` | 16 |
-| `asm_many_answers_data.choice_4` | 16 |
-| `birthday_login_bonus_data.name` | 16 |
-| `campaign_mission_data.description` | 16 |
-| `daily_mission_data.description` | 16 |
-| `guild.guild_name` | 16 |
-| `uek_mission.description` | 16 |
-| `asm_many_answers_data.choice_3` | 14 |
-| `hatsune_diary_data.sub_title` | 14 |
-| `hatsune_map.name` | 14 |
-| `omp_story_data.sub_title` | 14 |
-| `story_quest_data.quest_name` | 14 |
-| `asm_many_answers_data.choice_2` | 13 |
-| `labyrinth_enter_guild.guild_name` | 13 |
-| `rarity_6_quest_data.quest_name` | 12 |
-| `kmk_navi_comment.description` | 11 |
-| `nyx_story_data.sub_title` | 11 |
-| `nyx_story_data.title` | 11 |
-| `tower_story_data.title` | 11 |
-| `login_bonus_detail.description` | 10 |
-| `nyx_drama_data.sub_title` | 10 |
-| `nyx_drama_data.title` | 10 |
-| `profile_frame.name` | 10 |
-| `sekai_top_data.description` | 10 |
-| `bsm_parts.name` | 9 |
-| `arcade_story_list.sub_title` | 8 |
-| `dear_story_data.title` | 8 |
-| `hatsune_quiz.choice_1` | 8 |
-| `hatsune_quiz.choice_2` | 8 |
-| `hatsune_quiz.choice_3` | 8 |
-| `hatsune_quiz.choice_4` | 8 |
-| `hatsune_quiz.hint` | 8 |
-| `hatsune_quiz.question_title` | 8 |
-| `hatsune_quiz.quiz_point_name` | 8 |
-| `space_top_data.name` | 8 |
-| `sjr_name_later.name` | 7 |
-| `dungeon_area.description` | 6 |
-| `dungeon_area.dungeon_name` | 6 |
-| `dungeon_area_data.description` | 6 |
-| `dungeon_area_data.dungeon_name` | 6 |
-| `enemy_tag_setting.name` | 6 |
-| `gacha_data.pick_up_chara_text` | 6 |
-| `hatsune_present.dialog_text` | 6 |
-| `hatsune_present.dialog_title` | 6 |
-| `season_pack.receive_text` | 6 |
-| `sekai_enemy_parameter.name` | 6 |
-| `kaiser_quest_data.name` | 5 |
-| `arcade_list.title` | 4 |
-| `chara_fortune_schedule.name` | 4 |
-| `content_map_data.name` | 4 |
-| `gacha_data.description_sp` | 3 |
-| `nyx_phase_data.phase_title` | 3 |
-| `sd_navi_comment.description` | 3 |
-| `season_pack.after_text` | 3 |
-| `sre_boss_data.name` | 3 |
-| `uek_boss.quest_name` | 3 |
-| `worldmap.name` | 3 |
-| `arcade_list.description` | 2 |
-| `fpc_story_data.title` | 2 |
-| `hatsune_unlock_unit_condition.description_1` | 2 |
-| `hatsune_unlock_unit_condition.description_2` | 2 |
-| `hatsune_unlock_unit_condition.top_description` | 2 |
-| `acn_enemy_parameter.name` | 1 |
-| `dvs_story_data.detail_title` | 1 |
-| `fke_reward.mission_detail` | 1 |
-| `kmk_reward.mission_detail` | 1 |
-| `labyrinth_relic.name` | 1 |
-| `obtent_object_list.object_caption` | 1 |
-| `pct_reward.mission_detail` | 1 |
-| `psy_drama.title` | 1 |
-| `room_item_announcement.announcement_text` | 1 |
-| `seven_story_data.sub_title` | 1 |
-| `sjr_reward.mission_detail` | 1 |
-| `space_battle_data.quest_name` | 1 |
-| `srt_reward.mission_detail` | 1 |
-| `ticket_gacha_data.gacha_name` | 1 |
-| `trial_battle_category.category_name` | 1 |
+| `zodiac_enemy_parameter.name` | 53 |
+| `album_production_list.title` | 16 |
+| `enemy_parameter.name_jp` | 9 |
+| `hunt_enemy_parameter.name` | 7 |
+| `gacha_data.gacha_name` | 6 |
+| `gacha_data.description` | 3 |
+| `item_data.description` | 1 |
+| `story_detail.sub_title` | 1 |
+| `story_detail.title` | 1 |
+| `unit_background.bg_name` | 1 |
+| `unit_profile.favorite` | 1 |
+| `unit_profile.guild` | 1 |
+| `unit_profile.voice` | 1 |
 
 ## Semantic JP Drift Skipped (220)
 
@@ -374,56 +206,56 @@
 - JP='キョウカのシャドウ': ['Gatekeeper', "Kyoka's Shadow"]
 - ... (67 more in `global_masterdb_import.json`)
 
-## Technical Errors Skipped (54)
+## Protected Conflicts Skipped (76)
 
-- `hatsune_relay_data.sub_title` `relay_story_id=4002002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1001003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2003001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2003002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1001001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4002003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1004002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=125`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2002002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2002001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001005`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001006`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4004001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4001001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2001001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=101`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4003001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4004003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=100`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=1`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1002004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1004003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2004001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1004001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1002002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1002003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1004004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1003003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=103`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2004002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4003002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1003004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4004002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1003001`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002005`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3001003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=2001002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4001003`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=4004004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1001004`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=3002006`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `music_content.detail` `music_id=113`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- `hatsune_relay_data.sub_title` `relay_story_id=1003002`: JP_LEAK: Japanese kana/kanji characters remain in English translation
-- ... (4 more in `global_masterdb_import.json`)
+- JP='2区ハイライト\u3000２': protected=['Race 2 Highlights 2'] vs global='2区ハイライト\u3000２'
+- JP='タマキのインタビュー': protected=['Interview with Tamaki'] vs global='タマキのインタビュー'
+- JP='王宮騎士団レース感想': protected=['Royal Knights Race Comments'] vs global='王宮騎士団レース感想'
+- JP='魔物': protected=['Monster'] vs global='Monsters'
+- JP='3区レース開始前': protected=['Before Race 3'] vs global='3区レース開始前'
+- JP='3区レース終了後': protected=['After Race 3'] vs global='3区レース終了後'
+- JP='リマのインタビュー': protected=['Interview with Lima'] vs global='リマのインタビュー'
+- JP='2区ハイライト\u3000３': protected=['Race 2 Highlights 3'] vs global='2区ハイライト\u3000３'
+- JP='美食殿レース感想': protected=['Gourmet Guild Race Comments'] vs global='美食殿レース感想'
+- JP='スズメのインタビュー': protected=['Interview with Suzume'] vs global='スズメのインタビュー'
+- JP='キャラクターソング\n\n時間 / 01:52\n歌\u3000 / ペコリーヌ（Ｍ・Ａ・Ｏ）\n\u3000\u3000\u3000コッコロ（伊藤': protected=['Character Song\n\nDuration / 01:52\nVocals / Pecorine (M.A.O)\n Kokkoro (Miku Ito)\n Kyaru (Rika Tachibana)\n Yui (Risa Taneda)\n Hiyori (Nao Toyama)\n Rei (Saori Hayami)\n Sheffy (Reina Kondo)\nLyrics / Shihori\nMusic / Kohei Tanaka\nArrangement / Kenta Higashioji'] vs global='Character Song\n\nVocals:\nPecorine (M・A・O)\nKokkoro (Miku Ito)\nKaryl (Rika Tachibana)\nYui (Risa Taneda)\nHiyori (Nao Toyama)\nRei (Saori Hayami)\nSheffy (Reina Kondo)\nTime / 01:52\nLyrics by / Shihori\nComposed by / Kohei Tanaka\nArranged by / Kenta Higashioji'
+- JP='2区レース終了後': protected=['After Race 2'] vs global='2区レース終了後'
+- JP='アタシはノウェムだ！': protected=["I'm Noemu!"] vs global='Call Me Noemu!'
+- JP='2区レース開始前': protected=['Before Race 2'] vs global='2区レース開始前'
+- JP='ヴァイスフリューゲル': protected=['Weissflügel Landosol Branch'] vs global='Weissflügel'
+- JP='メルクリウス財団ギルド紹介': protected=['Mercurius Foundation Guild Introduction'] vs global='メルクリウス財団ギルド紹介'
+- JP='リトルリリカルレース感想': protected=['Little Lyrical Race Comments'] vs global='リトルリリカルレース感想'
+- JP='エリザベスパークギルド紹介': protected=['Elizabeth Park Guild Introduction'] vs global='エリザベスパークギルド紹介'
+- JP='4区ハイライト\u3000１': protected=['Race 4 Highlights 1'] vs global='4区ハイライト\u3000１'
+- JP='1区ハイライト\u3000１': protected=['Race 1 Highlights 1'] vs global='1区ハイライト\u3000１'
+- JP='ヴァイスフリューゲルギルド紹介': protected=['Weiss Flugel Guild Introduction'] vs global='ヴァイスフリューゲルギルド紹介'
+- JP='1区レース開始前': protected=['Before Race 1'] vs global='1区レース開始前'
+- JP='ストーリーイベントテーマ\n-｢in flames｣アレンジ-\n\n時間 / 01:07\n作曲 / R・': protected=['Story Event Theme\n- "in flames" Arrangement -\n\nDuration / 01:07\nMusic / R.O.N\nArrangement / Kenta Higashioji'] vs global='Story Event Theme\n(Arrangement of "In Flames")\n\nTime / 01:07\nComposed by / R・O・N\nArranged by / Kenta Higashioji'
+- JP='ヴァイスフリューゲルレース感想': protected=['Weiss Flugel Race Comments'] vs global='ヴァイスフリューゲルレース感想'
+- JP='美食殿ギルド紹介': protected=['Gourmet Guild Introduction'] vs global='美食殿ギルド紹介'
+- JP='ヒューマン': protected=['Humanfolk'] vs global='humanfolk'
+- JP='3区ハイライト\u3000１': protected=['Race 3 Highlights 1'] vs global='3区ハイライト\u3000１'
+- JP='4区ハイライト\u3000３': protected=['Race 4 Highlights 3'] vs global='4区ハイライト\u3000３'
+- JP='覇瞳皇帝': protected=['Kaiser Insight'] vs global='Omniscient Kaiser'
+- JP='ミニゲーム\n-｢in flames｣アレンジ-\n\n時間 / 00:48\n作曲 / R・O・N\n編曲 ': protected=['Minigame\n- "in flames" Arrangement -\n\nDuration / 00:48\nMusic / R.O.N\nArrangement / Kenta Higashioji'] vs global='Minigame\n(Arrangement of "In Flames")\n\nTime / 00:48\nComposed by / R・O・N\nArranged by / Kenta Higashioji'
+- JP='キャラクターソング\n\n時間 / 01:33\n歌\u3000 / ペコリーヌ（Ｍ・Ａ・Ｏ）\n\u3000\u3000\u3000コッコロ（伊藤': protected=['Character Song\n\nDuration / 01:33\nVocals / Pecorine (M.A.O)\n Kokkoro (Miku Ito)\n Kyaru (Rika Tachibana)\nLyrics / Shihori\nMusic / Kohei Tanaka\nArrangement / Takayuki Negishi'] vs global='Character Song\n\nVocals:\nPecorine (M・A・O)\nKokkoro (Miku Ito)\nKaryl (Rika Tachibana)\n\nTime / 01:33\nLyrics by / Shihori\nComposed by / Kohei Tanaka\nArranged by / Takayuki Negishi'
+- JP='モニカのインタビュー': protected=['Interview with Monika'] vs global='モニカのインタビュー'
+- JP='プチグリフォン': protected=['Petit Griffon'] vs global='Mini-Gryphon'
+- JP='フォギー': protected=['Foggy, the Great Evoker Spirit'] vs global='Foggy'
+- JP='ユカリのインタビュー': protected=['Interview with Yukari'] vs global='ユカリのインタビュー'
+- JP='4区レース開始前': protected=['Before Race 4'] vs global='4区レース開始前'
+- JP='ミミのインタビュー': protected=['Interview with Mimi'] vs global='ミミのインタビュー'
+- JP='半人半竜': protected=['Half-Dragon'] vs global='half-dragon'
+- JP='シオリ・キョウカのインタビュー': protected=['Interview with Shiori & Kyouka'] vs global='シオリ・キョウカのインタビュー'
+- JP='ブリザ渓谷': protected=['Brisa Valley'] vs global='Brisa Canyon'
+- JP='エルフ': protected=['Elvenfolk'] vs global='elvenfolk'
+- JP='鬼族': protected=['Oni'] vs global='demon clan'
+- JP='ぺコリーヌのインタビュー': protected=['Interview with Pecorine'] vs global='ぺコリーヌのインタビュー'
+- JP='マツリのインタビュー': protected=['Interview with Matsuri'] vs global='マツリのインタビュー'
+- JP='ミソギのインタビュー': protected=['Interview with Misogi'] vs global='ミソギのインタビュー'
+- JP='ハーフエルフ': protected=['Half-Elf'] vs global='half elf'
+- JP='キャラクターソング\n\n時間 / 01:28\n歌\u3000 / イノリ（藤田茜）\n\u3000\u3000\u3000カヤ（小市眞琴）\n\u3000\u3000': protected=['Character Song\n\nDuration / 01:28\nVocals / Inori (Akane Fujita)\n Kaya (Makoto Koichi)\n Homare (Saori Onishi)\nLyrics / eNu\nMusic / R.O.N\nArrangement / R.O.N'] vs global='Character Song\n\nVocals:\nInori (Akane Fujita)\nKaya (Makoto Koichi)\nHomare (Saori Onishi)\nTime / 01:28\nLyrics by / eNu\nComposed by / R・O・N\nArranged by / R・O・N'
+- JP='4区レース終了後': protected=['After Race 4'] vs global='4区レース終了後'
+- JP='3区ハイライト\u3000２': protected=['Race 3 Highlights 2'] vs global='3区ハイライト\u3000２'
+- JP='王宮騎士団ギルド紹介': protected=['Royal Knights Guild Introduction'] vs global='王宮騎士団ギルド紹介'
+- ... (26 more in `global_masterdb_import.json`)
