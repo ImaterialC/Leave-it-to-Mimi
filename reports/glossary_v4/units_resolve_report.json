@@ -1,7 +1,7 @@
 {
-  "glossary_sha256": "0cabd8f126066b51176fa139b5a4564a03b3c7a34c64e5f29acd713361a6468c",
-  "db_sha256": "de49cfe1d653523e60823024d3144c3f51925cc0258a42734b86aad13be5310d",
-  "snapshot_sha256": "dbe9fabd632a4505aa0c39c7db1b5eb91a6f188fc0015b5011b13a7a60b31959",
+  "glossary_sha256": "750e1d584d361cc908f3b7e1f6dde7c5de917835e6641f1f9cc910707e99ce5f",
+  "db_sha256": "50477dfbf71678f3b3b4ddc6ac115336170299c15752ffb1af9c9611a60029ac",
+  "snapshot_sha256": "7d5d311980c758cf6c266810aab6592a3d9c22068044376e7c054baa0ffdebc9",
   "comment_sources": {
     "100131": 1100,
     "100161": 1100,
@@ -210,6 +210,7 @@
     "114531": 1078,
     "114631": 1124,
     "114731": 1119,
+    "114831": 1030,
     "115031": 1097,
     "115531": 1029,
     "115631": 1123,
@@ -476,7 +477,9 @@
     "192101": 1193,
     "192501": 1194
   },
-  "unresolved_sources": [],
+  "unresolved_sources": [
+    "142431"
+  ],
   "units": {
     "100101": {
       "owner": 1100,
@@ -1857,6 +1860,16 @@
       "jp": "ムイミ（ニューイヤー）",
       "kana": "むいみ",
       "actor": "潘めぐみ"
+    },
+    "114801": {
+      "owner": 1030,
+      "display": "Labyrista (New Year)",
+      "reason": "variant",
+      "display_issue": null,
+      "reference": "106801",
+      "jp": "ラビリスタ（ニューイヤー）",
+      "kana": "らびりすた",
+      "actor": "沢城みゆき"
     },
     "115001": {
       "owner": 1097,
@@ -4338,6 +4351,26 @@
       "kana": "みみ",
       "actor": "日高里菜"
     },
+    "142401": {
+      "owner": null,
+      "display": "Euros",
+      "reason": "no valid variant",
+      "display_issue": null,
+      "reference": null,
+      "jp": "エウロス",
+      "kana": "えうろす",
+      "actor": "羊宮妃那"
+    },
+    "142501": {
+      "owner": null,
+      "display": "Anemone (New Year)",
+      "reason": "missing kana or actor",
+      "display_issue": null,
+      "reference": null,
+      "jp": "アネモネ（ニューイヤー）",
+      "kana": "あねもね",
+      "actor": ""
+    },
     "143001": {
       "owner": null,
       "display": "Louise Marie",
@@ -4346,6 +4379,26 @@
       "reference": null,
       "jp": "ルイズマリー",
       "kana": "るいずまりー",
+      "actor": ""
+    },
+    "144301": {
+      "owner": null,
+      "display": "Euros",
+      "reason": "no valid variant",
+      "display_issue": null,
+      "reference": null,
+      "jp": "エウロス",
+      "kana": "えうろす",
+      "actor": ""
+    },
+    "144401": {
+      "owner": null,
+      "display": "Labyrista (New Year)",
+      "reason": "missing kana or actor",
+      "display_issue": null,
+      "reference": null,
+      "jp": "ラビリスタ（ニューイヤー）",
+      "kana": "らびりすた",
       "actor": ""
     },
     "170101": {
@@ -5106,17 +5159,9 @@
       "128101": 1080,
       "128201": 1038
     },
-    "181131": {
-      "128101": 1080,
-      "128201": 1038
-    },
     "180731": {
       "118301": 1099,
       "118401": 1079
-    },
-    "180931": {
-      "121701": 1045,
-      "121801": 1078
     },
     "180831": {
       "120402": 1117,
@@ -5126,11 +5171,87 @@
     "181031": {
       "124301": 1054,
       "124401": 1070
+    },
+    "181131": {
+      "128101": 1080,
+      "128201": 1038
+    },
+    "180931": {
+      "121701": 1045,
+      "121801": 1078
     }
   },
   "unknown_suffixes": {},
-  "unresolved_dialogue": [],
+  "unresolved_dialogue": [
+    "142401"
+  ],
   "unresolved_targets": [],
   "missing_guidance": [],
-  "changes": {}
+  "changes": {
+    "114801": {
+      "before": null,
+      "after": {
+        "owner": 1030,
+        "display": "Labyrista (New Year)",
+        "reason": "variant",
+        "display_issue": null,
+        "reference": "106801",
+        "jp": "ラビリスタ（ニューイヤー）",
+        "kana": "らびりすた",
+        "actor": "沢城みゆき"
+      }
+    },
+    "142401": {
+      "before": null,
+      "after": {
+        "owner": null,
+        "display": "Euros",
+        "reason": "no valid variant",
+        "display_issue": null,
+        "reference": null,
+        "jp": "エウロス",
+        "kana": "えうろす",
+        "actor": "羊宮妃那"
+      }
+    },
+    "142501": {
+      "before": null,
+      "after": {
+        "owner": null,
+        "display": "Anemone (New Year)",
+        "reason": "missing kana or actor",
+        "display_issue": null,
+        "reference": null,
+        "jp": "アネモネ（ニューイヤー）",
+        "kana": "あねもね",
+        "actor": ""
+      }
+    },
+    "144301": {
+      "before": null,
+      "after": {
+        "owner": null,
+        "display": "Euros",
+        "reason": "no valid variant",
+        "display_issue": null,
+        "reference": null,
+        "jp": "エウロス",
+        "kana": "えうろす",
+        "actor": ""
+      }
+    },
+    "144401": {
+      "before": null,
+      "after": {
+        "owner": null,
+        "display": "Labyrista (New Year)",
+        "reason": "missing kana or actor",
+        "display_issue": null,
+        "reference": null,
+        "jp": "ラビリスタ（ニューイヤー）",
+        "kana": "らびりすた",
+        "actor": ""
+      }
+    }
+  }
 }

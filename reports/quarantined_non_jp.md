@@ -1,22 +1,22 @@
 # Quarantined Non-JP / Non-Translatable Field Values
 
-- **Total Quarantined:** 2,518
+- **Total Quarantined:** 2,498
 
 | Field (Reason) | Count | Sample Values |
 |---|---:|---|
-| `unit_profile.age (pure_numeric_or_punct)` | 359 | `'16', '17', '18', '9', '12'` |
-| `unit_profile.weight (pure_numeric_or_punct)` | 357 | `'44', '47', '46', '27', '40'` |
+| `unit_profile.age (pure_numeric_or_punct)` | 361 | `'16', '17', '18', '9', '12'` |
+| `unit_profile.weight (pure_numeric_or_punct)` | 359 | `'44', '47', '46', '27', '40'` |
 | `hatsune_boss.quest_name (pure_numeric_or_punct)` | 326 | `'0'` |
-| `unit_profile.blood_type (ascii_blood_type)` | 323 | `'A', 'O', 'B', 'AB'` |
+| `unit_profile.blood_type (ascii_blood_type)` | 324 | `'A', 'O', 'B', 'AB'` |
 | `custom_mypage.still_name (non_jp_ascii)` | 195 | `'Menu01scene1', 'Menu01scene2', 'Menu01scene3', 'Menu01scene4', 'Menu02scene1'` |
 | `asm_4_choice_data.choice_2 (single_char_quiz_choice)` | 72 | `'月', '光', '猿', '風', '寒'` |
 | `asm_4_choice_data.choice_1 (single_char_quiz_choice)` | 70 | `'水', '闇', '馬', '冷', '朝'` |
 | `asm_4_choice_data.choice_4 (single_char_quiz_choice)` | 67 | `'顔', '猫', '土', '水', '脇'` |
 | `asm_4_choice_data.choice_3 (single_char_quiz_choice)` | 63 | `'か', '羊', '火', '氷', '散'` |
-| `music_content.name (non_jp_ascii)` | 44 | `'Lost Princess', 'Smiley Contrast', 'Shining Future', 'Ding Dong Holy Night♪', 'TwinkleStars'` |
 | `music_list.list_name (non_jp_ascii)` | 44 | `'Lost Princess', 'Smiley Contrast', 'Shining Future', 'Ding Dong Holy Night♪', 'TwinkleStars'` |
 | `asm_many_answers_data.choice_2 (single_char_quiz_choice)` | 38 | `'二', '九', '要', '十', 'ば'` |
-| `unit_profile.blood_type (pure_numeric_or_punct)` | 36 | `'?', '-'` |
+| `unit_profile.blood_type (pure_numeric_or_punct)` | 37 | `'?', '-'` |
+| `zodiac_quest.quest_name (non_jp_ascii)` | 36 | `'N-1', 'N-2', 'N-3', 'N-4', 'N-5'` |
 | `asm_many_answers_data.choice_1 (single_char_quiz_choice)` | 34 | `'一', '十', '花', '田', 'ま'` |
 | `skill_data.description (dummy_placeholder_string)` | 34 | `'sample'` |
 | `asm_many_answers_data.choice_4 (single_char_quiz_choice)` | 31 | `'四', '七', '也', '口', 'さ'` |
@@ -30,7 +30,6 @@
 | `asm_4_choice_data.choice_1 (pure_numeric_or_punct)` | 21 | `'1000000', '1', '6', '21', '0'` |
 | `asm_4_choice_data.choice_2 (pure_numeric_or_punct)` | 21 | `'10000000', '0', '12', '20', '50'` |
 | `asm_4_choice_data.choice_3 (pure_numeric_or_punct)` | 21 | `'1000', '2', '24', '22', '5050'` |
-| `zodiac_quest.quest_name (non_jp_ascii)` | 18 | `'N-1', 'N-2', 'N-3', 'N-4', 'N-5'` |
 | `event_story_detail.sub_title (non_jp_ascii)` | 12 | `'Cast a Spell on…', 'Road to Star', 'The First Step', 'No Lesson, No Success', 'What Have We Forgotten?'` |
 | `skill_action.level_up_disp (non_jp_ascii)` | 12 | `'30+0.5n', '50+5n(MAX1000)'` |
 | `story_data.title (non_jp_ascii)` | 11 | `'3rd Anniversary', '4th Anniversary', '4.5 Year Anniversary', '5th Anniversary', '5.5 Year Anniversary'` |

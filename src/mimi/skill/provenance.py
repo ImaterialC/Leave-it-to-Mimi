@@ -362,7 +362,14 @@ def validate_skill_derived_db(
             f"{', '.join(opt_missing[:10])}."
         )
 
-    # Twin verification on required skill tables (unit_skill_data_rf is optional/non-twin-gated in Kyouka)
+    # Kyouka emits this marker only after matching its pinned table inventory.
+    marker = "Recognized single-copy layout. No twin comparison available."
+    adapter_warnings = prov.get("warnings")
+    single_copy = isinstance(adapter_warnings, list) and marker in adapter_warnings
+    expected_copies = 1 if single_copy else 2
+    if single_copy:
+        warnings.append(marker)
+
     twin_counts: dict[str, int] = {}
     for tbl in ("skill_data", "skill_action", "unit_skill_data"):
         tbl_prov = resolved_tables.get(tbl)
@@ -374,12 +381,19 @@ def validate_skill_derived_db(
         twins = tbl_prov.get("twin_tables")
         tcount = len(twins) if isinstance(twins, list) else 0
         twin_counts[tbl] = tcount
-        if tcount < 2:
+        if tcount != expected_copies:
             raise SkillProvenanceError(
-                f"Expected 2 twin copies for required skill table '{tbl}' in Kyouka provenance, "
+                f"Expected {expected_copies} physical table(s) for '{tbl}' in Kyouka provenance, "
                 f"found {tcount}.",
                 reason_code="PROVENANCE_TWIN_COUNT",
             )
+        if single_copy:
+            canonical = tbl_prov.get("canonical_table")
+            if not isinstance(canonical, str) or not canonical.strip() or twins != [canonical]:
+                raise SkillProvenanceError(
+                    f"Single copy for '{tbl}' does not match canonical_table in Kyouka provenance.",
+                    reason_code="PROVENANCE_TWIN_COUNT",
+                )
 
     rf_prov = resolved_tables.get("unit_skill_data_rf")
     if isinstance(rf_prov, dict) and isinstance(rf_prov.get("twin_tables"), list):

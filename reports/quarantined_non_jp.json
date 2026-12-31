@@ -1,8 +1,8 @@
 {
-  "total_quarantined": 2518,
+  "total_quarantined": 2498,
   "summary_by_field_reason": {
     "unit_profile.age (pure_numeric_or_punct)": {
-      "count": 359,
+      "count": 361,
       "samples": [
         "16",
         "17",
@@ -15,7 +15,7 @@
       ]
     },
     "unit_profile.weight (pure_numeric_or_punct)": {
-      "count": 357,
+      "count": 359,
       "samples": [
         "44",
         "47",
@@ -28,7 +28,7 @@
       ]
     },
     "unit_profile.blood_type (ascii_blood_type)": {
-      "count": 323,
+      "count": 324,
       "samples": [
         "A",
         "O",
@@ -43,7 +43,7 @@
       ]
     },
     "unit_profile.blood_type (pure_numeric_or_punct)": {
-      "count": 36,
+      "count": 37,
       "samples": [
         "?",
         "-"
@@ -183,7 +183,7 @@
       ]
     },
     "zodiac_quest.quest_name (non_jp_ascii)": {
-      "count": 18,
+      "count": 36,
       "samples": [
         "N-1",
         "N-2",
@@ -230,19 +230,6 @@
       ]
     },
     "music_list.list_name (non_jp_ascii)": {
-      "count": 44,
-      "samples": [
-        "Lost Princess",
-        "Smiley Contrast",
-        "Shining Future",
-        "Ding Dong Holy Night♪",
-        "TwinkleStars",
-        "Aloofness Code",
-        "Absolute Secret",
-        "SUPER CHOCOLATE"
-      ]
-    },
-    "music_content.name (non_jp_ascii)": {
       "count": 44,
       "samples": [
         "Lost Princess",
@@ -3595,6 +3582,27 @@
       "field": "blood_type",
       "reason": "ascii_blood_type",
       "value": "O"
+    },
+    {
+      "table": "unit_profile",
+      "record_key": "unit_id=114801",
+      "field": "age",
+      "reason": "pure_numeric_or_punct",
+      "value": "25"
+    },
+    {
+      "table": "unit_profile",
+      "record_key": "unit_id=114801",
+      "field": "weight",
+      "reason": "pure_numeric_or_punct",
+      "value": "??"
+    },
+    {
+      "table": "unit_profile",
+      "record_key": "unit_id=114801",
+      "field": "blood_type",
+      "reason": "ascii_blood_type",
+      "value": "AB"
     },
     {
       "table": "unit_profile",
@@ -7910,6 +7918,27 @@
     },
     {
       "table": "unit_profile",
+      "record_key": "unit_id=142401",
+      "field": "age",
+      "reason": "pure_numeric_or_punct",
+      "value": "??"
+    },
+    {
+      "table": "unit_profile",
+      "record_key": "unit_id=142401",
+      "field": "weight",
+      "reason": "pure_numeric_or_punct",
+      "value": "52"
+    },
+    {
+      "table": "unit_profile",
+      "record_key": "unit_id=142401",
+      "field": "blood_type",
+      "reason": "pure_numeric_or_punct",
+      "value": "?"
+    },
+    {
+      "table": "unit_profile",
       "record_key": "unit_id=180101",
       "field": "age",
       "reason": "pure_numeric_or_punct",
@@ -9122,6 +9151,132 @@
     {
       "table": "zodiac_quest",
       "record_key": "quest_id=14013106",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-6"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021101",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-1"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021102",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-2"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021103",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-3"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021104",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-4"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021105",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-5"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14021106",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "N-6"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022101",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-1"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022102",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-2"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022103",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-3"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022104",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-4"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022105",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-5"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14022106",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "H-6"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023101",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-1"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023102",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-2"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023103",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-3"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023104",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-4"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023105",
+      "field": "quest_name",
+      "reason": "non_jp_ascii",
+      "value": "VH-5"
+    },
+    {
+      "table": "zodiac_quest",
+      "record_key": "quest_id=14023106",
       "field": "quest_name",
       "reason": "non_jp_ascii",
       "value": "VH-6"
@@ -10866,314 +11021,6 @@
       "table": "music_list",
       "record_key": "music_id=521",
       "field": "list_name",
-      "reason": "non_jp_ascii",
-      "value": "My Starry Story"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=1",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Lost Princess"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=8",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Smiley Contrast"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=18",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Shining Future"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=41",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Ding Dong Holy Night♪"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=51",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "TwinkleStars"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=56",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Aloofness Code"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=57",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Absolute Secret"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=61",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "SUPER CHOCOLATE"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=73",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Crossing Destiny"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=89",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "We Are Golden"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=103",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "in flames"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=125",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Mirage Game"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=130",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Heartful Place"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=150",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Paradox"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=157",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Holy Passion Roses"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=160",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Brand New Sunrise"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=180",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Only Only You"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=187",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Narcistration♡"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=199",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "GREEDY LOVE"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=206",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Ice Wings"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=210",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Asymmetric World"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=217",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Crossing Truth"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=220",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Secret Longing"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=231",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Secret Star"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=242",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "O-TA-O-TA WORLD"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=245",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Knight's Soul"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=251",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "ma.sa.yu.me."
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=281",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Gothical Radical † Eternal Wedding"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=293",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Precious Journey"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=303",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Adenium"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=316",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Christmas Blessing"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=333",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Prayer"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=352",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Into The Trust"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=371",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Re:collection"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=387",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Dance in the Fragrance"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=418",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Phosphorus"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=444",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Back×Back"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=449",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Summer Anemos, Summer Qualia"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=474",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Delicious Future"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=485",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Shake Your Peach♡"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=492",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "See-Through"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=505",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Buzz Tune"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=514",
-      "field": "name",
-      "reason": "non_jp_ascii",
-      "value": "Bad End Vision"
-    },
-    {
-      "table": "music_content",
-      "record_key": "music_id=521",
-      "field": "name",
       "reason": "non_jp_ascii",
       "value": "My Starry Story"
     },
