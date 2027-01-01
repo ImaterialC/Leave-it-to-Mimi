@@ -1053,6 +1053,7 @@ def _apply_undo_db_updates(
 def recover_interrupted_apply(
     *,
     store: WorkspaceStore,
+    repair_skill_path: Path | None = None,
     archive_dir: Path,
     tl_text_dir: Path,
     run_id: str | None = None,
@@ -1097,6 +1098,10 @@ def recover_interrupted_apply(
     elif not manifest_tl_root or not tl_text_resolved.is_relative_to(Path(str(manifest_tl_root)).resolve()):
         raise RuntimeError(f"Recovery root differs from recorded archive root for run {rid}.")
 
+    if rid.endswith("_repair") or "repair_sha" in manifest:
+        from mimi.repair.journal import restore
+        return restore(store, run_dir, rid, manifest, tl_text_dir, repair_skill_path,
+                       force=force, dry_run=dry_run)
     is_undo_resume = target["state"] == "UNDO_IN_PROGRESS"
     actions, drifted = _plan_undo_actions(
         manifest,
@@ -1173,6 +1178,7 @@ def recover_interrupted_apply(
 def undo_run(
     *,
     store: WorkspaceStore,
+    repair_skill_path: Path | None = None,
     tl_text_dir: Path,
     run_id: str | None = None,
     target_file: str | None = None,
@@ -1284,6 +1290,11 @@ def undo_run(
     manifest_tl_text = manifest.get("tl_text_dir")
     if manifest_tl_text and Path(str(manifest_tl_text)).resolve() != tl_text_resolved:
         raise RuntimeError(f"Restore Text directory differs from recorded manifest directory for run {rid}.")
+
+    if rid.endswith("_repair") or "repair_sha" in manifest:
+        from mimi.repair.journal import restore
+        return restore(store, run_dir, rid, manifest, tl_text_dir, repair_skill_path,
+                       force=force, target=norm_target)
 
     if norm_target:
         run_dir_resolved = run_dir.resolve()

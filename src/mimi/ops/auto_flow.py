@@ -1865,6 +1865,7 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     print("  3. Undo Last Apply              (safe LIFO rollback)")
     print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
     print("  5. Retry Isolated Entries")
+    print("  6. Full audit and reviewed repairs")
     print("  0. Exit")
     print("=" * 68)
 
@@ -2023,8 +2024,9 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
             )
             ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
             if ans in ("", "y"):
-                with WorkspaceStore(cfg.workspace_db_path) as store:
+                with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
                     rec = recover_interrupted_apply(
+                        repair_skill_path=skill_state_path(cfg),
                         store=store, archive_dir=cfg.archive_dir, tl_text_dir=cfg.tl_text_dir,
                     )
                 print(f"Recovered run {rec.get('run_id', '?')}.")
@@ -2036,7 +2038,7 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                 ).fetchone()[0] if ledger_available(conn) else 0
             _print_banner(sync_info, dashboard_url=dashboard_url)
             try:
-                choice = input("Select [0-5]: ").strip()
+                choice = input("Select [0-6]: ").strip()
             except EOFError:
                 return 0
 
@@ -2044,6 +2046,10 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                 return 0
 
             try:
+                if choice == "6":
+                    from mimi.repair.service import menu
+                    menu(cfg)
+                    continue
                 if choice == "1":
                     active = _active_dispatch_summary(cfg)
                     if active is not None:

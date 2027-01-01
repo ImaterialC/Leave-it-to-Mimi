@@ -11,7 +11,7 @@ from typing import Any
 
 from mimi.config import NewlineStripConfig, atom_view, collapse_rhs_newlines, load_lexicon, repo_root
 from mimi.db.readonly_snapshot import inspect_latest_workspace_snapshot
-from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.db.store import WorkspaceStore, manual_history_ids, utc_now_iso
 from mimi.extract.text_utils import extract_placeholders, extract_rich_tags, sha256_text
 from mimi.glossary.catalog import compute_tree_sha256, rule_view
 from mimi.workpack.deterministic_rules import RULE_DIGEST, RULE_VERSION, TARGET_FIELDS, match_literal
@@ -273,6 +273,7 @@ class MaterializationContext:
         glossary=None,
     ):
         self.data_version = store.conn.execute("PRAGMA data_version").fetchone()[0]
+        self.manual_history = manual_history_ids(store.conn)
         self.preserved, self.preserved_fields = _resolve_preserved_guards(
             store, preserved_optional_tables, preserved_optional_fields
         )
@@ -366,11 +367,15 @@ class MaterializationContext:
     def is_preserved(self, table: str, field_name: str) -> bool:
         return table in self.preserved or (table, field_name) in self.preserved_fields
 
+    def is_reserved(self, row: Row) -> bool:
+        return (row["entry_id"] in self.manual_history or row["tl_status"] == "APPROVED"
+                or row["tl_origin"] in ("human", "mimi_repair"))
+
     def protected(self, row: Row) -> bool:
         origin = row["tl_origin"] or ""
         return (
             self.is_preserved(row["source_table"], row["field_path"])
-            or row["tl_status"] == "APPROVED" or origin == "human"
+            or self.is_reserved(row)
             or (_current(row) and (origin.startswith("worker_") or origin in V4_AUTHORITATIVE_ORIGINS))
         )
 
@@ -560,8 +565,7 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
             v4_row_supersedes = (
                 origin == V4_DETERMINISTIC_ORIGIN
                 and bool(en)
-                and row["tl_status"] != "APPROVED"
-                and (row["tl_origin"] or "") != "human"
+                and not ctx.is_reserved(row)
             )
             if not v4_row_supersedes and (
                 ctx.protected(row) or (row["tl_origin"] or "").startswith("worker_")
@@ -752,7 +756,7 @@ def align_glossary_v4_exact(
                 continue
             if literal_error(row, target_en, nl) is not None:
                 continue
-            if row["tl_status"] == "APPROVED" or (row["tl_origin"] or "") == "human":
+            if ctx.is_reserved(row):
                 skipped_protected += 1
                 continue
             cur_en = (row["en_text"] or "").strip()
@@ -761,7 +765,7 @@ def align_glossary_v4_exact(
                 continue
             # Never conflict with an APPROVED/human sibling sharing the same key.
             if any(
-                (other["tl_status"] == "APPROVED" or (other["tl_origin"] or "") == "human")
+                ctx.is_reserved(other)
                 and (other["en_text"] or "").strip() != target_en
                 for other in ctx.siblings(row)
             ):

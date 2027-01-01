@@ -561,6 +561,15 @@ def extract_derived_db(
                     stale_to_mark.append((now, eid))
                     changed_stale += 1
 
+        # entries is updated in place. Keep the last known spelling before it is lost.
+        conn.execute("""CREATE TABLE IF NOT EXISTS manual_key_history(
+            entry_id TEXT NOT NULL, source_sha256 TEXT NOT NULL, decoded_jp TEXT NOT NULL,
+            PRIMARY KEY(entry_id, source_sha256, decoded_jp))""")
+        conn.execute("""INSERT OR IGNORE INTO manual_key_history
+            SELECT entry_id, source_sha256, decoded_jp FROM entries WHERE entry_id IN (
+                SELECT entry_id FROM translations WHERE origin='human' OR status='APPROVED'
+                UNION SELECT entry_id FROM translation_history WHERE origin='human' OR status='APPROVED'
+            )""")
         conn.executemany(
             """
             INSERT INTO entries(
@@ -597,6 +606,13 @@ def extract_derived_db(
         )
 
         if stale_to_mark:
+            conn.executemany(
+                """INSERT INTO translation_history
+                   (entry_id,source_sha256,en_text,status,origin,origin_ref,created_at)
+                   SELECT entry_id,source_sha256,en_text,status,origin,origin_ref,?
+                   FROM translations WHERE entry_id=? AND status='APPROVED'""",
+                stale_to_mark,
+            )
             conn.executemany(
                 "UPDATE translations SET status = 'STALE', updated_at = ? WHERE entry_id = ?",
                 stale_to_mark,

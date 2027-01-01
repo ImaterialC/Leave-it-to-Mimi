@@ -23,6 +23,12 @@ def utc_now_iso() -> str:
     return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def manual_history_ids(conn: sqlite3.Connection) -> set[str]:
+    return {row[0] for row in conn.execute(
+        "SELECT DISTINCT entry_id FROM translation_history WHERE status='APPROVED' OR origin='human'"
+    )}
+
+
 class WorkspaceStore:
     """Manages the persistent Mimi SQLite translation database."""
 
@@ -240,26 +246,28 @@ class WorkspaceStore:
         existing = self._conn.execute(
             """
             SELECT t.source_sha256, t.en_text, t.status, t.origin, t.origin_ref,
-                   e.source_sha256 AS entry_source_sha256
+                   EXISTS(SELECT 1 FROM translation_history h WHERE h.entry_id=t.entry_id
+                          AND (h.status='APPROVED' OR h.origin='human')) AS manual_history
             FROM translations t
-            LEFT JOIN entries e ON e.entry_id = t.entry_id
             WHERE t.entry_id = ?
             """,
             (entry_id,),
         ).fetchone()
-        is_drifted_stale = (
-            existing is not None
-            and existing["status"] == "STALE"
-            and existing["entry_source_sha256"] is not None
-            and existing["source_sha256"] != existing["entry_source_sha256"]
-            and source_sha256 == existing["entry_source_sha256"]
-        )
-        if (
-            existing is not None
-            and (existing["status"] == "APPROVED" or existing["origin"] == "human")
-            and not is_drifted_stale
+        if existing is None:
+            protected = self._conn.execute(
+                "SELECT 1 FROM translation_history WHERE entry_id=? AND (status='APPROVED' OR origin='human') LIMIT 1",
+                (entry_id,),
+            ).fetchone()
+            if protected and origin != "human":
+                raise ProtectedTranslationError(f"Manual history prevents automatic restoration of {entry_id!r}")
+        elif (
+            (existing["status"] == "APPROVED" or existing["origin"] == "human" or existing["manual_history"])
             and origin != "human"
-            and not allow_overwrite_protected
+            and not (
+                existing["en_text"] == en_text and existing["source_sha256"] == source_sha256
+                and existing["origin"] == origin and existing["origin_ref"] == origin_ref
+                and (status == existing["status"] or (allow_overwrite_protected and status == "APPROVED"))
+            )
         ):
             raise ProtectedTranslationError(
                 f"Refusing non-human overwrite (origin={origin!r}) of protected translation "

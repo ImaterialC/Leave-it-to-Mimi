@@ -39,6 +39,7 @@ from .codec import (
     escape_xuat_field,
     format_mimi_header,
     parse_xuat_line,
+    split_xuat_lines,
 )
 from .lookup_forms import compute_four_forms, strip_dotnet_whitespace
 from .ownership import (
@@ -946,7 +947,34 @@ def build_export_plans(
     elif violations:
         raise ExportValidationError(violations)
 
+    from mimi.repair.sources import OUTPUT
+    if any(p.rel_path.casefold() == OUTPUT.casefold() for p in plans):
+        raise ValueError(f"Reserved independent ConstText output: {OUTPUT}")
     return plans, skipped_codec, warnings, ownership_plan
+
+
+def _human_revisions(store: WorkspaceStore, ownership: OwnershipPlan, targets: set) -> set:
+    """Allow an explicit human revision only for its own prior export and source."""
+    revisions = set()
+    previous = {}
+    for eid, jp, old, new in store.conn.execute("""
+        SELECT e.entry_id, e.decoded_jp, h.en_text, t.en_text
+        FROM translations t
+        JOIN entries e ON e.entry_id=t.entry_id AND e.source_sha256=t.source_sha256
+        JOIN translation_history h ON h.entry_id=t.entry_id AND h.source_sha256=t.source_sha256
+        WHERE t.origin='human' AND t.status IN ('REVIEWED', 'APPROVED')
+          AND e.presence_status='ACTIVE' AND h.en_text<>t.en_text
+    """):
+        previous.setdefault(eid, []).append((jp, old, new))
+    if previous:
+        for rel, items in ownership.items_by_file.items():
+            for item in items:
+                if item.kind != "literal" or len(item.entry_ids) != 1:
+                    continue
+                for jp, old, new in previous.get(item.entry_ids[0], ()):
+                    if (rel, jp, new) in targets and item.decoded_jp == jp and item.en_text == new:
+                        revisions.add((rel, jp, old))
+    return revisions
 
 
 def _extract_projected_key_map(plans: list[ExportFilePlan]) -> dict[str, tuple[str, str]]:
@@ -976,6 +1004,8 @@ def compute_managed_orphans(
     orphans: list[dict[str, Any]] = []
     warnings: list[str] = []
     for rel, mrow in sorted(known_managed.items()):
+        if mrow["category"] == "consttext":
+            continue
         if not rel.startswith(f"{MANAGED_ROOT}/") or rel in planned_paths:
             continue
         prev_min_rank = STATUS_RANK.get(
@@ -1215,6 +1245,25 @@ def export_translations(
         for r in store.conn.execute("SELECT * FROM managed_files").fetchall()
     }
 
+    # Protect historical literals even when the source has changed or disappeared
+    # and the managed file itself has not drifted.
+    manual_keys = {r[0] for r in store.conn.execute("""
+        SELECT decoded_jp FROM entries WHERE entry_id IN (
+            SELECT entry_id FROM translations WHERE origin='human' OR status='APPROVED'
+            UNION SELECT entry_id FROM translation_history WHERE origin='human' OR status='APPROVED'
+        )""")}
+    if store.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='manual_key_history'").fetchone():
+        manual_keys.update(r[0] for r in store.conn.execute("SELECT decoded_jp FROM manual_key_history"))
+    manual_forms = {compute_four_forms(k).trimmed_collapsed_sha for k in manual_keys if k}
+    manual_targets = set()
+    if manual_forms:
+        for plan in plans:
+            for n, line in enumerate(plan.lines, 1):
+                parsed = parse_xuat_line(line, n)
+                if parsed.kind == "entry" and compute_four_forms(parsed.decoded_key).trimmed_collapsed_sha in manual_forms:
+                    manual_targets.add((plan.rel_path, parsed.decoded_key, parsed.decoded_value))
+    revisions = _human_revisions(store, ownership_plan, manual_targets) if manual_targets else set()
+
     # Preflight the full write set (creates, replacements, orphan removals) before any mutation
     tl_text_resolved = tl_text_dir.resolve()
     untracked: list[str] = []
@@ -1226,6 +1275,17 @@ def export_translations(
             raise RuntimeError(f"Unsafe managed destination: {rel}")
         if dest.exists() and not dest.is_file():
             raise RuntimeError(f"Unsafe managed destination (not a regular file): {rel}")
+        if manual_forms and dest.is_file() and rel in known_managed:
+            original = dest.read_bytes()
+            unchanged = hashlib.sha256(original).hexdigest() == known_managed[rel]["file_sha256"]
+            for n, line in enumerate(split_xuat_lines(original.decode("utf-8-sig")), 1):
+                parsed = parse_xuat_line(line, n)
+                if parsed.kind != "entry":
+                    continue
+                prior = (rel, parsed.decoded_key, parsed.decoded_value)
+                if (compute_four_forms(parsed.decoded_key).trimmed_collapsed_sha in manual_forms
+                        and prior not in manual_targets and not (unchanged and prior in revisions)):
+                    raise RuntimeError(f"Export would change or remove a protected translation at {rel}:{n}")
         if rel not in known_managed:
             if dest.exists() and not force_overwrite_manual:
                 untracked.append(rel)
@@ -1240,6 +1300,7 @@ def export_translations(
                     modified.append(rel)
     if isolate_defects:
         protected = {rel for rel in known_managed if rel.startswith(f"{MANAGED_ROOT}/")
+                     and known_managed[rel]["category"] != "consttext"
                      and rel not in planned_paths and rel not in removed_managed_paths}
         blocked = protected | set(untracked + modified + missing)
         if blocked:

@@ -1037,11 +1037,15 @@ def import_global_masterdb(
     if not dry_run:
         with store.transaction() as conn:
             for eid in clear_eids:
-                delete_warning_ack(conn, eid)
-                conn.execute(
-                    "DELETE FROM translations WHERE entry_id = ? AND origin = ? AND status != 'APPROVED'",
+                deleted = conn.execute(
+                    "DELETE FROM translations WHERE entry_id = ? AND origin = ? AND status != 'APPROVED' "
+                    "AND NOT EXISTS (SELECT 1 FROM translation_history h WHERE h.entry_id=translations.entry_id "
+                    "AND (h.status='APPROVED' OR h.origin='human'))",
                     (eid, GLOBAL_MASTERDB_ORIGIN),
                 )
+                if deleted.rowcount != 1:
+                    raise ValueError("Translation ownership changed during Global import")
+                delete_warning_ack(conn, eid)
                 ctx.by_id[eid].update(
                     tl_status=None,
                     tl_origin=None,

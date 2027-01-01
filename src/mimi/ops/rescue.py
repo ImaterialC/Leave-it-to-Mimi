@@ -14,7 +14,7 @@ from typing import Any
 
 from mimi.config import MimiConfig, load_config
 from mimi.db.readonly_snapshot import inspect_latest_workspace_snapshot
-from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.db.store import WorkspaceStore, manual_history_ids, utc_now_iso
 from mimi.extract.global_masterdb import validate_global_translation
 from mimi.ops import manifest, wizard
 from mimi.ops.isolation import effective_key_rank
@@ -47,13 +47,8 @@ def _is_drifted(row: dict[str, Any]) -> bool:
 
 
 def _is_protected(row: dict[str, Any]) -> bool:
-    en_val = str(row.get("en_text") or "").strip()
-    if not en_val or _is_drifted(row):
-        return False
-    st = str(row.get("tl_status") or "")
-    if st == "APPROVED":
-        return True
-    return str(row.get("tl_origin") or "") == "human" and st in ("REVIEWED", "DRAFT")
+    return bool(row.get("manual_history") or row.get("tl_status") == "APPROVED"
+                or row.get("tl_origin") in ("human", "mimi_repair"))
 
 
 def _is_clean_candidate(row: dict[str, Any], en: str) -> bool:
@@ -123,7 +118,8 @@ def _pick_group_winner(
         text = val.strip()
         return format_boss_description_en(text) if is_boss_grp else text
 
-    protected_rows = [r for r in full_grp if _is_protected(r) and _is_clean_candidate(r, str(r["en_text"]))]
+    protected_rows = [r for r in full_grp if _is_protected(r) and not _is_drifted(r)
+                      and r.get("en_text") and _is_clean_candidate(r, str(r["en_text"]))]
     if protected_rows:
         prot_vals = sorted({_norm(str(r["en_text"])) for r in protected_rows})
         if len(prot_vals) == 1:
@@ -372,8 +368,10 @@ def run_rescue(
             )
 
             # Pass 1: Sweep worker wire-echo garbage across ALL translations.
+            manual = manual_history_ids(store.conn)
             garbage_eids: set[str] = set()
             for r in rows:
+                r["manual_history"] = r["entry_id"] in manual
                 en_val = str(r.get("en_text") or "")
                 if not en_val.strip() or _is_protected(r):
                     continue
@@ -392,12 +390,16 @@ def run_rescue(
             if garbage_eids and not dry_run:
                 with store.transaction() as conn:
                     for eid in sorted(garbage_eids):
-                        delete_warning_ack(conn, eid)
-                        conn.execute(
+                        deleted = conn.execute(
                             "DELETE FROM translations "
-                            "WHERE entry_id = ? AND status != 'APPROVED' AND origin != 'human'",
+                            "WHERE entry_id = ? AND status != 'APPROVED' AND origin NOT IN ('human','mimi_repair') "
+                            "AND NOT EXISTS (SELECT 1 FROM translation_history h WHERE h.entry_id=translations.entry_id "
+                            "AND (h.status='APPROVED' OR h.origin='human'))",
                             (eid,),
                         )
+                        if deleted.rowcount != 1:
+                            raise ValueError("Translation ownership changed during rescue")
+                        delete_warning_ack(conn, eid)
                 for r in rows:
                     if str(r["entry_id"]) in garbage_eids:
                         r.update(

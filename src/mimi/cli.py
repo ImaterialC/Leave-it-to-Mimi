@@ -403,6 +403,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud = sub.add_parser("audit", help="Run read-only audit on PriconneRe-TL Text/")
     p_aud.add_argument("--out-dir", type=Path, default=None)
     p_aud.add_argument("--emit-fix-workpacks", action="store_true")
+    from mimi.repair.service import register
+    register(p_aud, sub.add_parser("repair", help="Review, preview or apply a bound repair wave"))
 
     p_bc = sub.add_parser(
         "audit-boss-coverage",
@@ -633,6 +635,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         cfg = _load_cfg_from_args(args)
         cmd = args.command
+        if cmd == "repair" or (cmd == "audit" and (args.full or args.previous)):
+            from mimi.repair.service import execute
+            _emit(execute(cfg, args), as_json=args.as_json)
+            return 0
 
         if cmd == "pilot-boss":
             from mimi.ops.boss_pilot import pilot_boss
@@ -1066,7 +1072,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         with ExitStack() as stack:
-            if cmd in {"extract", "split", "run", "finish", "import"} or (
+            if cmd in {"extract", "split", "run", "finish", "import", "undo"} or (
                 cmd == "export" and (args.apply or args.stage)
             ) or (cmd == "import-global" and not args.dry_run):
                 try:
@@ -1488,6 +1494,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if args.recover:
                     res = recover_interrupted_apply(
                         store=store,
+                        repair_skill_path=skill_state_path(cfg),
                         archive_dir=cfg.archive_dir,
                         tl_text_dir=cfg.tl_text_dir,
                         run_id=args.run_id,
@@ -1500,6 +1507,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     parser.error("Specify --list, --recover, --latest, or --run-id <id>")
                 res = undo_run(
                     store=store,
+                    repair_skill_path=skill_state_path(cfg),
                     tl_text_dir=cfg.tl_text_dir,
                     run_id=None if args.latest else args.run_id,
                     target_file=args.target_file,
