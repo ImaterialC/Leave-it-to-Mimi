@@ -35,7 +35,7 @@ from mimi.workpack.warning_review import (
 )
 
 from .boss_desc import format_boss_description_en, is_boss_description_group
-from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
+from .codec import format_mimi_header, parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms, effective_ksha
 from .ownership import MANAGED_ROOT
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
@@ -323,6 +323,8 @@ def sync_manual_edits(
     ack_warnings: bool = False,
     ack_reason: str = "Acknowledged via sync-edits --ack-warnings",
     archive_dir: Path | None = None,
+    reviewed_files: dict[str, str] | None = None,
+    reviewed_warnings: set[str] | None = None,
 ) -> dict[str, Any]:
     """Import 7-gate validated literal manual edits from modified 0_MasterDB/ files into mimi.db."""
     is_v4_glossary = isinstance(glossary, ActiveGlossaryV4)
@@ -363,7 +365,7 @@ def sync_manual_edits(
         )
 
     managed_rows = store.conn.execute(
-        "SELECT rel_path, file_sha256, entry_count, last_run_id FROM managed_files"
+        "SELECT rel_path, file_sha256, entry_count, last_run_id, category, unit_id FROM managed_files"
     ).fetchall()
     if not managed_rows:
         return {
@@ -381,7 +383,8 @@ def sync_manual_edits(
     v4_meta_by_eid: dict[str, V4NameEntryMeta | None] = {}
     for r in store.conn.execute(
         """
-        SELECT e.*, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256
+        SELECT e.*, t.en_text, t.status AS tl_status, t.source_sha256 AS tl_source_sha256,
+               t.origin AS tl_origin
         FROM entries e
         LEFT JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
@@ -424,6 +427,12 @@ def sync_manual_edits(
     warnings_acked = 0
     validation_errors: list[str] = []
     blocked_reasons: list[str] = []
+    warning_files: dict[str, str] = {}
+    warning_fingerprints: set[str] = set()
+    fields_by_table: dict[str, set[str]] = {}
+    if reviewed_files is not None:
+        for table, field in store.conn.execute("SELECT DISTINCT source_table, field_path FROM entries"):
+            fields_by_table.setdefault(table, set()).add(field)
     now = utc_now_iso()
 
     with store.transaction() as conn:
@@ -431,13 +440,19 @@ def sync_manual_edits(
         claims: dict[str, dict[str, str]] = {}
         for mr in managed_rows:
             rel = str(mr["rel_path"])
+            if reviewed_files is not None and rel not in reviewed_files:
+                continue
             full = tl_text_dir / rel
+            if full.is_symlink() or not full.resolve().is_relative_to(tl_text_dir.resolve()):
+                raise RuntimeError(f"Unsafe managed destination: {rel}")
             if not full.is_file():
                 files_blocked += 1
                 blocked_reasons.append(f"{rel}: managed file deleted on disk")
                 continue
             raw_bytes = full.read_bytes()
             new_sha = hashlib.sha256(raw_bytes).hexdigest()
+            if reviewed_files is not None and reviewed_files[rel] != new_sha:
+                raise ValueError(f"{rel} changed since review. Retry Option 2 to inspect it again.")
             if new_sha == str(mr["file_sha256"]):
                 continue
 
@@ -454,7 +469,18 @@ def sync_manual_edits(
             file_blocked = False
             file_errors: list[str] = []
 
-            for idx, raw_line in enumerate(split_xuat_lines(text), start=1):
+            lines = split_xuat_lines(text)
+            header = parse_mimi_header(lines[0]) if lines else None
+            tables = (header or {}).get("tables", "").split(",")
+            generated_comments = set()
+            if (reviewed_files is not None and header and set(tables) <= fields_by_table.keys()
+                    and lines[0] == format_mimi_header(category=mr["category"], tables=tables,
+                                                      unit_id=mr["unit_id"])):
+                generated_comments = {f"// --- {table} ---" for table in tables}
+                generated_comments.update(
+                    f"// --- {table}.{field} ---" for table in tables for field in fields_by_table[table]
+                )
+            for idx, raw_line in enumerate(lines, start=1):
                 raw_scan = scan_raw_xuat_line_rhs(raw_line)
                 if raw_scan.has_xu003:
                     file_blocked = True
@@ -467,6 +493,13 @@ def sync_manual_edits(
                         f"{rel}:{idx}: TL_NOTE_LEAK detected in raw RHS ({', '.join(raw_scan.tl_note_matches)})"
                     )
                 parsed = parse_xuat_line(raw_line, idx)
+                if reviewed_files is not None and parsed.kind == "comment":
+                    if generated_comments and (idx == 1 or raw_line in generated_comments):
+                        generated_comments.discard(raw_line)
+                        continue
+                    file_blocked = True
+                    file_errors.append(f"{rel}:{idx}: Sync cannot preserve comments. Save this line separately.")
+                    continue
                 if parsed.kind == "malformed":
                     file_blocked = True
                     file_errors.append(f"{rel}:{idx}: malformed XUAT line ({parsed.error})")
@@ -491,7 +524,10 @@ def sync_manual_edits(
                 seen_key_values[ksha] = cleaned_val
                 if ksha not in entry_lookup:
                     file_blocked = True
-                    file_errors.append(f"{rel}:{idx}: UNKNOWN_MANAGED_KEY (key not found in active workspace entries)")
+                    file_errors.append(
+                        f"{rel}:{idx}: UNKNOWN_MANAGED_KEY {parsed.decoded_key!r} (no active workspace entry). "
+                        "Copy this line to a safe place before removing it, or explicitly replace the file with backup."
+                    )
                     continue
                 parsed_entries.append((idx, parsed.decoded_key, ksha, cleaned_val))
 
@@ -513,6 +549,9 @@ def sync_manual_edits(
                         f"(deletion sync is blocked to prevent silent resurrection on re-export)"
                     )
             else:
+                if reviewed_files is not None and cur_regexes:
+                    file_blocked = True
+                    blocked_reasons.append(f"{rel}: cannot verify regex edits without a previous index.")
                 expected_count = int(mr["entry_count"] or 0)
                 if expected_count > 0 and (len(cur_keys) + len(cur_regexes)) < expected_count:
                     file_blocked = True
@@ -600,6 +639,12 @@ def sync_manual_edits(
                     )
                     if cand_cmp == effective_val:
                         continue
+                    if reviewed_files is not None and (
+                        candidate["tl_status"] == "APPROVED" or candidate["tl_origin"] in ("human", "mimi_repair")
+                    ):
+                        file_blocked = True
+                        file_errors.append(f"{rel}:{idx}: protected translation {cand_eid}. Review in Option 6.")
+                        continue
                     if is_v4_glossary and not cand_en:
                         meta = v4_meta_by_eid.get(cand_eid)
                         if meta is not None and meta.reserved_from_llm_workpack and meta.candidate_en == effective_val:
@@ -628,16 +673,21 @@ def sync_manual_edits(
                         if vres.soft_flags:
                             file_blocked = True
                             fp = vres.warning_review.get("fingerprint") if vres.warning_review else None
+                            if fp:
+                                warning_files[rel] = new_sha
+                                warning_fingerprints.add(fp)
                             msgs = "; ".join(s.message for s in vres.soft_flags)
                             file_errors.append(
                                 f"{rel}:{idx}: unacknowledged v4 Gate 5 warning ({msgs}) "
-                                f"[fingerprint={fp}; re-run with 'sync-edits --ack-warnings']"
+                                f"[fingerprint={fp}]"
                             )
                             continue
                         wr = vres.warning_review
                         if wr is None:
                             clear_stale_ack = True
                         elif ack_warnings and wr.get("required") is True and "acked_at" not in wr:
+                            if reviewed_files is not None and wr.get("fingerprint") not in (reviewed_warnings or set()):
+                                raise ValueError(f"{rel}:{idx}: warnings changed. Review again with Option 2.")
                             new_ack = materialize_warning_ack_from_validation(
                                 snapshot=glossary,
                                 entry_id=cand_eid,
@@ -721,6 +771,8 @@ def sync_manual_edits(
     return {
         "files_checked": len(managed_rows),
         "files_synced": files_synced,
+        "warning_files": warning_files,
+        "warning_fingerprints": sorted(warning_fingerprints),
         "files_blocked": files_blocked,
         "entries_updated": entries_updated,
         "warnings_acked": warnings_acked,

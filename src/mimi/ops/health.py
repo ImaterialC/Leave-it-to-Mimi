@@ -1681,9 +1681,9 @@ def inspect_dispatch_health_with_context(
 
         w_flags = db_info["worker_flags"].get(wid, {})
         if w_flags.get("hard"):
-            attn_issues.append(f"{w_flags['hard']} hard-flagged entry/entries in DB.")
+            attn_issues.append(f"{w_flags['hard']} failed checks. [1] Resume translation.")
         if w_flags.get("soft"):
-            attn_issues.append(f"{w_flags['soft']} unacknowledged soft warning(s) in DB.")
+            attn_issues.append(f"{w_flags['soft']} soft warnings. English exists. [2] Recheck, then [R] review.")
 
         running = False
         active_in_agent = False
@@ -1904,9 +1904,9 @@ def inspect_dispatch_health_with_context(
             hard_n = sum(db_info["worker_flags"].get(sw, {}).get("hard", 0) for sw in b_wids)
             soft_n = sum(db_info["worker_flags"].get(sw, {}).get("soft", 0) for sw in b_wids)
             if hard_n:
-                b_attn.append(f"{hard_n} hard-flagged entry/entries in DB.")
+                b_attn.append(f"{hard_n} failed checks. [1] Resume translation.")
             if soft_n:
-                b_attn.append(f"{soft_n} unacknowledged soft warning(s) in DB.")
+                b_attn.append(f"{soft_n} soft warnings. English exists. [2] Recheck, then [R] review.")
 
             b_health, b_issues = _classify_health(
                 pack_count=len(b_packs),

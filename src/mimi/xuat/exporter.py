@@ -185,6 +185,7 @@ class ExportResult:
     auto_repaired: int = 0
     isolated_items: list[dict[str, Any]] = field(default_factory=list)
     blocked_paths: list[str] = field(default_factory=list)
+    blocked_destinations: dict[str, dict[str, str]] = field(default_factory=dict)
     held_count: int = 0
     orphans_pruned: int = 0
     removed_managed_paths: list[str] = field(default_factory=list)
@@ -206,6 +207,7 @@ class ExportResult:
             "entries_skipped_codec": self.entries_skipped_codec,
             "outcome": self.outcome, "isolated_count": self.isolated_count,
             "isolated_items": self.isolated_items, "blocked_paths": self.blocked_paths,
+            "blocked_destinations": self.blocked_destinations,
             "exported_entries": self.entries_exported, "exported_files": self.files_planned,
             "auto_repaired": self.auto_repaired, "held_count": self.held_count,
             "isolated_targets": len({eid for i in self.isolated_items for eid in i["entry_ids"]}),
@@ -1068,6 +1070,7 @@ def export_translations(
     dry_run: bool = False,
     stage: bool = False,
     force_overwrite_manual: bool = False,
+    confirmed_destinations: dict[str, dict[str, str]] | None = None,
     reconcile_missing: bool = False,
     retire_duplicates: str = "none",  # "none" | "identical" | "all"
     allow_vertical_wrap: bool = False,
@@ -1152,11 +1155,12 @@ def export_translations(
     summary = dict(outcome=("partial_success" if issues else "ok") if total_entries else "clean_empty",
                    isolated_count=len(issues), isolated_items=issues, auto_repaired=ownership_plan.auto_repaired)
 
-    def stopped(outcome, paths, warning):
+    def stopped(outcome, destinations, warning):
         return ExportResult(run_id=run_id, applied=False, dry_run=dry_run, staged=False,
                             output_root=str(tl_text_dir), files_planned=0, entries_exported=0,
                             entries_skipped_codec=skipped_codec, warnings=[*warnings, warning],
-                            blocked_paths=sorted(paths), **dict(summary, outcome=outcome))
+                            blocked_paths=sorted(destinations), blocked_destinations=destinations,
+                            **dict(summary, outcome=outcome))
 
     if apply_to_tl and not dry_run and not stage:
         assert_archive_outside_tl_root(archive_dir, tl_root)
@@ -1174,7 +1178,7 @@ def export_translations(
         if apply_to_tl and not dry_run and not stage and discovered:
             with store.transaction() as conn:
                 persist(conn)
-        return stopped("all_isolated", [], "All export candidates were isolated; existing 0_MasterDB/ tree left unchanged and may be stale.")
+        return stopped("all_isolated", {}, "All export candidates were isolated; existing 0_MasterDB/ tree left unchanged and may be stale.")
     projected_keys = _extract_projected_key_map(plans)
 
     skipped_invalid: list[str] = []
@@ -1280,8 +1284,8 @@ def export_translations(
     # and the managed file itself has not drifted.
     manual_keys = {r[0] for r in store.conn.execute("""
         SELECT decoded_jp FROM entries WHERE entry_id IN (
-            SELECT entry_id FROM translations WHERE origin='human' OR status='APPROVED'
-            UNION SELECT entry_id FROM translation_history WHERE origin='human' OR status='APPROVED'
+            SELECT entry_id FROM translations WHERE origin IN ('human','mimi_repair') OR status='APPROVED'
+            UNION SELECT entry_id FROM translation_history WHERE origin IN ('human','mimi_repair') OR status='APPROVED'
         )""")}
     if store.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='manual_key_history'").fetchone():
         manual_keys.update(r[0] for r in store.conn.execute("SELECT decoded_jp FROM manual_key_history"))
@@ -1297,60 +1301,78 @@ def export_translations(
 
     # Preflight the full write set (creates, replacements, orphan removals) before any mutation
     tl_text_resolved = tl_text_dir.resolve()
-    untracked: list[str] = []
-    modified: list[str] = []
-    missing: list[str] = []
+    blocked: dict[str, dict[str, str]] = {}
+    before: dict[str, str] = {}
+    originals: dict[str, bytes] = {}
     for rel in sorted(planned_paths | set(removed_managed_paths)):
         dest = tl_text_dir / rel
-        if dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved):
-            raise RuntimeError(f"Unsafe managed destination: {rel}")
-        if dest.exists() and not dest.is_file():
-            raise RuntimeError(f"Unsafe managed destination (not a regular file): {rel}")
-        if manual_forms and dest.is_file() and rel in known_managed:
-            original = dest.read_bytes()
-            unchanged = hashlib.sha256(original).hexdigest() == known_managed[rel]["file_sha256"]
-            for n, line in enumerate(split_xuat_lines(original.decode("utf-8-sig")), 1):
+        try:
+            if (dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved)
+                    or (dest.exists() and not dest.is_file())):
+                blocked[rel] = dict(reason="protected", detail=(
+                    "Unsafe managed destination. Restore a regular file inside the game text folder."
+                ))
+                continue
+            original = dest.read_bytes() if dest.is_file() else None
+        except (OSError, RuntimeError) as exc:
+            blocked[rel] = dict(reason="protected", detail=f"Cannot inspect file. Check access and retry. {exc}")
+            continue
+        if original is not None:
+            originals[rel] = original
+        before[rel] = hashlib.sha256(original).hexdigest() if original is not None else ""
+        unchanged = rel in known_managed and before[rel] == known_managed[rel]["file_sha256"]
+        if manual_forms and original is not None:
+            try:
+                lines = split_xuat_lines(original.decode("utf-8-sig"))
+            except UnicodeDecodeError:
+                blocked[rel] = dict(reason="protected", detail="Invalid UTF-8. Restore a readable copy first.")
+                continue
+            for n, line in enumerate(lines, 1):
                 parsed = parse_xuat_line(line, n)
                 if parsed.kind != "entry":
                     continue
                 prior = (rel, parsed.decoded_key, parsed.decoded_value)
                 if (compute_four_forms(parsed.decoded_key).trimmed_collapsed_sha in manual_forms
                         and prior not in manual_targets and not (unchanged and prior in revisions)):
-                    raise RuntimeError(f"Export would change or remove a protected translation at {rel}:{n}")
-        if rel not in known_managed:
-            if dest.exists() and not force_overwrite_manual:
-                untracked.append(rel)
+                    blocked[rel] = dict(reason="protected", detail=(
+                        f"Export would change or remove a protected translation at {rel}:{n}. "
+                        "Restore the approved text or review ownership in Option 6."
+                    ))
+                    break
+        if rel in blocked:
             continue
-        if not force_overwrite_manual:
-            if not dest.is_file():
-                if not reconcile_missing:
-                    missing.append(rel)
-            else:
-                cur_sha = hashlib.sha256(dest.read_bytes()).hexdigest()
-                if cur_sha != str(known_managed[rel]["file_sha256"]):
-                    modified.append(rel)
+        if rel not in known_managed:
+            if original is None:
+                continue
+            reason, detail = "untracked", "File exists outside Mimi's records. Save a copy or explicitly replace it."
+        elif original is None:
+            reason, detail = "missing", "Managed file absent. Restore it or reconcile from the database."
+        elif not unchanged:
+            reason, detail = "modified", "Manual edits detected. Sync valid edits before replacing this file."
+        else:
+            continue
+        operation = "remove" if rel in removed_managed_paths else "write"
+        issue = dict(reason=reason, detail=detail, sha256=before[rel], operation=operation)
+        # Interactive consent covers only the exact files shown, never fresh edits on retry.
+        confirmed = confirmed_destinations is None or confirmed_destinations.get(rel) == issue
+        if not (confirmed and (force_overwrite_manual or (reason == "missing" and reconcile_missing))):
+            blocked[rel] = issue
     if isolate_defects:
-        protected = {rel for rel in known_managed if rel.startswith(f"{MANAGED_ROOT}/")
-                     and known_managed[rel]["category"] != "consttext"
-                     and rel not in planned_paths and rel not in removed_managed_paths}
-        blocked = protected | set(untracked + modified + missing)
-        if blocked:
-            return stopped("blocked", blocked, "Apply blocked by protected, modified or missing destinations.")
-    if untracked:
-        raise RuntimeError(
-            f"Untracked destination file(s) would be overwritten: {', '.join(untracked[:5])}. "
-            f"Move aside before apply or pass --force."
-        )
-    if modified:
-        raise RuntimeError(
-            f"Manual edits detected in Mimi-managed file(s): {', '.join(modified[:5])}. "
-            f"Run 'mimi sync-edits' first or pass --force."
-        )
-    if missing:
-        raise RuntimeError(
-            f"Missing Mimi-managed file(s) on disk: {', '.join(missing[:5])}. "
-            f"Restore 0_MasterDB/ from backup or pass --reconcile-missing (or --force)."
-        )
+        for rel, meta in known_managed.items():
+            if (rel.startswith(f"{MANAGED_ROOT}/") and meta["category"] != "consttext"
+                    and rel not in planned_paths and rel not in removed_managed_paths):
+                blocked[rel] = dict(reason="protected", detail=(
+                    "No safe replacement or removal planned. Check drafts [R] and isolated entries [5]."
+                ))
+    if blocked:
+        if isolate_defects:
+            if discovered:
+                with store.transaction() as conn:
+                    persist(conn)
+            return stopped("blocked", blocked, "No game files changed. Resolve the listed paths and retry Option 2.")
+        raise RuntimeError("Apply blocked:\n" + "\n".join(
+            f"{rel} [{issue['reason']}] {issue['detail']}" for rel, issue in sorted(blocked.items())
+        ))
 
     # Pre-plan opt-in retirement purely in memory BEFORE creating run_dir or IN_PROGRESS manifest
     planned_retirement: PlannedRetirement | None = None
@@ -1405,7 +1427,16 @@ def export_translations(
     run_dir = archive_dir / run_id
     prev_managed_dir = run_dir / "prev_managed"
     removed_managed_dir = run_dir / "removed_managed"
-    run_dir.mkdir(parents=True, exist_ok=True)
+
+    def verify_destination(rel: str) -> None:
+        dest = tl_text_dir / rel
+        if (dest.is_symlink() or not dest.resolve().is_relative_to(tl_text_resolved)
+                or (hashlib.sha256(dest.read_bytes()).hexdigest() if dest.exists() else "") != before[rel]):
+            raise RuntimeError(f"Destination changed during apply: {rel}. Check edits and retry Option 2.")
+
+    for rel in before:
+        verify_destination(rel)
+    run_dir.mkdir(parents=True, exist_ok=False)
     manifest_path = run_dir / "manifest.json"
 
     # Unified write-ahead manifest BEFORE mutating any file in tl_text_dir
@@ -1428,10 +1459,9 @@ def export_translations(
 
     # Pre-populate backups & write-ahead manifest entries
     for p in plans:
-        dest = tl_text_dir / p.rel_path
-        if dest.is_file():
-            prev_bytes = dest.read_bytes()
-            prev_sha = hashlib.sha256(prev_bytes).hexdigest()
+        if p.rel_path in originals:
+            prev_bytes = originals[p.rel_path]
+            prev_sha = before[p.rel_path]
             backup = prev_managed_dir / p.rel_path
             _durable_write_bytes(backup, prev_bytes)
             if hashlib.sha256(backup.read_bytes()).hexdigest() != prev_sha:
@@ -1441,6 +1471,7 @@ def export_translations(
                 {
                     "rel_path": p.rel_path,
                     "was_managed": p.rel_path in known_managed,
+                    "prev_managed_sha256": mrow.get("file_sha256"),
                     "prev_sha256": prev_sha,
                     "post_sha256": p.content_sha256,
                     "prev_entry_count": mrow.get("entry_count"),
@@ -1474,10 +1505,9 @@ def export_translations(
 
     for mrow in orphans:
         rel = str(mrow["rel_path"])
-        dest = tl_text_dir / rel
-        if dest.is_file():
-            prev_bytes = dest.read_bytes()
-            prev_sha = hashlib.sha256(prev_bytes).hexdigest()
+        if rel in originals:
+            prev_bytes = originals[rel]
+            prev_sha = before[rel]
             backup = removed_managed_dir / rel
             _durable_write_bytes(backup, prev_bytes)
             if hashlib.sha256(backup.read_bytes()).hexdigest() != prev_sha:
@@ -1490,6 +1520,7 @@ def export_translations(
             {
                 "rel_path": rel,
                 "prev_existed": existed,
+                "prev_managed_sha256": str(mrow["file_sha256"]),
                 "prev_updated_at": mrow["updated_at"],
                 "category": str(mrow.get("category", "")),
                 "unit_id": mrow.get("unit_id"),
@@ -1503,6 +1534,8 @@ def export_translations(
     if has_retirement_mutations and planned_retirement is not None:
         write_retirement_backups(planned=planned_retirement, run_dir=run_dir, manifest=manifest)
 
+    originals.clear()
+
     # Atomically flush unified write-ahead manifest BEFORE any write/unlink in tl_text_dir
     _atomic_write_json(manifest_path, manifest)
 
@@ -1515,9 +1548,12 @@ def export_translations(
             bar.update(1)
             dest = tl_text_dir / p.rel_path
             dest.parent.mkdir(parents=True, exist_ok=True)
-            tmp = dest.with_name(f".{dest.name}.mimi.tmp")
+            tmp = dest.with_name(f".{dest.name}.{run_id}.mimi.tmp")
+            stream = tmp.open("xb")
             try:
-                tmp.write_bytes(p.content.encode("utf-8"))
+                with stream:
+                    stream.write(p.content.encode("utf-8"))
+                verify_destination(p.rel_path)
                 os.replace(tmp, dest)
             except BaseException:
                 tmp.unlink(missing_ok=True)
@@ -1530,6 +1566,7 @@ def export_translations(
     orphans_pruned = 0
     for item in manifest["removed_managed_files"]:
         p = tl_text_dir / str(item["rel_path"])
+        verify_destination(str(item["rel_path"]))
         if not item["prev_existed"]:
             if p.exists():
                 raise RuntimeError(f"Missing orphan reappeared during apply: {p}")

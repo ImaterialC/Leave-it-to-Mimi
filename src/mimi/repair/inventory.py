@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import subprocess
 from collections import Counter, defaultdict
-from types import SimpleNamespace
 
 from mimi.glossary.contexts import resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.ops.mining_inventory import WorkspaceReader
 from mimi.skill.state import load_skill_state, skill_state_path
 from mimi.skill.workflow import compile_group_en_from_state_record
 from mimi.workpack.validator import (
@@ -132,7 +132,7 @@ class Inventory:
         self.routing = {}
         try:
             _, _, warnings, ownership = build_export_plans(
-                store=SimpleNamespace(conn=conn), newline_strip=cfg.newline_strip,
+                store=WorkspaceReader(conn), newline_strip=cfg.newline_strip,
                 extraction_schema_path=cfg.extraction_schema_path,
                 pattern_rules=load_pattern_rules(cfg.pattern_rules_path),
                 skill_state_path=self.state_path if self.skills else None, isolate_defects=True,

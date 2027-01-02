@@ -331,16 +331,31 @@ def review(cfg, code, number=None, answers_file=None, export=False, worker=False
     else:
         for key, item in remaining.items():
             suggestion = proposed.get(key, {}).get("en") or item["suggestion"]
-            print(canonical(dict(item, suggestion=suggestion, held_reason=held.get(key))))
-            choice = input("[k]eep [n]ote [q]uit" + (" [a]ccept [e]dit" if not item["locks"] else "")
-                           + " > ").strip().lower()
-            if choice == "q":
+            print(f"\n{item['id']}  |  {item['target']}  |  {item['status']} ({item['origin'] or 'unknown'})")
+            print(f"Japanese: {item['jp']}\nCurrent English: {item['old'] or '(empty)'}")
+            if held.get(key):
+                print(f"Held: {held[key]}")
+            if item["locks"]:
+                print(f"Protected (review only): {', '.join(item['locks'])}")
+            elif suggestion:
+                print(f"Suggested English: {suggestion}")
+            options = "[K] Keep  [N] Note  [D] Details  [Enter] Save and return"
+            if not item["locks"]:
+                options += "  [E] Edit" + ("  [A] Accept suggestion" if suggestion else "")
+            choice = input(options + " > ").strip().lower()
+            if choice == "d":
+                print(canonical(item))
+                choice = input("Decision [K/N/E/A] or Enter to return: ").strip().lower()
+            if choice in ("", "q"):
                 break
-            if choice in ("a", "e") and not item["locks"]:
+            if (choice == "e" or (choice == "a" and suggestion)) and not item["locks"]:
                 value = suggestion if choice == "a" else input("Reviewed English > ")
                 row = dict(action="accept", en=value)
                 if item["kind"] == "skill" and item["context"].get("clause_en"):
-                    row["clauses"] = json.loads(input("Reviewed clause array (JSON) > "))
+                    row["clauses"] = [
+                        input(f"Clause {i} [{old}] (Enter keeps it): ").strip() or old
+                        for i, old in enumerate(item["context"]["clause_en"], 1)
+                    ]
                 record(key, row)
             elif choice in ("n", "k"):
                 record(key, dict(action="note", note=input("Local note > ")) if choice == "n"
