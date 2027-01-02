@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 from contextlib import nullcontext
 from copy import deepcopy
@@ -9,8 +10,8 @@ from pathlib import Path
 from sqlite3 import Error as SQLiteError
 from typing import Any
 
-from mimi.config import MimiConfig
-from mimi.db.readonly_snapshot import open_workspace_readonly
+from mimi.config import GLOSSARY_PROFILE_V4, MimiConfig
+from mimi.db.readonly_snapshot import open_workspace_readonly, require_workspace_snapshot_profile
 from mimi.db.store import WorkspaceStore, compute_ordinary_mimi_delta
 from mimi.extract.extractor import extract_derived_db
 from mimi.extract.global_masterdb import (
@@ -46,6 +47,7 @@ from mimi.workpack.materialize import (
     shared_translations,
 )
 from mimi.workpack.splitter import split_workpacks
+from mimi.workpack.validator import approve_translations, validate_translation
 from mimi.xuat.archiver import (
     InterruptedApplyError,
     list_archive_runs,
@@ -54,6 +56,7 @@ from mimi.xuat.archiver import (
     undo_run,
 )
 from mimi.xuat.exporter import export_translations
+from mimi.xuat.indexer import sync_manual_edits
 from mimi.xuat.patterns import (
     compute_pattern_known_literal_shas,
     load_pattern_rules,
@@ -1185,11 +1188,15 @@ def auto_collect_apply(
     lane: str | None = None,
     finalize_partial: bool = False,
     reconcile_missing: bool = False,
+    force_overwrite_manual: bool = False,
+    confirmed_destinations: dict[str, dict[str, str]] | None = None,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
     manifest.root(cfg)
     with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        if confirmed_destinations is not None:
+            wizard.guard_active_dispatch(cfg, output=True)
         with WorkspaceStore(cfg.workspace_db_path) as store:
             pending = scan_pending_apply_manifests(
                 archive_dir=cfg.archive_dir, store=store, tl_root=cfg.priconne_tl_root,
@@ -1199,7 +1206,10 @@ def auto_collect_apply(
         collector.reconcile_skill_journal(cfg)
         return _collect_apply_locked(
             cfg, dispatch_id=dispatch_id, worker_id=worker_id, lane=lane,
-            finalize_partial=finalize_partial, reconcile_missing=reconcile_missing, progress=progress)
+            finalize_partial=finalize_partial, reconcile_missing=reconcile_missing,
+            force_overwrite_manual=force_overwrite_manual,
+            confirmed_destinations=confirmed_destinations, progress=progress,
+        )
 
 
 def _collect_apply_locked(
@@ -1210,6 +1220,8 @@ def _collect_apply_locked(
     lane: str | None = None,
     finalize_partial: bool = False,
     reconcile_missing: bool = False,
+    force_overwrite_manual: bool = False,
+    confirmed_destinations: dict[str, dict[str, str]] | None = None,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     prog = get_progress(progress)
@@ -1220,6 +1232,7 @@ def _collect_apply_locked(
     collect_summary: dict[str, Any] | None = None
     dispatch_closed = False
     should_close = False
+    all_done = False
 
     if dispatch_id is not None or pointer.get("active"):
         pointer = manifest.get_pointer(cfg)
@@ -1303,6 +1316,7 @@ def _collect_apply_locked(
                 "hard_flags": col_res["hard_flags"],
                 "soft_flags": col_res["soft_flags"],
                 "pending_packs": col_res["pending"],
+                "cleanup_pending": col_res["cleanup_pending"],
                 "diagnostics": col_res.get("diagnostics", []),
                 "dispatch_closed": dispatch_closed,
                 "isolated": col_res.get("isolated", 0),
@@ -1365,13 +1379,18 @@ def _collect_apply_locked(
             extraction_schema_path=cfg.extraction_schema_path,
             skip_unmanaged_scan=True,
             reconcile_missing=reconcile_missing,
+            force_overwrite_manual=force_overwrite_manual and (collect_summary is None or should_close),
+            confirmed_destinations=confirmed_destinations,
             progress=progress,
         )
 
     if collect_summary is not None:
         exp_res.held_count = collect_summary["held_count"]
-    if should_close and not exp_res.blocked_paths and (
+    # Operator flows can release verified receipts independently of file delivery.
+    # A blocked export never authorizes closing a partially recovered wave.
+    if should_close and (
         exp_res.applied or exp_res.outcome in ("clean_empty", "all_isolated")
+        or (all_done and exp_res.outcome == "blocked")
     ):
         if all_done:
             state = wizard.save_state(directory, state, "RECEIVED")
@@ -1381,15 +1400,21 @@ def _collect_apply_locked(
         wizard.release(cfg)
         collect_summary["dispatch_closed"] = True
         dashboard.render(cfg, directory, run, state, dash_progress, receipts, col_res)
+    next_action = None
+    if exp_res.outcome == "blocked":
+        next_action = (
+            "Game files unchanged. Finish the open job with Option 2 before resolving files."
+            if collect_summary and not collect_summary["dispatch_closed"] else
+            "Game files unchanged. Resolve the paths below and retry [2]. No new job needed."
+        )
+    elif exp_res.outcome in ("partial_success", "all_isolated") or (collect_summary and collect_summary["isolated"]):
+        next_action = "Use Option 5 after collection to recheck isolated entries before sending any for translation."
     return {
         "collected": collect_summary,
         "applied": exp_res.to_dict(),
         "literals": literal_summary,
         "convergence": convergence_summary,
-        **({"next_action": "mimi retry-isolated"} if (
-            exp_res.outcome in ("partial_success", "all_isolated")
-            or (collect_summary and collect_summary.get("isolated"))
-        ) else {}),
+        **({"next_action": next_action} if next_action else {}),
     }
 
 
@@ -1446,7 +1471,6 @@ def _reconcile_drafts_unlocked(
     from mimi.workpack.validator import (
         auto_fix_v4_avoid_en,
         normalize_latin_middot_en,
-        validate_translation,
     )
 
     v4_engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
@@ -1798,7 +1822,7 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
 
     print("")
     print("=" * 68)
-    print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})  [SYNCED]")
+    print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})")
     print("=" * 68)
     ks_line = _format_kyouka_banner_line(sync_info.get("kyouka_sync") or {})
     if ks_line:
@@ -1817,24 +1841,23 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
         )
     if ord_info.get("drafts"):
         print(
-            f"  Drafts        :  {ord_info['drafts']:,} awaiting review/reconcile "
-            "(auto-reconciled on Option 2 Apply)"
+            f"  Drafts        :  {ord_info['drafts']:,} waiting for checks. [2] Recheck, [R] review remaining. "
+            "Soft warnings alone need no new translation."
         )
     unexported = int(sync_info.get("unexported_updates") or 0)
     if unexported:
         print(
-            f"  Unexported    :  {unexported:,} updated REVIEWED row(s) not yet written "
+            f"  Unexported    :  {unexported:,} reviewed or approved updates "
             "(run Option 2 to update 0_MasterDB/)"
         )
     if ord_info.get("flagged") or sk_info.get("held"):
         print(
             f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, "
-            f"{int(sk_info.get('held', 0)):,} held skills"
+            f"{int(sk_info.get('held', 0)):,} held skills. [1] Resume translation"
         )
     open_iso = int(sync_info.get("open_isolations") or ord_info.get("open_isolations") or 0)
-    print("  Export coverage is measured separately by export and audit-boss-coverage.")
     if open_iso:
-        print(f"  Open Isolations: {open_iso:,} (run Option 5 or 'mimi retry-isolated')")
+        print(f"  Set aside     :  {open_iso:,} entries. [5] Check locally before translating again")
     if ord_info.get("manual_review_deferred"):
         print(
             f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review "
@@ -1864,6 +1887,10 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
                 f"  Active Job    :  {active['run_id']} ({active['mode']}, "
                 f"{active['collected_packs']}/{active['total_packs']} packs collected)"
             )
+            if active["collected_packs"] == active["total_packs"]:
+                print("  [2] Finish collection and check game files. No new job needed.")
+            else:
+                print("  [1] Resume workers. [2] Collect completed packs without closing unfinished work.")
     else:
         print("  Active Job    :  None")
     if dashboard_url:
@@ -1875,8 +1902,9 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
     print("  3. Undo Last Apply              (safe LIFO rollback)")
     print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
-    print("  5. Retry Isolated Entries")
-    print("  6. Full audit and reviewed repairs")
+    print("  5. Retry Isolated Entries       (local checks first, workers if needed)")
+    print("  6. Audit and repair             (inspect, review, preview, apply)")
+    print("  R. Review drafts and approve warnings")
     print("  0. Exit")
     print("=" * 68)
 
@@ -1904,18 +1932,86 @@ def _handle_active_resume(
         confirm = input(f"Close active job {active['run_id']}? [y/N]: ").strip().lower()
         if confirm == "y":
             with lock(manifest.operation_lock(cfg)):
-                try:
-                    directory, _run, _sha, state = manifest.load_run(cfg)
-                    wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
-                except (OSError, ValueError, KeyError) as exc:
-                    print(f"  [!] Could not update run state ({exc}); releasing active pointer.")
+                if not manifest.get_pointer(cfg).get("active"):
+                    print("Job already closed.")
+                    return
+                directory, _run, _sha, state = manifest.load_run(cfg, active["run_id"])
+                wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
                 wizard.release(cfg)
             print("Active job closed.")
 
 
 def _run_collect_ui(cfg: MimiConfig) -> None:
-    prog = ProgressReporter()
-    res = auto_collect_apply(cfg, progress=prog)
+    result = auto_collect_apply(cfg, progress=ProgressReporter())
+    show_collect_result(cfg, result, interactive=True)
+
+
+def _sync_reviewed_files(cfg: MimiConfig, files: dict[str, str], *, warnings: set[str] | None = None):
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        wizard.guard_active_dispatch(cfg, output=True)
+        glossary = _load_active_glossary(cfg)
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            synced = sync_manual_edits(
+                store=store, tl_text_dir=cfg.tl_text_dir, glossary=glossary,
+                val_config=cfg.validation, newline_strip=cfg.newline_strip,
+                archive_dir=cfg.archive_dir, reviewed_files=files,
+                ack_warnings=bool(warnings), reviewed_warnings=warnings, ack_reason="Reviewed manual edits in Mimi",
+            )
+    print(f"Synced {synced['files_synced']} file(s). Still blocked: {synced['files_blocked']}.")
+    for field in ("blocked_reasons", "validation_errors"):
+        for detail in synced.get(field, ()):
+            print(f"  {detail}")
+    return synced
+
+
+def show_collect_result(cfg: MimiConfig, result: dict[str, Any], *, interactive: bool) -> dict[str, Any]:
+    """Keep the original collection receipt when retrying just the file delivery."""
+    collected = result.get("collected")
+    attempted = {}
+    while True:
+        _print_collect_result(result)
+        app = result.get("applied") or {}
+        if app.get("applied") and (app["files_planned"] or app.get("removed_files")):
+            print(f"Backup: {cfg.archive_dir / app['run_id']}  |  [3] Undo latest apply")
+        if (not interactive or app.get("outcome") != "blocked"
+                or (collected and not collected.get("dispatch_closed"))):
+            break
+        issues = app.get("blocked_destinations", {})
+        modified = {p: d["sha256"] for p, d in issues.items() if d["reason"] == "modified"}
+        can_sync = modified != attempted and bool(modified)
+        can_replace = bool(issues) and all(d["reason"] != "protected" for d in issues.values())
+        missing_only = all(d["reason"] == "missing" for d in issues.values())
+        if can_sync:
+            print("[S] Save valid edited files as approved human translations in Mimi. "
+                  "Skipped files stay intact. Undo cannot reverse this import.")
+        if can_replace:
+            if missing_only:
+                print("[M] Reconcile the listed missing paths from Mimi (Option 3 can undo).")
+            else:
+                print("[F] Back up and replace or remove ALL listed files as shown, including extra lines. "
+                      "Reconcile missing paths too. [3] restores the previous files.")
+        if not (can_sync or can_replace):
+            break
+        try:
+            choice = input("[Enter] Keep files and return | Choose action: ").strip().lower()
+        except EOFError:
+            break
+        if choice == "s" and can_sync:
+            attempted = modified
+            synced = _sync_reviewed_files(cfg, modified)
+            warnings = synced.get("warning_files")
+            if warnings and wizard.confirm("Accept the warnings shown and sync eligible files?"):
+                _sync_reviewed_files(cfg, warnings, warnings=set(synced["warning_fingerprints"]))
+        elif not can_replace or choice != ("m" if missing_only else "f"):
+            break
+        result = auto_collect_apply(
+            cfg, progress=ProgressReporter(), confirmed_destinations=issues,
+            force_overwrite_manual=choice == "f", reconcile_missing=choice in ("f", "m"),
+        )
+    return {**result, "collected": collected}
+
+
+def _print_collect_result(res: dict[str, Any]) -> None:
     if res.get("next_action"):
         print(res["next_action"])
     col = res.get("collected")
@@ -1938,21 +2034,123 @@ def _run_collect_ui(cfg: MimiConfig) -> None:
         if col.get("diagnostics"):
             for diag in col["diagnostics"][:5]:
                 print(f"  [!] {diag}")
-        if not col.get("dispatch_closed") and col.get("pending_packs"):
-            print(
-                f"  Active wave stays open ({len(col['pending_packs'])} pack(s) remaining). "
-                "Use 'mimi auto-collect-apply --finalize-partial' or Option 1 -> X to close early."
-            )
+        if col.get("dispatch_closed"):
+            print("Job closed. Collected translations are saved in Mimi.")
+        else:
+            print(f"Job open. {len(col.get('pending_packs') or [])} packs pending, "
+                  f"{col.get('held_count', 0)} text entries held. "
+                  "[1] Resume or close early with X. [2] Collect again.")
+            if col.get("cleanup_pending"):
+                print("Cleanup is pending. Retry [2] after releasing any locked files.")
+    drafts = (res.get("convergence") or {}).get("drafts") or {}
+    if drafts.get("scanned_drafts"):
+        print(f"Draft checks: {drafts['promoted']} ready, {drafts['kept_draft']} waiting for review, "
+              f"{drafts['hard_failed']} need correction.")
+    if drafts.get("kept_draft") or (col and col.get("soft_flags")):
+        print("Soft warnings mean English exists. Use [R] for remaining drafts after collection.")
     if app is not None:
+        if app["outcome"] == "blocked":
+            print("Apply paused. Check these game files:")
+            for path, issue in sorted(app["blocked_destinations"].items()):
+                action = issue.get("operation", "keep")
+                print(f"  [{issue['reason']}] {path} ({action})  {issue['detail']}")
+            return
         print(f"Exported {app['exported_entries']:,} | Auto-repaired {app['auto_repaired']:,} | "
               f"Isolated/Skipped {app['isolated_count']:,} ({app['outcome']})")
-        if app["applied"]:
+        if app["applied"] and not (app["files_planned"] or app.get("removed_files")):
+            print("No game files to update. No Undo run created.")
+        elif app["applied"]:
             print(f"Applied {app['files_planned']:,} files to {app['output_root']} (run {app['run_id']}).")
         else:
             for warning in app["warnings"][-3:]:
                 print(warning)
     else:
         print("Apply skipped due to collection errors. Resolve errors and retry.")
+
+
+def _draft_page(cfg: MimiConfig, after: str, *, reviewed=None):
+    """Rebuild the exact page under lock before accepting any operator decision."""
+    from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        wizard.guard_active_dispatch(cfg, output=True)
+        glossary = _load_active_glossary(cfg)
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            require_workspace_snapshot_profile(
+                store, expected_profile=GLOSSARY_PROFILE_V4, operation="approve",
+                expected_glossary_sha256=glossary.tree_sha256, require_snapshot=True,
+            )
+            pending = scan_pending_apply_manifests(
+                archive_dir=cfg.archive_dir, store=store, tl_root=cfg.priconne_tl_root,
+                tl_text_dir=cfg.tl_text_dir,
+            )
+            if pending:
+                raise InterruptedApplyError(pending)
+            excluded = isolated_entries(store.conn)
+            rows = store.conn.execute("""
+                SELECT e.*, t.en_text, t.origin, t.validation_json
+                FROM entries e JOIN translations t ON t.entry_id=e.entry_id
+                WHERE e.presence_status='ACTIVE' AND t.source_sha256=e.source_sha256
+                  AND t.status='DRAFT' AND t.origin NOT IN ('human', 'mimi_repair')
+                  AND TRIM(t.en_text)<>'' AND e.entry_id>?
+                ORDER BY e.entry_id
+            """, (after,))
+            engine = GlossaryPlaceholderEngine(glossary.rule_view_data)
+            page = []
+            for raw in rows:
+                row = dict(raw)
+                if row["entry_id"] in excluded:
+                    continue
+                previous = json.loads(row["validation_json"] or "{}")
+                check = validate_translation(
+                    entry=row, en_text=row["en_text"], glossary=glossary, engine=engine,
+                    store=store, val_config=cfg.validation, newline_strip=cfg.newline_strip,
+                    expected_source_sha=row["source_sha256"], v4_flags=previous.get("v4_flags"),
+                )
+                findings = [f"{v.code}: {v.message}" for v in check.errors + check.soft_flags + check.warnings]
+                page.append((row, check.ok, findings))
+                if len(page) == 10:
+                    break
+            if reviewed is None:
+                return glossary.tree_sha256, page
+            ids = [row["entry_id"] for row, ok, _ in page if ok]
+            if reviewed != (glossary.tree_sha256, page) or not ids:
+                raise ValueError("Drafts or checks changed. Press R to review again.")
+            return approve_translations(
+                store=store, entry_ids=ids, include_draft=True, ack_warnings=True,
+                ack_reason="Reviewed draft in Mimi launcher", glossary=glossary,
+                val_config=cfg.validation, newline_strip=cfg.newline_strip,
+            )
+
+
+def _review_drafts_ui(cfg: MimiConfig) -> None:
+    after = ""
+    approved = 0
+    while True:
+        reviewed = _draft_page(cfg, after)
+        _, page = reviewed
+        if not page:
+            print("No more eligible drafts. [5] Recheck isolated entries. [6] Audit protected text.")
+            break
+        for row, ok, findings in page:
+            label = "Review" if ok else "Cannot approve - needs correction"
+            print(f"\n{label}  {row['entry_id']}  {row['decoded_jp']} -> {row['en_text']}")
+            for message in findings:
+                print(f"  {message}")
+        count = sum(ok for _, ok, _ in page)
+        if count:
+            print(f"[A] Approve all {count} eligible translations shown and accept their warnings")
+        choice = input("[N] Skip page  [Enter] Finish review: ").strip().lower()
+        if choice == "a" and count:
+            result = _draft_page(cfg, after, reviewed=reviewed)
+            approved += result["approved"]
+            for detail in result["blocked_details"]:
+                print(f"  {detail['entry_id']} skipped: {', '.join(detail['reasons'])}")
+        elif choice != "n":
+            break
+        after = page[-1][0]["entry_id"]
+    if approved and wizard.confirm(f"{approved} approved. Apply to game now?"):
+        _run_collect_ui(cfg)
 
 
 def _refresh_launcher_summary(cfg: MimiConfig, prev: dict[str, Any]) -> dict[str, Any]:
@@ -2033,7 +2231,7 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                 f"\n[!] Detected {len(pending)} interrupted apply manifest(s) "
                 f"(latest: {pending[0].get('run_id')})."
             )
-            ans = input("Recover interrupted apply now (`mimi undo --recover`)? [Y/n]: ").strip().lower()
+            ans = input("Recover interrupted apply now? [Y/n]: ").strip().lower()
             if ans in ("", "y"):
                 with lock(manifest.operation_lock(cfg)), WorkspaceStore(cfg.workspace_db_path) as store:
                     rec = recover_interrupted_apply(
@@ -2042,17 +2240,24 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                     )
                 print(f"Recovered run {rec.get('run_id', '?')}.")
 
+        choice = None
         while True:
-            with open_workspace_readonly(cfg.workspace_db_path) as conn:
-                sync_info["open_isolations"] = conn.execute(
-                    "SELECT count(*) FROM isolation_ledger WHERE state='OPEN'"
-                ).fetchone()[0] if ledger_available(conn) else 0
+            if choice is not None:
+                try:
+                    if choice == "4":
+                        sync_info = auto_sync(cfg, check_kyouka=False, progress=prog)
+                    else:
+                        sync_info = _refresh_launcher_summary(cfg, sync_info)
+                except Exception as exc:
+                    print(f"\n[WARN] Status may be stale. Refresh failed: {exc}")
             _print_banner(sync_info, dashboard_url=dashboard_url)
             try:
-                choice = input("Select [0-6]: ").strip()
+                choice = input("Select [0-6/R] or Enter to refresh: ").strip().lower()
             except EOFError:
                 return 0
 
+            if not choice:
+                continue
             if choice == "0":
                 return 0
 
@@ -2060,8 +2265,9 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                 if choice == "6":
                     from mimi.repair.service import menu
                     menu(cfg)
-                    continue
-                if choice == "1":
+                elif choice == "r":
+                    _review_drafts_ui(cfg)
+                elif choice == "1":
                     active = _active_dispatch_summary(cfg)
                     if active is not None:
                         _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
@@ -2135,14 +2341,16 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                                 f"\nLatest active run: {latest['run_id']} "
                                 f"({latest['files_written']} files written, {latest['created_at']})"
                             )
-                            ans = input("Undo this apply run? [y/N]: ").strip().lower()
-                            if ans == "y":
-                                u_res = undo_run(
-                                    store=store,
-                                    tl_text_dir=cfg.tl_text_dir,
-                                    run_id=None,
-                                    archive_dir=cfg.archive_dir,
-                                )
+                            if wizard.confirm("Undo this apply run?"):
+                                with lock(manifest.operation_lock(cfg)):
+                                    wizard.guard_active_dispatch(cfg)
+                                    u_res = undo_run(
+                                        store=store,
+                                        tl_text_dir=cfg.tl_text_dir,
+                                        run_id=latest["run_id"],
+                                        repair_skill_path=skill_state_path(cfg),
+                                        archive_dir=cfg.archive_dir,
+                                    )
                                 print(f"Undone run {u_res.get('run_id', latest['run_id'])}.")
                 elif choice == "4":
                     reset_res = reset.run_reset_menu(cfg)
@@ -2165,9 +2373,12 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
 
                     active = _active_dispatch_summary(cfg)
                     if active is not None:
-                        print(f"\nActive job {active['run_id']} ({active['mode']}) must be closed before retrying isolated entries.")
-                        _handle_active_resume(cfg, active, dashboard_url=dashboard_url)
-                        continue
+                        print(f"\nJob {active['run_id']} is still open. Finish collection before starting a retry.")
+                        if input("[C] Collect now  [Enter] Back: ").strip().lower() != "c":
+                            continue
+                        _run_collect_ui(cfg)
+                        if _active_dispatch_summary(cfg) is not None:
+                            continue
                     s0 = recover_open_isolations_stage0(cfg, dry_run=False)
                     recovered_total = (
                         int(s0.get("stage0_recovered", 0))
@@ -2175,22 +2386,19 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                         + int(s0.get("auto_resolved", 0))
                     )
                     if recovered_total:
-                        print(
-                            f"\nZero-token recovery resolved {recovered_total:,} isolation case(s) "
-                            f"(stage0={s0.get('stage0_recovered', 0)}, "
-                            f"stage1={s0.get('stage1_repaired', 0)}, "
-                            f"auto={s0.get('auto_resolved', 0)})."
-                        )
+                        print(f"\nRecovered {recovered_total:,} entries locally. No new translation needed.")
+                    if s0.get("routed_review"):
+                        print(f"{s0['routed_review']:,} need manual review. [6] Audit the affected text.")
                     rem_total = int(s0.get("remaining_ordinary", 0)) + int(s0.get("remaining_skills", 0))
                     if s0.get("export_blocked"):
-                        print(f"{s0['export_blocked']:,} export cases still blocked after validation.")
+                        print(f"{s0['export_blocked']:,} still fail export checks. [6] Inspect with a full audit.")
                     if rem_total == 0:
                         if recovered_total:
                             ans_apply = input("Apply recovered translations to 0_MasterDB/ now? [Y/n]: ").strip().lower()
                             if ans_apply in ("", "y"):
                                 _run_collect_ui(cfg)
                         else:
-                            print("\nNo isolated entries eligible for worker retry.")
+                            print("\nNo isolated entries need a worker retry.")
                         continue
                     print(f"\n{rem_total:,} isolated target(s) still require worker retry. Select worker mode:")
                     print("  1. Agent   (local worker folder inside workspace)")
@@ -2209,12 +2417,8 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                         progress=prog,
                     )
                     if not r_res.get("job_created"):
-                        print(
-                            f"\nNo retry job needed (auto_resolved={r_res.get('auto_resolved', 0)}, "
-                            f"stage0={r_res.get('stage0_recovered', 0)}, "
-                            f"stage1={r_res.get('stage1_repaired', 0)}, "
-                            f"routed_review={r_res.get('routed_review', 0)})."
-                        )
+                        print(f"\nNo retry job needed. {r_res.get('routed_review', 0)} need manual review. "
+                              "[2] Apply ready translations.")
                     else:
                         print(
                             f"\nRetry job ready: {r_res['dispatch_id']} ({r_res['mode']}, "
@@ -2229,19 +2433,11 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                         for w in r_res.get("warnings", ()):
                             print(f"  [!] {w}")
                 else:
-                    print("Invalid choice. Enter 0, 1, 2, 3, 4, or 5.")
+                    print("Invalid choice. Choose 0 through 6 or R. Enter refreshes the menu.")
                     continue
             except Exception as exc:
                 print(f"\n[ERROR] {exc}")
 
-            # Refresh lightweight read-only summary before redrawing menu (only re-sync fully after reset)
-            try:
-                if choice == "4":
-                    sync_info = auto_sync(cfg, check_kyouka=False, progress=prog)
-                else:
-                    sync_info = _refresh_launcher_summary(cfg, sync_info)
-            except Exception as exc:
-                print(f"\n[WARN] Status refresh failed: {exc}")
     except KeyboardInterrupt:
         print("\nExiting Mimi launcher.")
         return 0

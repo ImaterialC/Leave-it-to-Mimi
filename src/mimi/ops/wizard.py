@@ -70,7 +70,7 @@ def register(subs):
 def guard_active_dispatch(cfg, *, output=False):
     pointer = manifest.get_pointer(cfg)
     if pointer.get("active"):
-        raise ValueError("An active dispatch reserves its workpacks. Collect or close it first.")
+        raise ValueError("An active dispatch reserves its workpacks. Use [2] to collect or [1] to resume or close it.")
     if output and pointer.get("synthetic_workspace"):
         raise ValueError("Use a separate workspace for production staging and export.")
 

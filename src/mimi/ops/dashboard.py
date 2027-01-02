@@ -114,11 +114,12 @@ const formatRunLine=(runId,mode,profile,state,checked,lanes)=>{
 };
 const formatTotalsLine=(received,total,review)=>
   received+"/"+total+" packs collected · "+review.drafts+" drafts · "+
-  review.soft_flags+" soft warnings · "+review.hard_flags+" hard flags · "+review.approved+" reviewed or approved";
+  review.soft_flags+" soft warnings · "+review.hard_flags+" hard flags · "+review.approved+" reviewed or approved"+
+  (review.drafts?" · [2] Recheck drafts, then [R] review in mimi.bat. Warnings alone need no new translation.":"");
 function renderIsolation(review={}) {
   document.querySelector("#isolated").textContent="Isolated "+(review.isolated||0);
   document.querySelector("#open-isolations").textContent="Open Isolations "+(review.open_isolations||0);
-  document.querySelector("#retry-hint").textContent=review.open_isolations>0?"Run Option 5 or: mimi retry-isolated":"";
+  document.querySelector("#retry-hint").textContent=review.open_isolations>0?"[5] Check isolated entries locally before retrying translation.":"";
 }
 const formatHealthBanner=(checked,hs,elapsedMs,suffix)=>
   "Health ("+checked+(typeof elapsedMs==="number"?" · "+elapsedMs+"ms":"")+"): "+
@@ -360,7 +361,7 @@ if(!view.run){
     const wDet=renderPromptDetails([{label:"Prompt",text:worker.prompt}],card);
     if(wDet)wPromptNodes.push(wDet);
     if(worker.health==="collected"){for(const pn of wPromptNodes)pn.classList.add("hidden");}
-    el("small",view.mode==="agent"?"Next: finished workers auto-run Collect & Apply incrementally (or click Option 2 in mimi.bat anytime to apply completed packs while keeping w01 open).":"Next: when the worker finishes, click Option 2 (Collect & Apply to Game) in mimi.bat.",card);
+    el("small","In mimi.bat press [2] to collect finished packs and apply. Unfinished work stays open.",card);
     const fItem={node:card,status:worker.health||"healthy",searchText:searchParts.join(" ").toLowerCase()};
     filterable.push(fItem);
     workerRefs[worker.id]={card,baseCls:"",healthBadge:wHealthBadge,overlapBadge:wOverlapBadge,statusEl:evidence,issuesEl:wIssuesEl,countsEl:wCountsEl,promptNodes:wPromptNodes,meta:worker,filterItem:fItem};

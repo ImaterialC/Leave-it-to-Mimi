@@ -1001,7 +1001,8 @@ def _apply_undo_db_updates(
         if item.get("was_managed", True) is False:
             conn.execute("DELETE FROM managed_files WHERE rel_path = ?", (str(item["rel_path"]),))
             continue
-        prev_sha = str(item.get("prev_sha256", ""))
+        # A forced apply backs up edited bytes. Undo must still recognize them as edits.
+        prev_sha = str(item.get("prev_managed_sha256") or item.get("prev_sha256", ""))
         if prev_sha:
             conn.execute(
                 """
@@ -1023,7 +1024,7 @@ def _apply_undo_db_updates(
                 ),
             )
     for item in manifest.get("removed_managed_files", []):
-        prev_sha = str(item.get("prev_sha256", ""))
+        prev_sha = str(item.get("prev_managed_sha256") or item.get("prev_sha256", ""))
         if prev_sha:
             conn.execute(
                 """

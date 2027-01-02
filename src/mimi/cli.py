@@ -44,6 +44,7 @@ from mimi.ops.auto_flow import (
     auto_sync,
     reconcile_drafts,
     run_launcher,
+    show_collect_result,
 )
 from mimi.ops.health import DashboardHealthServer, inspect_dispatch_health
 from mimi.ops.manifest import operation_lock
@@ -568,6 +569,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Recover partial/held entries and close an open multi-worker or hybrid wave",
     )
     p_aca.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite modified managed destinations with the normal apply backup",
+    )
+    p_aca.add_argument(
         "--reconcile-missing",
         action="store_true",
         help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
@@ -818,15 +824,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 lane=args.lane,
                 finalize_partial=bool(args.finalize_partial),
                 reconcile_missing=args.reconcile_missing,
+                force_overwrite_manual=args.force,
                 progress=prog,
             )
-            _emit(res, as_json=args.as_json)
-            if res.get("next_action") and not args.as_json:
-                print(res["next_action"])
+            if args.as_json:
+                _emit(res, as_json=True)
+            else:
+                res = show_collect_result(cfg, res, interactive=sys.stdin.isatty() and sys.stdout.isatty())
             app = res.get("applied") or {}
-            if app and not args.as_json:
-                print(f"Exported {app['exported_entries']} | Auto-repaired {app['auto_repaired']} | "
-                      f"Isolated/Skipped {app['isolated_count']}")
             if app.get("outcome") == "blocked":
                 return 5
             col = res.get("collected")

@@ -242,7 +242,7 @@ def _write_db(store, view, rid, now, candidates, answers, accepted, outputs, add
     return changes
 
 
-def apply(cfg, glossary, code, number, *, preview=False):
+def apply(cfg, glossary, code, number, *, preview=False, expected_preview=None):
     directory, items, baseline = wave_data(cfg, code, number)
     answers = decisions(directory, number, items)
     review_sha = digest([code, number, answers])
@@ -277,6 +277,8 @@ def apply(cfg, glossary, code, number, *, preview=False):
         outputs, added = _overlay(view, candidates, accepted)
         result["delta"] = _delta(view, outputs, candidates, accepted, answers)
         result["files"] = {k: sha(v) for k, v in outputs.items()}
+        if expected_preview is not None and dict(result, preview=True) != expected_preview:
+            raise ValueError("The review or file changes differ from the preview. Preview this group again.")
         if preview:
             _atomic_write_json(directory / f"preview-{number}.json", result)
             return result
