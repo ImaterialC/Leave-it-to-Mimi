@@ -38,9 +38,12 @@ from mimi.workpack.materialize import (
     ALL_DETERMINISTIC_ORIGINS,
     MaterializationContext,
     align_glossary_v4_exact,
+    apply_shared_translations,
     materialize_literals,
     materialize_v4_shadow_names,
     materialize_v4_unit_names,
+    rejected_generated,
+    shared_translations,
 )
 from mimi.workpack.splitter import split_workpacks
 from mimi.xuat.archiver import (
@@ -65,7 +68,7 @@ from .capacity import (
     partition_even_workers,
     partition_nested_hybrid,
 )
-from .isolation import ledger_available
+from .isolation import isolated_entries, ledger_available
 from .protocol import lock
 
 GITHUB_SAFE_MAX_PACKS = github.SHARD_MAX_PACKS
@@ -1472,7 +1475,7 @@ def _reconcile_drafts_unlocked(
         FROM entries e
         JOIN translations t ON t.entry_id = e.entry_id
         WHERE e.presence_status = 'ACTIVE'
-          AND t.status = 'DRAFT'
+          AND t.status = 'DRAFT' AND t.origin NOT IN ('human', 'mimi_repair')
           AND t.source_sha256 = e.source_sha256
           AND TRIM(COALESCE(t.en_text, '')) != ''
         ORDER BY e.source_table, e.field_path, e.entry_id
@@ -1620,7 +1623,9 @@ def _reconcile_drafts_unlocked(
                         SET state='RESOLVED', resolved_at=?, updated_at=?,
                             reserved_dispatch_id=NULL, resolution_note='Reconciled clean draft'
                         WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
-                          AND state='OPEN'
+                          AND state='OPEN' AND dispatch_id!='export'
+                          AND reason_code NOT IN ('CONFLICT_UNRESOLVABLE','INVALID_ENEMY_SLOT',
+                                                  'ENEMY_LITERAL_COLLISION','CODEC_ROUNDTRIP_FAIL')
                         """,
                         (now, now, eid, sha),
                     )
@@ -1702,6 +1707,10 @@ def _converge_zero_token_unlocked(
     # Stage 5: Materialize deterministic derived literals
     with prog.stage("Materializing deterministic literals"):
         literals = materialize_literals(store, snapshot_id=snapshot_id, ctx=ctx)
+        excluded = isolated_entries(store.conn) | rejected_generated(ctx)
+        updates = dict(shared_translations(store, ctx, glossary, ctx.by_id, excluded, cfg.validation))
+        with store.transaction():
+            apply_shared_translations(store, updates, ctx.data_version)
     del ctx
 
     return {
@@ -1710,6 +1719,7 @@ def _converge_zero_token_unlocked(
         "names": mat.to_dict(),
         "shadows": shadow.to_dict(),
         "isolations": iso_res,
+        "shared_translations": len(updates),
         "literals": literals.to_dict(),
     }
 
@@ -1796,7 +1806,7 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
     pat_cov = int(ord_info.get("pattern_covered") or 0)
     pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
     print(
-        f"  Mimi Progress :  {total_done:,} done{pat_suffix}  |  {total_pending:,} pending  "
+        f"  DB Progress   :  {total_done:,} translated{pat_suffix}  |  {total_pending:,} pending  "
         f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
     )
     literals = sync_info.get("materialization", {}).get("literals")
@@ -1822,6 +1832,7 @@ def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None
             f"{int(sk_info.get('held', 0)):,} held skills"
         )
     open_iso = int(sync_info.get("open_isolations") or ord_info.get("open_isolations") or 0)
+    print("  Export coverage is measured separately by export and audit-boss-coverage.")
     if open_iso:
         print(f"  Open Isolations: {open_iso:,} (run Option 5 or 'mimi retry-isolated')")
     if ord_info.get("manual_review_deferred"):
@@ -2171,13 +2182,15 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                             f"auto={s0.get('auto_resolved', 0)})."
                         )
                     rem_total = int(s0.get("remaining_ordinary", 0)) + int(s0.get("remaining_skills", 0))
+                    if s0.get("export_blocked"):
+                        print(f"{s0['export_blocked']:,} export cases still blocked after validation.")
                     if rem_total == 0:
                         if recovered_total:
                             ans_apply = input("Apply recovered translations to 0_MasterDB/ now? [Y/n]: ").strip().lower()
                             if ans_apply in ("", "y"):
                                 _run_collect_ui(cfg)
                         else:
-                            print("\nNo open isolated entries need retry.")
+                            print("\nNo isolated entries eligible for worker retry.")
                         continue
                     print(f"\n{rem_total:,} isolated target(s) still require worker retry. Select worker mode:")
                     print("  1. Agent   (local worker folder inside workspace)")

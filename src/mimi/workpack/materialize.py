@@ -329,9 +329,25 @@ class MaterializationContext:
             key = row["key_collapsed_sha"] or compute_four_forms(jp).trimmed_collapsed_sha
             row["key_collapsed_sha"] = key
             row["export_key"] = effective_ksha(row, self.nl)
-            if table == "skill_data" and field == "description" and "{0}" in jp:
-                for digit in "１２３４":
-                    self.expanded.add(compute_four_forms(jp.replace("{0}", digit)).trimmed_collapsed_sha)
+            if table == "skill_data" and field == "description" and ("{0}" in jp or "{disp_order" in jp):
+                from mimi.xuat.boss_desc import parse_boss_context
+                from mimi.xuat.exporter import _DISPLAY_ORDER, expand_enemy_skill_slot_placeholders
+
+                expanded_keys: list[str] = []
+                slots = parse_boss_context(row["context_json"]).get("enemy_skill_slots")
+                if isinstance(slots, list) and slots:
+                    pairs, errors = expand_enemy_skill_slot_placeholders(jp, None, slots)
+                    if not errors:
+                        expanded_keys = [k for k, _ in pairs]
+                if not expanded_keys:
+                    prefix = _DISPLAY_ORDER.match(jp)
+                    stripped = jp.removeprefix(prefix[0]) if prefix else jp
+                    variants = [jp, stripped] if stripped != jp else [jp]
+                    if "{0}" in jp:
+                        expanded_keys = [v.replace("{0}", digit) for v in variants for digit in "１２３４"]
+                    elif stripped != jp:
+                        expanded_keys = variants
+                self.expanded.update(compute_four_forms(k).trimmed_collapsed_sha for k in expanded_keys)
             self.by_id[eid] = row
             self.by_ksha[key].append(row)
             self.by_export[row["export_key"]].append(row)
@@ -594,18 +610,6 @@ def _apply(store, snapshot_id, ctx, origin, candidates):
                 origin=origin, origin_ref=ref, validation={"ok": status == "REVIEWED", "source": origin},
                 now_iso=now, commit=False,
             )
-            if origin == V4_DETERMINISTIC_ORIGIN and status == "REVIEWED":
-                conn.execute(
-                    """
-                    UPDATE isolation_ledger
-                    SET state='RESOLVED', resolved_at=?, updated_at=?,
-                        reserved_dispatch_id=NULL, resolution_note='Materialized canonical v4 unit name'
-                    WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
-                      AND state IN ('OPEN', 'REVIEW', 'RESERVED')
-                      AND reason_code='CONFLICT_UNRESOLVABLE'
-                    """,
-                    (now, now, eid, row["source_sha256"]),
-                )
             row.update(tl_status=status, tl_origin=origin, tl_origin_ref=ref,
                        tl_source_sha256=row["source_sha256"], en_text=en)
     result.deferred_manual_review_keys = len(manual)
@@ -888,6 +892,67 @@ def rejected_generated(ctx):
                          or row["tl_origin_ref"] in ("literal:v1", decision.reference))):
                 rejected.discard(row["entry_id"])
     return rejected
+
+
+def shared_translations(store, ctx, glossary, targets, excluded, val_config=None):
+    """Find clean donors across the snapshot before any category or wave slicing."""
+    from mimi.config import ValidationConfig
+    from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+    from mimi.workpack.validator import validate_translation
+
+    if ctx.snapshot is None or glossary is None:
+        return
+    rule_data = getattr(glossary, "rule_view_data", None)
+    if not isinstance(rule_data, dict) or not rule_data or (
+        rule_data.keys() == {"entries"} and not rule_data["entries"]
+    ):
+        return
+    engine = None
+    val_config = val_config or ValidationConfig()
+    cache = {}
+    for eid in targets:
+        row = ctx.by_id[eid]
+        mode = row["export_mode"]
+        if (mode not in ("literal", "template_regex") or row["tl_status"] not in (None, "UNTRANSLATED")
+                or row["en_text"] or ctx.protected(row) or eid in excluded
+                or row["source_table"] == "skill_action" or len(ctx.by_export[row["export_key"]]) < 2):
+            continue
+        key = mode, row["export_key"], row["decoded_jp"] if mode == "template_regex" else ""
+        if key not in cache:
+            group = [r for r in ctx.by_export[key[1]] if r["export_mode"] == mode
+                     and (mode == "literal" or r["decoded_jp"] == key[2])]
+            rules = summarize_v4_key_name_constraints(group, ctx.meta)
+            values = {r["en_text"] for r in group if _accepted(r)}
+            cache[key] = None
+            if (len(values) == 1 and not rules.manual_review_entry_ids and not rules.reserved_candidates
+                    and all(r["entry_id"] not in excluded and r["last_snapshot_id"] == ctx.snapshot.snapshot_id
+                            and not ctx.is_preserved(r["source_table"], r["field_path"])
+                            and (not r["en_text"] or (_accepted(r) and r["tl_origin"] not in ("seed", "", None)))
+                            for r in group)):
+                cache[key] = values.pop()
+        winner = cache[key]
+        if not winner:
+            continue
+        if engine is None:
+            engine = GlossaryPlaceholderEngine(rule_data)
+        result = validate_translation(
+            entry=row, en_text=winner, glossary=glossary, val_config=val_config, newline_strip=ctx.nl,
+            store=store, engine=engine, expected_source_sha=row["source_sha256"], ack_warnings=False,
+        )
+        if result.ok and not result.soft_flags:
+            yield eid, dict(entry_id=eid, source_sha256=row["source_sha256"], en_text=winner,
+                            status="REVIEWED", origin="shared_key_sync", origin_ref=row["export_key"],
+                            validation=result.to_dict())
+
+
+def apply_shared_translations(store, updates, data_version):
+    if not updates:
+        return
+    if store.conn.execute("PRAGMA data_version").fetchone()[0] != data_version:
+        raise ValueError("Workspace changed during shared translation validation")
+    for eid, update in updates.items():
+        delete_warning_ack(store.conn, eid)
+        store.upsert_translation(**update, commit=False)
 
 
 def materialize_literals(

@@ -318,6 +318,11 @@ def _passes_parity_guard(original: str, formatted: str) -> bool:
     return True
 
 
+def canonical_skill_bullets(text: str) -> str:
+    """Compare formatted ability lists without optional terminal sentence stops."""
+    return re.sub(r"(?m)^(► [^\n]+[a-zA-Z])\.$", r"\1", text)
+
+
 def format_boss_description_en(en_text: str) -> str:
     """Preserve legacy whole translations verbatim on a failed format."""
     return format_boss_description_checked(en_text) or en_text

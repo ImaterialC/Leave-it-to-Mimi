@@ -130,6 +130,9 @@ def audit_boss_coverage(
     over_limit_en: list[dict[str, Any]] = []
     measurements = []
     expanded_keys = set()
+    required_literals = set()
+    modular_sources = defaultdict(list)
+    linked_templates = set()
 
     if ro_conn is not None:
         rows = ro_conn.execute(
@@ -158,6 +161,11 @@ def audit_boss_coverage(
             )
             ctx = parse_boss_context(r["context_json"])
 
+            if tbl == "skill_data" and fld == "description" and "【スキル{0}】" in jp:
+                modular_sources[ksha].append(str(r["record_key"]))
+                if ctx.get("is_enemy_only_skill") is True:
+                    linked_templates.add(ksha)
+
             bucket_name = ""
             pairs = [(jp, en)]
             if tbl == "unit_enemy_data" and fld == "comment":
@@ -166,10 +174,10 @@ def audit_boss_coverage(
                 bucket_name = "enemy_comment_override.comment"
             elif tbl == "skill_data" and fld == "description" and ctx.get("is_enemy_only_skill") is True:
                 bucket_name = "enemy_only.skill_data.description"
-                if "{0}" in jp:
+                if "{0}" in jp or "{disp_order" in jp:
                     raw_slots = ctx.get("enemy_skill_slots") or []
                     pairs, warns = expand_enemy_skill_slot_placeholders(
-                        jp, en if is_tl else jp, raw_slots if isinstance(raw_slots, list) else []
+                        jp, en if is_tl else None, raw_slots if isinstance(raw_slots, list) else []
                     )
                     if warns:
                         enemy_skill_unmapped_templates.append(str(r["record_key"]))
@@ -197,6 +205,7 @@ def audit_boss_coverage(
             if bucket_name in ("unit_enemy_data.comment", "enemy_comment_override.comment",
                                "enemy_only.skill_data.description"):
                 for source, target in pairs:
+                    required_literals.add(source)
                     size = boss_lengths(source, format_boss_description_en(target) if is_tl else "", max_chars)
                     if fld == "comment":
                         max_jp_len = max(max_jp_len, size.jp_utf16)
@@ -210,8 +219,19 @@ def audit_boss_coverage(
                     if size.en_utf16 > max_chars:
                         over_limit_en.append(dict(detail, length=size.en_utf16))
 
+    for key, records in modular_sources.items():
+        if key not in linked_templates:
+            enemy_skill_unmapped_templates.extend(records)
+
     # Managed Enemies.txt vs unmanaged legacy BossDesc / MobsRegex / ShadowRegex
     managed_enemies_inv = _parse_xuat_file_inventory(tl_text_dir / ENEMIES_REL_PATH)
+    actual = managed_enemies_inv["literals"]
+    actual_forms = {compute_four_forms(k).trimmed_collapsed_sha for k in actual}
+    unmatched = required_literals - actual.keys()
+    missing = sorted(k for k in unmatched if compute_four_forms(k).trimmed_collapsed_sha not in actual_forms)
+    raw_templates = sorted(k for k, values in actual.items()
+                           if "{0}" in k or any("{0}" in value for value in values))
+    literal_errors = any(managed_enemies_inv[k] for k in ("regex_rules", "malformed_lines", "duplicate_conflicts"))
     bossdesc_inv = _parse_xuat_file_inventory(tl_text_dir / "Enemy" / "BossDesc.txt")
     mobs_regex_inv = _parse_xuat_file_inventory(tl_text_dir / "Enemy" / "MobsRegex.txt")
     shadow_regex_inv = _parse_xuat_file_inventory(tl_text_dir / "Enemy" / "ShadowRegex.txt")
@@ -286,11 +306,17 @@ def audit_boss_coverage(
         "enemies_vs_bossdesc_shared_keys": len(shared_keys),
         "enemies_vs_bossdesc_conflicts_count": len(cross_file_conflicts),
         "enemies_vs_bossdesc_conflicts_sample": cross_file_conflicts[:50],
+        "enemy_whitespace_alias_count": len(unmatched) - len(missing),
+        "missing_enemy_literal_count": len(missing),
+        "missing_enemy_literal_sample": missing[:50],
+        "raw_enemy_template_count": len(raw_templates),
+        "raw_enemy_template_sample": raw_templates[:50],
         "regex_retirement_ready": bool(
             ro_conn is not None
             and coverage_summary.get("unit_enemy_data.comment", {}).get("unique_pending", 0) == 0
             and coverage_summary.get("enemy_comment_override.comment", {}).get("unique_pending", 0) == 0
             and coverage_summary.get("enemy_only.skill_data.description", {}).get("unique_pending", 0) == 0
+            and managed_enemies_inv["exists"] and not (missing or raw_templates or literal_errors)
             and not untranslated_shadows
             and not enemy_skill_unmapped_templates
             and not over_limit_jp
@@ -308,6 +334,10 @@ def write_boss_coverage_reports(report: dict[str, Any], reports_dir: Path) -> tu
         "# Boss Description & Enemy Literal Coverage Audit",
         "",
         f"- **Workspace DB loaded:** `{report['workspace_db_loaded']}`",
+        f"- **Enemy keys matched through whitespace aliases** {report['enemy_whitespace_alias_count']}",
+        f"- **Unmapped enemy templates** {len(report['enemy_skill_unmapped_templates'])}",
+        f"- **Missing enemy literals:** {report['missing_enemy_literal_count']}",
+        f"- **Raw enemy templates:** {report['raw_enemy_template_count']}",
         f"- **Regex retirement ready (literal gate only; live Observe still required):** `{report['regex_retirement_ready']}`",
         f"- **MaxCharactersPerTranslation:** `{report['max_chars_per_translation']}` "
         f"(comment UTF-16 max JP={report['max_boss_comment_jp_chars']}, EN={report['max_boss_comment_en_chars']})",
