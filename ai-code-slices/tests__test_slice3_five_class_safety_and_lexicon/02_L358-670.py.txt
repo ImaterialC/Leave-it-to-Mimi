@@ -1,0 +1,313 @@
+def test_failed_base_and_unit_rule_stay_in_batch(store):
+    # Derivative-of-derivative: the base 'プリン（欠片）' is itself a literal
+    # rule hit, so no direct base exists in the batch and nothing may defer.
+    _entry(store, "frag", "item_data", "item_name", "プリン（欠片）")
+    _entry(store, "frag2", "item_data", "item_name", "プリン（欠片）（欠片）")
+    # Unit-sourced rules resolve through v4 names, never through dispatch deferral.
+    _entry(store, "mem", "item_data", "item_name", "プリンのメモリーピース")
+    store.conn.commit()
+    ctx = MaterializationContext(store)
+    batches = [{"packed_entries": [
+        _batch_item("frag", "item_data", "item_name", "frag", "プリン（欠片）"),
+        _batch_item("frag2", "item_data", "item_name", "frag2", "プリン（欠片）（欠片）"),
+        _batch_item("mem", "item_data", "item_name", "mem", "プリンのメモリーピース"),
+    ]}]
+    rows = list(ctx.by_id.values())
+    assert _defer_derivatives(batches, rows, owners=ctx) == 0
+    assert {e["entry_id"] for e in batches[0]["packed_entries"]} == {"frag", "frag2", "mem"}
+
+
+def _defer_ctx(store):
+    store.conn.commit()
+    return MaterializationContext(store)
+
+
+def _defer_batch(*items):
+    return {"packed_entries": [
+        _batch_item(eid, table, field, eid, jp, links=links)
+        for eid, table, field, jp, links in items
+    ]}
+
+
+def test_dispatch_defers_regardless_of_owner_order(store):
+    _fragment_setup(store)
+    ctx = _defer_ctx(store)
+    rows = list(ctx.by_id.values())
+    for order in (("base", "derived"), ("derived", "base")):
+        jp = {"base": "プリン", "derived": "プリン（欠片）"}
+        batches = [_defer_batch(*[
+            (eid, "item_data", "item_name", jp[eid], None) for eid in order
+        ])]
+        assert _defer_derivatives(batches, rows, owners=ctx) == 1
+        assert [e["entry_id"] for e in batches[0]["packed_entries"]] == ["base"]
+
+
+def test_dispatch_filtered_batch_keeps_derivative(store):
+    _fragment_setup(store)
+    ctx = _defer_ctx(store)
+    rows = list(ctx.by_id.values())
+    batches = [_defer_batch(("derived", "item_data", "item_name", "プリン（欠片）", None))]
+    assert _defer_derivatives(batches, rows, owners=ctx) == 0
+    assert [e["entry_id"] for e in batches[0]["packed_entries"]] == ["derived"]
+
+
+def test_dispatch_preserved_peer_blocks_deferral(store):
+    _fragment_setup(store)
+    _entry(store, "equip", "equipment_data", "equipment_name", "プリン（欠片）")
+    _translation(store, "equip", "プリン（欠片）", "Custom Wording", "worker_test")
+    ctx = _defer_ctx(store)
+    rows = list(ctx.by_id.values())
+    links = [{"entry_id": "derived"}, {"entry_id": "equip"}]
+    batches = [_defer_batch(
+        ("base", "item_data", "item_name", "プリン", None),
+        ("derived", "item_data", "item_name", "プリン（欠片）", links),
+    )]
+    assert _defer_derivatives(batches, rows, owners=ctx) == 0
+    assert {e["entry_id"] for e in batches[0]["packed_entries"]} == {"base", "derived"}
+
+
+def test_dispatch_foreign_field_owner_blocks_deferral(store):
+    _fragment_setup(store)
+    _entry(store, "equip", "equipment_data", "equipment_name", "プリン（欠片）")
+    ctx = _defer_ctx(store)
+    rows = list(ctx.by_id.values())
+    links = [{"entry_id": "derived"}, {"entry_id": "equip"}]
+    batches = [_defer_batch(
+        ("base", "item_data", "item_name", "プリン", None),
+        ("derived", "item_data", "item_name", "プリン（欠片）", links),
+    )]
+    assert _defer_derivatives(batches, rows, owners=ctx) == 0
+
+
+def test_dispatch_malformed_metadata_peer_blocks_deferral(store):
+    _fragment_setup(store)
+    _entry(store, "equip", "equipment_data", "equipment_name", "プリン（欠片）",
+           context={"glossary_v4_name": "broken"})
+    ctx = _defer_ctx(store)
+    rows = list(ctx.by_id.values())
+    links = [{"entry_id": "derived"}, {"entry_id": "equip"}]
+    batches = [_defer_batch(
+        ("base", "item_data", "item_name", "プリン", None),
+        ("derived", "item_data", "item_name", "プリン（欠片）", links),
+    )]
+    assert _defer_derivatives(batches, rows, owners=ctx) == 0
+
+
+def test_dispatch_expanded_alias_blocks_deferral(store):
+    # A {0}-expanded skill variant shares the victim's delivered key; the
+    # victim must stay on the ordinary worker path, never the deterministic one.
+    _entry(store, "sk", "skill_data", "description", "タイトル 第{0}話")
+    _entry(store, "base", "story_detail", "title", "タイトル")
+    _entry(store, "victim", "story_detail", "title", "タイトル 第１話")
+    ctx = _defer_ctx(store)
+    assert ctx.by_id["victim"]["export_key"] in ctx.expanded
+    batches = [_defer_batch(
+        ("base", "story_detail", "title", "タイトル", None),
+        ("victim", "story_detail", "title", "タイトル 第１話", None),
+    )]
+    assert _defer_derivatives(batches, list(ctx.by_id.values()), owners=ctx) == 0
+    assert [e["entry_id"] for e in batches[0]["packed_entries"]] == ["base", "victim"]
+
+
+def test_materialize_owner_conflict_with_preserved_peer(store):
+    _fragment_setup(store)
+    _entry(store, "equip", "equipment_data", "equipment_name", "プリン（欠片）")
+    _translation(store, "base", "プリン", "Pudding", "global_masterdb")
+    _translation(store, "derived", "プリン（欠片）", "Custom Wording", "worker_test")
+    store.conn.commit()
+    result = materialize_literals(store, snapshot_id=1)
+    # The reviewed worker wording on the item sibling is preserved and the
+    # equipment peer is withheld as an owner conflict rather than overwritten.
+    rows = {r["entry_id"]: r for r in store.conn.execute(
+        "SELECT e.entry_id,t.en_text,t.origin FROM entries e LEFT JOIN translations t USING(entry_id)"
+    )}
+    assert rows["derived"]["en_text"] == "Custom Wording"
+    assert rows["equip"]["en_text"] is None
+    assert result.reasons.get("owner_conflict", 0) >= 1
+
+
+def test_v4_shadow_names_comments_and_emblems(store):
+    _entry(store, "unit", "unit_data", "unit_name", "アリス",
+           context={"glossary_v4_name": {
+               "candidate_en": "Alice", "reserved_from_llm_workpack": True,
+               "requires_manual_review": False}})
+    _entry(store, "shadow", "unit_enemy_data", "unit_name", "アリスのシャドウ")
+    _entry(store, "comment", "unit_enemy_data", "comment", "アリスの姿をした特殊な魔物")
+    _entry(store, "emblem", "emblem_data", "emblem_name", "アリスの絆")
+    _entry(store, "manual", "unit_data", "unit_name", "ボブ",
+           context={"glossary_v4_name": {
+               "candidate_en": "Bob", "reserved_from_llm_workpack": False,
+               "requires_manual_review": True}})
+    store.conn.commit()
+
+    names = materialize_v4_unit_names(store, snapshot_id=1)
+    assert names.deferred_manual_review_keys == 1
+    rows = {r["entry_id"]: r["en_text"] for r in store.conn.execute(
+        "SELECT entry_id,en_text FROM translations"
+    )}
+    assert rows.get("unit") == "Alice"
+    assert "manual" not in rows
+
+    shadows = materialize_v4_shadow_names(store, snapshot_id=1)
+    assert shadows.materialized == 3
+    rows = {r["entry_id"]: r["en_text"] for r in store.conn.execute(
+        "SELECT entry_id,en_text FROM translations"
+    )}
+    assert rows["shadow"] == "Alice's Shadow"
+    assert rows["comment"] == "A peculiar monster bearing a striking resemblance to Alice."
+    assert rows["emblem"] == "Alice Fan"
+
+
+# ------------------------------------------------- newline/codec parity ----
+
+def _fake_row(table, field, jp):
+    return {
+        "decoded_jp": jp,
+        "source_table": table,
+        "field_path": field,
+        "key_collapsed_sha": compute_four_forms(jp).trimmed_collapsed_sha,
+    }
+
+
+def test_effective_lhs_ksha_parity_and_codec_roundtrip():
+    policy = NewlineStripConfig()
+    stripped = _fake_row("unit_data", "comment", "あ\n\nい")
+    protected = _fake_row("unit_enemy_data", "comment", "あ\n\nい")
+    plain = _fake_row("item_data", "description", "あい")
+
+    assert effective_lhs(stripped, policy) == "あい" == strip_lhs_newlines("あ\n\nい")
+    assert effective_lhs(protected, policy) == "あ\n\nい"
+    # Paragraph-collision injection: the stripped LHS of a boss-protected
+    # field never collides, while a stripped field joins the plain key group.
+    assert effective_ksha(stripped, policy) == effective_ksha(plain, policy)
+    assert effective_ksha(protected, policy) != effective_ksha(plain, policy)
+
+    off = NewlineStripConfig(enabled=False)
+    assert effective_lhs(stripped, off) == "あ\n\nい"
+    with pytest.raises(ValueError, match="newline-preservation"):
+        NewlineStripConfig(lhs_fields=("unit_enemy_data.comment",))
+
+    # Codec round-trips both the raw JP and the effective (stripped) LHS.
+    en = "Line one\nLine two"
+    for key in {stripped["decoded_jp"], effective_lhs(stripped, policy)}:
+        line = f"{escape_xuat_field(key, is_key=True)}={escape_xuat_field(en, is_key=False)}"
+        parsed = parse_xuat_line(line, 1)
+        assert parsed.kind == "entry"
+        assert parsed.decoded_key == key and parsed.decoded_value == en
+
+
+# ------------------------------------------------------- .NET preflight ----
+
+def _dyn(name, pattern, replacement, tables=("item_data",), fields=("item_data.name",), kind="r"):
+    return PatternRule(name, kind, pattern, replacement, tables, fields)
+
+
+def test_preflight_partial_match_and_competing_output_denied(snap_store):
+    # Trailing newline: .NET/Python '$' matches before '\n', so the match ends
+    # before len(jp) -> partial-match denial rather than silent coverage.
+    _entry(snap_store, "near", "item_data", "name", "獲得経験値100\n")
+    _entry(snap_store, "jpout", "item_data", "name", "獲得経験値200個")
+    rule = _dyn("dyn", "^獲得経験値([0-9]{1,6})$", "Gained EXP $1")
+    bad_output = _dyn("badout", "^獲得経験値([0-9]{1,6})個$", "報酬$1")
+    known = compute_pattern_known_literal_shas(snap_store.conn)
+    res = preflight_pattern_rules(
+        conn=snap_store.conn, rules=[rule, bad_output], known_literal_shas=known,
+    )
+    # 'near' shares the prefix but fails the end anchor -> partial match denial.
+    # 'badout' would leave residual JP in the replacement -> invalid output denial.
+    assert res.covered_entry_ids == {}
+    assert {name for name, _ in res.disabled_rules} == {"dyn", "badout"}
+
+
+def test_preflight_overlap_and_unmanaged_corpus_denied(snap_store, monkeypatch):
+    import mimi.xuat.patterns as patterns_mod
+
+    monkeypatch.setattr(patterns_mod, "verify_dotnet_regex", lambda *a, **k: (True, ""))
+    _entry(snap_store, "e", "item_data", "name", "獲得経験値100")
+    snap_store.conn.execute(
+        "INSERT INTO tl_corpus_files(rel_path,file_sha256,ownership,managed_category,"
+        "line_count,key_count,regex_count,indexed_at) VALUES "
+        "('Manual.txt','s','UNMANAGED','',1,1,0,'now')"
+    )
+    fid = snap_store.conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+    snap_store.conn.execute(
+        "INSERT INTO tl_corpus_entries(file_id,line_no,raw_key,decoded_key,form_exact_sha,"
+        "form_trim_sha,form_collapsed_sha,form_trim_collapsed_sha,en_value,scope_json,"
+        "has_percent3d_hazard) VALUES (?,?,?,?,'a','b','c','d','V','{}',0)",
+        (fid, 1, "獲得経験値999", "獲得経験値999"),
+    )
+    snap_store.conn.commit()
+    r1 = _dyn("r1", "^獲得経験値([0-9]{1,6})$", "Gained EXP $1")
+    r2 = _dyn("r2", "^獲得経験値([0-9]{1,6})$", "EXP $1")
+    known = compute_pattern_known_literal_shas(snap_store.conn)
+    res = preflight_pattern_rules(conn=snap_store.conn, rules=[r1], known_literal_shas=known)
+    assert res.covered_entry_ids == {} and res.disabled_rules[0][1] == "unmanaged corpus collision"
+    # Without the corpus row a lone rule admits; two rules claiming the same
+    # literal keys are denied symmetrically as overlapping runtime rules.
+    snap_store.conn.execute("DELETE FROM tl_corpus_entries")
+    snap_store.conn.execute("DELETE FROM tl_corpus_files")
+    snap_store.conn.commit()
+    res = preflight_pattern_rules(conn=snap_store.conn, rules=[r1, r2], known_literal_shas=known)
+    assert res.covered_entry_ids == {}
+    assert {name for name, _ in res.disabled_rules} == {"r1", "r2"}
+    assert all(reason == "overlapping runtime rule" for _, reason in res.disabled_rules)
+    res = preflight_pattern_rules(conn=snap_store.conn, rules=[r1], known_literal_shas=known)
+    assert res.covered_entry_ids == {"e": "r1"}
+
+
+@pytest.mark.skipif(shutil.which("powershell") is None, reason="PowerShell unavailable")
+def test_preflight_real_dotnet_probe_admits_dynamic_rule(snap_store):
+    _entry(snap_store, "e", "item_data", "name", "獲得経験値100")
+    rule = _dyn("dyn", "^獲得経験値([0-9]{1,6})$", "Gained EXP $1")
+    known = compute_pattern_known_literal_shas(snap_store.conn)
+    res = preflight_pattern_rules(conn=snap_store.conn, rules=[rule], known_literal_shas=known)
+    assert res.covered_entry_ids == {"e": "dyn"}
+    assert res.active_rules == [rule]
+
+
+def test_dotnet_regex_probe_positive_near_miss_and_unavailable():
+    pattern = r"^獲得経験値([0-9]{1,6})$"
+    probe = ("獲得経験値100", "Gained EXP $1", "Gained EXP 100")
+    if shutil.which("powershell") is not None:
+        assert verify_dotnet_regex(pattern, use_powershell=True, probe=probe) == (True, "")
+        # Near-miss: replacement drift and non-match inputs are rejected by the probe.
+        ok, _ = verify_dotnet_regex(
+            pattern, use_powershell=True,
+            probe=("獲得経験値100", "Gained EXP $1", "WRONG"),
+        )
+        assert not ok
+        ok, _ = verify_dotnet_regex(
+            pattern, use_powershell=True,
+            probe=("獲得経験値100個", "Gained EXP $1", "Gained EXP 100"),
+        )
+        assert not ok
+        # Unanchored patterns fail the probe's long-input negative check.
+        ok, _ = verify_dotnet_regex(
+            r"獲得経験値([0-9]{1,6})", use_powershell=True, probe=probe,
+        )
+        assert not ok
+    # Unavailable paths degrade to a refusal, never a silent pass.
+    ok, err = verify_dotnet_regex(pattern, use_powershell=True)
+    if shutil.which("powershell") is None:
+        assert not ok and "unavailable" in err
+
+
+def test_dotnet_regex_probe_timeout_and_oserror(monkeypatch):
+    import mimi.xuat.codec as codec
+
+    monkeypatch.setattr(codec.shutil, "which", lambda _name: "powershell")
+    monkeypatch.setattr(
+        codec.subprocess, "run",
+        lambda *a, **k: (_ for _ in ()).throw(subprocess.TimeoutExpired("powershell", 10)),
+    )
+    ok, err = codec.verify_dotnet_regex(r"^a([0-9]+)$", use_powershell=True,
+                                       probe=("a1", "$1", "1"))
+    assert not ok and "unavailable" in err
+
+    def _oserror(*a, **k):
+        raise OSError("spawn failed")
+
+    monkeypatch.setattr(codec.subprocess, "run", _oserror)
+    ok, err = codec.verify_dotnet_regex(r"^a([0-9]+)$", use_powershell=True,
+                                       probe=("a1", "$1", "1"))
+    assert not ok and "unavailable" in err

@@ -1,0 +1,429 @@
+"""Pinned worker board publication and merged-PR intake."""
+
+import ctypes
+import os
+import re
+import subprocess
+from base64 import b64decode, b64encode
+from copy import deepcopy
+from ctypes import wintypes
+from hashlib import sha1
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from .protocol import MAX_RESPONSE, check_response, decode, digest, encode, identifier, read
+
+REPO = "ImaterialC/Mimi"
+REPO_ID = 1487799275
+API = "https://api.github.com/repos/" + REPO
+MARKER = "MIMI_WORKER_BOARD.json"
+MARKER_V1 = {"protocol": "mimi-worker-board", "version": 1}
+TOKEN = re.compile(r"[A-Za-z0-9_]{20,300}")
+TOKEN_ENV = ("MIMI_GITHUB_TOKEN", "GITHUB_TOKEN", "GH_TOKEN")
+SHARD_MAX_PACKS = 1500
+MAX_PUBLISH_FILES = 3000
+MAX_WALK_FILES = 4000
+TREE_BATCH_MAX_ENTRIES = 300
+GIT_ID = re.compile(r"[a-f0-9]{40}")
+ENDPOINT = re.compile(
+    r"(?:/git/(?:ref/heads/main|refs/heads/main|commits(?:/[a-f0-9]{40})?|"
+    r"trees(?:/[a-f0-9]{40})?|blobs/[a-f0-9]{40})|"
+    r"/pulls(?:/\d+(?:/files)?)?|/compare/[a-f0-9]{40}\.\.\.[a-f0-9]{40})?"
+)
+
+
+class BoardError(ValueError):
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _windows_credential(name):
+    if os.name != "nt" or not name:
+        return ""
+
+    class Credential(ctypes.Structure):
+        _fields_ = [
+            ("Flags", wintypes.DWORD), ("Type", wintypes.DWORD),
+            ("TargetName", wintypes.LPWSTR), ("Comment", wintypes.LPWSTR),
+            ("LastWritten", wintypes.FILETIME), ("CredentialBlobSize", wintypes.DWORD),
+            ("CredentialBlob", ctypes.POINTER(ctypes.c_ubyte)), ("Persist", wintypes.DWORD),
+            ("AttributeCount", wintypes.DWORD), ("Attributes", ctypes.c_void_p),
+            ("TargetAlias", wintypes.LPWSTR), ("UserName", wintypes.LPWSTR),
+        ]
+
+    advapi = ctypes.WinDLL("Advapi32", use_last_error=True)
+    ptr = ctypes.POINTER(Credential)()
+    advapi.CredReadW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(type(ptr))]
+    advapi.CredReadW.restype = wintypes.BOOL
+    advapi.CredFree.argtypes = [ctypes.c_void_p]
+    advapi.CredFree.restype = None
+    if not advapi.CredReadW(name, 1, 0, ctypes.byref(ptr)):
+        return ""
+    try:
+        blob = ctypes.string_at(ptr.contents.CredentialBlob, ptr.contents.CredentialBlobSize)
+        return blob.decode("utf-16le" if b"\x00" in blob else "ascii").rstrip("\x00")
+    finally:
+        advapi.CredFree(ptr)
+
+
+def _auth_output(command, payload=b""):
+    env = os.environ.copy()
+    # Invalid overrides must not mask stored credentials or reach helpers.
+    for key in (*TOKEN_ENV, "GIT_ASKPASS", "SSH_ASKPASS", "GH_DEBUG"):
+        env.pop(key, None)
+    for key in tuple(env):
+        if key.startswith(("GIT_TRACE", "GCM_TRACE")):
+            del env[key]
+    env.update(GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never", GH_PROMPT_DISABLED="1")
+    try:
+        result = subprocess.run(
+            command, input=payload, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            env=env, timeout=15, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return b""
+    return result.stdout if result.returncode == 0 else b""
+
+
+def credential(name):
+    try:
+        token = _windows_credential(name)
+    except (OSError, UnicodeError):
+        token = ""
+    if TOKEN.fullmatch(token):
+        return token
+    for key in TOKEN_ENV:
+        token = os.environ.get(key, "")
+        if TOKEN.fullmatch(token):
+            return token
+    output = _auth_output(
+        ["git", "-c", "core.askPass=", "credential", "fill"],
+        b"protocol=https\nhost=github.com\n\n",
+    )
+    for line in output.splitlines():
+        if line.startswith(b"password="):
+            token = line.removeprefix(b"password=").decode("ascii", "replace")
+            if TOKEN.fullmatch(token):
+                return token
+    output = _auth_output(["gh", "auth", "token", "--hostname", "github.com"])
+    token = output.rstrip(b"\r\n").decode("ascii", "replace")
+    if TOKEN.fullmatch(token):
+        return token
+    raise BoardError(
+        "Board credential is unavailable. Sign in to Git for github.com, run gh auth login, "
+        "or set MIMI_GITHUB_TOKEN with access to ImaterialC/Mimi."
+    )
+
+
+def git_id(value):
+    if type(value) is not str or not GIT_ID.fullmatch(value):
+        raise BoardError("Invalid Git object identity")
+    return value
+
+
+class Board:
+    def __init__(self, name):
+        self._token = credential(name)
+        self._http = build_opener(ProxyHandler({}), NoRedirect())
+
+    def request(self, endpoint="", *, query=None, method="GET", data=None):
+        if not ENDPOINT.fullmatch(endpoint) and not (
+            method == "PUT" and endpoint == "/contents/" + MARKER
+        ):
+            raise BoardError("Endpoint is outside the worker-board allowlist")
+        url = API + endpoint + ("?" + urlencode(query) if query else "")
+        request = Request(url, data=None if data is None else encode(data), method=method)
+        request.add_header("Authorization", "Bearer " + self._token)
+        request.add_header("Accept", "application/vnd.github+json")
+        request.add_header("Content-Type", "application/json")
+        request.add_header("X-GitHub-Api-Version", "2022-11-28")
+        timeout = 60 if method in {"POST", "PATCH", "PUT"} else 15
+        try:
+            with self._http.open(request, timeout=timeout) as response:
+                raw = response.read(24 * 1024 * 1024 + 1)
+        except HTTPError as exc:
+            exc.close()
+            raise BoardError(f"Board API refused {method} ({exc.code})", exc.code) from None
+        except (URLError, TimeoutError, OSError):
+            raise BoardError(f"Board API unavailable during {method}") from None
+        if len(raw) > 24 * 1024 * 1024:
+            raise BoardError("Board API response exceeds limit")
+        return decode(raw)
+
+    def identity(self, pinned=None):
+        repo = self.request()
+        if (
+            repo.get("full_name") != REPO or repo.get("id") != REPO_ID
+            or repo.get("visibility") not in ("public", "private")
+            or repo.get("private") is not (repo["visibility"] == "private")
+            or repo.get("archived") is not False
+            or repo.get("default_branch") != "main" or type(repo.get("id")) is not int
+            or pinned is not None and repo["id"] != pinned["repo_id"]
+        ):
+            raise BoardError("Board identity differs from the pinned repository on main")
+        return repo["id"]
+
+    def head(self):
+        return git_id(self.request("/git/ref/heads/main")["object"]["sha"])
+
+    def commit_tree(self, sha):
+        return git_id(self.request("/git/commits/" + git_id(sha))["tree"]["sha"])
+
+    def tree(self, sha):
+        obj = self.request("/git/trees/" + git_id(sha))
+        if obj["truncated"]:
+            raise BoardError("Incomplete board tree")
+        rows = obj["tree"]
+        result = {row["path"]: row for row in rows}
+        if len(result) != len(rows) or len({key.casefold() for key in result}) != len(rows):
+            raise BoardError("Colliding board tree paths")
+        return result
+
+    def blob(self, row, limit=MAX_RESPONSE):
+        if row["mode"] != "100644" or row["type"] != "blob" or row["size"] > limit:
+            raise BoardError("Unexpected board blob mode or size")
+        blob = self.request("/git/blobs/" + git_id(row["sha"]))
+        if blob["encoding"] != "base64":
+            raise BoardError("Unknown board blob encoding")
+        raw = b64decode("".join(blob["content"].split()), validate=True)
+        if len(raw) != row["size"] or len(raw) > limit:
+            raise BoardError("Board blob size mismatch")
+        return raw
+
+    def path(self, tree, *parts):
+        for part in parts[:-1]:
+            row = tree.get(part)
+            if row is None:
+                return None
+            if row["mode"] != "040000" or row["type"] != "tree":
+                raise BoardError("Unexpected board subtree type")
+            tree = self.tree(row["sha"])
+        return tree.get(parts[-1])
+
+    def walk(self, row, *, depth=0):
+        if row["type"] != "tree" or row["mode"] != "040000" or depth > 4:
+            raise BoardError("Unexpected response tree shape")
+        entries = {}
+        for name, child in self.tree(row["sha"]).items():
+            if child["type"] == "tree":
+                entries.update({f"{name}/{key}": value for key, value in self.walk(child, depth=depth + 1).items()})
+            else:
+                entries[name] = child
+            if len(entries) > max(MAX_WALK_FILES, 10000):
+                raise BoardError("Run exceeds board file limit")
+        return entries
+
+    def verify(self, pinned=None, *, create_missing=False):
+        repo_id = self.identity(pinned)
+        head = self.head()
+        sha = self.commit_tree(head)
+        tree = self.tree(sha)
+        if "runs" in tree and (tree["runs"]["type"], tree["runs"]["mode"]) != ("tree", "040000"):
+            raise BoardError("Board runs must be a regular directory")
+        readme = digest(self.blob(tree["README.md"])) if "README.md" in tree else None
+        if MARKER not in tree:
+            if not create_missing or pinned is not None:
+                raise BoardError(f"Missing {MARKER}. Run dispatch --setup-board")
+            if any(path.casefold() == MARKER.casefold() for path in tree):
+                raise BoardError("Board marker path has conflicting capitalization")
+            raw = encode(MARKER_V1)
+            # Omitting sha makes this create-only, even if another setup wins the race.
+            self.request("/contents/" + MARKER, method="PUT", data={
+                "message": "Initialize Mimi worker board", "branch": "main",
+                "content": b64encode(raw).decode("ascii"),
+            })
+            return self.verify({"repo_id": repo_id, "marker_sha256": digest(raw), "readme_sha256": readme})
+        marker = self.blob(tree[MARKER], 32768)
+        content = decode(marker)
+        if content != MARKER_V1 or type(content["version"]) is not int:
+            raise BoardError("Board marker content is invalid")
+        identity = {"repo_id": repo_id, "marker_sha256": digest(marker), "readme_sha256": readme}
+        if pinned is not None and identity != pinned:
+            raise BoardError("Board enrollment pins changed")
+        return identity, head, sha, tree
+
+    def _publish_root(
+        self,
+        manifest,
+        run,
+        workers,
+        *,
+        root_parts,
+        attempts,
+        remember,
+        commit_message,
+        allowed_siblings=None,
+    ):
+        files = public_inputs(workers)
+        if len(files) > MAX_PUBLISH_FILES:
+            raise BoardError("Run exceeds board file limit")
+        prefix = "/".join(root_parts)
+        for _attempt in range(2):
+            _, parent, tree_sha, tree = self.verify(manifest["board"])
+            if allowed_siblings is not None:
+                run_row = self.path(tree, "runs", run)
+                if run_row is not None:
+                    if (run_row["type"], run_row["mode"]) != ("tree", "040000"):
+                        raise BoardError("Unexpected board subtree type")
+                    run_entries = self.tree(run_row["sha"])
+                    if any(
+                        name not in allowed_siblings or (child["type"], child["mode"]) != ("tree", "040000")
+                        for name, child in run_entries.items()
+                    ):
+                        raise BoardError("Unexpected board run paths")
+            existing = self.path(tree, *root_parts)
+            if existing is not None:
+                verify_inputs(self, existing, files, allow_responses=True)
+                for commit in attempts:
+                    if self.ancestor(commit, parent):
+                        published = self.path(self.tree(self.commit_tree(commit)), *root_parts)
+                        if published is not None:
+                            verify_inputs(self, published, files, allow_responses=False)
+                            return commit
+                raise BoardError("Run exists without a recorded publication commit")
+            original_tree = tree_sha
+            entries = []
+            size = 0
+            for rel, raw in files.items():
+                entry = {"path": f"{prefix}/{rel}", "mode": "100644", "type": "blob",
+                         "content": raw.decode("utf-8")}
+                nbytes = len(encode(entry))
+                if nbytes > 4 * 1024 * 1024:
+                    raise BoardError("A workpack exceeds the board request limit")
+                if entries and (size + nbytes > 4 * 1024 * 1024 or len(entries) >= TREE_BATCH_MAX_ENTRIES):
+                    tree_sha = git_id(self.request("/git/trees", method="POST",
+                                                   data={"base_tree": tree_sha, "tree": entries})["sha"])
+                    entries, size = [], 0
+                entries.append(entry)
+                size += nbytes
+            if entries:
+                tree_sha = git_id(self.request("/git/trees", method="POST",
+                                               data={"base_tree": tree_sha, "tree": entries})["sha"])
+            commit = git_id(self.request("/git/commits", method="POST", data={
+                "message": commit_message, "parents": [parent], "tree": tree_sha,
+            })["sha"])
+            _, now, current_tree, _ = self.verify(manifest["board"])
+            if now != parent or current_tree != original_tree:
+                continue
+            if remember is not None:
+                remember(commit)
+            try:
+                self.request("/git/refs/heads/main", method="PATCH", data={"sha": commit, "force": False})
+            except BoardError as exc:
+                if exc.status not in {None, 409, 422}:
+                    raise
+            _, landed, _, landed_tree = self.verify(manifest["board"])
+            row = self.path(landed_tree, *root_parts)
+            if row is not None:
+                verify_inputs(self, row, files, allow_responses=True)
+                if self.ancestor(commit, landed):
+                    return commit
+                raise BoardError("Run landed without the recorded publication commit")
+        raise BoardError("Board head changed during publication; resume the prepared run")
+
+    def publish(self, manifest, workers, attempts=None, remember=None, *, shard_state=None, on_shard_update=None):
+        run = identifier(manifest["run_id"], label="run_id")
+        attempt_list = list(attempts or ())
+        plan = _resolve_shard_plan(workers, batches=manifest.get("batches"), shard_state=shard_state)
+        if len(plan) == 1 and plan[0][0] is None:
+            return self._publish_root(
+                manifest,
+                run,
+                plan[0][1],
+                root_parts=("runs", run),
+                attempts=attempt_list,
+                remember=remember,
+                commit_message=f"Publish worker run {run}",
+            )
+
+        existing_shards = deepcopy(shard_state) if isinstance(shard_state, dict) else {}
+        shards_meta = {}
+        worker_map = {}
+        for shard_id, shard_workers in plan:
+            sid = identifier(shard_id, label="shard_id")
+            prev = existing_shards.get(sid) if isinstance(existing_shards.get(sid), dict) else {}
+            wids = [job["worker_id"] for _, job, _ in shard_workers]
+            pack_count = sum(len(job["packs"]) for _, job, _ in shard_workers)
+            shards_meta[sid] = {
+                "shard_id": sid,
+                "root": f"runs/{run}/{sid}",
+                "worker_ids": wids,
+                "pack_count": pack_count,
+                "publication_attempts": list(prev.get("publication_attempts") or ()),
+                "publication_sha": prev.get("publication_sha"),
+            }
+            for wid in wids:
+                worker_map[wid] = sid
+
+        allowed_siblings = set(shards_meta)
+        if on_shard_update is not None:
+            on_shard_update(deepcopy(shards_meta), dict(worker_map))
+
+        last_commit = None
+        for shard_id, shard_workers in plan:
+            sid = identifier(shard_id, label="shard_id")
+            rec = shards_meta[sid]
+            shard_attempts = list(
+                dict.fromkeys(
+                    [
+                        *(rec["publication_attempts"]),
+                        *([rec["publication_sha"]] if rec.get("publication_sha") else ()),
+                        *attempt_list,
+                    ]
+                )
+            )
+
+            def remember_shard(commit, *, _rec=rec):
+                if commit not in _rec["publication_attempts"]:
+                    _rec["publication_attempts"].append(commit)
+                if commit not in attempt_list:
+                    attempt_list.append(commit)
+                if on_shard_update is not None:
+                    on_shard_update(deepcopy(shards_meta), dict(worker_map))
+                if remember is not None:
+                    remember(commit)
+
+            shard_commit = self._publish_root(
+                manifest,
+                run,
+                shard_workers,
+                root_parts=("runs", run, sid),
+                attempts=shard_attempts,
+                remember=remember_shard,
+                commit_message=f"Publish worker run {run} shard {sid}",
+                allowed_siblings=allowed_siblings,
+            )
+            rec["publication_sha"] = shard_commit
+            if shard_commit not in rec["publication_attempts"]:
+                rec["publication_attempts"].append(shard_commit)
+            if on_shard_update is not None:
+                on_shard_update(deepcopy(shards_meta), dict(worker_map))
+            last_commit = shard_commit
+
+        if last_commit is None:
+            raise BoardError("Cannot publish an empty worker run")
+        return last_commit
+
+    def ancestor(self, base, head):
+        if base == head:
+            return True
+        comparison = self.request(f"/compare/{git_id(base)}...{git_id(head)}", query={"per_page": 1})
+        return comparison["status"] in {"ahead", "identical"} and comparison["merge_base_commit"]["sha"] == base
+
+    def pages(self, endpoint, params, maximum):
+        for number in range(1, maximum + 1):
+            page = self.request(endpoint, query=dict(params, page=number, per_page=100))
+            if type(page) is not list or len(page) > 100:
+                raise BoardError("Incomplete GitHub pagination")
+            yield from page
+            if len(page) < 100:
+                return
+        raise BoardError("GitHub pagination limit exceeded")
+

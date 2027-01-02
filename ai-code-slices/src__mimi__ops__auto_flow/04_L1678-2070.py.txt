@@ -1,0 +1,393 @@
+def _converge_zero_token_unlocked(
+    cfg: MimiConfig,
+    *,
+    store: WorkspaceStore,
+    glossary: Any,
+    snapshot_id: int,
+    include_stage0_isolations: bool = True,
+    progress: ProgressReporter | None = None,
+) -> dict[str, Any]:
+    """Run deterministic 5-stage zero-token self-healing convergence inside an already-locked store."""
+    from .retry_isolated import recover_open_isolations_stage0
+
+    prog = progress or ProgressReporter(enabled=False)
+
+    # Stage 1: Reconcile & script-auto-fix DRAFT rows
+    has_drafts = bool(
+        store.conn.execute(
+            "SELECT 1 FROM entries e JOIN translations t ON t.entry_id=e.entry_id "
+            "WHERE e.presence_status='ACTIVE' AND t.status='DRAFT' AND t.source_sha256=e.source_sha256 LIMIT 1"
+        ).fetchone()
+    )
+    if has_drafts:
+        with prog.stage("Reconciling & auto-fixing drafts"):
+            drafts_res = _reconcile_drafts_unlocked(
+                cfg, store, glossary, dry_run=False, run_post_materialize=False
+            )
+    else:
+        drafts_res = {"scanned_drafts": 0, "promoted": 0, "auto_fixed": 0, "kept_draft": 0, "hard_failed": 0}
+
+    # Stage 2: Align canonical Glossary v4 exact-match fields
+    with prog.stage("Aligning Glossary v4 exact terms"):
+        align_res = align_glossary_v4_exact(
+            store, glossary=glossary, newline_strip=cfg.newline_strip, dry_run=False
+        )
+
+    # Stage 3: Materialize canonical v4 unit names & shadows (unlocking sibling deadlocks)
+    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+    with prog.stage("Materializing canonical v4 names"):
+        mat = materialize_v4_unit_names(store, snapshot_id=snapshot_id, ctx=ctx)
+        shadow = materialize_v4_shadow_names(store, snapshot_id=snapshot_id, ctx=ctx)
+
+    # Stage 4 (before literals): Stage-0 zero-token recovery of OPEN isolations
+    iso_res: dict[str, Any] = {"stage0_recovered": 0, "stage1_repaired": 0, "auto_resolved": 0}
+    if (
+        include_stage0_isolations
+        and ledger_available(store.conn)
+        and store.conn.execute("SELECT 1 FROM isolation_ledger WHERE state='OPEN' LIMIT 1").fetchone()
+    ):
+        del ctx
+        with prog.stage("Recovering open isolations (Stage-0)"):
+            iso_res = recover_open_isolations_stage0(cfg, store=store, glossary=glossary, dry_run=False)
+        ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+
+    # Stage 5: Materialize deterministic derived literals
+    with prog.stage("Materializing deterministic literals"):
+        literals = materialize_literals(store, snapshot_id=snapshot_id, ctx=ctx)
+        excluded = isolated_entries(store.conn) | rejected_generated(ctx)
+        updates = dict(shared_translations(store, ctx, glossary, ctx.by_id, excluded, cfg.validation))
+        with store.transaction():
+            apply_shared_translations(store, updates, ctx.data_version)
+    del ctx
+
+    return {
+        "drafts": drafts_res,
+        "aligned": align_res,
+        "names": mat.to_dict(),
+        "shadows": shadow.to_dict(),
+        "isolations": iso_res,
+        "shared_translations": len(updates),
+        "literals": literals.to_dict(),
+    }
+
+
+def reconcile_drafts(
+    cfg: MimiConfig,
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Re-evaluate & script-auto-fix existing DRAFT translations and promote clean rows to REVIEWED."""
+    glossary = _load_active_glossary(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            return _reconcile_drafts_unlocked(
+                cfg, store, glossary, dry_run=dry_run, run_post_materialize=True
+            )
+
+
+def align_glossary_v4(
+    cfg: MimiConfig,
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Deterministically align exact-match rows to canonical Glossary v4 spellings (0 LLM tokens)."""
+    glossary = _load_active_glossary(cfg)
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            res = align_glossary_v4_exact(
+                store,
+                glossary=glossary,
+                newline_strip=cfg.newline_strip,
+                dry_run=dry_run,
+            )
+            if not dry_run and res.get("aligned", 0) > 0:
+                snap_row = store.latest_snapshot()
+                if snap_row is not None:
+                    sid = int(snap_row["snapshot_id"])
+                    ctx = MaterializationContext(store, newline_strip=cfg.newline_strip, glossary=glossary)
+                    res["unit_names"] = materialize_v4_unit_names(store, snapshot_id=sid, ctx=ctx).to_dict()
+                    res["literals"] = materialize_literals(store, snapshot_id=sid, ctx=ctx).to_dict()
+                    del ctx
+    return res
+
+
+def _format_kyouka_banner_line(ks: dict[str, Any]) -> str | None:
+    status = str(ks.get("status") or "")
+    if not ks.get("attempted") and status != "skipped_active_dispatch":
+        return None
+    sec = (int(ks.get("elapsed_ms") or 0)) / 1000.0
+    prev_v = ks.get("previous_truth_version")
+    cur_v = ks.get("truth_version") or "unknown"
+    if status == "updated":
+        ver_label = f"v{prev_v} -> v{cur_v}" if prev_v and prev_v != cur_v else f"v{cur_v}"
+        return f"  Kyouka Sync   :  Updated ({ver_label}, {sec:.1f}s)"
+    if status == "up_to_date":
+        return f"  Kyouka Sync   :  Up to date (v{cur_v}, {sec:.1f}s)"
+    if status == "rebuilt_local":
+        return f"  Kyouka Sync   :  Rebuilt locally (v{cur_v}, {sec:.1f}s)"
+    if status == "offline_fallback":
+        return f"  Kyouka Sync   :  Offline fallback (using local v{cur_v})"
+    if status == "skipped_active_dispatch":
+        return "  Kyouka Sync   :  Skipped (active job open)"
+    if status == "error":
+        return "  Kyouka Sync   :  Failed (continuing with local DB; see warning below)"
+    return None
+
+
+def _print_banner(sync_info: dict[str, Any], *, dashboard_url: str | None = None) -> None:
+    ver = sync_info["game_version"] or "unknown"
+    sha = sync_info["db_short_sha"]
+    ord_info = sync_info["ordinary"]
+    sk_info = sync_info["skills"]
+    total_done = sync_info["total_done_by_mimi"]
+    total_pending = sync_info["total_pending"]
+    active = sync_info["active_dispatch"]
+
+    print("")
+    print("=" * 68)
+    print(f"  Leave-it-to-Mimi  |  MasterDB v{ver} ({sha})")
+    print("=" * 68)
+    ks_line = _format_kyouka_banner_line(sync_info.get("kyouka_sync") or {})
+    if ks_line:
+        print(ks_line)
+    pat_cov = int(ord_info.get("pattern_covered") or 0)
+    pat_suffix = f" (+{pat_cov:,} via pattern rules)" if pat_cov else ""
+    print(
+        f"  DB Progress   :  {total_done:,} translated{pat_suffix}  |  {total_pending:,} pending  "
+        f"({ord_info['pending']:,} text + {int(sk_info.get('pending', 0)):,} skills)"
+    )
+    literals = sync_info.get("materialization", {}).get("literals")
+    if literals:
+        print(
+            f"  Literals      :  {literals['materialized']:,} written, "
+            f"{literals['waiting_for_base']:,} waiting for a base"
+        )
+    if ord_info.get("drafts"):
+        print(
+            f"  Drafts        :  {ord_info['drafts']:,} waiting for checks. [2] Recheck, [R] review remaining. "
+            "Soft warnings alone need no new translation."
+        )
+    unexported = int(sync_info.get("unexported_updates") or 0)
+    if unexported:
+        print(
+            f"  Unexported    :  {unexported:,} reviewed or approved updates "
+            "(run Option 2 to update 0_MasterDB/)"
+        )
+    if ord_info.get("flagged") or sk_info.get("held"):
+        print(
+            f"  Needs Retry   :  {ord_info.get('flagged', 0):,} flagged text, "
+            f"{int(sk_info.get('held', 0)):,} held skills. [1] Resume translation"
+        )
+    open_iso = int(sync_info.get("open_isolations") or ord_info.get("open_isolations") or 0)
+    if open_iso:
+        print(f"  Set aside     :  {open_iso:,} entries. [5] Check locally before translating again")
+    if ord_info.get("manual_review_deferred"):
+        print(
+            f"  Deferred Info :  {ord_info['manual_review_deferred']:,} v4 names need manual review "
+            "(won't block export)"
+        )
+    if sync_info.get("bootstrap"):
+        b = sync_info["bootstrap"]
+        if b["ordinary_restored"] or b["skills_verified"] or b["skills_stale"]:
+            print(
+                f"  Bootstrapped  :  {b['ordinary_restored']:,} text, {b['skills_verified']:,} skills verified, "
+                f"{b['skills_stale']:,} stale (from 0_MasterDB/)"
+            )
+    if sync_info.get("global_import"):
+        gm = sync_info["global_import"]
+        print(
+            f"  Global Import :  {gm['imported_pk']:,} PK + {gm['propagated_siblings']:,} sibling(s) "
+            f"[{gm['source_tag']}]"
+        )
+    if active:
+        if active.get("error"):
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"status degraded: {active['error']})"
+            )
+        else:
+            print(
+                f"  Active Job    :  {active['run_id']} ({active['mode']}, "
+                f"{active['collected_packs']}/{active['total_packs']} packs collected)"
+            )
+            if active["collected_packs"] == active["total_packs"]:
+                print("  [2] Finish collection and check game files. No new job needed.")
+            else:
+                print("  [1] Resume workers. [2] Collect completed packs without closing unfinished work.")
+    else:
+        print("  Active Job    :  None")
+    if dashboard_url:
+        print(f"  Live Dashboard:  {dashboard_url}")
+    for w in sync_info.get("warnings", ()):
+        print(f"  [!] {w}")
+    print("-" * 68)
+    print("  1. Start / Resume Translation   (pick worker mode -> opens HTML)")
+    print("  2. Collect & Apply to Game      (validate + write to 0_MasterDB/)")
+    print("  3. Undo Last Apply              (safe LIFO rollback)")
+    print("  4. Hard Delete / Reset          (reset DB, jobs, 0_MasterDB, or all)")
+    print("  5. Retry Isolated Entries       (local checks first, workers if needed)")
+    print("  6. Audit and repair             (inspect, review, preview, apply)")
+    print("  R. Review drafts and approve warnings")
+    print("  0. Exit")
+    print("=" * 68)
+
+
+def _handle_active_resume(
+    cfg: MimiConfig,
+    active: dict[str, Any],
+    *,
+    dashboard_url: str | None = None,
+) -> None:
+    dash = Path(active["dashboard"])
+    if dashboard_url or dash.is_file():
+        wizard.open_dashboard(dash, True, url=dashboard_url)
+    print(f"\nActive job: {active['run_id']} ({active['mode']})")
+    if active.get("error"):
+        print(f"  [!] Active job issue: {active['error']}")
+    if dashboard_url:
+        print(f"Live Dashboard: {dashboard_url}")
+    print(f"Static Fallback: {dash}")
+    print("  [Enter] Back   [C] Collect & Apply now   [X] Close/Discard job")
+    choice = input("Select action: ").strip().lower()
+    if choice == "c":
+        _run_collect_ui(cfg)
+    elif choice == "x":
+        confirm = input(f"Close active job {active['run_id']}? [y/N]: ").strip().lower()
+        if confirm == "y":
+            with lock(manifest.operation_lock(cfg)):
+                if not manifest.get_pointer(cfg).get("active"):
+                    print("Job already closed.")
+                    return
+                directory, _run, _sha, state = manifest.load_run(cfg, active["run_id"])
+                wizard.save_state(directory, state, "CLOSED", closed_at=manifest.timestamp())
+                wizard.release(cfg)
+            print("Active job closed.")
+
+
+def _run_collect_ui(cfg: MimiConfig) -> None:
+    result = auto_collect_apply(cfg, progress=ProgressReporter())
+    show_collect_result(cfg, result, interactive=True)
+
+
+def _sync_reviewed_files(cfg: MimiConfig, files: dict[str, str], *, warnings: set[str] | None = None):
+    with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+        wizard.guard_active_dispatch(cfg, output=True)
+        glossary = _load_active_glossary(cfg)
+        with WorkspaceStore(cfg.workspace_db_path) as store:
+            synced = sync_manual_edits(
+                store=store, tl_text_dir=cfg.tl_text_dir, glossary=glossary,
+                val_config=cfg.validation, newline_strip=cfg.newline_strip,
+                archive_dir=cfg.archive_dir, reviewed_files=files,
+                ack_warnings=bool(warnings), reviewed_warnings=warnings, ack_reason="Reviewed manual edits in Mimi",
+            )
+    print(f"Synced {synced['files_synced']} file(s). Still blocked: {synced['files_blocked']}.")
+    for field in ("blocked_reasons", "validation_errors"):
+        for detail in synced.get(field, ()):
+            print(f"  {detail}")
+    return synced
+
+
+def show_collect_result(cfg: MimiConfig, result: dict[str, Any], *, interactive: bool) -> dict[str, Any]:
+    """Keep the original collection receipt when retrying just the file delivery."""
+    collected = result.get("collected")
+    attempted = {}
+    while True:
+        _print_collect_result(result)
+        app = result.get("applied") or {}
+        if app.get("applied") and (app["files_planned"] or app.get("removed_files")):
+            print(f"Backup: {cfg.archive_dir / app['run_id']}  |  [3] Undo latest apply")
+        if (not interactive or app.get("outcome") != "blocked"
+                or (collected and not collected.get("dispatch_closed"))):
+            break
+        issues = app.get("blocked_destinations", {})
+        modified = {p: d["sha256"] for p, d in issues.items() if d["reason"] == "modified"}
+        can_sync = modified != attempted and bool(modified)
+        can_replace = bool(issues) and all(d["reason"] != "protected" for d in issues.values())
+        missing_only = all(d["reason"] == "missing" for d in issues.values())
+        if can_sync:
+            print("[S] Save valid edited files as approved human translations in Mimi. "
+                  "Skipped files stay intact. Undo cannot reverse this import.")
+        if can_replace:
+            if missing_only:
+                print("[M] Reconcile the listed missing paths from Mimi (Option 3 can undo).")
+            else:
+                print("[F] Back up and replace or remove ALL listed files as shown, including extra lines. "
+                      "Reconcile missing paths too. [3] restores the previous files.")
+        if not (can_sync or can_replace):
+            break
+        try:
+            choice = input("[Enter] Keep files and return | Choose action: ").strip().lower()
+        except EOFError:
+            break
+        if choice == "s" and can_sync:
+            attempted = modified
+            synced = _sync_reviewed_files(cfg, modified)
+            warnings = synced.get("warning_files")
+            if warnings and wizard.confirm("Accept the warnings shown and sync eligible files?"):
+                _sync_reviewed_files(cfg, warnings, warnings=set(synced["warning_fingerprints"]))
+        elif not can_replace or choice != ("m" if missing_only else "f"):
+            break
+        result = auto_collect_apply(
+            cfg, progress=ProgressReporter(), confirmed_destinations=issues,
+            force_overwrite_manual=choice == "f", reconcile_missing=choice in ("f", "m"),
+        )
+    return {**result, "collected": collected}
+
+
+def _print_collect_result(res: dict[str, Any]) -> None:
+    if res.get("next_action"):
+        print(res["next_action"])
+    col = res.get("collected")
+    app = res["applied"]
+    print("")
+    if col:
+        print(
+            f"Collected job {col['dispatch_id']}: "
+            f"{len(col['new_packs'])} complete pack(s), "
+            f"{col['skill_verified']} verified skill(s), "
+            f"{col['hard_flags']} flagged, {col['soft_flags']} soft-warning, "
+            f"{col['skill_held']} held."
+        )
+        if col.get("skill_errors"):
+            for gid, msg in list(col["skill_errors"].items())[:5]:
+                print(f"  Skill rejected ({gid}): {msg}")
+        if col.get("errors"):
+            for err in col["errors"][:5]:
+                print(f"  Import error: {err}")
+        if col.get("diagnostics"):
+            for diag in col["diagnostics"][:5]:
+                print(f"  [!] {diag}")
+        if col.get("dispatch_closed"):
+            print("Job closed. Collected translations are saved in Mimi.")
+        else:
+            print(f"Job open. {len(col.get('pending_packs') or [])} packs pending, "
+                  f"{col.get('held_count', 0)} text entries held. "
+                  "[1] Resume or close early with X. [2] Collect again.")
+            if col.get("cleanup_pending"):
+                print("Cleanup is pending. Retry [2] after releasing any locked files.")
+    drafts = (res.get("convergence") or {}).get("drafts") or {}
+    if drafts.get("scanned_drafts"):
+        print(f"Draft checks: {drafts['promoted']} ready, {drafts['kept_draft']} waiting for review, "
+              f"{drafts['hard_failed']} need correction.")
+    if drafts.get("kept_draft") or (col and col.get("soft_flags")):
+        print("Soft warnings mean English exists. Use [R] for remaining drafts after collection.")
+    if app is not None:
+        if app["outcome"] == "blocked":
+            print("Apply paused. Check these game files:")
+            for path, issue in sorted(app["blocked_destinations"].items()):
+                action = issue.get("operation", "keep")
+                print(f"  [{issue['reason']}] {path} ({action})  {issue['detail']}")
+            return
+        print(f"Exported {app['exported_entries']:,} | Auto-repaired {app['auto_repaired']:,} | "
+              f"Isolated/Skipped {app['isolated_count']:,} ({app['outcome']})")
+        if app["applied"] and not (app["files_planned"] or app.get("removed_files")):
+            print("No game files to update. No Undo run created.")
+        elif app["applied"]:
+            print(f"Applied {app['files_planned']:,} files to {app['output_root']} (run {app['run_id']}).")
+        else:
+            for warning in app["warnings"][-3:]:
+                print(warning)
+    else:
+        print("Apply skipped due to collection errors. Resolve errors and retry.")
+
+

@@ -1,0 +1,392 @@
+def _hydrate_slots_from_pairs(root, job, pairs, *, allowed_pack_ids=None):
+    specs_by_wp = {spec["workpack_id"]: spec for spec in job["packs"]}
+    loaded_packets = {}
+    slots = []
+    ptype = None
+    for wp_id, eid in pairs:
+        if allowed_pack_ids is not None and wp_id not in allowed_pack_ids:
+            raise ValueError(f"Workpack {wp_id} is outside the active segment")
+        spec = specs_by_wp.get(wp_id)
+        if spec is None:
+            raise ValueError(f"Unknown workpack in batch state: {wp_id}")
+        pkt = loaded_packets.get(wp_id)
+        if pkt is None:
+            pkt = _load_packet(root, spec)
+            loaded_packets[wp_id] = pkt
+        pkt_type = packet_type(pkt)
+        if ptype is None:
+            ptype = pkt_type
+        elif pkt_type != ptype:
+            raise ValueError("Mixed pack types in batch state")
+        entry = next((e for e in pkt["entries"] if item_id_of(e, ptype) == eid), None)
+        if entry is None:
+            raise ValueError(f"Unknown entry {eid[:12]} in batch state")
+        slots.append((spec, pkt, entry, eid))
+    return slots, ptype
+
+
+def _valid_v2_receipt(rec, active=None):
+    if not _valid_batch_receipt(rec, require_slots=active is not None):
+        return False
+    if (rec["version"] != 2 or rec["ptype"] not in ("ordinary", "skill_effects")
+            or not re.fullmatch("[0-9a-f]{8}", rec["token"])
+            or not re.fullmatch("[0-9a-f]{64}", rec["payload_sha"])
+            or type(rec["wire_bytes_delta"]) is not int or rec["wire_bytes_delta"] < 0
+            or any(type(rec[k]) is not int or rec[k] < 0 or rec["ok"][k] != rec[k]
+                   for k in ("confirmed", "valid", "held", "isolated", "already_saved"))
+            or rec["valid"] + rec["held"] + rec["isolated"] + rec["already_saved"]
+               + rec.get("skipped_collected", 0) != rec["confirmed"]):
+        return False
+    if active is None:
+        return True
+    if (any(rec[k] != active[k] for k in ("token", "slots", "aliases"))
+            or rec["wire_bytes_delta"] != active["wire_bytes"]
+            or not isinstance(rec["collapse"], dict) or len(rec["verdicts"]) != rec["confirmed"]):
+        return False
+    kinds = Counter()
+    for idx, verdict in enumerate(rec["verdicts"], 1):
+        kind = verdict["kind"]
+        if verdict["slot"] != idx or kind not in ("en", "hold", "isolated", "saved", "collected"):
+            return False
+        if kind != "collected" and not re.fullmatch("[0-9a-f]{64}", verdict["sha256"]):
+            return False
+        if kind == "isolated" and not (verdict["code"].strip() and verdict["reason"].strip()):
+            return False
+        kinds[kind] += 1
+    return (kinds["en"] == rec["valid"] and kinds["hold"] == rec["held"]
+            and kinds["isolated"] == rec["isolated"] and kinds["saved"] == rec["already_saved"])
+
+
+def _read_cache_strict(root, job, segment=None):
+    try:
+        path = safe_path(root, _counts_cache_file(segment))
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            return {}
+        doc = decode(read(path, 256 * 1024))
+        checksum = doc.pop("checksum")
+        if (checksum != digest(encode(doc)) or doc["assignment_id"] != job["assignment_id"]
+                or doc["segment"] != segment or doc["version"] != 2
+                or any(type(doc[k]) is not int or doc[k] < 0 for k in ("held", "isolated", "total", "wire_bytes"))
+                or doc["held"] + doc["isolated"] > doc["total"]
+                or (doc["active_window"] is not None and not _valid_active_window(doc["active_window"]))
+                or not re.fullmatch("[0-9a-f]{64}", doc["names_sha"])
+                or doc["last_ptype"] != (doc["last_batch"] or {}).get("ptype")
+                or (doc["last_batch"] is not None and not _valid_v2_receipt(doc["last_batch"]))
+                or (doc["pending_batch"] is not None and (not doc["active_window"]
+                    or not _valid_v2_receipt(doc["pending_batch"], doc["active_window"])))):
+            raise ValueError
+        return doc
+    except (KeyError, TypeError, AttributeError, ValueError, OSError, RecursionError) as exc:
+        raise ValueError("Corrupt worker state cache") from exc
+
+
+def guard_pending(root, job, *, segment=None, stepping=False):
+    if job["version"] != 2:
+        return
+    for scope in (None, *(job.get("segments") or ())):
+        if segment and scope and segment != scope:
+            continue
+        pending = _read_cache_strict(root, job, scope).get("pending_batch")
+        if pending and not (stepping and scope == segment):
+            suffix = f" --segment {scope}" if scope else ""
+            raise ValueError(f"Interrupted batch {pending['token']}: replay identical step payload{suffix}")
+
+
+def _store_v2(root, job, segment, doc):
+    doc.update(version=2, assignment_id=job["assignment_id"], segment=segment)
+    raw = encode(dict(doc, checksum=digest(encode(doc))))
+    if len(raw) > 256 * 1024:
+        raise ValueError("Worker intent exceeds 256 KiB")
+    atomic(safe_path(root, _counts_cache_file(segment)), raw)
+
+
+def _v2_counts(root, job, results, items, remaining, segment, collected, force_scan):
+    cache = _read_cache_strict(root, job, segment)
+    fp = _results_dir_fingerprint(results, allowed_names={name for _, _, name in items})
+    if not force_scan and cache.get("names_sha") == fp and cache["total"] == len(items):
+        holds, isolated = cache["held"], cache["isolated"]
+    else:
+        holds = isolated = 0
+        loaded = {}
+        for spec, eid, name in items:
+            pid = spec["workpack_id"]
+            if pid not in loaded:
+                packet = _load_packet(root, spec)
+                loaded[pid] = packet, {item_id_of(e, packet_type(packet)): e for e in packet["entries"]}
+            packet, entries = loaded[pid]
+            record = decode(_read_child(results, name, 512 * 1024))
+            check_checkpoint(record, checkpoint_binding_for(job, spec, eid), entries[eid],
+                             adaptive_newlines=True, pack_type=packet_type(packet),
+                             compile_meta=(packet.get("compile_meta") or {}).get(eid),
+                             glossary=packet.get("glossary"), rhs_newline_strip_fields=packet.get("rhs_newline_strip_fields"))
+            holds += "hold" in record
+            isolated += "isolated" in record
+    return dict(saved=len(items) - holds - isolated, held=holds, isolated=isolated,
+                remaining=remaining, collected=collected)
+
+
+def _v2_view(root, job, segment, collected, *, receipt=None, recovery=False):
+    results, saved, items, first, remaining, _, packs, skipped = _scan_agent_index(
+        root, job, segment=segment, collected_pack_ids=collected)
+    cache = _read_cache_strict(root, job, segment)
+    # The intent already verified all new bytes. Reuse the previous counts only
+    # if no other writer changed the checkpoint set underneath the window.
+    prior = {name for _, _, name in items}
+    if receipt:
+        intent = cache["pending_batch"]
+        for (pid, eid), v in zip(intent["slots"], intent["verdicts"], strict=True):
+            if v["kind"] in ("en", "hold", "isolated"):
+                prior.discard(checkpoint_name_for(pid, eid))
+    if (receipt and len(prior) == cache["total"]
+            and cache["names_sha"] == _results_dir_fingerprint(results, allowed_names=prior)):
+        holds = cache["held"] + receipt["held"]
+        isolated = cache["isolated"] + receipt["isolated"]
+        counts = dict(saved=len(items) - holds - isolated, held=holds, isolated=isolated,
+                      remaining=remaining, collected=skipped)
+    else:
+        counts = _v2_counts(root, job, results, items, remaining, segment, skipped, not first)
+    active = None
+    turn_count = int(cache.get("turn_count") or 0) + (1 if receipt else 0)
+    next_speaker_hashes = {}
+    if first:
+        refresh_due = (turn_count > 0 and turn_count % RULE_REFRESH_INTERVAL == 0)
+        include_rule = recovery or not receipt or receipt["ptype"] != packet_type(first[0]) or refresh_due
+        prior_spk = (
+            None
+            if (recovery or not receipt or refresh_due)
+            else (cache.get("last_speakers") if isinstance(cache.get("last_speakers"), dict) else None)
+        )
+        win = _build_turn_window(root, job, saved, counts, active_packs=packs,
+                                 collected_pack_ids=collected, include_rule=include_rule,
+                                 prior_speaker_hashes=prior_spk)
+        next_speaker_hashes = {
+            sid: digest(encode(prof)) for sid, prof in (win.get("speakers") or {}).items()
+        }
+        active = dict(token=win["token"], aliases=win["aliases"], wire_bytes=win["wire_bytes"],
+                      slots=[[sp["workpack_id"], eid] for sp, _, _, eid in win["slots"]])
+        view = {"lines": win["lines"], "json": win["json"]}
+    else:
+        status = "Needs clarification" if counts["held"] else "Ready for collection"
+        meta = dict(counts, rem=0)
+        del meta["remaining"]
+        view = {"lines": [["status", status, meta]], "json": dict(counts, status=status)}
+    last = receipt or cache.get("last_batch")
+    doc = dict(names_sha=_results_dir_fingerprint(results, allowed_names={n for _, _, n in items}),
+               total=len(items), held=counts["held"], isolated=counts["isolated"],
+               last_batch=last, last_ptype=last["ptype"] if last else None,
+               pending_batch=None, active_window=active,
+               turn_count=turn_count, last_speakers=next_speaker_hashes,
+               wire_bytes=cache.get("wire_bytes", 0) + (receipt["wire_bytes_delta"] if receipt else 0))
+    _store_v2(root, job, segment, doc)
+    return view
+
+
+def _attempt(payload, key):
+    for field in ("hold", "t", "c"):
+        if key in payload.get(field, {}):
+            value = payload[field][key]
+            return value if isinstance(value, str) else encode(value).decode()
+    raise ValueError("Missing slot")
+
+
+def _isolation(payload, slot, code, reason):
+    raw = _attempt(payload, str(slot))
+    excerpt = "".join(ch if ch.isprintable() or ch == "\n" else f"\\u{ord(ch):04x}" for ch in raw[:1024])[:1024]
+    return {"isolated": dict(code=code, reason=reason[:400], prior_attempt=excerpt,
+                             truncated=excerpt != raw, prior_attempt_sha256=digest(raw.encode()),
+                             window_token=payload["batch"])}
+
+
+def _slot_answer(payload, idx, slots, ptype, aliases, block, *, replay=False):
+    key = str(idx)
+    _, packet, entry, eid = slots[idx - 1]
+    if key in payload.get("hold", {}):
+        reason = payload["hold"][key]
+        if not isinstance(reason, str):
+            raise ValueError("Expected hold reason string")
+        if block and "\n" in reason:
+            raise ValueError("Use one hold reason line")
+        return {"hold": reason}
+    if key in payload.get("c", {}):
+        merged, clauses, errors = _merge_skill_clause_replies(
+            {}, {key: payload["c"][key]}, {}, slots, ptype, is_block_format=block, replay=replay)
+        if errors:
+            raise ValueError(errors[0].split(": ", 1)[-1])
+        return {"en": merged[key], "clause_en": clauses[idx]}
+    if (packet.get("compile_meta") or {}).get(eid, {}).get("assembly_mode") == "clause_v1":
+        raise ValueError("Use ordered @N.K clause replies")
+    raw = payload["t"][key]
+    if not isinstance(raw, str):
+        raise ValueError("Expected English string")
+    jp = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+    if block and "\\n" in raw and "\\n" not in jp:
+        raise ValueError("Use actual line breaks")
+    expected = {m.group() for m in CANONICAL_TOKEN_RE.finditer(jp)}
+    norm, _ = _mechanical_normalize(
+        jp, raw, context=str(entry.get("ctx") or ""), source_table=str(entry.get("source_table") or ""),
+        field_path=str(entry.get("field_path") or ""), is_skill=ptype == "skill_effects",
+        expected_aliases={k for k, v in aliases.items() if v in expected} or None,
+        glossary=packet.get("glossary") or [])
+    return {"en": _expand_aliases(norm, aliases, expected, jp) if aliases else norm}
+
+
+def _evaluate_window(job, slots, ptype, payload, aliases, block, skipped):
+    answers, failures, cases, pairs, by_pack = {}, {}, {}, [], {}
+    for idx, (spec, _packet, entry, _eid) in enumerate(slots, 1):
+        if idx in skipped:
+            continue
+        hold = str(idx) in payload.get("hold", {})
+        try:
+            answers[idx] = _slot_answer(payload, idx, slots, ptype, aliases, block)
+        except ValueError as exc:
+            failures[idx] = str(exc)
+        if not hold:
+            jp = entry.get("jp_popup", "") if ptype == "skill_effects" else entry["jp"]
+            en = answers[idx]["en"] if idx in answers else _attempt(payload, str(idx))
+            pairs.append((idx, jp, en))
+            by_pack.setdefault(spec["workpack_id"], []).append(pairs[-1])
+
+    implicated = detect_batch_collapse(pairs) if len(pairs) >= 3 else set()
+    for group in by_pack.values():
+        if len(group) >= 3:
+            implicated.update(detect_batch_collapse(group))
+    collapse = dict(eligible=sum(len(_strip_markup(jp or "")) >= 6 for _, jp, _ in pairs),
+                    implicated_slots=sorted(implicated),
+                    packs={pid: [slots[i-1][3] for i, _, _ in group if i in implicated]
+                           for pid, group in by_pack.items()})
+    for idx, (spec, packet, entry, eid) in enumerate(slots, 1):
+        if idx in skipped:
+            continue
+        if idx in implicated:
+            failures[idx] = "Suspected duplicate collapse"
+        if idx not in failures:
+            bound = checkpoint_binding_for(job, spec, eid)
+            try:
+                cases[idx] = check_checkpoint(
+                    bound | answers[idx], bound, entry, adaptive_newlines=True, pack_type=ptype,
+                    compile_meta=(packet.get("compile_meta") or {}).get(eid),
+                    glossary=packet.get("glossary"), rhs_newline_strip_fields=packet.get("rhs_newline_strip_fields"))
+            except ValueError as exc:
+                failures[idx] = str(exc)
+        if idx in failures:
+            reason = failures[idx] or "Invalid translation"
+            code = "INVALID_TRANSLATION"
+            if idx in implicated:
+                code = "SUSPECT_DUPLICATE_COLLAPSE"
+            elif str(idx) in payload.get("hold", {}):
+                code = "INVALID_HOLD_REASON"
+            elif "wire array" in reason:
+                code = "WIRE_ECHO_LEAK"
+            answers[idx] = _isolation(payload, idx, code, reason)
+    slot_by_id = {slots[i-1][3]: i for i in cases}
+    rejected = _verify_skill_dotnet_cases([c for group in cases.values() for c in group or ()],
+                                          slot_by_id=slot_by_id)
+    for eid in rejected:
+        idx = slot_by_id[eid]
+        answers[idx] = _isolation(payload, idx, "DOTNET_REGEX_MISMATCH", "VALIDATOR_REJECTED: .NET regex mismatch")
+    return answers, collapse
+
+
+def _step_v2(root, job, segment, collected, payload, sha, block):
+    cache = _read_cache_strict(root, job, segment)
+    token = payload["batch"]
+    intent = cache.get("pending_batch")
+    recovery = intent is not None
+    last = cache.get("last_batch")
+    if recovery:
+        if token != intent["token"]:
+            raise ValueError(f"Replay interrupted batch {intent['token']} first")
+        if sha != intent["payload_sha"]:
+            raise ValueError(f"Conflicting payload for interrupted batch {token}")
+    elif last and token == last["token"] and token != (cache.get("active_window") or {}).get("token"):
+        if sha != last["payload_sha"]:
+            raise ValueError(f"Conflicting saved result for batch {token}")
+        return {"ok": dict(last["ok"], already_saved=last["confirmed"]),
+                "next": _v2_view(root, job, segment, collected, recovery=True)}
+    window = intent or cache.get("active_window")
+    if not window or token != window["token"]:
+        raise ValueError("Stale batch token. Run worker.py batch")
+    pairs, aliases = window["slots"], window["aliases"]
+    if digest(encode([pairs, aliases] if aliases else pairs))[:8] != token:
+        raise ValueError("Corrupt worker state cache")
+    keys = [k for field in ("t", "c", "hold") for k in payload.get(field, {})]
+    if sorted(keys) != sorted(str(i) for i in range(1, len(pairs) + 1)):
+        raise ValueError("Cover each slot exactly once across t, c and hold")
+    results, saved, _, _, _, _, packs, _ = _scan_agent_index(
+        root, job, segment=segment, collected_pack_ids=collected)
+    slots, ptype = _hydrate_slots_from_pairs(root, job, pairs,
+                                            allowed_pack_ids={p["workpack_id"] for p in packs})
+    if recovery and ptype != intent["ptype"]:
+        raise ValueError("Interrupted batch packet type changed")
+    if not recovery:
+        skipped = {i for i, (pid, eid) in enumerate(pairs, 1) if pid in collected or (pid, eid) in saved}
+        answers, collapse = _evaluate_window(job, slots, ptype, payload, aliases, block, skipped)
+        verdicts = []
+        for idx, (spec, _, _, eid) in enumerate(slots, 1):
+            pid = spec["workpack_id"]
+            if pid in collected:
+                verdicts.append(dict(slot=idx, kind="collected", code="", sha256=None))
+                continue
+            if idx in skipped:
+                raw = _read_child(results, checkpoint_name_for(pid, eid), 512 * 1024)
+                kind, evidence = "saved", {}
+            else:
+                answer = answers[idx]
+                kind = next(k for k in ("en", "hold", "isolated") if k in answer)
+                evidence = answer.get("isolated", {})
+                raw = encode(checkpoint_binding_for(job, spec, eid) | answer)
+                if len(raw) > 512 * 1024:
+                    raise ValueError(f"#{idx}: checkpoint exceeds 512 KiB")
+            verdicts.append(dict(slot=idx, kind=kind, code=evidence.get("code", ""),
+                                 reason=evidence.get("reason", ""), sha256=digest(raw)))
+        kinds = Counter(v["kind"] for v in verdicts)
+        ok = dict(confirmed=len(slots), valid=kinds["en"], isolated=kinds["isolated"],
+                  held=kinds["hold"], already_saved=kinds["saved"])
+        if kinds["collected"]:
+            ok["skipped_collected"] = kinds["collected"]
+        intent = dict(version=2, token=token, payload_sha=sha, ptype=ptype, slots=pairs,
+                      aliases=aliases, verdicts=verdicts, collapse=collapse, ok=ok,
+                      wire_bytes_delta=window["wire_bytes"], **ok)
+        _store_v2(root, job, segment, dict(cache, pending_batch=intent))
+
+    # Replay only the deterministic rendering of accepted text and recorded reasons.
+    writes, expected = {}, {}
+    for idx, (slot, verdict) in enumerate(zip(slots, intent["verdicts"], strict=True), 1):
+        spec, _, _, eid = slot
+        pid, kind = spec["workpack_id"], verdict["kind"]
+        if kind == "collected":
+            if pid not in collected:
+                raise ValueError("Collected pack state changed")
+            continue
+        name = checkpoint_name_for(pid, eid)
+        expected[name] = verdict["sha256"]
+        if (results / name).exists():
+            raw = _read_child(results, name, 512 * 1024)
+        elif kind == "saved":
+            raise ValueError(f"#{idx}: missing prior checkpoint")
+        else:
+            if not recovery:
+                answer = answers[idx]
+            elif kind == "isolated":
+                answer = _isolation(payload, idx, verdict["code"], verdict["reason"])
+            else:
+                answer = _slot_answer(payload, idx, slots, ptype, aliases, block, replay=True)
+            raw = encode(checkpoint_binding_for(job, spec, eid) | answer)
+            writes[name] = raw
+        if digest(raw) != expected[name]:
+            raise ValueError(f"#{idx}: conflicting checkpoint for interrupted batch {token}")
+    for name, raw in writes.items():
+        atomic(results / name, raw)
+    if any(digest(_read_child(results, name, 512 * 1024)) != sha256_hex for name, sha256_hex in expected.items()):
+        raise ValueError(f"Checkpoint verification failed for interrupted batch {token}")
+    receipt = {k: v for k, v in intent.items() if k not in ("verdicts", "aliases", "slots", "collapse")}
+    view = _v2_view(root, job, segment, collected, receipt=receipt, recovery=recovery)
+    for verdict in intent["verdicts"]:
+        if verdict["kind"] == "isolated":
+            reason = ANY_GLOSSARY_BRACKET_RE.sub("<token>", verdict["reason"])
+            print(f"#{verdict['slot']}: {' '.join(reason.split())}", file=sys.stderr)
+    return {"ok": receipt["ok"], "next": view}
+
+

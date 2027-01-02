@@ -1,0 +1,228 @@
+"""Command-line interface for Leave-it-to-Mimi."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from collections.abc import Sequence
+from contextlib import ExitStack
+from pathlib import Path
+from typing import Any
+
+from mimi import __version__
+from mimi.audit.auditor import audit_priconnere_tl
+from mimi.audit.boss_coverage import audit_boss_coverage, write_boss_coverage_reports
+from mimi.audit.reporter import emit_audit_fix_workpacks, write_audit_reports
+from mimi.config import GLOSSARY_PROFILE_V4, MimiConfig, load_config
+from mimi.db.readonly_snapshot import (
+    GlossaryProfileError,
+    open_workspace_readonly,
+    require_workspace_snapshot_profile,
+    require_workspace_snapshot_profile_readonly,
+    validate_glossary_profile,
+)
+from mimi.db.store import WorkspaceStore, prune_old_workpack_generations, utc_now_iso
+from mimi.extract.extractor import SchemaDriftError, extract_derived_db
+from mimi.extract.global_masterdb import (
+    GLOBAL_MASTERDB_ORIGIN,
+    import_global_masterdb,
+    validate_global_translation,
+)
+from mimi.extract.readonly import DatabaseSafetyError, assert_workspace_not_aliasing_sources
+from mimi.glossary.catalog import GlossaryV4Error, compute_tree_sha256
+from mimi.glossary.placeholder import GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4, load_active_glossary
+from mimi.glossary.units import resolve as resolve_v4_units
+from mimi.glossary.validator import validate_tree
+from mimi.ops.auto_flow import (
+    align_glossary_v4,
+    auto_collect_apply,
+    auto_start,
+    auto_status,
+    auto_sync,
+    reconcile_drafts,
+    run_launcher,
+    show_collect_result,
+)
+from mimi.ops.health import DashboardHealthServer, inspect_dispatch_health
+from mimi.ops.manifest import operation_lock
+from mimi.ops.manifest import root as ops_root
+from mimi.ops.protocol import lock as ops_lock
+from mimi.ops.reset import (
+    RESET_SCOPES,
+    ResetConfirmationError,
+    ResetSafetyError,
+    execute_reset,
+    run_reset_menu,
+)
+from mimi.ops.wizard import execute as execute_ops
+from mimi.ops.wizard import guard_active_dispatch, open_dashboard
+from mimi.ops.wizard import register as register_ops
+from mimi.progress import ProgressReporter
+from mimi.runner.pipeline import run_finish_pipeline, run_full_pipeline
+from mimi.skill.cli import execute_skill, register_skill
+from mimi.skill.provenance import SkillProvenanceError
+from mimi.skill.state import skill_state_path
+from mimi.workpack.binding import load_latest_generation_meta, parse_json_unique_object
+from mimi.workpack.env_builder import build_translation_environment
+from mimi.workpack.importer import import_responses
+from mimi.workpack.materialize import (
+    ALL_DETERMINISTIC_ORIGINS,
+    MaterializationContext,
+    materialize_literals,
+    materialize_v4_shadow_names,
+    materialize_v4_unit_names,
+)
+from mimi.workpack.splitter import split_workpacks
+from mimi.workpack.validator import approve_translations, validate_translation
+from mimi.workpack.warning_review import WarningAckError, delete_warning_ack
+from mimi.xuat.archiver import (
+    InterruptedApplyError,
+    list_archive_runs,
+    recover_interrupted_apply,
+    scan_pending_apply_manifests,
+    undo_run,
+)
+from mimi.xuat.exporter import (
+    ExportValidationError,
+    build_export_plans,
+    compute_managed_orphans,
+    export_translations,
+)
+from mimi.xuat.indexer import index_priconnere_tl, sync_manual_edits
+from mimi.xuat.ownership import MANAGED_ROOT, ExportConflictError
+from mimi.xuat.patterns import (
+    compute_pattern_known_literal_shas,
+    load_pattern_rules,
+    preflight_pattern_rules,
+)
+from mimi.xuat.seeder import seed_from_corpus
+from mimi.xuat.simulator import diff_effective_maps, simulate_xuat_load
+
+_SNAPSHOT_COMMANDS = frozenset(
+    {
+        "split",
+        "env-init",
+        "import",
+        "validate",
+        "approve",
+        "audit",
+        "index-tl",
+        "seed",
+        "import-global",
+        "sync-edits",
+        "export",
+        "effective-map",
+        "finish",
+        "dispatch",
+        "collect",
+        "materialize-names",
+    }
+)
+_GLOSSARY_INDEPENDENT_PROFILE_CHECKED_COMMANDS = frozenset({"status"})
+_RECOVERY_COMMANDS = frozenset({"undo"})
+
+
+def _load_v4_glossary(cfg: MimiConfig) -> ActiveGlossaryV4:
+    validate_glossary_profile(cfg.glossary_profile)
+    return load_active_glossary(
+        source_dir=cfg.resolved_glossary_dir,
+        cache_dir=cfg.glossary_v4.cache_dir,
+        db_path=cfg.derived_db_path,
+        pinned_tree_sha256=cfg.glossary_v4.pinned_tree_sha256,
+        pinned_revision=cfg.glossary_v4.pinned_revision,
+        reports_dir=cfg.reports_dir,
+    )
+
+
+def _run_staged_effective_map(cfg: MimiConfig) -> dict[str, Any]:
+    """Run DB-write-free effective-map --staged with stage_manifest.json validation and removals."""
+    staged_root = cfg.staging_dir / MANAGED_ROOT
+    if not staged_root.is_dir():
+        raise FileNotFoundError(f"Staged directory not found: {staged_root}")
+
+    overlay: dict[str, str] = {}
+    for fpath in sorted(staged_root.rglob("*.txt")):
+        rel = fpath.relative_to(cfg.staging_dir).as_posix()
+        overlay[rel] = fpath.read_text(encoding="utf-8-sig", errors="replace")
+
+    remove_rel_paths: set[str] = set()
+    sm_warnings: list[str] = []
+    sm_path = cfg.staging_dir / "stage_manifest.json"
+    if sm_path.is_file():
+        sm_data = parse_json_unique_object(sm_path.read_text(encoding="utf-8"), context=str(sm_path))
+        if not isinstance(sm_data, dict):
+            raise ValueError(f"Invalid stage_manifest.json: expected JSON object ({sm_path})")
+        raw_removed = sm_data.get("removed_managed_files")
+        raw_filtered = sm_data.get("filtered")
+        if not isinstance(raw_removed, list) or not all(type(x) is str for x in raw_removed):
+            raise ValueError(
+                f"Invalid stage_manifest.json: 'removed_managed_files' must be a list of strings ({sm_path})"
+            )
+        if type(raw_filtered) is not bool:
+            raise ValueError(f"Invalid stage_manifest.json: 'filtered' must be a boolean ({sm_path})")
+        remove_rel_paths = set(raw_removed)
+        if raw_filtered:
+            sm_warnings.append(
+                "Stage manifest was generated with --category/--unit filters; orphan removals were not computed."
+            )
+    else:
+        sm_warnings.append(
+            f"Missing stage_manifest.json at {sm_path} (legacy stage); orphan removals cannot be verified."
+        )
+
+    before = simulate_xuat_load(cfg.tl_text_dir)
+    after = simulate_xuat_load(
+        cfg.tl_text_dir,
+        overlay_files=overlay,
+        remove_rel_paths=remove_rel_paths,
+    )
+    diff = diff_effective_maps(before, after, managed_prefix=f"{MANAGED_ROOT}/")
+    diff["warnings"] = sm_warnings
+    diff["staged_removals_applied"] = sorted(remove_rel_paths)
+    return diff
+
+
+def _can_encode(text: str, encoding: str) -> bool:
+    """Return True if text can be strictly encoded with encoding."""
+    try:
+        text.encode(encoding)
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
+    enc = getattr(sys.stdout, "encoding", None) or "utf-8"
+    if as_json:
+        text = json.dumps(payload, ensure_ascii=False, indent=2)
+        if not _can_encode(text, enc):
+            text = json.dumps(payload, ensure_ascii=True, indent=2)
+        print(text)
+        return
+    for k, v in payload.items():
+        if isinstance(v, (dict, list)):
+            line = f"{k}: {json.dumps(v, ensure_ascii=False)}"
+            if not _can_encode(line, enc):
+                line = f"{k}: {json.dumps(v, ensure_ascii=True)}"
+        else:
+            line = f"{k}: {v}"
+        if not _can_encode(line, enc):
+            line = line.encode(enc, errors="backslashreplace").decode(enc)
+        print(line)
+
+
+def _parse_csv(val: str | None) -> list[str] | None:
+    if not val:
+        return None
+    parts = [p.strip() for p in val.split(",") if p.strip()]
+    return parts or None
+
+
+def _parse_int_csv(val: str | None) -> list[int] | None:
+    parts = _parse_csv(val)
+    return [int(p) for p in parts] if parts else None
+
+

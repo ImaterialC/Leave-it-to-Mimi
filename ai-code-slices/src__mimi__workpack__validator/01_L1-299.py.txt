@@ -1,0 +1,299 @@
+"""Deterministic 7-Gate validator and safe approval engine for English translations."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from typing import Any
+
+from mimi.config import NewlineStripConfig, ValidationConfig
+from mimi.db.store import WorkspaceStore, utc_now_iso
+from mimi.extract.text_utils import (
+    contains_japanese,
+    extract_placeholders,
+    extract_rich_tags,
+    sha256_text,
+)
+from mimi.glossary.catalog import GlossaryV4Error
+from mimi.glossary.contexts import GlossaryContext, resolve_entry_context
+from mimi.glossary.placeholder import PROTECTED_SPAN_RE, GlossaryPlaceholderEngine
+from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.ops.protocol import (
+    _JP_QUIZ_ALLOW_TABLES,
+    detect_dummy_translation,
+    detect_wire_echo_leak,
+    has_unexpected_brackets,
+)
+from mimi.workpack.warning_review import (
+    WarningAck,
+    WarningAckError,
+    WarningAvoidHit,
+    compute_warning_digest,
+    compute_warning_fingerprint,
+    delete_warning_ack,
+    load_warning_ack,
+    materialize_warning_ack_from_validation,
+    save_warning_ack,
+    verify_warning_ack,
+)
+from mimi.xuat.codec import XuatCodecError, escape_xuat_field, parse_xuat_line
+from mimi.xuat.lookup_forms import compute_four_forms
+from mimi.xuat.rhs_scanner import (
+    scan_translation_rhs,
+    validate_rich_tag_nesting,
+)
+
+_DEFAULT_ACK_REASON = "Acknowledged via approve --ack-warnings"
+_detect_wire_echo_leak = detect_wire_echo_leak
+
+
+@dataclass(slots=True)
+class ValidationFinding:
+    gate: int
+    code: str
+    severity: str  # ERROR | WARNING | ADVISORY
+    message: str
+    details: dict[str, Any] | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "gate": self.gate,
+            "code": self.code,
+            "severity": self.severity,
+            "message": self.message,
+        }
+        if self.details is not None:
+            out["details"] = self.details
+        return out
+
+
+@dataclass(slots=True)
+class ValidationResult:
+    ok: bool
+    errors: list[ValidationFinding] = field(default_factory=list)
+    warnings: list[ValidationFinding] = field(default_factory=list)
+    soft_flags: list[ValidationFinding] = field(default_factory=list)
+    advisories: list[ValidationFinding] = field(default_factory=list)
+    gate5_status: str = "pass"  # pass | soft_flag | hard_reject
+    warning_review: dict[str, Any] | None = None
+
+    @property
+    def is_clean_for_promotion(self) -> bool:
+        return self.ok and not self.soft_flags
+
+    def to_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {
+            "ok": self.ok,
+            "gate5_status": self.gate5_status,
+            "errors": [e.to_dict() for e in self.errors],
+            "warnings": [w.to_dict() for w in self.warnings],
+            "soft_flags": [s.to_dict() for s in self.soft_flags],
+            "advisories": [a.to_dict() for a in self.advisories],
+        }
+        if self.warning_review is not None:
+            out["warning_review"] = self.warning_review
+        return out
+
+
+@dataclass(frozen=True, slots=True)
+class V4AvoidEvaluation:
+    error_findings: tuple[ValidationFinding, ...]
+    warning_findings: tuple[ValidationFinding, ...]
+    advisory_findings: tuple[ValidationFinding, ...]
+    warning_hits: tuple[WarningAvoidHit, ...]
+
+
+def evaluate_v4_avoid_rules(
+    jp_text: str,
+    en_text: str,
+    *,
+    engine: GlossaryPlaceholderEngine,
+    context: GlossaryContext,
+) -> V4AvoidEvaluation:
+    """Evaluate active v4 avoid rules independently per CONTRACT.md §5."""
+    errs, warns, advs = engine.audit_unmasked_avoid(jp_text, en_text, context=context)
+    error_findings = [
+        ValidationFinding(
+            5,
+            "GLOSSARY_FORBIDDEN_SPELLING",
+            "ERROR",
+            f"Use '{r['recommended_en']}' instead of '{r['matched_text']}' "
+            f"(avoid '{r['avoid_literal']}' for '{r['jp']}', entry #{r['glossary_entry_id']})",
+            details=r,
+        )
+        for r in errs
+    ]
+    warning_findings = [
+        ValidationFinding(
+            5,
+            "GLOSSARY_AVOID_WARNING",
+            "WARNING",
+            f"Use '{r['recommended_en']}' instead of '{r['matched_text']}' "
+            f"(avoid '{r['avoid_literal']}' for '{r['jp']}', entry #{r['glossary_entry_id']})",
+            details=r,
+        )
+        for r in warns
+    ]
+    warning_hits = [
+        WarningAvoidHit(
+            glossary_entry_id=int(r["glossary_entry_id"]),
+            avoid_literal=str(r["avoid_literal"]),
+            recommended_en=str(r["recommended_en"]),
+            matched_text=str(r["matched_text"]),
+            en_span=(int(r["en_span"][0]), int(r["en_span"][1])),
+        )
+        for r in warns
+    ]
+    advisory_findings = [
+        ValidationFinding(
+            5,
+            "GLOSSARY_AVOID_ADVISORY",
+            "ADVISORY",
+            f"Use '{r['recommended_en']}' instead of '{r['matched_text']}' "
+            f"(avoid '{r['avoid_literal']}' for '{r['jp']}', entry #{r['glossary_entry_id']})",
+            details=r,
+        )
+        for r in advs
+    ]
+    return V4AvoidEvaluation(
+        error_findings=tuple(error_findings),
+        warning_findings=tuple(warning_findings),
+        advisory_findings=tuple(advisory_findings),
+        warning_hits=tuple(warning_hits),
+    )
+
+
+_LATIN_MIDDOT_RE = re.compile(r"(?<=[A-Za-z])・(?=[A-Za-z])")
+
+
+def normalize_latin_middot_en(en_text: str) -> tuple[str, list[dict[str, Any]]]:
+    """Replace katakana middle dot U+30FB flanked by ASCII letters (e.g. M・A・O -> M·A·O) outside protected spans."""
+    if "・" not in en_text:
+        return en_text, []
+    protected = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(en_text)]
+    spans: list[tuple[int, int]] = []
+    for m in _LATIN_MIDDOT_RE.finditer(en_text):
+        s, e = m.start(), m.end()
+        if any(ps < e and s < pe for ps, pe in protected):
+            continue
+        spans.append((s, e))
+    if not spans:
+        return en_text, []
+    out = en_text
+    for s, e in reversed(spans):
+        out = out[:s] + "·" + out[e:]
+    return out, [{"kind": "latin_middot", "count": len(spans)}]
+
+
+def auto_fix_v4_avoid_en(
+    jp_text: str,
+    en_text: str,
+    *,
+    engine: GlossaryPlaceholderEngine,
+    context: GlossaryContext,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Deterministically replace context-proven Glossary v4 error/warning avoid spans with recommended_en.
+
+    Never touches protected markup spans, overlapping spans, or multi-option (' / ') recommendations.
+    """
+    try:
+        avoid_eval = evaluate_v4_avoid_rules(jp_text, en_text, engine=engine, context=context)
+    except (GlossaryV4Error, ValueError):
+        return en_text, []
+
+    candidates: list[tuple[int, int, str, dict[str, Any]]] = []
+    for finding in (*avoid_eval.error_findings, *avoid_eval.warning_findings):
+        det = finding.details or {}
+        span = det.get("en_span")
+        rec = str(det.get("recommended_en") or "").strip()
+        if (
+            not isinstance(span, (list, tuple))
+            or len(span) != 2
+            or not rec
+            or " / " in rec
+        ):
+            continue
+        s, e = int(span[0]), int(span[1])
+        if s < 0 or e <= s or e > len(en_text):
+            continue
+        if en_text[s:e] == rec:
+            continue
+        candidates.append((s, e, rec, det))
+
+    if not candidates:
+        return en_text, []
+
+    protected = [(m.start(), m.end()) for m in PROTECTED_SPAN_RE.finditer(en_text)]
+    # Prefer longest non-overlapping spans outside protected markup.
+    candidates.sort(key=lambda item: (-(item[1] - item[0]), item[0]))
+    chosen: list[tuple[int, int, str, dict[str, Any]]] = []
+    for s, e, rec, det in candidates:
+        if any(ps < e and s < pe for ps, pe in protected):
+            continue
+        if any(cs < e and s < ce for cs, ce, _, _ in chosen):
+            continue
+        chosen.append((s, e, rec, det))
+
+    if not chosen:
+        return en_text, []
+
+    chosen.sort(key=lambda item: item[0], reverse=True)
+    fixed = en_text
+    applied: list[dict[str, Any]] = []
+    for s, e, rec, det in chosen:
+        before = fixed[s:e]
+        fixed = fixed[:s] + rec + fixed[e:]
+        applied.append(
+            {
+                "kind": "glossary_v4_avoid",
+                "glossary_entry_id": int(det.get("glossary_entry_id", -1)),
+                "jp": str(det.get("jp") or ""),
+                "before": before,
+                "after": rec,
+            }
+        )
+    applied.reverse()
+    return fixed, applied
+
+
+def _check_nesting(jp: str, cleaned_en: str, errors: list[ValidationFinding]) -> None:
+    nest_res = validate_rich_tag_nesting(cleaned_en, source_text=jp)
+    if not nest_res.ok:
+        errors.append(
+            ValidationFinding(3, "TAG_NESTING_ERROR", "ERROR", nest_res.reason)
+        )
+
+
+def _check_shared_rhs(
+    jp: str,
+    cleaned_en: str,
+    escaped_rhs: str | None,
+    errors: list[ValidationFinding],
+) -> None:
+    rhs_res = scan_translation_rhs(cleaned_en, raw_rhs=escaped_rhs)
+    if rhs_res.has_tl_note:
+        errors.append(
+            ValidationFinding(
+                5,
+                "TL_NOTE_LEAK",
+                "ERROR",
+                "Translator note ('TL Note:') is forbidden in XUAT value",
+            )
+        )
+    if rhs_res.has_xu003:
+        errors.append(
+            ValidationFinding(
+                5,
+                "XU003_TOKEN_LEAK",
+                "ERROR",
+                "Forbidden placeholder/token leak detected (Contract §5 XU003)",
+            )
+        )
+    elif has_unexpected_brackets(jp, cleaned_en):
+        errors.append(
+            ValidationFinding(5, "UNEXPECTED_DOUBLE_BRACKETS", "ERROR", "Double-bracket span absent from JP source")
+        )
+
+

@@ -1,0 +1,408 @@
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="mimi",
+        description="Leave-it-to-Mimi: Princess Connect! Re:Dive localization pipeline for PriconneRe-TL",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("--config", type=Path, default=None, help="Path to override JSON config")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output")
+    parser.add_argument("--derived-db", type=str, default=None, help="Override master_cdb_derived.db path")
+    parser.add_argument("--ref-master-db", type=str, default=None, help="Optional read-only master.db path")
+    parser.add_argument("--tl-root", type=str, default=None, help="Override PriconneRe-TL root directory")
+    parser.add_argument(
+        "--glossary-dir",
+        "--glossary-path",
+        dest="glossary_dir",
+        type=str,
+        default=None,
+        help="Override canonical v4 glossary directory (docs/glossary/)",
+    )
+    parser.add_argument(
+        "--glossary-profile",
+        type=str,
+        default=None,
+        help="Glossary profile to use (sole supported profile: v4-safe-external-1)",
+    )
+    parser.add_argument("--workspace-db", type=str, default=None, help="Override mimi.db path")
+
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    pilot = sub.add_parser("pilot-boss", help="Read-only boss decomposition and literal preview (JSON)")
+    pilot.add_argument("--json", dest="as_json", action="store_true", default=argparse.SUPPRESS)
+    pilot.add_argument("--details", action="store_true", help="Include local source spans, evidence and requests")
+    pilot.add_argument("--answers", type=Path, action="append", default=[],
+                       help="Bound reply JSON file. Repeat to supply repairs for failed or missing requests")
+
+    mine = sub.add_parser("mine-patterns", help="Read-only physical census, pattern families and agent windows")
+    mine.add_argument("--json", dest="as_json", action="store_true", default=argparse.SUPPRESS)
+    mine.add_argument("--workers", type=int, default=1, help="Contiguous workers per control lane")
+    mine.add_argument("--limit", type=int, help="Optional ordinary splitter limit before deferral")
+
+    p_ext = sub.add_parser("extract", help="Extract translatable text from master_cdb_derived.db into mimi.db")
+    p_ext.add_argument("--copy-snapshot", action="store_true", help="Copy DB to temp dir before reading")
+
+    sub.add_parser("index-tl", help="Index PriconneRe-TL Text/ with 3-state ownership awareness")
+    p_sync = sub.add_parser("sync-edits", help="Import manual human edits from Mimi-managed files back into mimi.db")
+    p_sync.add_argument(
+        "--ack-warnings",
+        action="store_true",
+        help="Acknowledge v3 Gate 5 enforce='warning' soft flags with a drift-detecting local fingerprint",
+    )
+    p_sync.add_argument(
+        "--ack-reason",
+        type=str,
+        default="Acknowledged via sync-edits --ack-warnings",
+        help="Optional reason stored with warning acknowledgements",
+    )
+    sub.add_parser("seed", help="Conservatively seed UNTRANSLATED entries from PriconneRe-TL")
+    p_igl = sub.add_parser(
+        "import-global",
+        help="Import Global MasterDB EN rows as canonical REVIEWED translations (swap + Global fallback)",
+    )
+    p_igl.add_argument("--global-en-db", type=str, default=None, help="Override Global EN master.db path")
+    p_igl.add_argument("--global-jp-ref-db", type=str, default=None, help="Optional same-era JP reference master.db path")
+    p_igl.add_argument("--source-tag", type=str, default=None, help="Override attribution tag (e.g. global_master.db_20230330)")
+    p_igl.add_argument("--include-event-story-titles", action="store_true", help="Include event_story_detail.title")
+    p_igl.add_argument("--no-propagate-shared-keys", action="store_true", help="Do not propagate across key_collapsed_sha siblings")
+    p_igl.add_argument("--allow-semantic-drift", action="store_true", help="Import rows even when JP text semantically drifted")
+    p_igl.add_argument("--force-overwrite-protected", action="store_true", help="Legacy compatibility flag; authoritative translations remain protected")
+    p_igl.add_argument("--dry-run", action="store_true", help="Preview and write reports without mutating mimi.db")
+    p_igl.add_argument("--copy-snapshot", action="store_true", help="Copy source DB(s) to temp dir before reading")
+    sub.add_parser("status", help="Show workspace, migration, archive, and translation status")
+
+    p_split = sub.add_parser("split", help="Split target entries into deduplicated JSON workpacks + Web AI .prompt.md files")
+    p_split.add_argument("--category", type=str, default=None, help="Comma-separated categories (e.g. Skills,HomeScreen)")
+    p_split.add_argument("--unit", type=str, default=None, help="Comma-separated unit IDs")
+    p_split.add_argument("--status", type=str, default=None, help="Comma-separated statuses (default: UNTRANSLATED,STALE,FLAGGED)")
+    p_split.add_argument("--limit", type=int, default=None, help="Maximum entries to pack (applied after sibling grouping)")
+    p_split.add_argument("--max-entries", type=int, default=None, help="Max entries per batch")
+    p_split.add_argument("--max-terms", type=int, default=None, help="Max matched glossary terms per batch")
+    p_split.add_argument("--clean-stale", action="store_true", help="Prune VALIDATED stale workpack files")
+    p_split.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to packing skill_action_regex template entries (disabled by default)",
+    )
+
+    sub.add_parser("env-init", help="Generate self-contained workspace/ (AGENTS.md, GEMINI.md, rules, glossary, prompts)")
+
+    p_imp = sub.add_parser("import", help="Import JSON/Markdown responses from workspace/responses/ with 7-Gate validation")
+    p_imp.add_argument("--responses-dir", type=Path, default=None)
+    p_imp.add_argument("--origin", type=str, default="web_ai")
+    p_imp.add_argument("--promote-clean", action="store_true", help="Mark clean passing entries as REVIEWED")
+    p_imp.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="Reject partial packs and abort with zero DB writes on any parse/drift/membership error",
+    )
+    p_imp.add_argument(
+        "--latest-generation",
+        action="store_true",
+        help="Scope import to the latest split generation's workpack IDs (ignores older response files)",
+    )
+
+    p_val = sub.add_parser("validate", help="Re-run 7-Gate validation on existing translations in mimi.db")
+    p_val.add_argument("--status", type=str, default="DRAFT,REVIEWED,FLAGGED")
+
+    p_app = sub.add_parser("approve", help="Validate and promote REVIEWED (or DRAFT) entries to APPROVED")
+    p_app.add_argument("--category", type=str, default=None)
+    p_app.add_argument(
+        "--entry-id",
+        action="append",
+        dest="entry_ids",
+        default=None,
+        help="Optional entry_id filter (repeatable or comma-separated)",
+    )
+    p_app.add_argument("--include-draft", action="store_true")
+    p_app.add_argument(
+        "--ack-warnings",
+        action="store_true",
+        help="Acknowledge v3 Gate 5 enforce='warning' soft flags with a drift-detecting local fingerprint",
+    )
+    p_app.add_argument(
+        "--ack-reason",
+        type=str,
+        default="Acknowledged via approve --ack-warnings",
+        help="Optional reason stored with warning acknowledgements",
+    )
+
+    p_exp = sub.add_parser("export", help="Export XUAT .txt files under Text/0_MasterDB/ (non-mutating default on unmanaged files)")
+    p_exp.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
+    p_exp.add_argument("--category", type=str, default=None, help="Filter categories (staging / dry-run only)")
+    p_exp.add_argument("--unit", type=str, default=None, help="Filter unit IDs (staging / dry-run only)")
+    p_exp.add_argument("--apply", action="store_true", help="Write full Text/0_MasterDB/ tree into PriconneRe-TL/Text/")
+    p_exp.add_argument("--stage", action="store_true", help="Write staged Text/0_MasterDB/ tree into out/xuat/")
+    p_exp.add_argument("--dry-run", action="store_true", help="Preview plan without writing any files")
+    p_exp.add_argument("--isolate-defects", action="store_true", help="Omit defective keys and report isolations")
+    p_exp.add_argument("--force", action="store_true", help="Overwrite Mimi-managed files even if manually edited")
+    p_exp.add_argument(
+        "--reconcile-missing",
+        action="store_true",
+        help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
+    )
+    p_exp.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+        help="Opt-in duplicate retirement on unmanaged files (default: none)",
+    )
+    p_exp.add_argument("--allow-vertical-wrap", action="store_true", help="Allow \\n? in skill_action regexes")
+    p_exp.add_argument("--verify-dotnet", action="store_true", help="Verify generated regexes with .NET Regex")
+    p_exp.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to exporting single-row skill_action_regex rules (disabled by default)",
+    )
+
+    p_eff = sub.add_parser("effective-map", help="Simulate Kevga XUAT 5.2 load order and diff effective translations")
+    p_eff.add_argument("--staged", action="store_true", help="Overlay staged out/xuat/0_MasterDB/ files")
+    p_eff.add_argument("--min-status", type=str, default="REVIEWED", choices=["SEEDED", "DRAFT", "REVIEWED", "APPROVED"])
+    p_eff.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to including skill_action_regex rules when simulating without --staged",
+    )
+
+    p_undo = sub.add_parser("undo", help="Revert an export/retirement run (LIFO), recover an interrupted apply, or restore one file")
+    p_undo.add_argument("--list", action="store_true", dest="list_runs", help="List recorded archive/export runs and pending interrupted runs")
+    p_undo.add_argument("--latest", action="store_true", help="Undo the latest active run")
+    p_undo.add_argument("--recover", action="store_true", help="Deterministically roll back an interrupted apply manifest (2-hash verified)")
+    p_undo.add_argument("--dry-run", action="store_true", help="Preview --recover actions without mutating disk, DB, or manifest")
+    p_undo.add_argument("--run-id", type=str, default=None, help="Specific run_id to undo or recover")
+    p_undo.add_argument("--file", type=str, default=None, dest="target_file", help="Selectively restore one relative file")
+    p_undo.add_argument("--force", action="store_true", help="Bypass LIFO and destination hash / external-drift guards")
+
+    p_aud = sub.add_parser("audit", help="Run read-only audit on PriconneRe-TL Text/")
+    p_aud.add_argument("--out-dir", type=Path, default=None)
+    p_aud.add_argument("--emit-fix-workpacks", action="store_true")
+    from mimi.repair.service import register
+    register(p_aud, sub.add_parser("repair", help="Review, preview or apply a bound repair wave"))
+
+    p_bc = sub.add_parser(
+        "audit-boss-coverage",
+        help="Read-only boss description, enemy skill, Shadow name, and legacy regex retirement audit",
+    )
+    p_bc.add_argument("--out-dir", type=Path, default=None)
+
+    sub.add_parser(
+        "validate-glossary",
+        help="Validate canonical v4 docs/glossary/ (manifest + 9 domains) and live master_cdb_derived.db resolution",
+    )
+
+    p_run = sub.add_parser("run", help="One-click $0-budget pipeline (prepare | agent-cli)")
+    p_run.add_argument("--backend", type=str, default="prepare", choices=["prepare", "agent-cli"])
+    p_run.add_argument("--category", type=str, default=None)
+    p_run.add_argument("--unit", type=str, default=None)
+    p_run.add_argument("--limit", type=int, default=None)
+    p_run.add_argument("--apply", action="store_true")
+    p_run.add_argument("--copy-snapshot", action="store_true")
+    p_run.add_argument("--agent-cmd", type=str, default=None)
+    p_run.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+    )
+    p_run.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to skill_action_regex workpacks and export (disabled by default)",
+    )
+
+    p_fin = sub.add_parser("finish", help="Finish Web AI workflow: import -> export -> audit")
+    p_fin.add_argument("--responses-dir", type=Path, default=None)
+    p_fin.add_argument("--category", type=str, default=None)
+    p_fin.add_argument("--apply", action="store_true")
+    p_fin.add_argument(
+        "--retire-duplicates",
+        type=str,
+        default="none",
+        choices=["none", "identical", "all"],
+    )
+    p_fin.add_argument(
+        "--include-skill-action-regex",
+        action="store_true",
+        help="Opt in to exporting skill_action_regex rules (disabled by default)",
+    )
+
+    p_launch = sub.add_parser("launcher", help="Streamlined mimi.bat auto-sync, Click-and-Apply & Reset launcher")
+    p_launch.add_argument(
+        "--no-kyouka-update",
+        action="store_true",
+        help="Skip optional Kyouka headless MasterDB update check on launcher startup",
+    )
+
+    p_reset = sub.add_parser(
+        "reset",
+        help="Hard Delete / Reset local workspace DB, worker jobs, 0_MasterDB, or all",
+    )
+    p_reset.add_argument(
+        "--scope",
+        choices=list(RESET_SCOPES),
+        default=None,
+        help="Reset scope: db | jobs | masterdb | all (omit for interactive menu in TTY)",
+    )
+    p_reset.add_argument(
+        "--yes",
+        action="store_true",
+        help="Confirm destructive scopes (masterdb, all) without prompting (required in non-interactive mode)",
+    )
+    p_reset.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview resolved paths and DB cleanup actions without deleting anything",
+    )
+    p_reset.add_argument(
+        "--include-skill-state",
+        action="store_true",
+        help="With --scope db, also delete data/skill_effects/state.json",
+    )
+
+    p_async = sub.add_parser("auto-sync", help="Auto-sync MasterDB delta (ordinary + skills) with zero unmanaged reads")
+    p_async.add_argument("--copy-snapshot", action="store_true")
+    p_async_k = p_async.add_mutually_exclusive_group()
+    p_async_k.add_argument(
+        "--no-kyouka-update",
+        action="store_true",
+        help="Skip optional Kyouka headless MasterDB update check",
+    )
+    p_async_k.add_argument(
+        "--force-kyouka-update",
+        action="store_true",
+        help="Force Kyouka headless MasterDB update (--force) unless an active dispatch is open",
+    )
+
+    retry = sub.add_parser("retry-isolated", help="Reconcile and retry open isolation cases")
+    retry.add_argument("--mode", choices=("agent", "zip", "github", "hybrid"), default="agent")
+    retry.add_argument("--category")
+    retry.add_argument("--max-packs", type=int)
+    retry.add_argument("--dry-run", action="store_true")
+    retry.add_argument("--no-open", action="store_true")
+
+    p_astart = sub.add_parser("auto-start", help="Pack remaining unified delta (full backlog by default) and open HTML dashboard")
+    p_astart.add_argument("--mode", required=True, choices=["agent", "zip", "github", "hybrid"])
+    p_astart.add_argument("--only", choices=["ordinary", "skill"], default=None)
+    p_astart.add_argument("--category", type=str, default=None)
+    p_astart.add_argument("--unit", type=str, default=None)
+    p_astart.add_argument("--max-packs", type=int, default=None, help="Opt-in pack count cap")
+    p_astart.add_argument("--workers", type=int, default=None, help="Opt-in worker split count (agent mode; default: 1 unbounded job)")
+    p_astart.add_argument("--batches", type=int, default=None, help="Opt-in parent Agent batch cap (hybrid mode; default: full backlog)")
+    p_astart.add_argument("--lanes", type=str, default=None, help="Comma-separated hybrid lanes (agent,zip,github)")
+    p_astart.add_argument(
+        "--unlimited",
+        action="store_true",
+        help="Override any configured workers_per_wave/batches_per_wave/auto_batch_packs cap and pack 100% of pending work",
+    )
+    p_astart.add_argument("--no-open", action="store_true", help="Do not auto-open browser dashboard")
+
+    p_astat = sub.add_parser("auto-status", help="Refresh static worker_dashboard.html health snapshot")
+    p_astat.add_argument("--open", action="store_true", help="Open worker_dashboard.html in browser")
+
+    p_dash = sub.add_parser(
+        "dashboard",
+        help="Inspect dispatch health, refresh static dashboard, or serve live loopback health UI",
+    )
+    p_dash.add_argument("--serve", action="store_true", help="Run read-only 127.0.0.1 live health server")
+    p_dash.add_argument("--open", action="store_true", help="Open dashboard in browser")
+    p_dash.add_argument(
+        "--port",
+        type=int,
+        default=0,
+        help="Loopback port for --serve (default: 0 ephemeral)",
+    )
+    p_dash.add_argument("--github", action="store_true", help="Include opt-in GitHub PR check")
+
+    p_aca = sub.add_parser(
+        "auto-collect-apply",
+        help="Collect worker outputs incrementally, auto-promote, and apply to 0_MasterDB/",
+    )
+    p_aca.add_argument(
+        "--dispatch-id",
+        type=str,
+        default=None,
+        help="Fail closed if the active dispatch ID does not match",
+    )
+    p_aca.add_argument(
+        "--worker",
+        type=str,
+        default=None,
+        help="Scope collection to a single worker segment (wXX) or parent batch (bXX)",
+    )
+    p_aca.add_argument(
+        "--lane",
+        choices=["agent", "zip", "github"],
+        default=None,
+        help="Optional lane filter for hybrid collection",
+    )
+    p_aca.add_argument(
+        "--finalize-partial",
+        action="store_true",
+        help="Recover partial/held entries and close an open multi-worker or hybrid wave",
+    )
+    p_aca.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite modified managed destinations with the normal apply backup",
+    )
+    p_aca.add_argument(
+        "--reconcile-missing",
+        action="store_true",
+        help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
+    )
+    sub.add_parser("materialize-names", help="Materialize clean v4 resolved deterministic unit names as REVIEWED")
+
+    p_rd = sub.add_parser(
+        "reconcile-drafts",
+        help="Re-validate existing DRAFT rows under fixed name/unc rules and promote clean rows to REVIEWED",
+    )
+    p_rd.add_argument("--dry-run", action="store_true", help="Preview promotions without mutating mimi.db")
+
+    p_ag = sub.add_parser(
+        "align-glossary-v4",
+        help="Deterministically align non-APPROVED/non-human exact-match rows to canonical Glossary v4 spellings",
+    )
+    p_ag.add_argument("--dry-run", action="store_true", help="Preview alignments without mutating mimi.db")
+
+    p_pr = sub.add_parser(
+        "prune-db",
+        help="Prune closed historical workpack generations from mimi.db to reclaim disk space",
+    )
+    p_pr.add_argument("--keep-generations", type=int, default=2, help="Number of latest generations to keep (default: 2)")
+    p_pr.add_argument("--dry-run", action="store_true", help="Preview rows to prune without deleting")
+    p_pr.add_argument("--vacuum", action="store_true", help="Run WAL checkpoint and SQLite VACUUM after pruning")
+
+    register_ops(sub)
+    register_skill(sub)
+    return parser
+
+
+def _load_cfg_from_args(args: argparse.Namespace) -> MimiConfig:
+    overrides: dict[str, Any] = {}
+    if args.derived_db:
+        overrides["derived_db_path"] = args.derived_db
+    if args.ref_master_db:
+        overrides["ref_master_db_path"] = args.ref_master_db
+    if args.tl_root:
+        overrides["priconne_tl_root"] = args.tl_root
+    if args.glossary_dir:
+        overrides["glossary_dir"] = args.glossary_dir
+    if args.glossary_profile is not None:
+        overrides["glossary_profile"] = args.glossary_profile
+    if args.workspace_db:
+        overrides["workspace_db_path"] = args.workspace_db
+    if getattr(args, "agent_cmd", None):
+        overrides.setdefault("runner", {})["agent_cli_cmd"] = args.agent_cmd
+    if getattr(args, "max_entries", None) is not None:
+        overrides.setdefault("split", {})["max_entries_per_batch"] = args.max_entries
+    if getattr(args, "max_terms", None) is not None:
+        overrides.setdefault("split", {})["max_terms_per_batch"] = args.max_terms
+    if getattr(args, "global_en_db", None):
+        overrides.setdefault("global_masterdb", {})["en_db_path"] = args.global_en_db
+    if getattr(args, "global_jp_ref_db", None):
+        overrides.setdefault("global_masterdb", {})["jp_ref_db_path"] = args.global_jp_ref_db
+    if getattr(args, "source_tag", None) is not None:
+        overrides.setdefault("global_masterdb", {})["source_tag"] = args.source_tag
+    return load_config(config_path=args.config, overrides=overrides)
+
+

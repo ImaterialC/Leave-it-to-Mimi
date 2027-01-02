@@ -1,0 +1,377 @@
+"""Slice 2B regression: worker v2 wire cleanup (#7), pending_batch crash/replay,
+validator split, and Stage 3 retry-isolated selection/lifecycle."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from mimi.db.store import WorkspaceStore
+from mimi.ops import auto_flow, manifest, protocol, retry_isolated
+from mimi.ops.isolation import record_isolation_case
+from mimi.skill.state import STATE_SCHEMA_VERSION, save_skill_state, skill_state_path
+from test_pr7b_live_health import live_cfg  # noqa: F401
+from test_slice2a_host_export import _cfg, _entry, _sha, _store, _tl
+from test_worker_protocol_v2 import (
+    _ord_entry,
+    _ord_packet,
+    _run_worker,
+    _write_v2_job,
+)
+
+
+def _eid(i: int) -> str:
+    return f"e{i:063d}"
+
+
+def _args(command: str, root: Path, file: Path | None = None):
+    return type("Args", (), {
+        "command": command, "file_pos": file, "file": None, "segment": None,
+    })()
+
+
+def _batch_json(worker: Path) -> dict:
+    return json.loads(_run_worker(worker, "batch", "--json").stdout)
+
+
+def _payload(worker: Path, token: str, answers: dict[str, str], **extra) -> Path:
+    body = {"batch": token, "t": answers, **extra}
+    path = worker.parent / "_out.json"
+    path.write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def _checkpoints(worker: Path) -> dict[str, dict]:
+    out = {}
+    results = worker.parent / "results"
+    if results.is_dir():
+        for f in results.iterdir():
+            out[f.name] = json.loads(f.read_bytes())
+    return out
+
+
+def _counts_doc(worker: Path) -> dict:
+    return protocol.decode((worker.parent / ".worker.counts.json").read_bytes())
+
+
+# ---------------------------------------------------------------- wire cleanup (#7)
+
+
+def test_wire_echo_leak_detection_isolates_and_reports_slots(tmp_path: Path) -> None:
+    # Unit-level detector coverage: wire rows, clause/slot echoes, fenced blocks,
+    # and the JP-literal exemption.
+    assert protocol.detect_wire_echo_leak("こんにちは", '["sec","home/desc",{"field":"description"}]')
+    assert protocol.detect_wire_echo_leak("こんにちは", '[2,"slot row echo"]')
+    assert protocol.detect_wire_echo_leak("こんにちは", '```json\n["batch","a1b2c3d4","ordinary",3]\n```')
+    assert protocol.detect_wire_echo_leak("say [\"ok\",\"x\"] aloud", '["ok","x"]') is None
+    assert protocol.detect_wire_echo_leak("こんにちは", "A perfectly normal translation.") is None
+
+    entries = [
+        _ord_entry(_eid(1), "最初のテキスト行です"),
+        _ord_entry(_eid(2), "二番目のテキスト行です"),
+        _ord_entry(_eid(3), "三番目のテキスト行です"),
+    ]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("wirep", entries)])
+    token = _batch_json(worker)["batch"]
+    _payload(worker, token, {
+        "1": "First translated line.",
+        "2": '["sec","home/desc",{"field":"description"}]',
+        "3": '[2,"clause reply echo"]',
+    })
+    proc = _run_worker(worker, "step", "_out.json")
+    assert proc.returncode == 0, proc.stderr
+    ok = json.loads(proc.stdout.splitlines()[0])[1]
+    assert ok == {"confirmed": 3, "valid": 1, "isolated": 2, "held": 0, "already_saved": 0}
+    assert "#2:" in proc.stderr and "#3:" in proc.stderr
+    cps = _checkpoints(worker)
+    codes = {
+        name: rec["isolated"]["code"]
+        for name, rec in cps.items() if "isolated" in rec
+    }
+    assert sorted(codes.values()) == ["WIRE_ECHO_LEAK", "WIRE_ECHO_LEAK"]
+    # Isolation evidence carries the window token and prior attempt for retry.
+    rec = next(r for r in cps.values() if "isolated" in r)
+    assert rec["isolated"]["window_token"] == token
+    assert rec["isolated"]["prior_attempt_sha256"] == protocol.digest(
+        rec["isolated"]["prior_attempt"].encode())
+
+
+def test_rule_rows_suppressed_on_same_ptype_and_reemitted_on_transition(
+    tmp_path: Path,
+) -> None:
+    # 65 ordinary entries force >=2 ordinary windows (same ptype -> rule once),
+    # then a trailing skill pack proves the ptype transition re-emits its rule.
+    ordinary = _ord_packet(
+        "rules_ord",
+        [_ord_entry(_eid(i), f"テスト用の日本語テキスト{i}番です") for i in range(1, 66)],
+    )
+    skill_entry = {
+        "id": "sk_000000000001",
+        "jp_popup": "敵に{1}ダメージ",
+        "placeholders": ["{1}"],
+        "skill_name_jp": "テストスキル",
+        "skill_desc_jp": "テスト説明。",
+        "actions": [{"slot": 1, "type": 1, "duration": 10}],
+    }
+    skill = {
+        "workpack_id": "rules_sk",
+        "binding_sha256": "c" * 64,
+        "pack_type": "skill_effects",
+        "category": "Skills",
+        "glossary": [],
+        "entries": [skill_entry],
+    }
+    worker = _write_v2_job(tmp_path / "job", [ordinary, skill])
+
+    # #7 semantics: every explicit `batch` re-emits exactly one rule row for the
+    # window's ptype; the immediate post-step continuation suppresses it on
+    # same-type windows and re-emits on a ptype transition.
+    batch_rules: list[str] = []
+    step_next_rules: list[str] = []
+    ptypes: list[str] = []
+    serial = 0
+    for _ in range(10):
+        proc = _run_worker(worker, "batch")
+        assert proc.returncode == 0, proc.stderr
+        rows = [json.loads(line) for line in proc.stdout.splitlines()]
+        head = rows[0]
+        if head[0] != "batch":
+            break
+        ptype = head[2]
+        ptypes.append(ptype)
+        rules = [r[1] for r in rows if r[0] == "rule"]
+        expected_rule = (protocol.SKILL_BATCH_RULE if ptype == "skill_effects"
+                         else protocol.BATCH_RULE)
+        assert rules == [expected_rule], f"batch rules={rules} ptype={ptype}"
+        batch_rules.append(expected_rule)
+
+        token, n = head[1], head[3]
+        answers = {}
+        for i in range(1, n + 1):
+            serial += 1
+            answers[str(i)] = (
+                f"Deals {{1}} damage to the enemy, variant {serial}."
+                if ptype == "skill_effects" else f"Translated line number {serial}."
+            )
+        _payload(worker, token, answers)
+        step = _run_worker(worker, "step", "_out.json")
+        assert step.returncode == 0, step.stderr
+        next_rows = [json.loads(line) for line in step.stdout.splitlines()[1:]]
+        next_rules = [r[1] for r in next_rows if r[0] == "rule"]
+        step_next_rules.append(next_rules[0] if next_rules else "")
+    assert ptypes.count("ordinary") >= 2 and "skill_effects" in ptypes
+    # Explicit batch always carries its own rule; post-step continuation only
+    # re-emits when the following window changes pack type.
+    assert batch_rules == [protocol.BATCH_RULE] * ptypes.count("ordinary") + [
+        protocol.SKILL_BATCH_RULE] * ptypes.count("skill_effects")
+    transitions = [i for i, r in enumerate(step_next_rules) if r]
+    assert transitions, "expected a rule re-emission on the ordinary->skill transition"
+    for i in transitions:
+        assert step_next_rules[i] == protocol.SKILL_BATCH_RULE
+
+
+def test_wire_bytes_measured_and_accumulated_in_cache(tmp_path: Path) -> None:
+    entries = [_ord_entry(_eid(i), f"計測対象の日本語テキスト{i}番です") for i in range(1, 4)]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("wbytes", entries)])
+    view = _batch_json(worker)
+    wire = view["wire_bytes"]
+    assert 0 < wire <= protocol.WINDOW_MAX_WIRE_BYTES
+    token = view["batch"]
+    _payload(worker, token, {str(i): f"Measured answer {i}." for i in range(1, 4)})
+    proc = _run_worker(worker, "step", "_out.json")
+    assert proc.returncode == 0, proc.stderr
+    doc = _counts_doc(worker)
+    # Receipt delta accumulates exactly the emitted window's measured bytes.
+    assert doc["wire_bytes"] == wire
+    assert doc["pending_batch"] is None and doc["last_batch"] is not None
+
+
+# ------------------------------------------------------- validator split (#7)
+
+
+def _skill_packet_with_dotnet(pid: str = "skdot") -> dict:
+    entry = {
+        "id": "sk_0000000000aa",
+        "jp_popup": "敵に{1}ダメージ",
+        "placeholders": ["{1}"],
+        "skill_name_jp": "テストスキル",
+        "skill_desc_jp": "テスト説明。",
+        "actions": [{"slot": 1, "type": 1, "duration": 10}],
+    }
+    return {
+        "workpack_id": pid,
+        "binding_sha256": "d" * 64,
+        "pack_type": "skill_effects",
+        "category": "Skills",
+        "glossary": [],
+        "compile_meta": {"sk_0000000000aa": {
+            "capture_count": 1,
+            "cast_time": 1.0,
+            "patterns": [{
+                "form": "base",
+                "pattern": r"^敵に(.+?)ダメージ$",
+                "sample_text": "敵に魔法ダメージ",
+                "sample_groups": ["魔法"],
+            }],
+        }},
+        "entries": [entry],
+    }
+
+
+def test_dotnet_unavailable_fails_before_intent(tmp_path: Path, monkeypatch) -> None:
+    worker = _write_v2_job(tmp_path / "job", [_skill_packet_with_dotnet()],
+                           rules_text=protocol.SKILL_AGENT_RULES)
+    view = _batch_json(worker)
+    token = view["batch"]
+    _payload(worker, token, {"1": "Deals {1} magic damage."})
+    monkeypatch.setattr(protocol.shutil, "which", lambda *a, **k: None)
+    with pytest.raises(protocol.ValidatorUnavailableError, match="VALIDATOR_UNAVAILABLE"):
+        protocol.agent(worker.parent, _args("step", worker.parent, worker.parent / "_out.json"))
+    # Zero-write guarantee: no pending intent and no checkpoints were committed.
+    doc = _counts_doc(worker)
+    assert doc["pending_batch"] is None and doc["last_batch"] is None
+    assert _checkpoints(worker) == {}
+
+
+def test_dotnet_mismatch_isolates_slot_and_step_still_succeeds(
+    tmp_path: Path, monkeypatch, capsys,
+) -> None:
+    worker = _write_v2_job(tmp_path / "job", [_skill_packet_with_dotnet()],
+                           rules_text=protocol.SKILL_AGENT_RULES)
+    view = _batch_json(worker)
+    token = view["batch"]
+    _payload(worker, token, {"1": "Deals {1} magic damage."})
+    monkeypatch.setattr(
+        protocol, "_verify_skill_dotnet_cases",
+        lambda cases, **kw: {"sk_0000000000aa": "#1: VALIDATOR_REJECTED: .NET regex mismatch"},
+    )
+    res = protocol.agent(worker.parent, _args("step", worker.parent, worker.parent / "_out.json"))
+    assert res["ok"] == {"confirmed": 1, "valid": 0, "isolated": 1, "held": 0, "already_saved": 0}
+    assert "#1:" in capsys.readouterr().err
+    cps = _checkpoints(worker)
+    rec = next(iter(cps.values()))
+    assert rec["isolated"]["code"] == "DOTNET_REGEX_MISMATCH"
+    assert "VALIDATOR_REJECTED" in rec["isolated"]["reason"]
+
+
+# ------------------------------------------------- pending_batch crash/replay
+
+
+@pytest.mark.parametrize("crash_at", [0, 1, 2])
+def test_pending_batch_interrupt_replay_conflict_and_tamper(
+    tmp_path: Path, monkeypatch, crash_at: int,
+) -> None:
+    entries = [_ord_entry(_eid(i), f"クラッシュ検証用のテキスト{i}番です") for i in range(1, 4)]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("crashp", entries)])
+    token = _batch_json(worker)["batch"]
+    answers = {str(i): f"Crash test answer {i}." for i in range(1, 4)}
+    path = _payload(worker, token, answers)
+    args = _args("step", worker.parent, path)
+
+    original_atomic = protocol.atomic
+    writes = [0]
+
+    def crash(path_arg, data, **kw):
+        original_atomic(path_arg, data, **kw)
+        if Path(path_arg).parent.name == "results":
+            writes[0] += 1
+            if writes[0] > crash_at:
+                raise RuntimeError("injected crash")
+
+    monkeypatch.setattr(protocol, "atomic", crash)
+    with pytest.raises(RuntimeError, match="injected crash"):
+        protocol.agent(worker.parent, args)
+    monkeypatch.setattr(protocol, "atomic", original_atomic)
+
+    # While pending, every non-step command is blocked fail-closed.
+    for cmd in ("batch", "next"):
+        with pytest.raises(ValueError, match="Interrupted batch"):
+            protocol.agent(worker.parent, _args(cmd, worker.parent))
+
+    # Byte-level conflicts (semantic drift and pure whitespace drift) are rejected.
+    drifted = _payload(worker, token, {**answers, "2": "Different answer."})
+    with pytest.raises(ValueError, match="Conflicting payload for interrupted batch"):
+        protocol.agent(worker.parent, _args("step", worker.parent, drifted))
+    drifted.write_text(
+        json.dumps({"batch": token, "t": answers}, ensure_ascii=False, indent=4),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Conflicting payload for interrupted batch"):
+        protocol.agent(worker.parent, _args("step", worker.parent, drifted))
+
+    # Identical replay succeeds even with collapse/.NET rigged to explode:
+    # recovery replays recorded verdicts and never re-validates.
+    monkeypatch.setattr(
+        protocol, "detect_batch_collapse",
+        lambda pairs: (_ for _ in ()).throw(AssertionError("collapse must not run")),
+    )
+    monkeypatch.setattr(
+        protocol, "_verify_skill_dotnet_cases",
+        lambda *a, **k: (_ for _ in ()).throw(AssertionError("dotnet must not run")),
+    )
+    _payload(worker, token, answers)
+    resumed = protocol.agent(worker.parent, args)
+    assert resumed["ok"]["confirmed"] == 3 and resumed["ok"]["valid"] == 3
+    assert _counts_doc(worker)["pending_batch"] is None
+
+    # Exactly-once: a second identical step reports already_saved without rewriting.
+    _payload(worker, token, answers)  # step unlinks the safe answer file on success
+    again = protocol.agent(worker.parent, args)
+    assert again["ok"]["already_saved"] == 3
+
+    # Tampered checkpoint bytes are rejected by strict recount on next batch.
+    name = protocol.checkpoint_name_for("crashp", _eid(1))
+    target = worker.parent / "results" / name
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    raw["en"] = "壊れた日本語のまま"
+    target.write_bytes(protocol.encode(raw))
+    with pytest.raises(ValueError):
+        protocol.agent(worker.parent, _args("batch", worker.parent))
+
+
+def test_corrupt_pending_cache_is_rejected(tmp_path: Path) -> None:
+    entries = [_ord_entry(_eid(1), "キャッシュ破損検証用テキストです")]
+    worker = _write_v2_job(tmp_path / "job", [_ord_packet("cachep", entries)])
+    _batch_json(worker)
+    cache_path = worker.parent / ".worker.counts.json"
+    doc = _counts_doc(worker)
+    doc["pending_batch"] = {"token": "deadbeef", "bogus": True}
+    # Recompute a VALID checksum over tampered content: schema validation must catch it.
+    doc["checksum"] = protocol.digest(protocol.encode({k: v for k, v in doc.items() if k != "checksum"}))
+    cache_path.write_bytes(protocol.encode(doc))
+    with pytest.raises(ValueError, match="Corrupt worker state cache"):
+        protocol.agent(worker.parent, _args("batch", worker.parent))
+
+
+def test_finish_blocked_by_hold_and_pending(tmp_path: Path) -> None:
+    entries = [_ord_entry(_eid(i), f"終了検証テキスト{i}番です") for i in range(1, 3)]
+    packet = _ord_packet("finp", entries)
+    worker = _write_v2_job(tmp_path / "job", [packet])
+    # Inject a v2 finish binding so _finish reaches its guards (host never spawned:
+    # rejection happens before subprocess on hold/pending paths).
+    assignment = protocol.decode((worker.parent / "ASSIGNMENT.json").read_bytes())
+    assignment["finish"] = {
+        "project_root": str(tmp_path.resolve()),
+        "run_id": assignment["run_id"],
+        "worker_id": assignment["worker_id"],
+        "mode": "agent",
+        "lane": "agent",
+    }
+    (worker.parent / "ASSIGNMENT.json").write_bytes(protocol.encode(assignment))
+
+    token = _batch_json(worker)["batch"]
+    # Pending slots block finish.
+    fin = _run_worker(worker, "finish")
+    assert fin.returncode != 0 and "pending slots" in (fin.stderr + fin.stdout).lower()
+
+    _payload(worker, token, {"2": "Fine answer."}, hold={"1": "needs review"})
+    assert _run_worker(worker, "step", "_out.json").returncode == 0
+    fin = _run_worker(worker, "finish")
+    assert fin.returncode != 0 and "hold" in (fin.stderr + fin.stdout).lower()
+
+
+# ------------------------------------------------------- collapse thresholds
+
+
