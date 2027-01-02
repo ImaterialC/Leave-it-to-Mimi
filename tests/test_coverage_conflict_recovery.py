@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
+import subprocess
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock
@@ -11,7 +14,7 @@ from unittest.mock import Mock
 import pytest
 
 from mimi.audit.boss_coverage import audit_boss_coverage
-from mimi.config import NewlineStripConfig
+from mimi.config import NewlineStripConfig, load_config
 from mimi.db.store import WorkspaceStore
 from mimi.glossary.catalog import (
     CONTRACT_REVISION_V4,
@@ -28,7 +31,6 @@ from mimi.ops.isolation import (
 )
 from mimi.skill import state as skill_state
 from mimi.workpack.materialize import MaterializationContext, shared_translations
-from mimi.xuat.archiver import undo_run
 from mimi.xuat.boss_desc import canonical_skill_bullets
 from mimi.xuat.exporter import (
     build_export_plans,
@@ -300,9 +302,11 @@ def test_export_isolation_dedup_and_conflict_fingerprint(tmp_path: Path):
         assert fp_a != fp_b
 
 
-def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, tmp_path):
+@pytest.mark.skipif(os.name != "nt", reason="Requires the Windows batch launcher")
+def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, tmp_path, monkeypatch):
     cfg, _, _ = synthetic_env
-    cfg = replace(cfg, ops=replace(cfg.ops, agent_jobs_dir=tmp_path / "jobs"))
+    cfg = replace(cfg, ops=replace(cfg.ops, agent_jobs_dir=tmp_path / "jobs"),
+                  split=replace(cfg.split, max_entries_per_batch=1))
     skill_state.save_skill_state(
         skill_state.skill_state_path(cfg),
         {
@@ -323,6 +327,17 @@ def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, t
             status="REVIEWED", origin="worker_test", origin_ref="", validation={}, now_iso="now",
             commit=True,
         )
+        for category, table, field, jp in (
+            ("Gacha", "gacha_data", "gacha_name", "試験ガチャ"),
+            ("Dimension", "invasion_quest_data", "quest_name", "試験クエスト"),
+        ):
+            sha = _insert_entry(store, category, table, field, jp, category=category)
+            store.conn.execute("UPDATE entries SET file_stem_hint=? WHERE entry_id=?", (category, category))
+            store.upsert_translation(
+                entry_id=category, source_sha256=sha, en_text=f"Test {category}",
+                status="REVIEWED", origin="worker_test", origin_ref="", validation={}, now_iso="now",
+                commit=True,
+            )
     baseline = auto_flow.auto_collect_apply(cfg)["applied"]
     assert baseline["applied"], baseline
     destination = cfg.tl_text_dir / "0_MasterDB" / "Enemies.txt"
@@ -331,10 +346,19 @@ def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, t
     assert edited != original
     destination.write_bytes(edited)
 
-    auto_flow.auto_start(cfg, mode="agent", max_packs=1, open_browser=False)
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        for n in range(13):
+            _insert_entry(store, f"smoke-{n}", "unit_data", "comment", f"収集試験の敵{n}")
+        store.conn.execute("UPDATE entries SET record_group_key=entry_id WHERE entry_id LIKE 'smoke-%'")
+        store.conn.commit()
+    preset = auto_flow.PRESETS[cfg.ops.agent_preset]
+    with monkeypatch.context() as setup:
+        setup.setitem(auto_flow.PRESETS, cfg.ops.agent_preset, replace(preset, split=cfg.split))
+        auto_flow.auto_start(cfg, mode="agent", max_packs=13, categories=["Enemies"], open_browser=False)
     directory, run, _, _ = manifest.load_run(cfg)
     worker = manifest.agent_jobs_run_dir(cfg, directory, run) / "w01"
     assignment = protocol.decode(protocol.read(worker / "ASSIGNMENT.json", protocol.MAX_TOTAL))
+    assert len(assignment["packs"]) == 13
     results = worker / "results"
     results.mkdir(exist_ok=True)
     for pack in assignment["packs"]:
@@ -345,23 +369,112 @@ def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, t
             name = protocol.checkpoint_name_for(pack["workpack_id"], entry_id)
             protocol.atomic(results / name, protocol.encode({**binding, "en": "Synthetic translation."}))
 
-    blocked = auto_flow.auto_collect_apply(cfg)
-    assert blocked["applied"]["outcome"] == "blocked", blocked
-    assert not blocked["collected"]["pending_packs"]
-    assert not blocked["collected"]["dispatch_closed"]
-    assert destination.read_bytes() == edited
+    launcher = tmp_path / "launcher"
+    launcher.mkdir()
+    for folder in ("src", "config"):
+        shutil.copytree(cfg.project_root / folder, launcher / folder, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(cfg.project_root / "mimi.bat", launcher)
+    inputs = {
+        field: str(getattr(cfg, field))
+        for field in ("derived_db_path", "priconne_tl_root", "glossary_dir", "workspace_db_path",
+                      "archive_dir", "workpack_dir", "staging_dir", "reports_dir")
+    }
+    config = launcher / "local_config.json"
+    config.write_text(json.dumps({
+        **inputs,
+        "ops": {"agent_jobs_dir": str(cfg.ops.agent_jobs_dir)},
+        "glossary_v4": {"cache_dir": str(cfg.glossary_v4.cache_dir)},
+    }), encoding="utf-8")
+    resolved = load_config(project_root=launcher)
+    assert all(getattr(resolved, field).resolve().is_relative_to(tmp_path) for field in inputs)
+    assert resolved.ops.agent_jobs_dir.resolve().is_relative_to(tmp_path)
+    assert resolved.glossary_v4.cache_dir.resolve().is_relative_to(tmp_path)
+    assert not resolved.kyouka_sync.enabled
+    assert not resolved.global_masterdb.auto_import_on_sync
+    env = {key: value for key, value in os.environ.items() if not key.upper().startswith("MIMI_")}
+    env.update(PYTHONPATH="", PYTHONDONTWRITEBYTECODE="1")
+    runs_before = {path.name for path in cfg.archive_dir.iterdir()}
+    def run_batch(keys, *args):
+        return subprocess.run(
+            ["cmd.exe", "/d", "/c", "mimi.bat", *args], cwd=launcher, env=env, input=keys,
+            capture_output=True, text=True, encoding="utf-8", timeout=60, check=False,
+        )
 
-    forced = auto_flow.auto_collect_apply(cfg, force_overwrite_manual=True)
-    assert forced["applied"]["applied"], forced
-    assert forced["collected"]["dispatch_closed"]
+    def launch(keys):
+        result = run_batch(keys)
+        assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout
+
+    output = launch("2\n\n0\n")
+    assert "13 complete pack(s)" in output, output
+    assert "[modified] 0_MasterDB/Enemies.txt" in output, output
+    assert {path.name for path in cfg.archive_dir.iterdir()} == runs_before
+    assert not manifest.get_pointer(cfg).get("active")
+    assert destination.read_bytes() == edited
+    output = launch("5\n0\n0\n")
+    assert "isolated target(s) still require worker retry" in output, output
+    assert "still open" not in output, output
+
+    output = launch("2\nf\n0\n")
+    assert "[3] Undo latest apply" in output, output
+    assert "Collected job" not in output, output
+    created = {path.name for path in cfg.archive_dir.iterdir()} - runs_before
+    assert len(created) == 1
+    run_id = created.pop()
+    run_dir = cfg.archive_dir / run_id
+    backup = run_dir / "prev_managed" / "0_MasterDB" / "Enemies.txt"
+    assert backup.read_bytes() == edited
+    archived = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    record = next(item for item in archived["updated_managed_files"] if item["rel_path"] == "0_MasterDB/Enemies.txt")
+    assert record["prev_sha256"] == hashlib.sha256(edited).hexdigest()
+    assert record["prev_managed_sha256"] == hashlib.sha256(original).hexdigest()
     assert not manifest.get_pointer(cfg).get("active")
     assert b"=Test enemy" in destination.read_bytes()
-    with WorkspaceStore(cfg.workspace_db_path) as store:
-        undo_run(
-            store=store, tl_text_dir=cfg.tl_text_dir, archive_dir=cfg.archive_dir,
-            run_id=forced["applied"]["run_id"],
-        )
+    assert run_id in launch("3\ny\n0\n")
     assert destination.read_bytes() == edited
+    output = launch("2\n\n0\n")
+    assert "[modified] 0_MasterDB/Enemies.txt" in output, output
+    gacha = destination.with_name("Gacha.txt")
+    extra = gacha.read_bytes() + "独自の行=Manual extra\n".encode()
+    gacha.write_bytes(extra)
+    dimension = destination.with_name("Dimension.txt")
+    original_dimension = dimension.read_bytes()
+    edited_dimension = original_dimension.replace(b"=Test Dimension", b"=Edited Dimension")
+    assert edited_dimension != original_dimension
+    dimension.write_bytes(edited_dimension)
+    output = launch("2\ns\n\n0\n")
+    assert "Synced 2 file(s). Still blocked: 1." in output, output
+    assert "UNKNOWN_MANAGED_KEY" in output and "独自の行" in output, output
+    assert gacha.read_bytes() == extra
+    assert dimension.read_bytes() == edited_dimension
+    reported = run_batch("f\n", "--json", "auto-collect-apply")
+    assert reported.returncode == 5, reported.stdout + reported.stderr
+    diagnostics = json.loads(reported.stdout)
+    assert diagnostics["applied"]["blocked_destinations"]["0_MasterDB/Gacha.txt"]["reason"] == "modified"
+    assert diagnostics["collected"] is None
+    piped = run_batch("f\n", "auto-collect-apply")
+    assert piped.returncode == 5 and "Choose action" not in piped.stdout
+    assert gacha.read_bytes() == extra
+    before_gacha = {path.name for path in cfg.archive_dir.iterdir()}
+    output = launch("2\nf\n0\n")
+    assert "[3] Undo latest apply" in output, output
+    gacha_run, = {path.name for path in cfg.archive_dir.iterdir()} - before_gacha
+    assert (cfg.archive_dir / gacha_run / "prev_managed" / "0_MasterDB" / "Gacha.txt").read_bytes() == extra
+    assert "独自の行" not in gacha.read_text(encoding="utf-8")
+    assert gacha_run in launch("3\ny\n0\n")
+    assert gacha.read_bytes() == extra
+    assert dimension.read_bytes() == edited_dimension
+    output = launch("\n?\n6\n1\n2\n\n3\n\n\n\n0\n")
+    assert output.count("Select [0-6/R] or Enter to refresh") >= 3
+    assert output.count("Invalid choice") == 1
+    assert "[ERROR]" not in output, output
+    assert "review groups. [3] Continue." in output, output
+    assert "Save and return" in output or "Review finished." in output, output
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        synced = store.conn.execute(
+            "SELECT origin, status FROM translations WHERE entry_id IN ('force-test', 'Dimension')"
+        )
+        assert [tuple(row) for row in synced] == [("human", "APPROVED")] * 2
 
 
 @pytest.mark.parametrize(("choice", "sync_blocked"), [("", False), ("s", False), ("S", True), ("F", False)])
@@ -370,6 +483,10 @@ def test_collect_ui_blocked_recovery(synthetic_env, monkeypatch, capsys, choice,
     paths = ["0_MasterDB/Enemies.txt", "0_MasterDB/Gacha.txt"]
     blocked = {
         "applied": False, "outcome": "blocked", "blocked_paths": paths, "warnings": [],
+        "blocked_destinations": {
+            path: {"reason": "modified", "detail": "Manual edit", "sha256": "a" * 64, "operation": "write"}
+            for path in paths
+        },
         "exported_entries": 0, "auto_repaired": 0, "isolated_count": 0,
     }
     retry = {"applied": None}
@@ -392,6 +509,8 @@ def test_collect_ui_blocked_recovery(synthetic_env, monkeypatch, capsys, choice,
     if sync_blocked:
         assert "sync blocked" in output
         assert "invalid translation" in output
-    assert apply.call_count == (2 if choice and not sync_blocked else 1)
-    assert apply.call_args.kwargs["force_overwrite_manual"] is (choice == "F")
-    assert apply.call_args.kwargs["reconcile_missing"] is (choice == "F")
+    assert apply.call_count == (2 if choice else 1)
+    if choice:
+        assert apply.call_args.kwargs["force_overwrite_manual"] is (choice == "F")
+        assert apply.call_args.kwargs["reconcile_missing"] is (choice == "F")
+        assert apply.call_args.kwargs["confirmed_destinations"] == blocked["blocked_destinations"]

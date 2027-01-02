@@ -35,7 +35,7 @@ from mimi.workpack.warning_review import (
 )
 
 from .boss_desc import format_boss_description_en, is_boss_description_group
-from .codec import parse_mimi_header, parse_xuat_line, split_xuat_lines
+from .codec import format_mimi_header, parse_mimi_header, parse_xuat_line, split_xuat_lines
 from .lookup_forms import compute_four_forms, effective_ksha
 from .ownership import MANAGED_ROOT
 from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_rich_tag_nesting
@@ -365,7 +365,7 @@ def sync_manual_edits(
         )
 
     managed_rows = store.conn.execute(
-        "SELECT rel_path, file_sha256, entry_count, last_run_id FROM managed_files"
+        "SELECT rel_path, file_sha256, entry_count, last_run_id, category, unit_id FROM managed_files"
     ).fetchall()
     if not managed_rows:
         return {
@@ -429,6 +429,10 @@ def sync_manual_edits(
     blocked_reasons: list[str] = []
     warning_files: dict[str, str] = {}
     warning_fingerprints: set[str] = set()
+    fields_by_table: dict[str, set[str]] = {}
+    if reviewed_files is not None:
+        for table, field in store.conn.execute("SELECT DISTINCT source_table, field_path FROM entries"):
+            fields_by_table.setdefault(table, set()).add(field)
     now = utc_now_iso()
 
     with store.transaction() as conn:
@@ -465,7 +469,18 @@ def sync_manual_edits(
             file_blocked = False
             file_errors: list[str] = []
 
-            for idx, raw_line in enumerate(split_xuat_lines(text), start=1):
+            lines = split_xuat_lines(text)
+            header = parse_mimi_header(lines[0]) if lines else None
+            tables = (header or {}).get("tables", "").split(",")
+            generated_comments = set()
+            if (reviewed_files is not None and header and set(tables) <= fields_by_table.keys()
+                    and lines[0] == format_mimi_header(category=mr["category"], tables=tables,
+                                                      unit_id=mr["unit_id"])):
+                generated_comments = {f"// --- {table} ---" for table in tables}
+                generated_comments.update(
+                    f"// --- {table}.{field} ---" for table in tables for field in fields_by_table[table]
+                )
+            for idx, raw_line in enumerate(lines, start=1):
                 raw_scan = scan_raw_xuat_line_rhs(raw_line)
                 if raw_scan.has_xu003:
                     file_blocked = True
@@ -479,6 +494,9 @@ def sync_manual_edits(
                     )
                 parsed = parse_xuat_line(raw_line, idx)
                 if reviewed_files is not None and parsed.kind == "comment":
+                    if generated_comments and (idx == 1 or raw_line in generated_comments):
+                        generated_comments.discard(raw_line)
+                        continue
                     file_blocked = True
                     file_errors.append(f"{rel}:{idx}: Sync cannot preserve comments. Save this line separately.")
                     continue

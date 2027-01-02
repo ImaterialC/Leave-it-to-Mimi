@@ -7,7 +7,11 @@ Python 3.12, stdlib-only localization pipeline for *Princess Connect! Re:Dive* t
 ## Quickstart (Windows Click-and-Apply Workflow)
 
 1. Create a gitignored `local_config.json` in the repository root pointing to your local `master_cdb_derived.db`, `PriconneRe-TL` checkout (which provides `docs/glossary/`), and optional `ops.agent_jobs_dir` / `global_masterdb` paths (see [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md#1-prerequisites--local-configuration)).
-2. Double-click `mimi.bat` for the interactive 3-action launcher, or run the scriptable auto-flow commands directly:
+2. Double-click `mimi.bat`. Use **1** to start a job and **2** to collect and apply. **R** reviews drafts that already have English. **5** rechecks isolated entries and **6** opens guided audits and repairs.
+
+If **2** pauses, it lists the affected game files and why each one is blocked. A fully received job releases its reservation even when delivery pauses. Use **S** to import eligible edited files, **M** for missing files, or **F** to back up and replace the listed files when offered. Press **Enter** to keep the files as they are. **3** restores the latest applied files. Sync imports and draft approvals are saved separately in Mimi's database.
+
+The same workflow is available through scriptable commands.
 
 ```powershell
 # 1. Sync MasterDB delta (345 tables + v4 names/shadows/literals + optional Global + Skill Effects)
