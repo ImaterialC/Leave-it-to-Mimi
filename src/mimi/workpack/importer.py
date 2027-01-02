@@ -11,7 +11,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from mimi.config import NewlineStripConfig, ValidationConfig
+from mimi.config import NewlineStripConfig, ValidationConfig, collapse_rhs_newlines
 from mimi.db.readonly_snapshot import (
     inspect_latest_workspace_snapshot,
     require_workspace_snapshot_profile,
@@ -23,7 +23,7 @@ from mimi.glossary.catalog import GlossaryV4Error
 from mimi.glossary.contexts import is_literal_name_field, resolve_entry_context
 from mimi.glossary.placeholder import GlossaryPlaceholderEngine
 from mimi.glossary.staged import ActiveGlossaryV4
-from mimi.ops.isolation import effective_key_rank, record_isolation_case
+from mimi.ops.isolation import conflict_fingerprint, effective_key_rank, record_isolation_case
 from mimi.ops.protocol import (
     detect_batch_collapse,
     detect_wire_echo_leak,
@@ -109,6 +109,49 @@ class _ReadyPack:
     target_entry_ids: set[str]
     prior_partial_receipt: dict[str, Any] | None = None
     local_assignment: Assignment | None = None
+
+
+def _shared_key(row, policy):
+    mode = row["export_mode"]
+    return mode, row["decoded_jp"] if mode == "template_regex" else effective_ksha(row, policy)
+
+
+def _reserved_conflicts(conn, pack, dispatch, policy, siblings):
+    """Only the host ledger can authorize a replacement, never a worker hint."""
+    if not dispatch:
+        return {}
+    groups = defaultdict(list)
+    for target in pack.targets:
+        groups[target.rep_eid].append(target.entry_dict)
+    authorized = {}
+    for rep, rows in groups.items():
+        bindings = {}
+        for row in rows:
+            eid = row["entry_id"]
+            for case in conn.execute("""
+                SELECT source_sha256, dependencies_json FROM isolation_ledger
+                WHERE target_type='ordinary' AND target_id=? AND state='RESERVED'
+                  AND reserved_dispatch_id=? AND reason_code='CONFLICT_UNRESOLVABLE'
+            """, (eid, dispatch)):
+                binding = json.loads(case["dependencies_json"])
+                if binding.get("pack") != pack.wp_id or case["source_sha256"] != row["source_sha256"]:
+                    raise ValueError("Conflict reservation drift")
+                bindings[eid] = binding
+        if not bindings:
+            continue
+        keys = set()
+        for row in rows:
+            eid = row["entry_id"]
+            binding = bindings.get(eid, {})
+            prior = conflict_fingerprint(dict(row, en_text=row["tl_en_text"]))
+            if (effective_key_rank(row) != 4 or not row["tl_origin"].startswith("worker_")
+                    or binding.get("prior") != prior or binding.get("count") != len(rows)):
+                raise ValueError("Conflict group or prior translation changed during retry")
+            keys.add(_shared_key(row, policy))
+        if len(keys) != 1 or len(rows) < 2 or siblings[next(iter(keys))] != bindings.keys():
+            raise ValueError("Invalid conflict group membership")
+        authorized[rep] = bindings.keys()
+    return authorized
 
 
 def _validate_prior_partial_receipt(raw_value: str, *, context: dict[str, Any]) -> dict[str, Any]:
@@ -978,8 +1021,11 @@ def import_responses(
 
         # Precompute group-atomic boss-description eligibility across ALL active DB siblings
         # sharing each touched key_collapsed_sha so mixed boss+non-boss keys never diverge.
+        touched_keys = {_shared_key(tgt.entry_dict, nl_cfg) for pack in ready_packs for tgt in pack.targets}
+        siblings = defaultdict(set)
+        accepted = defaultdict(dict)
         touched_kshas = sorted(
-            {
+            {key for mode, key in touched_keys if mode == "literal"} | {
                 str(tgt.entry_dict.get("key_collapsed_sha") or "")
                 or compute_four_forms(str(tgt.entry_dict["decoded_jp"])).trimmed_collapsed_sha
                 for pack in ready_packs
@@ -990,12 +1036,28 @@ def import_responses(
         for start in range(0, len(touched_kshas), 500):
             chunk = touched_kshas[start : start + 500]
             ph = ",".join("?" for _ in chunk)
+            # A stripped LHS can match another field with a different raw key.
+            extra = ""
+            if not start and nl_cfg.enabled and nl_cfg.lhs_fields:
+                fields = ",".join("?" for _ in nl_cfg.lhs_fields)
+                extra = f""" OR ((instr(e.decoded_jp, char(10)) OR instr(e.decoded_jp, char(13)))
+                                AND e.source_table || '.' || e.field_path IN ({fields}))"""
+                chunk.extend(nl_cfg.lhs_fields)
             for srow in conn.execute(
-                f"SELECT source_table, field_path, context_json, key_collapsed_sha "
-                f"FROM entries WHERE presence_status = 'ACTIVE' AND key_collapsed_sha IN ({ph})",
-                chunk,
-            ).fetchall():
-                active_siblings_by_ksha[str(srow["key_collapsed_sha"])].append(dict(srow))
+                f"""SELECT e.source_table, e.field_path, e.context_json, e.key_collapsed_sha,
+                           e.entry_id, e.export_mode, e.decoded_jp, t.en_text, t.status, t.origin,
+                           e.source_sha256, t.source_sha256 AS tl_source_sha256
+                    FROM entries e LEFT JOIN translations t USING(entry_id)
+                    WHERE e.presence_status='ACTIVE' AND (e.key_collapsed_sha IN ({ph}){extra})""", chunk,
+            ):
+                sibling = dict(srow)
+                key = _shared_key(sibling, nl_cfg)
+                if key not in touched_keys or sibling["entry_id"] in siblings[key]:
+                    continue
+                siblings[key].add(sibling["entry_id"])
+                if effective_key_rank(sibling) <= 4:
+                    accepted[key][sibling["entry_id"]] = sibling["en_text"]
+                active_siblings_by_ksha[str(srow["key_collapsed_sha"])].append(sibling)
         boss_group_by_ksha: dict[str, bool] = {
             ksha: is_boss_description_group(rows_for_k, newline_strip=nl_cfg)
             for ksha, rows_for_k in active_siblings_by_ksha.items()
@@ -1025,6 +1087,9 @@ def import_responses(
                 for tgt in pack.targets if tgt.rep_eid == tgt.entry_dict["entry_id"]
             }
             ctx = (active_ops_receipts or {}).get(pack.wp_id, {})
+            dispatch = ctx.get("dispatch_id") or (ctx.get("key", "") + "::").split(":")[2]
+            conflicts = _reserved_conflicts(conn, pack, dispatch, nl_cfg, siblings)
+            staged = defaultdict(dict)
             collapsed_reps = detect_batch_collapse(reps.values())
             if pack.wp_id in windows:
                 attempts = {
@@ -1053,13 +1118,16 @@ def import_responses(
                 if live["source_sha256"] != tgt.expected_source_sha:
                     raise ValueError("Target changed during fan-out")
                 rank = effective_key_rank(live)
-                protected = rank <= 4
+                reconciling = tgt.rep_eid in conflicts
+                protected = rank <= 4 or live["status"] == "APPROVED" or live["origin"] in ("human", "mimi_repair")
                 evidence = defects.get((pack.wp_id, tgt.rep_eid), {})
                 key_sha = effective_ksha(tgt.entry_dict, nl_cfg)
 
                 def isolate(code, detail, *, conflict=False, _rank=rank, _protected=protected,
                             _ctx=ctx, _pack=pack, _target_eid=target_eid, _tgt=tgt,
-                            _key_sha=key_sha, _evidence=evidence, _outcomes=outcomes):
+                            _key_sha=key_sha, _evidence=evidence, _outcomes=outcomes, _group=reconciling):
+                    if _group:
+                        return  # The entire reserved group is released below.
                     state = ("REVIEW" if conflict and _rank == 0 else "RESOLVED") if _protected else "OPEN"
                     record_isolation_case(
                         conn, dispatch_id=_ctx.get("dispatch_id") or (_ctx.get("key", "") + "::manual").split(":")[2],
@@ -1084,6 +1152,8 @@ def import_responses(
                     # finish authenticates the dispatched representative. All subsequent
                     # validation and writes still use the individual target's source.
                     xuat_key = escape_xuat_field(reps[tgt.rep_eid][1], is_key=True)
+                    if nl_cfg.should_strip_rhs(tbl, fld):
+                        candidate_en = collapse_rhs_newlines(candidate_en)
                     xuat_val = escape_xuat_field(candidate_en, is_key=False)
                     nl_mode = "strip_rhs" if nl_cfg.should_strip_rhs(tbl, fld) else "adaptive"
                     fres = local_assignment.finish(tgt.rep_eid, xuat_key, xuat_val, newline_mode=nl_mode)
@@ -1204,8 +1274,12 @@ def import_responses(
                         )
                     )
                     vres.ok = False
+                if reconciling:
+                    if vres.ok and not vres.soft_flags and promote_clean and clean_origin.startswith("worker_"):
+                        staged[tgt.rep_eid][target_eid] = (candidate_en, tgt.expected_source_sha, vres.to_dict())
+                    continue
                 if protected:
-                    existing = live["en_text"].strip()
+                    existing = (live["en_text"] or "").strip()
                     if boss_group_by_ksha.get(tgt_ksha, False):
                         existing = format_boss_description_en(existing)
                     if not vres.ok or vres.soft_flags:
@@ -1214,6 +1288,15 @@ def import_responses(
                         isolate("CONFLICT_UNRESOLVABLE", "Current translation preserved", conflict=True)
                     else:
                         outcomes[target_eid] = "INDEPENDENTLY_RESOLVED"
+                    continue
+                # A different wave may have supplied the key since the packet was frozen.
+                shared_key = _shared_key(tgt.entry_dict, nl_cfg)
+                donors = accepted[shared_key]
+                if (shared_key[0] in ("literal", "template_regex") and donors
+                        and any(value != candidate_en for value in donors.values())):
+                    isolate("SHARED_KEY_DIVERGENCE", "Existing sibling has different wording")
+                    entries_flagged += 1
+                    all_clean = False
                     continue
                 if not vres.ok:
                     finding = vres.errors[0] if vres.errors else None
@@ -1273,12 +1356,16 @@ def import_responses(
                     now_iso=now,
                     allow_overwrite_protected=False,
                 )
+                if status == "REVIEWED":
+                    donors[target_eid] = candidate_en
                 if vres.ok and not vres.soft_flags:
                     conn.execute("""
                         UPDATE isolation_ledger SET state='RESOLVED', resolved_at=?, updated_at=?,
                             reserved_dispatch_id=NULL, resolution_note='Validated import'
                         WHERE target_type='ordinary' AND target_id=? AND source_sha256=?
-                          AND state IN ('OPEN','RESERVED')
+                          AND state IN ('OPEN','RESERVED') AND dispatch_id!='export'
+                          AND reason_code NOT IN ('CONFLICT_UNRESOLVABLE','INVALID_ENEMY_SLOT',
+                                                  'ENEMY_LITERAL_COLLISION','CODEC_ROUNDTRIP_FAIL')
                     """, (now, now, target_eid, tgt.expected_source_sha))
                 entries_imported += 1
                 if active_ops_receipts is not None:
@@ -1289,6 +1376,36 @@ def import_responses(
                             "origin": clean_origin,
                             "en_sha256": compute_prior_en_sha256(candidate_en),
                         }
+
+            for rep, members in conflicts.items():
+                complete = staged[rep].keys() == members and len({v[0] for v in staged[rep].values()}) == 1
+                if not complete:
+                    all_clean = False
+                    entries_flagged += len(members)
+                for eid in members:
+                    if complete:
+                        winner, source, validation = staged[rep][eid]
+                        delete_warning_ack(conn, eid)
+                        store.upsert_translation(
+                            entry_id=eid, source_sha256=source, en_text=winner, status="REVIEWED",
+                            origin=clean_origin, origin_ref=f"reconcile:{dispatch}:{pack.wp_id}:{rep}",
+                            validation=validation, now_iso=now, commit=False,
+                        )
+                        entries_passed += 1
+                        entries_imported += 1
+                        outcomes[eid] = "REVIEWED"
+                        if ops_partial_receipts is not None:
+                            target_states[eid] = dict(status="REVIEWED", origin=clean_origin,
+                                                     en_sha256=compute_prior_en_sha256(winner))
+                    else:
+                        outcomes[eid] = "ISOLATED"
+                    conn.execute("""
+                        UPDATE isolation_ledger SET state=?, resolved_at=?, updated_at=?,
+                            reserved_dispatch_id=NULL, resolution_note=?
+                        WHERE target_type='ordinary' AND target_id=? AND state='RESERVED'
+                          AND reserved_dispatch_id=? AND reason_code='CONFLICT_UNRESOLVABLE'
+                    """, ("RESOLVED" if complete else "OPEN", now if complete else None, now,
+                          "Validated canonical group" if complete else "Group validation incomplete", eid, dispatch))
 
             if ops_partial_receipts is not None and not pack.complete:
                 wp_status = "OPEN"

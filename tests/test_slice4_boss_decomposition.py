@@ -390,11 +390,11 @@ def test_boss_323402_indented_bracket_continuation_and_mid_hyphen_parity():
 def test_expand_enemy_skill_slots_strict_mapping():
     jp = "【スキル{0}】\n説明テキスト"
     en = "[Skill {0}]\nEffect text"
-    pairs, warns = expand_enemy_skill_slot_placeholders(jp, en, ["main_skill_1", "sp_skill_2"])
-    assert warns == [] and len(pairs) == 2
+    pairs, warns = expand_enemy_skill_slot_placeholders(jp, en, ["main_skill_1", "sp_skill_2", "main_skill_9"])
+    assert warns == [] and len(pairs) == 3
     assert all("{0}" not in k and "{0}" not in v for k, v in pairs)
 
-    for slots in ([], ["main_skill_9"], ["main_skill_1", "bogus"], ["main_skill_1", 3]):
+    for slots in ([], ["main_skill_0"], ["main_skill_1", "bogus"], ["main_skill_1", 3]):
         pairs, warns = expand_enemy_skill_slot_placeholders(jp, en, slots)
         assert warns and pairs == [(jp, en)]
 

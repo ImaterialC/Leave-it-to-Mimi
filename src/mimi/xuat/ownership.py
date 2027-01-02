@@ -682,6 +682,8 @@ def _collect_enemy_skill_slots(rows: list[dict[str, Any]]) -> tuple[str, ...]:
         if str(r["source_table"]) != "skill_data":
             continue
         raw_slots = parse_boss_context(r.get("context_json")).get("enemy_skill_slots")
+        if not raw_slots and not _is_enemy_only_skill_row(r):
+            continue  # Unlinked duplicates contribute no slots.
         if not isinstance(raw_slots, list) or not raw_slots or not all(
             isinstance(s, str) and s.strip() for s in raw_slots
         ):
@@ -821,7 +823,11 @@ def _determine_key_destination(
         # Enemy-only skill_data rows route to Enemies.txt (PriconneBossDescFixup Rev 4 contract);
         # shared playable or mixed playable+enemy skills stay in Skills_Shared.txt.
         if scope_tables <= _SKILL_TABLES:
-            if scope_tables == {"skill_data"} and all(_is_enemy_only_skill_row(r) for r in scope_rows):
+            if scope_tables == {"skill_data"} and not owner_units and (
+                all(_is_enemy_only_skill_row(r) for r in scope_rows)
+                or (any(_is_enemy_only_skill_row(r) for r in scope_rows)
+                    and all(r["field_path"] == "description" for r in scope_rows))
+            ):
                 return ENEMIES_REL_PATH, "Enemies", None
             return SKILLS_SHARED_REL_PATH, "Skills_Shared", None
         return SHARED_REL_PATH, "Shared", None
@@ -1056,7 +1062,7 @@ def resolve_corpus_ownership(
         st = str(row.get("tl_status") or "")
         if st == "APPROVED":
             return True
-        if str(row.get("tl_origin") or "") == "human":
+        if str(row.get("tl_origin") or "") in ("human", "mimi_repair"):
             if st == "REVIEWED":
                 return True
             if st == "DRAFT" and not approved_only_mode:
@@ -1241,7 +1247,6 @@ def resolve_corpus_ownership(
                 enemy_skill_slots=(
                     _collect_enemy_skill_slots(full_grp)
                     if rel_path == ENEMIES_REL_PATH
-                    and all(_is_enemy_only_skill_row(r) for r in full_grp if r["source_table"] == "skill_data")
                     else ()
                 ),
             )

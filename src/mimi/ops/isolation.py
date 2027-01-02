@@ -5,6 +5,18 @@ import json
 import unicodedata
 from datetime import UTC, datetime
 
+EXPORT_REASONS = frozenset({
+    "CONFLICT_UNRESOLVABLE", "INVALID_ENEMY_SLOT", "ENEMY_LITERAL_COLLISION", "CODEC_ROUNDTRIP_FAIL",
+})
+
+
+def conflict_fingerprint(row):
+    """Bind the authorization to one exact live source and prior translation."""
+    fields = [row[k] for k in ("entry_id", "source_sha256", "context_json", "last_snapshot_id",
+                                "tl_source_sha256", "tl_status", "tl_origin", "en_text")]
+    return hashlib.sha256(json.dumps(fields).encode()).hexdigest()
+
+
 ISOLATION_LEDGER_META_KEY = "isolation_ledger_schema_version"
 ISOLATION_LEDGER_SCHEMA_VERSION = "1"
 _DDL = """
@@ -97,6 +109,19 @@ def record_isolation_case(conn, *, dispatch_id, workpack_id, target_id, source_s
         WHERE dispatch_id=? AND workpack_id=? AND target_type=? AND target_id=?
           AND source_sha256=? AND submission_sha256=?
     """, identity).fetchone()
+    if dispatch_id == "export":
+        active = conn.execute("""
+            SELECT case_id FROM isolation_ledger
+            WHERE target_type=? AND target_id=? AND source_sha256=? AND reason_code=?
+              AND state!='RESOLVED' LIMIT 1
+        """, (target_type, target_id, source_sha256, reason_code)).fetchone()
+        if active:
+            return active[0]
+        if previous:
+            # A genuine recurrence after resolution needs a new immutable attempt.
+            submission_sha256 = hashlib.sha256((submission_sha256 + datetime.now(UTC).isoformat()).encode()).hexdigest()
+            identity = (*identity[:-1], submission_sha256)
+            previous = None
     if previous:
         if tuple(previous)[1:] != (reason_code, raw_sha, deps):
             raise ValueError("Conflicting isolation attempt for identical submission identity")
@@ -142,7 +167,7 @@ def effective_key_rank(row):
         return 6
     if not str(row.get("en_text") or row.get("tl_en_text") or "").strip():
         return 6
-    if status == "APPROVED" or origin == "human":
+    if status == "APPROVED" or origin in ("human", "mimi_repair"):
         return 0
     if status != "REVIEWED":
         return 5 if row.get("incoming") else 6

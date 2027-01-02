@@ -116,12 +116,17 @@ def test_splitter_packs_untranslated_shared_key_despite_reviewed_sibling(tmp_pat
             exclude_mimi_done=True,
             write_prompts=False,
         )
-        assert res.entries_packed == 2
+        # Plan Rev 2 Pillar 3: compatible shared-key siblings reuse the validated REVIEWED donor at 0 tokens.
+        assert res.entries_packed == 1
         packed_ids = {
             r["entry_id"]
             for r in store.conn.execute("SELECT entry_id FROM workpack_items").fetchall()
         }
-        assert packed_ids == {"e_quiz", "e_new"}
+        assert packed_ids == {"e_new"}
+        synced = store.conn.execute(
+            "SELECT en_text, status, origin FROM translations WHERE entry_id = 'e_quiz'"
+        ).fetchone()
+        assert tuple(synced) == ("Kyaru", "REVIEWED", "shared_key_sync")
 
 
 def test_run_rescue_cleans_wire_echo_aligns_conflicts_materializes_and_censuses(

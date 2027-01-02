@@ -41,7 +41,14 @@ from .binding import (
     save_latest_generation_meta,
     save_workpack_binding,
 )
-from .materialize import MaterializationContext, _intact, parse_v4_name_entry_meta, rejected_generated
+from .materialize import (
+    MaterializationContext,
+    _intact,
+    apply_shared_translations,
+    parse_v4_name_entry_meta,
+    rejected_generated,
+    shared_translations,
+)
 
 _BACKTICK_RUN_RE = re.compile(r"`+")
 _UNIT_CATEGORY_PRIORITY: dict[str, int] = {
@@ -443,6 +450,8 @@ class WorkpackPlan:
     skipped_protected_entries: int
     deferred: int
     matcher_version: str
+    shared_updates: dict
+    data_version: int
 
 
 def plan_workpacks(
@@ -600,7 +609,7 @@ def plan_workpacks(
         tl_or = str(r.get("prior_origin") or "")
         prior_src_sha = str(r.get("prior_source_sha256") or "")
         live_src_sha = str(r["source_sha256"])
-        if is_protected_translation(
+        if tl_st == "APPROVED" or tl_or in ("human", "mimi_repair") or is_protected_translation(
             tl_st,
             tl_or,
             source_sha256=prior_src_sha,
@@ -626,8 +635,12 @@ def plan_workpacks(
     if skipped_protected_entries > 0:
         warnings.append(f"Skipped {skipped_protected_entries} protected (APPROVED/human) entry/entries.")
 
-    # A reviewed sibling alone never covers an unresolved owner. Keep JP and
-    # source bindings individual even when their delivered lookup keys coincide.
+    updates = {} if include_isolated else dict(shared_translations(
+        store, owners, glossary, (r["entry_id"] for r in eligible_rows), excluded | rejected,
+    ))
+    if updates:
+        eligible_rows = [r for r in eligible_rows if r["entry_id"] not in updates]
+        warnings.append(f"Reusing {len(updates)} validated shared translations.")
     covered_ids: set[str] = set()
     rules = load_pattern_rules(pattern_rules_path)
     if rules:
@@ -664,6 +677,8 @@ def plan_workpacks(
                 skipped_skill_action_regex += 1
                 continue
             canon = ("skill_action_regex", str(r["decoded_jp"]))
+        elif exp_mode == "template_regex":
+            canon = (exp_mode, str(r["decoded_jp"]))
         else:
             ksha = effective_ksha(r, nl)
             canon = ("literal", ksha)
@@ -899,9 +914,12 @@ def plan_workpacks(
     if dispatch_limit is not None:
         if dispatch_limit > 0:
             planned_batches = planned_batches[:dispatch_limit]
-        deferred = _defer_derivatives(planned_batches, eligible_rows, owners)
+        if not include_isolated:
+            deferred = _defer_derivatives(planned_batches, eligible_rows, owners)
 
     return WorkpackPlan(
+        shared_updates=updates,
+        data_version=owners.data_version,
         batches=planned_batches,
         snapshot=snap_info,
         matcher_version=current_matcher_version(owners.lexicon.digest),
@@ -997,6 +1015,7 @@ def split_workpacks(
         _generation_transaction(store, manifest_path) as (conn, publish),
         prog.bar("Building ordinary packs", len(planned_batches), unit="packs") as bar,
     ):
+        apply_shared_translations(store, plan.shared_updates, plan.data_version)
         generation_id = allocate_generation_id(conn)
 
         for batch in planned_batches:

@@ -261,7 +261,7 @@ class WorkspaceStore:
             if protected and origin != "human":
                 raise ProtectedTranslationError(f"Manual history prevents automatic restoration of {entry_id!r}")
         elif (
-            (existing["status"] == "APPROVED" or existing["origin"] == "human" or existing["manual_history"])
+            (existing["status"] == "APPROVED" or existing["origin"] in ("human", "mimi_repair") or existing["manual_history"])
             and origin != "human"
             and not (
                 existing["en_text"] == en_text and existing["source_sha256"] == source_sha256

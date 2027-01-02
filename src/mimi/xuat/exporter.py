@@ -62,38 +62,62 @@ from .rhs_scanner import scan_raw_xuat_line_rhs, scan_translation_rhs, validate_
 
 _SQLITE_IN_CHUNK_SIZE = 500
 _ASCII_TO_FULLWIDTH_DIGITS = str.maketrans("0123456789", "０１２３４５６７８９")
-_ENEMY_SLOT_INDEX_RE = re.compile(r"(?:main|sp)_skill_([1-4])")
+_ENEMY_SLOT_INDEX_RE = re.compile(r"(?:main|sp)_skill_([1-9][0-9]*)")
+_DISPLAY_ORDER = re.compile(r"\{disp_order=[1-9][0-9]*\}")
+
+
+def _strip_display_order(text: str) -> tuple[str, str]:
+    prefix = _DISPLAY_ORDER.match(text)
+    marker = prefix[0] if prefix else ""
+    return marker, text.removeprefix(marker)
 
 
 def expand_enemy_skill_slot_placeholders(
     export_jp: str,
-    export_en: str,
+    export_en: str | None,
     enemy_skill_slots: Sequence[str],
 ) -> tuple[list[tuple[str, str]], list[str]]:
     """Expand runtime '【スキル{0}】' enemy skill literals to concrete full-width/ASCII slot literals.
 
     PriconneBossDescFixup Rev 4 (ImaterialC/A@8c77a117) captures MasterDB entries 1:1 via native
     UILabel.set_text while keeping 0_MasterDB/Enemies.txt strictly literal-only. Expands JP '{0}'
-    -> full-width '１'..'４' and EN '{0}' -> ASCII '1'..'4'.
+    -> full-width decimal digits and EN '{0}' -> ASCII decimal digits.
     """
-    if "{0}" not in export_jp:
-        return [(export_jp, export_en)], []
+    # None requests a source-only inventory (audit and duplicate prevention).
+    marker, body_jp = _strip_display_order(export_jp)
+    raw_en = (
+        marker + body_jp.replace("【スキル{0}】", "[Skill {0}]")
+        if export_en is None
+        else export_en
+    )
+    if not raw_en.startswith(marker):
+        return [(export_jp, raw_en)], ["Mismatched enemy display order"]
+    body_en = raw_en.removeprefix(marker)
+    if "{disp_order" in body_jp or "{disp_order" in body_en:
+        return [(export_jp, raw_en)], ["Malformed enemy display order"]
+
+    def spellings(jp: str, en: str) -> list[tuple[str, str]]:
+        # Cover both wrapper spellings until a client trace establishes which one survives.
+        return [(jp, en), (marker + jp, en)] if marker else [(jp, en)]
+
+    if "{0}" not in body_jp and "{0}" not in body_en:
+        return spellings(body_jp, body_en), []
     matches = [_ENEMY_SLOT_INDEX_RE.fullmatch(s) if isinstance(s, str) else None for s in enemy_skill_slots]
     if not matches or not all(matches):
-        return [(export_jp, export_en)], [
+        return [(export_jp, raw_en)], [
             f"Enemy skill '{{0}}' has no main_skill_N/sp_skill_N slot mapping; kept raw template: {export_jp[:40]!r}"
         ]
     slot_nums = sorted({int(m.group(1)) for m in matches if m})
-    if (export_jp.count("{0}") != 1 or export_en.count("{0}") != 1
-            or re.search(r"[{}]", export_jp.replace("{0}", "") + export_en.replace("{0}", ""))):
-        return [(export_jp, export_en)], [
+    if (body_jp.count("{0}") != 1 or body_en.count("{0}") != 1
+            or re.search(r"[{}]", body_jp.replace("{0}", "") + body_en.replace("{0}", ""))):
+        return [(export_jp, raw_en)], [
             f"Enemy skill '{{0}}' has a missing or invalid '{{0}}' placeholder; kept raw template: {export_jp[:40]!r}"
         ]
     expanded: list[tuple[str, str]] = []
     for num in slot_nums:
         num_ascii = str(num)
         num_fw = num_ascii.translate(_ASCII_TO_FULLWIDTH_DIGITS)
-        expanded.append((export_jp.replace("{0}", num_fw), export_en.replace("{0}", num_ascii)))
+        expanded.extend(spellings(body_jp.replace("{0}", num_fw), body_en.replace("{0}", num_ascii)))
     return expanded, []
 
 
@@ -682,14 +706,21 @@ def build_export_plans(
                 base_en = format_boss_description_en(base_en)
             if (
                 rel_path == ENEMIES_REL_PATH
-                and "skill_data.description" in item_fields
-                and "{0}" in base_jp
+                and any(token in base_jp or token in base_en for token in ("{0}", "{disp_order"))
             ):
                 pairs, exp_warnings = expand_enemy_skill_slot_placeholders(
                     base_jp, base_en, item.enemy_skill_slots
                 )
-                if (exp_warnings or base_jp.split("\n", 1)[0] != "【スキル{0}】"
-                        or base_en.split("\n", 1)[0] != "[Skill {0}]"):
+                _, header_jp = _strip_display_order(base_jp)
+                _, header_en = _strip_display_order(base_en)
+                bad_header = (
+                    ("{0}" in header_jp or "{0}" in header_en)
+                    and (
+                        header_jp.partition("\n")[0] != "【スキル{0}】"
+                        or header_en.partition("\n")[0] != "[Skill {0}]"
+                    )
+                )
+                if exp_warnings or bad_header or "skill_data.description" not in item_fields:
                     violations.append(ExportValidationViolation(
                         "INVALID_ENEMY_SLOT", rel_path, tuple(item.entry_ids),
                         "Enemy skill needs complete slot mappings and matching placeholders"))
