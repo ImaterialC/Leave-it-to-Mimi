@@ -54,6 +54,7 @@ from mimi.xuat.archiver import (
     undo_run,
 )
 from mimi.xuat.exporter import export_translations
+from mimi.xuat.indexer import sync_manual_edits
 from mimi.xuat.patterns import (
     compute_pattern_known_literal_shas,
     load_pattern_rules,
@@ -1185,6 +1186,7 @@ def auto_collect_apply(
     lane: str | None = None,
     finalize_partial: bool = False,
     reconcile_missing: bool = False,
+    force_overwrite_manual: bool = False,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     """Collect verified worker outputs incrementally, auto-promote, and apply to 0_MasterDB/."""
@@ -1199,7 +1201,9 @@ def auto_collect_apply(
         collector.reconcile_skill_journal(cfg)
         return _collect_apply_locked(
             cfg, dispatch_id=dispatch_id, worker_id=worker_id, lane=lane,
-            finalize_partial=finalize_partial, reconcile_missing=reconcile_missing, progress=progress)
+            finalize_partial=finalize_partial, reconcile_missing=reconcile_missing,
+            force_overwrite_manual=force_overwrite_manual, progress=progress,
+        )
 
 
 def _collect_apply_locked(
@@ -1210,6 +1214,7 @@ def _collect_apply_locked(
     lane: str | None = None,
     finalize_partial: bool = False,
     reconcile_missing: bool = False,
+    force_overwrite_manual: bool = False,
     progress: ProgressReporter | None = None,
 ) -> dict[str, Any]:
     prog = get_progress(progress)
@@ -1365,6 +1370,7 @@ def _collect_apply_locked(
             extraction_schema_path=cfg.extraction_schema_path,
             skip_unmanaged_scan=True,
             reconcile_missing=reconcile_missing,
+            force_overwrite_manual=force_overwrite_manual,
             progress=progress,
         )
 
@@ -1915,7 +1921,50 @@ def _handle_active_resume(
 
 def _run_collect_ui(cfg: MimiConfig) -> None:
     prog = ProgressReporter()
-    res = auto_collect_apply(cfg, progress=prog)
+    force = False
+    while True:
+        res = auto_collect_apply(
+            cfg, progress=prog, force_overwrite_manual=force, reconcile_missing=force,
+        )
+        _print_collect_result(res)
+        app = res["applied"]
+        if app is None or app["outcome"] != "blocked":
+            return
+
+        print("Apply stopped at these destinations (protected, modified, or missing):")
+        for path in app.get("blocked_paths") or ():
+            print(f"  {path}")
+        print("[S] Sync manual edits from 0_MasterDB/ into mimi.db")
+        print("[F] Force overwrite managed files (full backup and Option 3 Undo preserved)")
+        try:
+            choice = input("[Enter] Back to menu | Select [S/F]: ").strip().lower()
+        except EOFError:
+            return
+        if choice not in {"s", "f"}:
+            return
+
+        force = choice == "f"
+        if choice == "s":
+            with lock(manifest.operation_lock(cfg), wait_seconds=30.0):
+                glossary = _load_active_glossary(cfg)
+                with WorkspaceStore(cfg.workspace_db_path) as store:
+                    synced = sync_manual_edits(
+                        store=store,
+                        tl_text_dir=cfg.tl_text_dir,
+                        glossary=glossary,
+                        val_config=cfg.validation,
+                        newline_strip=cfg.newline_strip,
+                        archive_dir=cfg.archive_dir,
+                    )
+            print(f"Synced {synced['files_synced']} file(s); {synced['files_blocked']} blocked.")
+            if synced["files_blocked"]:
+                for field in ("blocked_reasons", "validation_errors"):
+                    for detail in synced.get(field, ()):
+                        print(f"  {detail}")
+                return
+
+
+def _print_collect_result(res: dict[str, Any]) -> None:
     if res.get("next_action"):
         print(res["next_action"])
     col = res.get("collected")
@@ -2053,6 +2102,8 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
             except EOFError:
                 return 0
 
+            if not choice:
+                continue
             if choice == "0":
                 return 0
 
@@ -2229,7 +2280,7 @@ def run_launcher(cfg: MimiConfig, *, check_kyouka: bool = True) -> int:
                         for w in r_res.get("warnings", ()):
                             print(f"  [!] {w}")
                 else:
-                    print("Invalid choice. Enter 0, 1, 2, 3, 4, or 5.")
+                    print("Invalid choice. Enter 0-6.")
                     continue
             except Exception as exc:
                 print(f"\n[ERROR] {exc}")

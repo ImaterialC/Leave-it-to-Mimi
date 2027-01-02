@@ -568,6 +568,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Recover partial/held entries and close an open multi-worker or hybrid wave",
     )
     p_aca.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite modified managed destinations with the normal apply backup",
+    )
+    p_aca.add_argument(
         "--reconcile-missing",
         action="store_true",
         help="Re-materialize missing Mimi-managed files on disk without bypassing modified-file protection",
@@ -818,6 +823,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 lane=args.lane,
                 finalize_partial=bool(args.finalize_partial),
                 reconcile_missing=args.reconcile_missing,
+                force_overwrite_manual=args.force,
                 progress=prog,
             )
             _emit(res, as_json=args.as_json)

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 
@@ -18,12 +20,15 @@ from mimi.glossary.catalog import (
     GlossaryV4Error,
 )
 from mimi.glossary.staged import ActiveGlossaryV4
+from mimi.ops import auto_flow, manifest, protocol
 from mimi.ops.isolation import (
     conflict_fingerprint,
     effective_key_rank,
     record_isolation_case,
 )
+from mimi.skill import state as skill_state
 from mimi.workpack.materialize import MaterializationContext, shared_translations
+from mimi.xuat.archiver import undo_run
 from mimi.xuat.boss_desc import canonical_skill_bullets
 from mimi.xuat.exporter import (
     build_export_plans,
@@ -293,3 +298,100 @@ def test_export_isolation_dedup_and_conflict_fingerprint(tmp_path: Path):
         fp_a = conflict_fingerprint(base_row)
         fp_b = conflict_fingerprint(base_row | {"en_text": "Desc B"})
         assert fp_a != fp_b
+
+
+def test_force_collect_apply_closes_dispatch_and_preserves_undo(synthetic_env, tmp_path):
+    cfg, _, _ = synthetic_env
+    cfg = replace(cfg, ops=replace(cfg.ops, agent_jobs_dir=tmp_path / "jobs"))
+    skill_state.save_skill_state(
+        skill_state.skill_state_path(cfg),
+        {
+            "schema_version": skill_state.STATE_SCHEMA_VERSION,
+            "last_synced_db_sha256": skill_state.sha256_file(cfg.derived_db_path),
+            "constant_folding_version": skill_state.CONSTANT_FOLDING_VERSION,
+            "metadata_version": skill_state.SKILL_METADATA_VERSION,
+            "assembly_version": skill_state.SKILL_ASSEMBLY_VERSION,
+            "groups": {"synthetic-empty": {"removed": True}},
+            "summary": {},
+        },
+    )
+    auto_flow.auto_sync(cfg, check_kyouka=False)
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        source_sha = _insert_entry(store, "force-test", "unit_enemy_data", "name", "試験用の敵")
+        store.upsert_translation(
+            entry_id="force-test", source_sha256=source_sha, en_text="Test enemy",
+            status="REVIEWED", origin="worker_test", origin_ref="", validation={}, now_iso="now",
+            commit=True,
+        )
+    baseline = auto_flow.auto_collect_apply(cfg)["applied"]
+    assert baseline["applied"], baseline
+    destination = cfg.tl_text_dir / "0_MasterDB" / "Enemies.txt"
+    original = destination.read_bytes()
+    edited = original.replace(b"=Test enemy", b"=Manually edited enemy")
+    assert edited != original
+    destination.write_bytes(edited)
+
+    auto_flow.auto_start(cfg, mode="agent", max_packs=1, open_browser=False)
+    directory, run, _, _ = manifest.load_run(cfg)
+    worker = manifest.agent_jobs_run_dir(cfg, directory, run) / "w01"
+    assignment = protocol.decode(protocol.read(worker / "ASSIGNMENT.json", protocol.MAX_TOTAL))
+    results = worker / "results"
+    results.mkdir(exist_ok=True)
+    for pack in assignment["packs"]:
+        packet = protocol.decode(protocol.read(worker / pack["input_path"]))
+        for entry in packet["entries"]:
+            entry_id = entry["entry_id"]
+            binding = protocol.checkpoint_binding_for(assignment, pack, entry_id)
+            name = protocol.checkpoint_name_for(pack["workpack_id"], entry_id)
+            protocol.atomic(results / name, protocol.encode({**binding, "en": "Synthetic translation."}))
+
+    blocked = auto_flow.auto_collect_apply(cfg)
+    assert blocked["applied"]["outcome"] == "blocked", blocked
+    assert not blocked["collected"]["pending_packs"]
+    assert not blocked["collected"]["dispatch_closed"]
+    assert destination.read_bytes() == edited
+
+    forced = auto_flow.auto_collect_apply(cfg, force_overwrite_manual=True)
+    assert forced["applied"]["applied"], forced
+    assert forced["collected"]["dispatch_closed"]
+    assert not manifest.get_pointer(cfg).get("active")
+    assert b"=Test enemy" in destination.read_bytes()
+    with WorkspaceStore(cfg.workspace_db_path) as store:
+        undo_run(
+            store=store, tl_text_dir=cfg.tl_text_dir, archive_dir=cfg.archive_dir,
+            run_id=forced["applied"]["run_id"],
+        )
+    assert destination.read_bytes() == edited
+
+
+@pytest.mark.parametrize(("choice", "sync_blocked"), [("", False), ("s", False), ("S", True), ("F", False)])
+def test_collect_ui_blocked_recovery(synthetic_env, monkeypatch, capsys, choice, sync_blocked):
+    cfg, _, _ = synthetic_env
+    paths = ["0_MasterDB/Enemies.txt", "0_MasterDB/Gacha.txt"]
+    blocked = {
+        "applied": False, "outcome": "blocked", "blocked_paths": paths, "warnings": [],
+        "exported_entries": 0, "auto_repaired": 0, "isolated_count": 0,
+    }
+    retry = {"applied": None}
+    apply = Mock(side_effect=[{"applied": blocked}, retry])
+    sync = Mock(return_value={
+        "files_synced": int(not sync_blocked), "files_blocked": int(sync_blocked),
+        "blocked_reasons": [f"{paths[0]}: sync blocked"],
+        "validation_errors": [f"{paths[0]}: invalid translation"],
+    })
+    monkeypatch.setattr(auto_flow, "auto_collect_apply", apply)
+    monkeypatch.setattr(auto_flow, "sync_manual_edits", sync)
+    monkeypatch.setattr(auto_flow, "_load_active_glossary", Mock())
+    monkeypatch.setattr("builtins.input", lambda _: choice)
+
+    auto_flow._run_collect_ui(cfg)
+
+    output = capsys.readouterr().out
+    assert all(path in output for path in paths)
+    assert sync.call_count == int(choice.lower() == "s")
+    if sync_blocked:
+        assert "sync blocked" in output
+        assert "invalid translation" in output
+    assert apply.call_count == (2 if choice and not sync_blocked else 1)
+    assert apply.call_args.kwargs["force_overwrite_manual"] is (choice == "F")
+    assert apply.call_args.kwargs["reconcile_missing"] is (choice == "F")
