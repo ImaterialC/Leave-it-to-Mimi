@@ -1,0 +1,409 @@
+"""Configuration loader for Leave-it-to-Mimi."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from mimi.glossary.catalog import GLOSSARY_PROFILE_V4
+
+
+def repo_root() -> Path:
+    """Return the Leave-it-to-Mimi project root directory."""
+    return Path(__file__).resolve().parents[2]
+
+
+_MASTERY = {"unit_role_mastery_slot_data.name", "item_data.item_name", "item_data.description"}
+_ATOM_FIELDS = {
+    "effect": _MASTERY,
+    "role": _MASTERY | {"knight_mission_data.description", "labyrinth_summon_unit.name"},
+    "heading": {"unit_enemy_data.comment", "enemy_comment_override.comment"},
+}
+_ATOM_IDS = {
+    "role": "attacker breaker buffer debuffer booster healer tank jammer".split(),
+    "effect": (
+        "atk_up critical_up damage_dealt_up normal_attack_boost critical_damage_up hp_up "
+        "physical_def_up magic_def_up buff_boost debuff_boost tp_charge healing_boost "
+        "status_ailment_resistance status_ailment_accuracy"
+    ).split(),
+    "heading": "physical magic special_effects skill_1 skill_2 skill_3 union_burst".split(),
+}
+_WIDTH = {n: n - 0xFEE0 for n in range(0xFF01, 0xFF5F)}
+
+
+def atom_view(value: str) -> str:
+    return re.sub(r"[ \t　]+", " ", value.translate(_WIDTH)).strip(" ")
+
+
+@dataclass(frozen=True, slots=True)
+class Lexicon:
+    digest: str
+    forms: dict[tuple[str, str, str], str | int]
+    error: str = ""
+
+    def lookup(self, field: str, kind: str, jp: str) -> str | int | None:
+        return self.forms.get((field, kind, atom_view(jp)))
+
+    def scoped(self, entries) -> Lexicon:
+        """Reserve v4 spellings even when a width or space variant was declared."""
+        reserved = {}
+        for term in entries:
+            if term.get("status", "active") == "active":
+                for jp in (term.get("jp"), *(term.get("aliases_jp") or ())):
+                    if jp:
+                        reserved.setdefault(atom_view(jp), []).append(term)
+        forms = {}
+        blocked = set()
+        for key, form in self.forms.items():
+            owners = reserved.get(key[2], [])
+            if isinstance(form, int):
+                if len(owners) != 1 or owners[0].get("id") != form or not owners[0].get("en"):
+                    blocked.add(key[2])
+                    continue
+                form = owners[0]["en"]
+            elif owners:
+                # Allow when Glossary v4 unambiguously agrees with the lexicon atom's English form.
+                # Still fail closed on any spelling conflict or ambiguous multi-owner match.
+                active_ens = {
+                    str(o.get("en") or "").strip()
+                    for o in owners
+                    if str(o.get("en") or "").strip()
+                }
+                if len(active_ens) != 1 or next(iter(active_ens)) != form:
+                    blocked.add(key[2])
+                    continue
+            forms[key] = form
+        if blocked:
+            logging.getLogger(__name__).warning("Disabled %d contested or missing v4 atoms", len(blocked))
+        return Lexicon(self.digest, forms, self.error)
+
+
+def _unique_keys(pairs):
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"duplicate lexicon key {name}")
+        result[name] = value
+    return result
+
+
+@lru_cache(maxsize=4)
+def _parse_lexicon(raw: bytes) -> Lexicon:
+    data = json.loads(raw.decode("utf8"), object_pairs_hook=_unique_keys)
+    if (not isinstance(data, dict) or set(data) != {"schema_version", "content_revision", "entries"}
+            or type(data["schema_version"]) is not int or data["schema_version"] != 1
+            or not isinstance(data["content_revision"], str) or not data["content_revision"].strip()
+            or not isinstance(data["entries"], list)):
+        raise ValueError("unsupported lexicon header")
+    required = {f"{kind}.{key}" for kind, keys in _ATOM_IDS.items() for key in keys}
+    forms = {}
+    seen = set()
+    for entry in data["entries"]:
+        name = entry["id"]
+        kind = entry["type"]
+        ref = name == "heading.union_burst"
+        form = "v4_id" if ref else "en"
+        if (set(entry) != {"id", "type", "jp", "aliases", "contexts", form}
+                or name not in required or not name.startswith(kind + ".")
+                or not isinstance(entry["contexts"], list) or not entry["contexts"]
+                or len(set(entry["contexts"])) != len(entry["contexts"])
+                or not set(entry["contexts"]) <= _ATOM_FIELDS[kind]
+                or not isinstance(entry["aliases"], list)):
+            raise ValueError(f"invalid atom or context {name}")
+        required.remove(name)
+        value = entry[form]
+        if ref:
+            if type(value) is not int or value != 4007:
+                raise ValueError("unknown v4 reference")
+        elif not isinstance(value, str) or not re.fullmatch(r"[A-Za-z]+(?: [A-Za-z0-9]+)*", value):
+            raise ValueError(f"invalid English form {name}")
+        for jp in [entry["jp"], *entry["aliases"]]:
+            if (not isinstance(jp, str) or not jp or jp.strip() != jp or not jp.isprintable()
+                    or atom_view(jp) in seen):
+                raise ValueError(f"empty or overlapping surface {name}")
+            seen.add(atom_view(jp))
+            for field_name in entry["contexts"]:
+                forms[field_name, kind, atom_view(jp)] = value
+    if required:
+        raise ValueError(f"missing atoms {sorted(required)}")
+    return Lexicon(hashlib.sha256(raw).hexdigest(), forms)
+
+
+def load_lexicon(path: Path | None = None) -> Lexicon:
+    raw = b""
+    try:
+        raw = (path or repo_root() / "config/mimi_lexicon.json").read_bytes()
+        # Bind the same UTF-8 content on LF and CRLF checkouts, including disabled lexicons.
+        raw = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return _parse_lexicon(raw)
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        logging.getLogger(__name__).error("Mimi lexicon disabled: %s", exc)
+        return Lexicon(hashlib.sha256(raw).hexdigest(), {}, str(exc))
+
+
+SUPPORTED_GLOSSARY_PROFILES: tuple[str, ...] = (GLOSSARY_PROFILE_V4,)
+
+DEFAULT_LHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "unit_data.comment",
+    "equipment_data.description",
+    "unique_equipment_data.description",
+    "ex_equipment_data.description",
+)
+DEFAULT_RHS_NEWLINE_STRIP_FIELDS: tuple[str, ...] = (
+    "unit_data.comment",
+    "room_unit_comments.description",
+    "unit_comments.description",
+)
+DEFAULT_GLOBAL_EXCLUDE_FIELDS: tuple[str, ...] = (
+    "unit_data.unit_name",
+    "unit_profile.unit_name",
+    "unit_background.unit_name",
+    "event_navi_comment.character_name",
+    "seven_navi_comment.character_name",
+    "caravan_navi_comment.character_name",
+    "caravan_buddy.name",
+    "skill_data.description",
+    "skill_action.description",
+    "skill_action.level_up_disp",
+    "event_story_detail.title",
+    "actual_unit_background.unit_name_jp",
+    "unlock_unit_condition.unit_name",
+    "character_love_rankup_text.name",
+    "gacha_pickup.name",
+    "login_bonus_detail.character_name",
+    "login_bonus_message_data.character_name",
+    "navi_comment.character_name",
+    "dear_chara.chara_name",
+    "sre_announce_data.character_name",
+    "mre_navi_comment.character_name",
+    "empress_sfc_navi_comment.character_name",
+    "sfc_navi_comment.character_name",
+    "bsm_chara.name",
+    "bsm_navi_comment.character_name",
+    "kmk_navi_comment.character_name",
+    "nbb_navi_comment.character_name",
+    "obtent_navi_comment.character_name",
+    "pkb_batter_condition.name",
+    "pkb_navi_comment.character_name",
+    "ttk_navi_comment.character_name",
+    "srt_panel.detail_text",
+)
+# Fields whose embedded \n / \n\n breaks must never be stripped (PriconneBossDescFixup Rev 4 invariant).
+BOSS_DESC_NEWLINE_PROTECTED_FIELDS: frozenset[str] = frozenset(
+    {
+        "unit_enemy_data.comment",
+        "enemy_comment_override.comment",
+        "skill_data.description",
+    }
+)
+SKILL_ACTION_LITERAL_FIELDS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("skill_action", "description"),
+        ("skill_action", "level_up_disp"),
+    }
+)
+SUPPORTED_KYOUKA_SYNC_ON_ERROR: tuple[str, ...] = ("warn_and_continue", "fail")
+
+_RHS_NEWLINE_RE = re.compile(r"[ \t]*\r?\n[ \t\r\n]*")
+_LHS_NEWLINE_RE = re.compile(r"\r?\n")
+
+
+def collapse_rhs_newlines(text: str) -> str:
+    """Collapse embedded newlines (and adjacent spaces) in English RHS into single spaces."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _RHS_NEWLINE_RE.sub(" ", text).strip()
+
+
+def strip_lhs_newlines(text: str) -> str:
+    """Remove embedded newlines in Japanese LHS with no added space."""
+    if "\n" not in text and "\r" not in text:
+        return text
+    return _LHS_NEWLINE_RE.sub("", text)
+
+
+@dataclass(slots=True)
+class NewlineStripConfig:
+    enabled: bool = True
+    lhs_fields: tuple[str, ...] = DEFAULT_LHS_NEWLINE_STRIP_FIELDS
+    rhs_fields: tuple[str, ...] = DEFAULT_RHS_NEWLINE_STRIP_FIELDS
+
+    def __post_init__(self) -> None:
+        if not self.enabled:
+            return
+        bad_lhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.lhs_fields))
+        bad_rhs = sorted(BOSS_DESC_NEWLINE_PROTECTED_FIELDS & set(self.rhs_fields))
+        if bad_lhs or bad_rhs:
+            raise ValueError(
+                "BossDescFixup newline-preservation invariant violated: "
+                f"protected fields cannot be stripped (lhs={bad_lhs}, rhs={bad_rhs})"
+            )
+
+    def should_strip_lhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.lhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.lhs_fields
+
+    def should_strip_rhs(self, source_table: str, field_path: str) -> bool:
+        if not self.enabled or not self.rhs_fields or not source_table or not field_path:
+            return False
+        return f"{source_table}.{field_path}" in self.rhs_fields
+
+
+@dataclass(slots=True)
+class GlobalMasterDbConfig:
+    en_db_path: Path | None = None
+    jp_ref_db_path: Path | None = None
+    source_tag: str = ""
+    exclude_fields: tuple[str, ...] = DEFAULT_GLOBAL_EXCLUDE_FIELDS
+    propagate_shared_keys: bool = True
+    skip_semantic_drift: bool = True
+    auto_import_on_sync: bool = False
+    exclude_entries: tuple[str, ...] = ()
+
+
+@dataclass(slots=True)
+class KyoukaSyncConfig:
+    enabled: bool = False
+    kyouka_root: Path | None = None
+    python_executable: str = ""
+    timeout_seconds: int = 180
+    on_error: str = "warn_and_continue"
+
+
+@dataclass(slots=True)
+class SplitConfig:
+    max_entries_per_batch: int = 80
+    max_jp_chars_per_batch: int = 6000
+    max_terms_per_batch: int = 60
+
+
+@dataclass(slots=True)
+class ValidationConfig:
+    max_dialogue_line_chars: int = 65
+    max_dialogue_lines: int = 3
+    max_ui_label_chars: int = 80
+
+
+@dataclass(slots=True)
+class RunnerConfig:
+    timeout_seconds: int = 120
+    max_repair_rounds: int = 1
+    agent_cli_cmd: str = ""
+
+
+SUPPORTED_OPS_MODES: tuple[str, ...] = ("github", "zip", "agent", "hybrid")
+SUPPORTED_HYBRID_LANES: tuple[str, ...] = ("agent", "zip", "github")
+
+
+@dataclass(slots=True)
+class AgentWaveConfig:
+    workers_per_wave: int | None = None
+    soft_ordinary_entries: int = 2000
+    hard_ordinary_entries: int = 2400
+    max_skill_groups: int = 300
+    skill_only_max_groups: int = 320
+    max_jp_chars: int | None = None
+    max_packet_bytes: int | None = None
+
+
+@dataclass(slots=True)
+class WebSegmentConfig:
+    soft_ordinary_entries: int = 250
+    hard_ordinary_entries: int = 320
+    max_skill_groups: int = 45
+    max_jp_chars: int | None = 60_000
+    max_packet_bytes: int | None = None
+    max_packs: int = 40
+
+
+@dataclass(slots=True)
+class HybridConfig:
+    lanes: tuple[str, ...] = ("agent", "zip", "github")
+    batches_per_wave: int | None = None
+    web_segment: WebSegmentConfig = field(default_factory=WebSegmentConfig)
+    require_github_board: bool = False
+    auto_open_dashboard: bool = True
+
+
+@dataclass(slots=True)
+class OpsConfig:
+    github_preset: str = "standard"
+    zip_preset: str = "bulk-zip"
+    agent_preset: str = "standard"
+    agent_jobs_dir: Path | None = None
+    board_id: int | None = None
+    credential_name: str = "Mimi.PrivateWorkerBoard"
+    pilot_verified_modes: tuple[str, ...] = ()
+    auto_batch_packs: dict[str, int] | None = None
+    agent_wave: AgentWaveConfig = field(default_factory=AgentWaveConfig)
+    hybrid: HybridConfig = field(default_factory=HybridConfig)
+
+
+@dataclass(slots=True)
+class GlossaryV4Config:
+    cache_dir: Path = field(default_factory=lambda: repo_root() / "data" / "glossary_v4")
+    pinned_revision: str = ""
+    pinned_tree_sha256: str = ""
+
+
+@dataclass(slots=True)
+class MimiConfig:
+    project_root: Path
+    derived_db_path: Path
+    ref_master_db_path: Path | None
+    priconne_tl_root: Path
+    workspace_db_path: Path
+    archive_dir: Path
+    workpack_dir: Path
+    staging_dir: Path
+    reports_dir: Path
+    extraction_schema_path: Path
+    pattern_rules_path: Path = field(default_factory=lambda: repo_root() / "config" / "pattern_rules.json")
+    glossary_dir: Path | None = None
+    glossary_profile: str = GLOSSARY_PROFILE_V4
+    glossary_v4: GlossaryV4Config = field(default_factory=GlossaryV4Config)
+    include_skill_action_literals: bool = False
+    newline_strip: NewlineStripConfig = field(default_factory=NewlineStripConfig)
+    global_masterdb: GlobalMasterDbConfig = field(default_factory=GlobalMasterDbConfig)
+    kyouka_sync: KyoukaSyncConfig = field(default_factory=KyoukaSyncConfig)
+    split: SplitConfig = field(default_factory=SplitConfig)
+    validation: ValidationConfig = field(default_factory=ValidationConfig)
+    runner: RunnerConfig = field(default_factory=RunnerConfig)
+    ops: OpsConfig = field(default_factory=OpsConfig)
+
+    @property
+    def tl_text_dir(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "Translation" / "en" / "Text"
+
+    @property
+    def tl_config_ini(self) -> Path:
+        return self.priconne_tl_root / "src" / "BepInEx" / "config" / "AutoTranslatorConfig.ini"
+
+    @property
+    def resolved_glossary_dir(self) -> Path:
+        if self.glossary_dir is not None:
+            return self.glossary_dir
+        return self.priconne_tl_root / "docs" / "glossary"
+
+    @property
+    def resolved_glossary_path(self) -> Path:
+        return self.resolved_glossary_dir
+
+
+def _resolve_path(root: Path, raw: str | None) -> Path | None:
+    if not raw:
+        return None
+    p = Path(raw)
+    if p.is_absolute():
+        return p
+    return (root / p).resolve()
+
+

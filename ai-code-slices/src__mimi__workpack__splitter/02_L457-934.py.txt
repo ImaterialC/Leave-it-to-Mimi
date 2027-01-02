@@ -1,0 +1,478 @@
+def plan_workpacks(
+    *,
+    store: WorkspaceStore,
+    glossary: ActiveGlossaryV4,
+    split_config: SplitConfig,
+    newline_strip: NewlineStripConfig | None = None,
+    statuses: list[str] | None = None,
+    categories: list[str] | None = None,
+    unit_ids: list[int] | None = None,
+    limit: int | None = None,
+    pattern_rules_path: Path | None = None,
+    include_skill_action_regex: bool = False,
+    include_skill_action_literals: bool = False,
+    fail_on_v2_term_overflow: bool = False,
+    exclude_mimi_done: bool = False,
+    unit_first: bool = False,
+    priority_unit_ids: Sequence[int] | None = None,
+    soft_entry_limit: int | None = None,
+    dispatch_limit: int | None = None,
+    entry_ids: Sequence[str] | None = None,
+    include_isolated: bool = False,
+) -> WorkpackPlan:
+    """Select, group and defer entries without allocating a generation or writing packs."""
+    if not isinstance(glossary, ActiveGlossaryV4):
+        raise TypeError(f"glossary must be ActiveGlossaryV4, got {type(glossary).__name__}")
+    if glossary.resolved_units is None:
+        raise GlossaryV4Error("ActiveGlossaryV4.resolved_units is required for split_workpacks")
+
+    _validate_positive_int(split_config.max_entries_per_batch, "split_config.max_entries_per_batch")
+    _validate_positive_int(split_config.max_jp_chars_per_batch, "split_config.max_jp_chars_per_batch")
+    _validate_positive_int(split_config.max_terms_per_batch, "split_config.max_terms_per_batch")
+    if limit is not None:
+        _validate_positive_int(limit, "limit")
+    if soft_entry_limit is not None:
+        _validate_positive_int(soft_entry_limit, "soft_entry_limit")
+
+    snap_info = require_workspace_snapshot_profile(
+        store,
+        expected_profile=GLOSSARY_PROFILE_V4,
+        operation="split_workpacks",
+        expected_glossary_sha256=glossary.tree_sha256,
+        require_snapshot=True,
+    )
+    assert snap_info is not None
+    resolved_raw = glossary.resolved_units.to_raw_dict()
+
+    target_statuses = [s.upper() for s in (statuses or ["UNTRANSLATED", "STALE", "FLAGGED"])]
+    nl = newline_strip or NewlineStripConfig()
+    owners = MaterializationContext(store, newline_strip=nl, glossary=glossary)
+    rejected = rejected_generated(owners)
+    retry = {eid for eid in rejected if _intact(owners.by_id[eid])}
+    query_statuses = list(target_statuses)
+    if retry and "STALE" in target_statuses and "REVIEWED" not in target_statuses:
+        query_statuses.append("REVIEWED")
+    st_ph = ",".join("?" for _ in query_statuses)
+    sa_lit_filter = (
+        ""
+        if include_skill_action_literals
+        else (
+            "AND NOT (e.source_table = 'skill_action' "
+            "AND e.field_path IN ('description', 'level_up_disp') "
+            "AND e.export_mode != 'skill_action_regex')"
+        )
+    )
+    sql = f"""
+        SELECT
+            e.entry_id, e.source_table, e.record_key, e.field_path, e.category,
+            e.export_mode, e.owner_scope, e.primary_unit_id, e.decoded_jp, e.source_sha256,
+            e.placeholders_json, e.tags_json, e.context_json,
+            e.record_group_key, e.field_order, e.key_collapsed_sha,
+            e.last_snapshot_id,
+            COALESCE(t.status, 'UNTRANSLATED') AS tl_status,
+            t.en_text AS prior_en,
+            COALESCE(t.origin, '') AS prior_origin,
+            COALESCE(t.source_sha256, '') AS prior_source_sha256,
+            t.validation_json AS prior_validation
+        FROM entries e
+        LEFT JOIN translations t ON t.entry_id = e.entry_id
+        WHERE e.presence_status = 'ACTIVE'
+          AND COALESCE(t.status, 'UNTRANSLATED') IN ({st_ph})
+          {sa_lit_filter}
+    """
+    params: list[Any] = list(query_statuses)
+    if categories:
+        cat_ph = ",".join("?" for _ in categories)
+        sql += f" AND e.category IN ({cat_ph})"
+        params.extend(categories)
+    if unit_ids:
+        uid_ph = ",".join("?" for _ in unit_ids)
+        sql += f" AND e.primary_unit_id IN ({uid_ph})"
+        params.extend(unit_ids)
+    sql += " ORDER BY e.category, e.primary_unit_id, e.record_group_key, e.field_order, e.entry_id"
+
+    rows = [dict(r) for r in store.conn.execute(sql, params)
+            if r["tl_status"] in target_statuses or r["entry_id"] in retry]
+    from mimi.ops.isolation import isolated_entries
+
+    excluded = set() if include_isolated else isolated_entries(store.conn)
+    selected = set(entry_ids) if entry_ids is not None else None
+    rows = [r for r in rows if r["entry_id"] not in excluded
+            and (selected is None or r["entry_id"] in selected)]
+    preserved_optional = set(snap_info.preserved_optional_tables)
+    preserved_optional_fields = set(snap_info.preserved_optional_fields)
+    skipped_preserved_entries = 0
+    fresh_rows: list[dict[str, Any]] = []
+    for r in rows:
+        src_tbl = str(r["source_table"])
+        fld_path = str(r["field_path"])
+        if src_tbl in preserved_optional or (src_tbl, fld_path) in preserved_optional_fields:
+            skipped_preserved_entries += 1
+            continue
+        last_sid = r.get("last_snapshot_id")
+        if type(last_sid) is not int or last_sid != snap_info.snapshot_id:
+            raise GlossaryV4Error(
+                f"entry[{r['entry_id']}].last_snapshot_id={last_sid!r} "
+                f"!= active snapshot_id={snap_info.snapshot_id}",
+                code="snapshot_mismatch",
+            )
+        fresh_rows.append(r)
+    rows = fresh_rows
+
+    warnings: list[str] = []
+    if rejected:
+        warnings.append(f"Unverified deterministic translations: {len(rejected)}. "
+                        f"{len(retry)} unchanged machine outputs eligible for stale retry.")
+    if skipped_preserved_entries > 0:
+        if preserved_optional and preserved_optional_fields:
+            preserved_desc = (
+                "optional table(s)/column(s): "
+                + ", ".join(
+                    [
+                        *sorted(preserved_optional),
+                        *(f"{tbl}.{fld}" for tbl, fld in sorted(preserved_optional_fields)),
+                    ]
+                )
+            )
+        elif preserved_optional_fields:
+            preserved_desc = (
+                "optional column(s): "
+                + ", ".join(f"{tbl}.{fld}" for tbl, fld in sorted(preserved_optional_fields))
+            )
+        else:
+            preserved_desc = f"optional table(s): {', '.join(sorted(preserved_optional))}"
+        warnings.append(
+            f"Skipped {skipped_preserved_entries} entry/entries from preserved Kyouka-skipped "
+            f"{preserved_desc}."
+        )
+    eligible_rows: list[dict[str, Any]] = []
+    skipped_protected_entries = 0
+    skipped_reserved_name_entries = 0
+    for r in rows:
+        tl_st = str(r.get("tl_status") or "")
+        tl_or = str(r.get("prior_origin") or "")
+        prior_src_sha = str(r.get("prior_source_sha256") or "")
+        live_src_sha = str(r["source_sha256"])
+        if tl_st == "APPROVED" or tl_or in ("human", "mimi_repair") or is_protected_translation(
+            tl_st,
+            tl_or,
+            source_sha256=prior_src_sha,
+            entry_source_sha256=live_src_sha,
+        ):
+            skipped_protected_entries += 1
+            continue
+        if (
+            exclude_mimi_done
+            and r["entry_id"] not in retry
+            and tl_st in ("REVIEWED", "APPROVED")
+            and tl_or not in ("seed", "")
+            and prior_src_sha == live_src_sha
+            and bool(str(r.get("prior_en") or "").strip())
+        ):
+            continue
+        v4_name_meta = parse_v4_name_entry_meta(r)
+        if v4_name_meta is not None and v4_name_meta.reserved_from_llm_workpack:
+            skipped_reserved_name_entries += 1
+            continue
+        eligible_rows.append(r)
+
+    if skipped_protected_entries > 0:
+        warnings.append(f"Skipped {skipped_protected_entries} protected (APPROVED/human) entry/entries.")
+
+    updates = {} if include_isolated else dict(shared_translations(
+        store, owners, glossary, (r["entry_id"] for r in eligible_rows), excluded | rejected,
+    ))
+    if updates:
+        eligible_rows = [r for r in eligible_rows if r["entry_id"] not in updates]
+        warnings.append(f"Reusing {len(updates)} validated shared translations.")
+    covered_ids: set[str] = set()
+    rules = load_pattern_rules(pattern_rules_path)
+    if rules:
+        known_shas = compute_pattern_known_literal_shas(
+            store.conn,
+            allowed_statuses=("REVIEWED", "APPROVED"), newline_strip=nl,
+        )
+        pf = preflight_pattern_rules(store=store, rules=rules, known_literal_shas=known_shas, newline_strip=nl)
+        warnings.extend(pf.warnings)
+        covered_ids = set(pf.covered_entry_ids.keys())
+
+    unit_rows = {int(r["unit_id"]): dict(r) for r in store.conn.execute("SELECT * FROM units").fetchall()}
+
+    # Speaker-safe deduplication: detect any ksha spanning >= 2 distinct resolved speakers.
+    speakers_by_ksha: dict[str, set[int]] = defaultdict(set)
+    for r in eligible_rows:
+        if str(r["entry_id"]) in covered_ids:
+            continue
+        ksha = effective_ksha(r, nl)
+        spk = _resolved_dialogue_speaker(r, resolved_raw)
+        if spk is not None:
+            speakers_by_ksha[ksha].add(spk)
+
+    skipped_skill_action_regex = 0
+    dedup_map: dict[tuple[str, str], dict[str, Any]] = {}
+    dedup_rows: list[dict[str, Any]] = []
+    for r in eligible_rows:
+        if str(r["entry_id"]) in covered_ids:
+            continue
+        exp_mode = str(r.get("export_mode", "literal"))
+        is_sa_rx = exp_mode == "skill_action_regex"
+        if is_sa_rx:
+            if not include_skill_action_regex:
+                skipped_skill_action_regex += 1
+                continue
+            canon = ("skill_action_regex", str(r["decoded_jp"]))
+        elif exp_mode == "template_regex":
+            canon = (exp_mode, str(r["decoded_jp"]))
+        else:
+            ksha = effective_ksha(r, nl)
+            canon = ("literal", ksha)
+        gctx = resolve_entry_context(str(r["source_table"]), str(r["field_path"]), str(r["category"]))
+        link_obj = _build_linked_binding(r, glossary_context=gctx, reserved_from_llm_workpack=False)
+        if canon in dedup_map:
+            dedup_map[canon]["_linked_entries"].append(link_obj)
+        else:
+            r["_linked_entries"] = [link_obj]
+            r["_multi_speaker_shared"] = len(speakers_by_ksha.get(canon[1], ())) > 1
+            dedup_map[canon] = r
+            dedup_rows.append(r)
+
+    if not include_skill_action_regex and skipped_skill_action_regex > 0:
+        warnings.append(
+            f"Skipped {skipped_skill_action_regex} skill_action_regex entry/entries (disabled by default)."
+        )
+
+    skill_hints = _skill_name_hints(store, dedup_rows)
+    rg_keys = {str(r["record_group_key"]) for r in dedup_rows if r.get("record_group_key")}
+    sibling_en_by_group: dict[str, dict[str, str]] = defaultdict(dict)
+    if rg_keys:
+        for r in store.conn.execute(
+            """
+            SELECT e.record_group_key, e.field_path, t.en_text
+            FROM entries e
+            JOIN translations t ON t.entry_id = e.entry_id
+            WHERE e.presence_status = 'ACTIVE'
+              AND t.status IN ('SEEDED', 'DRAFT', 'REVIEWED', 'APPROVED')
+              AND e.record_group_key != ''
+            """
+        ).fetchall():
+            rgk = str(r["record_group_key"])
+            if rgk in rg_keys and str(r["en_text"]).strip():
+                sibling_en_by_group[rgk][str(r["field_path"])] = str(r["en_text"]).strip()
+
+    bundles_by_group: dict[tuple[str, int | None, str], dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for r in dedup_rows:
+        uid = int(r["primary_unit_id"]) if r["primary_unit_id"] is not None else None
+        grp_label = unit_rows[uid]["file_stem"] if uid is not None and uid in unit_rows else str(r["category"])
+        rgk = str(r.get("record_group_key") or f"{r['source_table']}|{r['record_key']}")
+        bundles_by_group[(str(r["category"]), uid, grp_label)][rgk].append(r)
+
+    prio_units = set(priority_unit_ids or ())
+
+    def _group_bucket_sort_key(grp_key: tuple[str, int | None, str]) -> tuple[Any, ...]:
+        cat, uid, grp_label = grp_key
+        low_prio = 1 if cat in _LOW_PRIORITY_CATEGORIES else 0
+        if not unit_first:
+            return (low_prio, cat, grp_label)
+        if uid is not None:
+            return (
+                0,
+                0 if uid in prio_units else 1,
+                uid,
+                _UNIT_CATEGORY_PRIORITY.get(cat, 50),
+                cat,
+                grp_label,
+            )
+        return (2 if low_prio else 1, 0, 0, 0, cat, grp_label)
+
+    all_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
+    for grp_key in sorted(bundles_by_group.keys(), key=_group_bucket_sort_key):
+        rg_dict = bundles_by_group[grp_key]
+        sorted_bundles = [
+            sorted(rg_dict[rgk], key=_scene_sort_key)
+            for rgk in sorted(rg_dict.keys(), key=_group_sort_key)
+        ]
+        if sorted_bundles:
+            # For unit_comments / room_unit_comments, order bundles by scene cue for clean hoisting.
+            if grp_key[0] in ("HomeScreen", "GuildHouse"):
+                sorted_bundles.sort(key=lambda b: _scene_sort_key(b[0]))
+            all_groups.append((grp_key, sorted_bundles))
+
+    ordered_groups: list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]] = []
+    if soft_entry_limit is not None and unit_first:
+        blocks: list[
+            tuple[
+                int | None,
+                list[tuple[tuple[str, int | None, str], list[list[dict[str, Any]]]]],
+                int,
+            ]
+        ] = []
+        for grp_key, sorted_bundles in all_groups:
+            uid = grp_key[1]
+            grp_total = sum(len(b) for b in sorted_bundles)
+            if uid is not None and blocks and blocks[-1][0] == uid:
+                prev_uid, prev_list, prev_tot = blocks[-1]
+                blocks[-1] = (prev_uid, [*prev_list, (grp_key, sorted_bundles)], prev_tot + grp_total)
+            else:
+                blocks.append((uid, [(grp_key, sorted_bundles)], grp_total))
+        picked = 0
+        for uid, block_groups, block_total in blocks:
+            if uid is not None:
+                if picked == 0:
+                    if limit is None or block_total <= limit:
+                        ordered_groups.extend(block_groups)
+                        picked += block_total
+                    else:
+                        rem = limit
+                        for grp_key, sorted_bundles in block_groups:
+                            chosen_b: list[list[dict[str, Any]]] = []
+                            for bundle in sorted_bundles:
+                                if rem <= 0:
+                                    break
+                                if len(bundle) > rem and (chosen_b or ordered_groups):
+                                    rem = 0
+                                    break
+                                rem -= len(bundle)
+                                picked += len(bundle)
+                                chosen_b.append(bundle)
+                            if chosen_b:
+                                ordered_groups.append((grp_key, chosen_b))
+                            if rem <= 0:
+                                break
+                        break
+                elif picked >= soft_entry_limit:
+                    break
+                elif limit is None or picked + block_total <= limit:
+                    ordered_groups.extend(block_groups)
+                    picked += block_total
+                else:
+                    break
+            else:
+                stopped = False
+                for grp_key, sorted_bundles in block_groups:
+                    chosen_b = []
+                    for bundle in sorted_bundles:
+                        if picked > 0 and picked >= soft_entry_limit:
+                            stopped = True
+                            break
+                        if limit is not None and picked + len(bundle) > limit and (chosen_b or ordered_groups):
+                            stopped = True
+                            break
+                        chosen_b.append(bundle)
+                        picked += len(bundle)
+                    if chosen_b:
+                        ordered_groups.append((grp_key, chosen_b))
+                    if stopped:
+                        break
+                if stopped:
+                    break
+    else:
+        remaining: int | None = limit
+        for grp_key, sorted_bundles in all_groups:
+            chosen_b = []
+            for bundle in sorted_bundles:
+                if remaining is not None:
+                    if remaining <= 0:
+                        break
+                    if len(bundle) > remaining and (chosen_b or ordered_groups):
+                        remaining = 0
+                        break
+                    remaining -= len(bundle)
+                chosen_b.append(bundle)
+            if chosen_b:
+                ordered_groups.append((grp_key, chosen_b))
+            if remaining is not None and remaining <= 0:
+                break
+
+    planned_batches: list[dict[str, Any]] = []
+    for (cat, uid, grp_label), bundles in ordered_groups:
+        chunks: list[list[dict[str, Any]]] = []
+        cur_chunk: list[dict[str, Any]] = []
+        cur_chars = 0
+        for bundle in bundles:
+            b_len = len(bundle)
+            b_chars = sum(len(str(it["decoded_jp"])) for it in bundle)
+            if cur_chunk and (
+                len(cur_chunk) + b_len > split_config.max_entries_per_batch
+                or cur_chars + b_chars > split_config.max_jp_chars_per_batch
+            ):
+                chunks.append(cur_chunk)
+                cur_chunk = []
+                cur_chars = 0
+            cur_chunk.extend(bundle)
+            cur_chars += b_chars
+        if cur_chunk:
+            chunks.append(cur_chunk)
+
+        for batch_idx, chunk in enumerate(chunks, start=1):
+            packed_entries: list[dict[str, Any]] = []
+            for item in chunk:
+                raw_ctx = json.loads(str(item["context_json"]))
+                ctx = _sanitize_v4_entry_context(raw_ctx if isinstance(raw_ctx, dict) else {})
+                if item.get("_multi_speaker_shared"):
+                    ctx["_multi_speaker_shared"] = True
+                if item["source_table"] == "skill_data" and item["field_path"] == "name":
+                    hint = skill_hints.get(item["decoded_jp"])
+                    if hint:
+                        ctx["base_en"] = hint
+                rgk = str(item.get("record_group_key") or "")
+                sib_map = sibling_en_by_group.get(rgk)
+                if sib_map:
+                    other_sibs = {k: v for k, v in sib_map.items() if k != str(item["field_path"])}
+                    if other_sibs:
+                        ctx["sibling_en"] = other_sibs
+                packed_entries.append(
+                    {
+                        "entry_id": str(item["entry_id"]),
+                        "source_table": str(item["source_table"]),
+                        "record_key": str(item["record_key"]),
+                        "record_group_key": rgk,
+                        "field_path": str(item["field_path"]),
+                        "jp": str(item["decoded_jp"]),
+                        "source_sha256": str(item["source_sha256"]),
+                        "linked_entry_count": len(item.get("_linked_entries", [])),
+                        "placeholders": json.loads(str(item["placeholders_json"])),
+                        "tags": json.loads(str(item["tags_json"])),
+                        "context": ctx,
+                        "prior_en": str(item["prior_en"] or ""),
+                        "validation_errors": _extract_prior_validation_errors(item),
+                        "en": "",
+                        "_linked_entries": item.get("_linked_entries", []),
+                    }
+                )
+            planned_batches.append(
+                {
+                    "category": cat,
+                    "unit_id": uid,
+                    "grp_label": grp_label,
+                    "batch_index": batch_idx,
+                    "owner_scope": "SINGLE_UNIT" if uid is not None else str(chunk[0]["owner_scope"]),
+                    "speaker_profile": None,
+                    "relevant_glossary": [],
+                    "packed_entries": packed_entries,
+                }
+            )
+
+    deferred = 0
+    if dispatch_limit is not None:
+        if dispatch_limit > 0:
+            planned_batches = planned_batches[:dispatch_limit]
+        if not include_isolated:
+            deferred = _defer_derivatives(planned_batches, eligible_rows, owners)
+
+    return WorkpackPlan(
+        shared_updates=updates,
+        data_version=owners.data_version,
+        batches=planned_batches,
+        snapshot=snap_info,
+        matcher_version=current_matcher_version(owners.lexicon.digest),
+        statuses=target_statuses,
+        warnings=warnings,
+        skipped_skill_action_regex=skipped_skill_action_regex,
+        skipped_reserved_name_entries=skipped_reserved_name_entries,
+        skipped_protected_entries=skipped_protected_entries,
+        deferred=deferred,
+    )
+
+

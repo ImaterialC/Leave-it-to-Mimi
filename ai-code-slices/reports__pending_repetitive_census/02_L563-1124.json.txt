@@ -1,0 +1,562 @@
+    {
+      "field": "limited_mission_move_view.notification",
+      "skeleton": "メインクエスト{N}-{N}（NORMAL）{UNIT}で解放されます。",
+      "rows": 21,
+      "unique_keys": 10,
+      "samples": [
+        "メインクエスト63-1（NORMAL）クリアで解放されます。",
+        "メインクエスト2-6（NORMAL）クリアで解放されます。"
+      ]
+    },
+    {
+      "field": "sre_enemy_parameter.name",
+      "skeleton": "汎用バースト{N}",
+      "rows": 19,
+      "unique_keys": 19,
+      "samples": [
+        "汎用バースト1",
+        "汎用バースト2"
+      ]
+    },
+    {
+      "field": "unit_data.unit_name",
+      "skeleton": "{UNIT}",
+      "rows": 18,
+      "unique_keys": 13,
+      "samples": [
+        "ユニットロール",
+        "宝箱"
+      ]
+    },
+    {
+      "field": "quest_data.quest_name",
+      "skeleton": "プロピーナ岬 {N}-{N}",
+      "rows": 14,
+      "unique_keys": 14,
+      "samples": [
+        "プロピーナ岬 62-1",
+        "プロピーナ岬 62-2"
+      ]
+    },
+    {
+      "field": "taq_data.detail_2",
+      "skeleton": "「{X}」の読み仮名（ひらがな{N}文字）",
+      "rows": 13,
+      "unique_keys": 13,
+      "samples": [
+        "「約定」の読み仮名（ひらがな５文字）",
+        "「定石」の読み仮名（ひらがな５文字）"
+      ]
+    },
+    {
+      "field": "enemy_parameter.name_jp",
+      "skeleton": "バーストダウン{N}",
+      "rows": 12,
+      "unique_keys": 12,
+      "samples": [
+        "バーストダウン１",
+        "バーストダウン２"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "{UNIT}チビースト・トリニティを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "アンチビースト・トリニティを5体倒そう (全難易度共通)",
+        "アンチビースト・トリニティを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "{UNIT}ハッピートレントを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "アンハッピートレントを5体倒そう (全難易度共通)",
+        "アンハッピートレントを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ひとりぼっちの聖夜の妖精を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ひとりぼっちの聖夜の妖精を5体倒そう（全難易度共通）",
+        "ひとりぼっちの聖夜の妖精を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "アストライアタケモドキを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "アストライアタケモドキを5体倒そう（全難易度共通）",
+        "アストライアタケモドキを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "オブシダンゴー{UNIT}を{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "オブシダンゴーレムを5体倒そう (全難易度共通)",
+        "オブシダンゴーレムを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "オーバーロードフォースを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "オーバーロードフォースを5体倒そう（全難易度共通）",
+        "オーバーロードフォースを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "クイーンウタクラゲを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "クイーンウタクラゲを5体倒そう（全難易度共通）",
+        "クイーンウタクラゲを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "グラッジ{UNIT}スを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "グラッジレイスを5体倒そう（全難易度共通）",
+        "グラッジレイスを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "グレートトゥンヌスを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "グレートトゥンヌスを5体倒そう (全難易度共通)",
+        "グレートトゥンヌスを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ジェネラルホーンを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ジェネラルホーンを5体倒そう（全難易度共通）",
+        "ジェネラルホーンを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ダ{UNIT}ウショウジョウを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ダイオウショウジョウを5体倒そう（全難易度共通）",
+        "ダイオウショウジョウを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ドクターギグルを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ドクターギグルを5体倒そう (全難易度共通)",
+        "ドクターギグルを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ドミネイテッドスノーマンを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ドミネイテッドスノーマンを5体倒そう (全難易度共通)",
+        "ドミネイテッドスノーマンを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "バースト・タイムラーベを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "バースト・タイムラーベを5体倒そう (全難易度共通)",
+        "バースト・タイムラーベを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "ムーン{UNIT}ゲートを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "ムーンレイゲートを5体倒そう（全難易度共通）",
+        "ムーンレイゲートを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "久遠の園を象る者を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "久遠の園を象る者を5体倒そう（全難易度共通）",
+        "久遠の園を象る者を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "叡智の錬金術師・モーヴを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "叡智の錬金術師・モーヴを5体倒そう（全難易度共通）",
+        "叡智の錬金術師・モーヴを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "叫怖のゴーストファーザーを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "叫怖のゴーストファーザーを5体倒そう (全難易度共通)",
+        "叫怖のゴーストファーザーを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "名もなき芸術を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "名もなき芸術を5体倒そう（全難易度共通）",
+        "名もなき芸術を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "哀執のバロメッツを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "哀執のバロメッツを5体倒そう (全難易度共通)",
+        "哀執のバロメッツを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "哀暴のわたあめちゃんを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "哀暴のわたあめちゃんを5体倒そう（全難易度共通）",
+        "哀暴のわたあめちゃんを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "変貌せし従者・ブラドを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "変貌せし従者・ブラドを5体倒そう（全難易度共通）",
+        "変貌せし従者・ブラドを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "大慾暴君・カジノ王を{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "大慾暴君・カジノ王を5体倒そう (全難易度共通)",
+        "大慾暴君・カジノ王を10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "復活の白き島クジラを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "復活の白き島クジラを5体倒そう（全難易度共通）",
+        "復活の白き島クジラを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "忍びの頭領ハンゾウを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "忍びの頭領ハンゾウを5体倒そう (全難易度共通)",
+        "忍びの頭領ハンゾウを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "暴走のイノセントボウを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "暴走のイノセントボウを5体倒そう (全難易度共通)",
+        "暴走のイノセントボウを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "楽園の守護者を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "楽園の守護者を5体倒そう（全難易度共通）",
+        "楽園の守護者を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "海将タツノココマンダーを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "海将タツノココマンダーを5体倒そう（全難易度共通）",
+        "海将タツノココマンダーを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "渚の暴君・鮫吉を{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "渚の暴君・鮫吉を5体倒そう (全難易度共通)",
+        "渚の暴君・鮫吉を10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "狂乱の配信者・カガミを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "狂乱の配信者・カガミを5体倒そう（全難易度共通）",
+        "狂乱の配信者・カガミを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "穢れし湯ノ神・陽卵を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "穢れし湯ノ神・陽卵を5体倒そう（全難易度共通）",
+        "穢れし湯ノ神・陽卵を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "究極玩具王 メガトイキングを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "究極玩具王 メガトイキングを5体倒そう（全難易度共通）",
+        "究極玩具王 メガトイキングを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "覚醒・浮気星を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "覚醒・浮気星を5体倒そう（全難易度共通）",
+        "覚醒・浮気星を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "解放されし財宝の守護者を{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "解放されし財宝の守護者を5体倒そう (全難易度共通)",
+        "解放されし財宝の守護者を10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "讐鼠・怒髪天のチュウジを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "讐鼠・怒髪天のチュウジを5体倒そう (全難易度共通)",
+        "讐鼠・怒髪天のチュウジを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "邪牛神モーモンを{N}体倒そう (全難易度共通)",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "邪牛神モーモンを5体倒そう (全難易度共通)",
+        "邪牛神モーモンを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "願福寄災の招き猫を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "願福寄災の招き猫を5体倒そう（全難易度共通）",
+        "願福寄災の招き猫を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "魔物の姫を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "魔物の姫を5体倒そう（全難易度共通）",
+        "魔物の姫を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "黒の王ジャバウォックを{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "黒の王ジャバウォックを5体倒そう（全難易度共通）",
+        "黒の王ジャバウォックを10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "黒風の{UNIT}を{N}体倒そう（全難易度共通）",
+      "rows": 12,
+      "unique_keys": 6,
+      "samples": [
+        "黒風の精霊を5体倒そう（全難易度共通）",
+        "黒風の精霊を10体倒そう（全難易度共通）"
+      ]
+    },
+    {
+      "field": "unit_enemy_data.unit_name",
+      "skeleton": "バーストダウン{N}",
+      "rows": 12,
+      "unique_keys": 12,
+      "samples": [
+        "バーストダウン１",
+        "バーストダウン２"
+      ]
+    },
+    {
+      "field": "hatsune_stationary_mission_data.description",
+      "skeleton": "{UNIT}チビースト de Mを{N}体倒そう (全難易度共通)",
+      "rows": 11,
+      "unique_keys": 6,
+      "samples": [
+        "アンチビースト de Mを5体倒そう (全難易度共通)",
+        "アンチビースト de Mを10体倒そう (全難易度共通)"
+      ]
+    },
+    {
+      "field": "enemy_m_parts.name",
+      "skeleton": "SPオブシダンワイバーン {N}段階目",
+      "rows": 10,
+      "unique_keys": 5,
+      "samples": [
+        "SPオブシダンワイバーン 1段階目",
+        "SPオブシダンワイバーン 2段階目"
+      ]
+    },
+    {
+      "field": "enemy_m_parts.name",
+      "skeleton": "SPダンジョンフロストハウンド {N}段階目",
+      "rows": 10,
+      "unique_keys": 5,
+      "samples": [
+        "SPダンジョンフロストハウンド 1段階目",
+        "SPダンジョンフロストハウンド 2段階目"
+      ]
+    },
+    {
+      "field": "enemy_m_parts.name",
+      "skeleton": "ゴブ{UNIT}ライダー SPダンジョン{N}段階目",
+      "rows": 10,
+      "unique_keys": 5,
+      "samples": [
+        "ゴブリンライダー SPダンジョン1段階目",
+        "ゴブリンライダー SPダンジョン2段階目"
+      ]
+    },
+    {
+      "field": "enemy_m_parts.name",
+      "skeleton": "黎明界ラビ{UNIT}ス フロストハウンド難易度{N}",
+      "rows": 8,
+      "unique_keys": 8,
+      "samples": [
+        "黎明界ラビリンス フロストハウンド難易度3",
+        "黎明界ラビリンス フロストハウンド難易度4"
+      ]
+    },
+    {
+      "field": "enemy_m_parts.name",
+      "skeleton": "黎明界ラビ{UNIT}ス ラースドラゴン難易度{N}",
+      "rows": 8,
+      "unique_keys": 8,
+      "samples": [
+        "黎明界ラビリンス ラースドラゴン難易度3",
+        "黎明界ラビリンス ラースドラゴン難易度4"
+      ]
+    },
+    {
+      "field": "hatsune_special_mission_data.description",
+      "skeleton": "オーバーロードフォースのHPを{N}まで減らそう",
+      "rows": 8,
+      "unique_keys": 8,
+      "samples": [
+        "オーバーロードフォースのHPを49500000まで減らそう",
+        "オーバーロードフォースのHPを45000000まで減らそう"
+      ]
+    },
+    {
+      "field": "hatsune_special_mission_data.description",
+      "skeleton": "ジェネラルホーンのHPを{N}まで減らそう",
+      "rows": 8,
+      "unique_keys": 8,
+      "samples": [
+        "ジェネラルホーンのHPを13400000まで減らそう",
+        "ジェネラルホーンのHPを11800000まで減らそう"
+      ]
+    },
+    {
+      "field": "hatsune_special_mission_data.description",
+      "skeleton": "黒風の{UNIT}のHPを{N}まで減らそう",
+      "rows": 8,
+      "unique_keys": 8,
+      "samples": [
+        "黒風の精霊のHPを25700000まで減らそう",
+        "黒風の精霊のHPを23400000まで減らそう"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+    def delivery_pr(self, branch, worker, repo_id):
+        merged = []
+        open_pr = None
+        pulls = self.pages("/pulls", {"state": "all", "base": "main", "head": f"ImaterialC:{branch}"}, 10)
+        for pull in pulls:
+            number = pull["number"]
+            if type(number) is not int or number <= 0 or pull["head"]["ref"] != branch:
+                raise BoardError("Unexpected PR identity")
+            full = self.request(f"/pulls/{number}")
+            if (
+                full["head"]["ref"] != branch or (full["head"].get("repo") or {}).get("id") != repo_id
+                or full["base"]["ref"] != "main" or (full["base"].get("repo") or {}).get("id") != repo_id
+            ):
+                raise BoardError(f"{worker}: PR repository or ref differs from assignment")
+            if full.get("merged_at"):
+                merged.append(full)
+            elif full["state"] == "open":
+                open_pr = number
+        if len(merged) > 1:
+            raise BoardError(f"{worker}: response files lack unique merged PR provenance")
+        return (merged[0] if merged else None), open_pr
+
+    def landed_pr(self, pr, base, head, root, expected, *, correction=False):
+        number = pr["number"]
+        merger = pr.get("merged_by")
+        login = merger.get("login") if isinstance(merger, dict) else None
+        if not isinstance(login, str) or login.casefold() != "imaterialc":
+            raise BoardError(f"PR #{number}: delivery requires a maintainer merge by ImaterialC")
+        merge = git_id(pr["merge_commit_sha"])
+        tip = git_id(pr["head"]["sha"])
+        if merge == base or not all((
+            self.ancestor(merge, head), self.ancestor(base, tip), self.ancestor(base, merge),
+        )):
+            raise BoardError(f"PR #{number}: outside the pinned histories")
+        diff = list(self.pages(f"/pulls/{number}/files", {}, 31))
+        names = {item["filename"] for item in diff}
+        allowed = {f"{root}/{name}" for name in expected}
+        expected_status = "modified" if correction else "added"
+        if (
+            not diff or len(diff) != pr["changed_files"] or len(names) != len(diff)
+            or not names <= allowed or not correction and names != allowed
+            or any(item["status"] != expected_status for item in diff)
+        ):
+            raise BoardError(f"PR #{number}: merged diff differs from the assignment")
+        merge_tree = self.tree(self.commit_tree(merge))
+        pr_tree = self.tree(self.commit_tree(tip))
+        blobs = {}
+        for name in names:
+            parts = name.split("/")
+            merged_blob = self.path(merge_tree, *parts)
+            pr_blob = self.path(pr_tree, *parts)
+            if not merged_blob or not pr_blob or (
+                merged_blob["sha"], merged_blob["mode"]
+            ) != (pr_blob["sha"], pr_blob["mode"]):
+                raise BoardError(f"PR #{number}: merge and PR content disagree")
+            blobs[name.removeprefix(root + "/")] = merged_blob
+        return merge, blobs
+
+    def _observe_root(
+        self,
+        run,
+        repo_id,
+        head,
+        published,
+        root_row,
+        root_prefix,
+        shard_workers,
+        target_set,
+        *,
+        shard_id=None,
+        status_only=False,
+    ):
+        if status_only:
+            root_entries = self.tree(root_row["sha"])
+            resp_row = root_entries.get("responses")
+            if resp_row is None:
+                landed = {}
+            else:
+                tree_obj = self.request("/git/trees/" + git_id(resp_row["sha"]), query={"recursive": "1"})
+                if not tree_obj.get("truncated"):
+                    landed = {
+                        f"responses/{row['path']}": row
+                        for row in tree_obj.get("tree", ())
+                        if row.get("type") == "blob"
+                    }
+                else:
+                    landed = {f"responses/{k}": v for k, v in self.walk(resp_row).items()}
+        else:
+            landed = verify_inputs(self, root_row, public_inputs(shard_workers), allow_responses=True)
+        candidates, statuses = {}, {}
+        for _, job, packets in shard_workers:
+            worker = job["worker_id"]
+            if worker not in target_set:
+                continue
+            prefix = f"responses/{worker}/"
+            actual = {rel: blob for rel, blob in landed.items() if rel.startswith(prefix)}
+            if status_only:
+                expected_rels = {f"{prefix}{spec['workpack_id']}.response.json" for spec in job["packs"]}
+                done = len(set(actual) & expected_rels)
+                bad = set(actual) - expected_rels
+                if not actual:
+                    delivery = "Awaiting delivery on main"
+                elif bad:
+                    delivery = f"Error on main ({done}/{len(expected_rels)} ok; unexpected file)"
+                elif done == len(expected_rels):
+                    delivery = f"Landed on main ({done}/{len(expected_rels)})"
+                else:
+                    delivery = f"Partial on main ({done}/{len(expected_rels)})"
+                status = {"delivery": delivery, "complete_packs": done}
+                if shard_id is not None:
+                    status["shard_id"] = shard_id
+                statuses[worker] = status
+                continue
+            expected = {prefix + packet["workpack_id"] + ".response.json": packet for packet in packets}
+            extra_paths = sorted(set(actual) - set(expected))
+            if not actual:
+                status = {"delivery": "Awaiting delivery on main"}
+                if shard_id is not None:
+                    status["shard_id"] = shard_id
+                statuses[worker] = status
+                continue
+            done = 0
+            bad = [f"unexpected file: {p.split('/')[-1]}" for p in extra_paths]
+            for rel, packet in expected.items():
+                if rel not in actual:
+                    continue
+                try:
+                    raw = self.blob(actual[rel])
+                    reply = check_response(raw, packet)
+                    if decode(raw) != reply:
+                        raw = encode(reply)
+                except (BoardError, ValueError, KeyError, TypeError) as exc:
+                    bad.append(f"{rel.split('/')[-1]}: {exc}")
+                    continue
+                prov = {"worker_id": worker, "main_sha": head}
+                if shard_id is not None:
+                    prov["shard_id"] = shard_id
+                candidates[packet["workpack_id"]] = [(raw, reply, prov)]
+                done += 1
+            if bad:
+                delivery = f"Error on main ({done}/{len(expected)} ok; {bad[0]})"
+            elif done == len(expected):
+                delivery = "Landed on main"
+            else:
+                delivery = f"Partial on main ({done}/{len(expected)})"
+            status = {"delivery": delivery, "complete_packs": done}
+            if shard_id is not None:
+                status["shard_id"] = shard_id
+            statuses[worker] = status
+        return candidates, statuses
+
+    def observe(self, manifest, state, workers, *, target_worker_ids=None, status_only=False):
+        run = identifier(manifest["run_id"], label="run_id")
+        _, head, _, tree = self.verify(manifest["board"])
+        known_workers = {job["worker_id"] for _, job, _ in workers}
+        target_set = set(target_worker_ids) if target_worker_ids is not None else known_workers
+        shards_meta = state.get("github_shards") if isinstance(state, dict) else None
+        if not shards_meta:
+            published = git_id(state["publication_sha"])
+            if not self.ancestor(published, head):
+                raise BoardError("Published board commit is outside main history")
+            row = self.path(tree, "runs", run)
+            if row is None:
+                raise BoardError("Published run is missing")
+            return self._observe_root(
+                run,
+                manifest["board"]["repo_id"],
+                head,
+                published,
+                row,
+                f"runs/{run}",
+                workers,
+                target_set,
+                status_only=status_only,
+            )
+
+        if not isinstance(shards_meta, dict):
+            raise BoardError("Invalid GitHub shard state")
+        if state.get("publication_sha"):
+            top_published = git_id(state["publication_sha"])
+            if not self.ancestor(top_published, head):
+                raise BoardError("Published board commit is outside main history")
+        run_row = self.path(tree, "runs", run)
+        if run_row is None:
+            raise BoardError("Published run is missing")
+        if (run_row["type"], run_row["mode"]) != ("tree", "040000"):
+            raise BoardError("Unexpected board subtree type")
+        run_entries = self.tree(run_row["sha"])
+
+        by_wid = {item[1]["worker_id"]: item for item in workers}
+        seen_workers = set()
+        shard_specs = []
+        for raw_sid, rec in shards_meta.items():
+            sid = identifier(raw_sid, label="shard_id")
+            if not isinstance(rec, dict) or not isinstance(rec.get("worker_ids"), list) or not rec["worker_ids"]:
+                raise BoardError(f"Invalid GitHub shard record for {sid}")
+            shard_workers = []
+            for wid in rec["worker_ids"]:
+                if wid not in by_wid or wid in seen_workers:
+                    raise BoardError(f"GitHub shard {sid} references unknown or duplicate worker {wid!r}")
+                seen_workers.add(wid)
+                shard_workers.append(by_wid[wid])
+            expected_root = f"runs/{run}/{sid}"
+            if rec.get("root") not in (None, expected_root):
+                raise BoardError(f"GitHub shard {sid} root differs from expected path")
+            shard_specs.append((sid, rec, shard_workers, expected_root))
+        if seen_workers != known_workers:
+            raise BoardError("GitHub shard state does not cover all assigned workers")
+
+        expected_sids = {sid for sid, _, _, _ in shard_specs}
+        if any(
+            name not in expected_sids or (child["type"], child["mode"]) != ("tree", "040000")
+            for name, child in run_entries.items()
+        ):
+            raise BoardError("Unexpected board run paths")
+
+        candidates, statuses = {}, {}
+        for sid, rec, shard_workers, expected_root in shard_specs:
+            shard_wids = {job["worker_id"] for _, job, _ in shard_workers}
+            if not (shard_wids & target_set):
+                continue
+            shard_published = git_id(rec.get("publication_sha"))
+            if not self.ancestor(shard_published, head):
+                raise BoardError(f"Published board commit for shard {sid} is outside main history")
+            shard_row = run_entries.get(sid)
+            if shard_row is None:
+                raise BoardError(f"Published run shard {sid} is missing")
+            s_cands, s_statuses = self._observe_root(
+                run,
+                manifest["board"]["repo_id"],
+                head,
+                shard_published,
+                shard_row,
+                expected_root,
+                shard_workers,
+                target_set,
+                shard_id=sid,
+                status_only=status_only,
+            )
+            candidates.update(s_cands)
+            statuses.update(s_statuses)
+        return candidates, statuses
+
+
+def exceeds_shard_limit(pack_count: int, worker_count: int) -> bool:
+    """Return True if a single shard exceeds safe pack, publish-file, or walk-file limits."""
+    return (
+        pack_count > SHARD_MAX_PACKS
+        or (1 + worker_count + pack_count) > MAX_PUBLISH_FILES
+        or (1 + worker_count + 2 * pack_count) > MAX_WALK_FILES
+    )
+
+
+def plan_shards(workers, *, batches=None):
+    """Partition workers into contiguous GitHub shards within safe per-shard limits.
+
+    Returns ``[(None, list(workers))]`` when the entire dispatch fits within a single
+    shard (preserving the classic ``runs/<run_id>/`` layout), or
+    ``[("g01", [...]), ("g02", [...]), ...]`` when sharding is required.
+    """
+    ordered = list(workers)
+    if not ordered:
+        raise BoardError("Cannot publish an empty worker run")
+    total_packs = sum(len(job["packs"]) for _, job, _ in ordered)
+    if not exceeds_shard_limit(total_packs, len(ordered)):
+        return [(None, ordered)]
+
+    units = []
+    if batches:
+        by_wid = {item[1]["worker_id"]: item for item in ordered}
+        seen = set()
+        for batch in batches:
+            wids = [wid for wid in (batch.get("worker_ids") or ()) if wid in by_wid and wid not in seen]
+            if not wids:
+                continue
+            seen.update(wids)
+            batch_items = [by_wid[wid] for wid in wids]
+            batch_packs = sum(len(job["packs"]) for _, job, _ in batch_items)
+            if not exceeds_shard_limit(batch_packs, len(batch_items)):
+                units.append(batch_items)
+            else:
+                for item in batch_items:
+                    units.append([item])
+        for item in ordered:
+            if item[1]["worker_id"] not in seen:
+                units.append([item])
+    else:
+        units = [[item] for item in ordered]
+
+    for unit in units:
+        u_packs = sum(len(job["packs"]) for _, job, _ in unit)
+        if exceeds_shard_limit(u_packs, len(unit)):
+            wid = unit[0][1]["worker_id"]
+            raise BoardError(
+                f"{wid}: worker has {u_packs} pack(s), exceeding the per-shard GitHub board limit "
+                f"({SHARD_MAX_PACKS} packs / {MAX_WALK_FILES} files)"
+            )
+
+    grouped = []
+    cur = []
+    cur_packs = 0
+    for unit in units:
+        u_packs = sum(len(job["packs"]) for _, job, _ in unit)
+        if cur and exceeds_shard_limit(cur_packs + u_packs, len(cur) + len(unit)):
+            grouped.append(cur)
+            cur = []
+            cur_packs = 0
+        cur.extend(unit)
+        cur_packs += u_packs
+    if cur:
+        grouped.append(cur)
+
+    if len(grouped) == 1:
+        return [(None, grouped[0])]
+    return [(f"g{idx:02d}", grp) for idx, grp in enumerate(grouped, 1)]
+
+
+def _resolve_shard_plan(workers, *, batches=None, shard_state=None):
+    ordered = list(workers)
+    if not ordered:
+        raise BoardError("Cannot publish an empty worker run")
+    if not shard_state:
+        return plan_shards(ordered, batches=batches)
+    if not isinstance(shard_state, dict):
+        raise BoardError("Invalid GitHub shard state")
+    by_wid = {item[1]["worker_id"]: item for item in ordered}
+    seen = set()
+    plan = []
+    for raw_sid, rec in shard_state.items():
+        sid = identifier(raw_sid, label="shard_id")
+        if not isinstance(rec, dict) or not isinstance(rec.get("worker_ids"), list) or not rec["worker_ids"]:
+            raise BoardError(f"Invalid GitHub shard record for {sid}")
+        shard_workers = []
+        for wid in rec["worker_ids"]:
+            if wid not in by_wid or wid in seen:
+                raise BoardError(f"GitHub shard {sid} references unknown or duplicate worker {wid!r}")
+            seen.add(wid)
+            shard_workers.append(by_wid[wid])
+        pack_count = sum(len(job["packs"]) for _, job, _ in shard_workers)
+        if exceeds_shard_limit(pack_count, len(shard_workers)):
+            raise BoardError(f"GitHub shard {sid} exceeds per-shard board limit")
+        plan.append((sid, shard_workers))
+    if seen != set(by_wid):
+        raise BoardError("GitHub shard state does not cover all assigned workers")
+    return plan
+
+
+def is_published(state) -> bool:
+    """Return True if GitHub publication completed (unsharded or all shards landed)."""
+    if not isinstance(state, dict):
+        return False
+    shards = state.get("github_shards")
+    if isinstance(shards, dict) and shards:
+        return all(
+            isinstance(rec, dict) and bool(rec.get("publication_sha"))
+            for rec in shards.values()
+        )
+    return bool(state.get("publication_sha"))
+
+
+def worker_shard_info(run_id, worker_id, state):
+    """Return (shard_id_or_None, root_path, publication_sha_or_None) for a worker."""
+    run = identifier(run_id, label="run_id")
+    worker = identifier(worker_id, label="worker_id")
+    shards = state.get("github_shards") if isinstance(state, dict) else None
+    if isinstance(shards, dict) and shards:
+        worker_map = state.get("worker_github_shards") or {}
+        shard_id = worker_map.get(worker)
+        if shard_id is None:
+            for sid, rec in shards.items():
+                if isinstance(rec, dict) and worker in (rec.get("worker_ids") or ()):
+                    shard_id = sid
+                    break
+        if shard_id is not None and shard_id in shards and isinstance(shards[shard_id], dict):
+            sid = identifier(shard_id, label="shard_id")
+            rec = shards[shard_id]
+            root = rec.get("root") or f"runs/{run}/{sid}"
+            return sid, root, rec.get("publication_sha")
+        return None, f"runs/{run}", None
+    pub_sha = state.get("publication_sha") if isinstance(state, dict) else None
+    return None, f"runs/{run}", pub_sha
+
+
+def git_blob_sha(raw: bytes) -> str:
+    """Compute the standard Git blob SHA-1 object ID for raw bytes."""
+    return sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+
+
+def public_inputs(workers):
+    files = {}
+    for folder, job, _ in workers:
+        files["WORKER_RULES.md"] = read(folder / "WORKER_RULES.md")
+        files[f"assignments/{job['worker_id']}.json"] = read(folder / "ASSIGNMENT.json")
+        for spec in job["packs"]:
+            files[spec["input_path"]] = read(folder / spec["input_path"])
+    return files
+
+
+def verify_inputs(board, row, files, *, allow_responses):
+    paths = board.walk(row)
+    for path, raw in files.items():
+        entry = paths.get(path)
+        if (
+            entry is None
+            or entry.get("mode") != "100644"
+            or entry.get("type") != "blob"
+            or entry.get("size") != len(raw)
+            or entry.get("sha") != git_blob_sha(raw)
+        ):
+            raise BoardError("Board published inputs differ from frozen bytes")
+    if any(name not in files and (not allow_responses or not name.startswith("responses/")) for name in paths):
+        raise BoardError("Unexpected board run paths")
+    return paths
+
+
+def prompt(run, worker, publication, count, *, has_skills=False, zip_name=None, shard_id=None):
+    run_id = identifier(run, label="run_id")
+    worker_id = identifier(worker, label="worker_id")
+    root = f"runs/{run_id}/{identifier(shard_id, label='shard_id')}" if shard_id else f"runs/{run_id}"
+    skill_note = (
+        ' For skill_effects packs, return {"id":"<ID>","clause_en":["..."]} '
+        "(ordered clauses — Mimi assembles Cast time, bullets, and DB metrics on collection)."
+        if has_skills
+        else ""
+    )
+    zip_note = (
+        f" (You may read the attached {zip_name} locally if uploaded instead of fetching input files via API.)"
+        if zip_name
+        else ""
+    )
+    return (
+        "@GitHub MCP Server\n"
+        f"MODE: TRANSLATION ONLY. Do NOT write code, helper scripts, plans, or external reports. "
+        f"Use GitHub MCP in {REPO} at {publication}. Read {root}/WORKER_RULES.md "
+        f"and {root}/assignments/{worker_id}.json.{zip_note} "
+        f"Translate exactly {count} assigned packs.{skill_note} "
+        f"Commit ONLY {root}/responses/{worker_id}/<pack>.response.json directly to branch main "
+        "(do NOT create a separate branch or Pull Request; if a commit conflict occurs on main, retry on the latest main head). "
+        "Check all bindings and IDs. Never edit input files or other workers' folders."
+    )

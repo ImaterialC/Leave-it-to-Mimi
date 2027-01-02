@@ -1,0 +1,154 @@
+# Global MasterDB Import Report
+
+- **Source Tag:** `global_master.db_20230330`
+- **Dry Run:** `False`
+- **Snapshot ID:** `3`
+- **Global EN DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230330\redive_en_mask.db`
+- **Archive JP Ref DB:** `D:\Leave-it-to-Mimi\GlobalMasterData\20230220\redive_jp_mask10025900_CB36.db`
+
+## Summary
+
+| Metric | Count |
+|---|---:|
+| PK-matched eligible candidates | 34,464 |
+| Imported / updated (PK) | 0 |
+| Propagated to `key_collapsed_sha` siblings | 101 |
+| Overrode existing AI/seed/draft rows | 0 |
+| Already current (idempotent skip) | 57,798 |
+| Entries normalized by glossary swap | 299 (303 replacement(s)) |
+| Kept Global wording after failed swap | 3 |
+| Cosmetic JP drift allowed | 202 |
+| Skipped: semantic JP-revamp drift | 220 |
+| Skipped: confirmed Global quality exclusions | 145 |
+| Reverted prior excluded `global_masterdb` rows | 0 |
+| Skipped: internal Global shared-key conflict | 117 |
+| Skipped: protected APPROVED/human conflict | 3,739 |
+| Skipped: v4 reserved/manual-review name constraint | 0 |
+| Skipped: technical validation error | 0 |
+
+## Written Entries by Field
+
+| Field | Count |
+|---|---:|
+| `zodiac_enemy_parameter.name` | 53 |
+| `album_production_list.title` | 16 |
+| `enemy_parameter.name_jp` | 9 |
+| `hunt_enemy_parameter.name` | 7 |
+| `gacha_data.gacha_name` | 6 |
+| `gacha_data.description` | 3 |
+| `item_data.description` | 1 |
+| `story_detail.sub_title` | 1 |
+| `story_detail.title` | 1 |
+| `unit_background.bg_name` | 1 |
+| `unit_profile.favorite` | 1 |
+| `unit_profile.guild` | 1 |
+| `unit_profile.voice` | 1 |
+
+## Semantic JP Drift Skipped (220)
+
+- `unit_enemy_data.comment` `unit_id=301802`: OLD='【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n・ユニオ' vs LIVE='【物理】星穹の神殿を守護する射手座の魔星獣。\n万象を射抜く一閃は、紫電煌めく神域の絶技。\n\n【特殊効'
+- `unit_enemy_data.comment` `unit_id=307404`: OLD='【ＭＯＤＥ１】レムとラムのシャドウを召喚。\n大罪司教の狂気に呑まれた双子の影は、\n魔女教の手となり、' vs LIVE='【ＭＯＤＥ１】レムとラムのシャドウを召喚。\n大罪司教の狂気に呑まれた双子の影は、\n魔女教の手となり、'
+- `hatsune_emblem_mission.description` `mission_id=99001041`: OLD='しりとりドラゴンズのワード図鑑コンプリート率100％達成' vs LIVE='しりとりドラゴンズのワード図鑑で505ワード集める'
+- `unit_enemy_data.comment` `unit_id=310303`: OLD='【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユ' vs LIVE='【物理】愛の力を求め顕現した、負の魔法生物。\n皆の心の中の愛の力を歪め世界に災いをもたらす。\n\n・ユ'
+- `unit_enemy_data.unit_name` `unit_id=205802`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205805`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205808`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205811`: OLD='子フォギー後衛' vs LIVE='分身体（赤）'
+- `unit_enemy_data.unit_name` `unit_id=205801`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205804`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205807`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.unit_name` `unit_id=205810`: OLD='子フォギー中衛' vs LIVE='分身体（青）'
+- `unit_enemy_data.comment` `unit_id=300302`: OLD='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n・敵全体に' vs LIVE='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果'
+- `unit_enemy_data.comment` `unit_id=308101`: OLD='【物理】海辺に君臨する巨大な軟体魔獣。\n強靭な触手と鋼鉄の大銛で全てを破壊しつくす。\n\n・敵全体にキ' vs LIVE='【物理】海辺に君臨する巨大な軟体魔獣。\n強靭な触手と鋼鉄の大銛で全てを破壊しつくす。\n\n・敵全体にキ'
+- `stationary_mission_data.description` `stationary_mission_id=28006001`: OLD='データ連携、またはアカウント連携を設定しよう' vs LIVE='アカウント連携を設定しよう'
+- `unit_background.bg_name` `unit_id=111501`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_background.bg_name` `unit_id=111601`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_background.bg_name` `unit_id=111701`: OLD='ランドソル_繁華街_クリスマス' vs LIVE='ランドソル_繁華街_クリスマス_夜'
+- `unit_enemy_data.comment` `unit_id=300301`: OLD='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n・敵全体に' vs LIVE='【魔法】さらなる力を得た牡羊座の魔星獣。\n鬱々たる眠りの牢獄で冒険者の魂を貪り尽くす。\n\n【特殊効果'
+- `unit_enemy_data.comment` `unit_id=310606`: OLD='【MODE２】冒険者の抵抗に怯んだか、両葉と\nその巨躯を晒しつつ佇む。だが、その表情は相も\n変わらず' vs LIVE='【ＭＯＤＥ２】冒険者の抵抗に怯んだか、両葉と\nその巨躯を晒しつつ佇む。だが、その表情は相も\n変わらず'
+- `unit_comments.description` `id=1051011`: OLD='キミ、今日が誕生日でしょう？\nはいこれ。私からのプレゼント\n特別に調合した薬なの。効能？\n…飲んでか' vs LIVE='君、今日が誕生日でしょう？\nはいこれ。私からのプレゼント\n特別に調合した薬なの。効能？\n…飲んでから'
+- `unit_enemy_data.comment` `unit_id=300202`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `unit_enemy_data.comment` `unit_id=300204`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `unit_comments.description` `id=1051010`: OLD='キミといると、不思議だけど…\n鼓動がぐっと早まるの\n…確かめてみる？' vs LIVE='君といると、不思議だけど…\n鼓動がぐっと早まるの\n…確かめてみる？'
+- `unit_enemy_data.comment` `unit_id=300401`: OLD='【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n・ユ' vs LIVE='【魔法】邪教の秘術を極めし、山羊座の魔星獣。\n膨大な魔力を自在に操り、全ての自由を剥奪する。\n\n【特'
+- `unit_enemy_data.comment` `unit_id=310603`: OLD='【魔法】魔物かはたまた精霊なのか、謎多き巨躯\nのいきもの。如何ともし難いその表情のまま謎の\n花粉を噴' vs LIVE='【物理】魔物かはたまた精霊なのか、謎多き巨躯\nのいきもの。如何ともし難いその表情のまま謎の\n花粉を噴'
+- `unit_enemy_data.comment` `unit_id=302000`: OLD='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n・前から３キ' vs LIVE='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n【特殊効果】'
+- `unit_enemy_data.comment` `unit_id=307802`: OLD='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて' vs LIVE='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて'
+- `unit_enemy_data.comment` `unit_id=307803`: OLD='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて' vs LIVE='【魔法】古より島の天候を見守ってきた守り神。\n友の心を求め憂うあまり、禍禍しき姿に変貌する。\nすべて'
+- `unit_enemy_data.comment` `unit_id=309201`: OLD='【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・ユニオンバー' vs LIVE='【物理】戦空を駆け舞う、天上の戦乙女。\n目にも留まらぬ連射で、敵の進行を射止める。\n\n・バトル開始時'
+- `enemy_parameter.name_jp` `enemy_id=220005802`: OLD='シャドウサーヴァントB1' vs LIVE='アタック・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005803`: OLD='シャドウサーヴァントB2' vs LIVE='アタック・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006003`: OLD='シャドウサーヴァントB1' vs LIVE='アタック・レリック'
+- `unit_enemy_data.comment` `unit_id=305900`: OLD='【物理】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n・ユ' vs LIVE='【魔法】圧倒的な魅力を放つ麗しき極彩色の艶鳥。\nその色香に囚われれば、味方を襲う下僕となる。\n\n【特'
+- `unit_enemy_data.comment` `unit_id=307701`: OLD='【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体' vs LIVE='【物理】はるか古より迷宮を守護する防衛兵器。すべての罠を超えた最奥で侵入者を静かに待つ。\n\n・敵全体'
+- `skill_data.name` `skill_id=1093012`: OLD='オメメチャン出番ですぅ！+' vs LIVE='オメメちゃん出番ですぅ！+'
+- `unit_enemy_data.comment` `unit_id=302002`: OLD='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n・前から３キ' vs LIVE='【物理】過酷な環境で進化したプチグリフォン。\n竜巻で獲物を巻き上げ、空で狩りをする。\n\n【特殊効果】'
+- `unit_enemy_data.comment` `unit_id=310607`: OLD='【MODE３】その変わらぬ表情は、終にも\n変わらず冒険者は、そのいきものの狂気と畏怖に\n慄く。果たし' vs LIVE='【ＭＯＤＥ３】その変わらぬ表情は、終にも\n変わらず冒険者は、そのいきものの狂気と畏怖に\n慄く。果たし'
+- `enemy_parameter.name_jp` `enemy_id=220005901`: OLD='シャドウサーヴァントA1' vs LIVE='シールド・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006001`: OLD='シャドウサーヴァントA1' vs LIVE='シールド・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006002`: OLD='シャドウサーヴァントA2' vs LIVE='シールド・レリック'
+- `unit_enemy_data.comment` `unit_id=304601`: OLD='【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n・敵全' vs LIVE='【魔法】雷雲を従え、無邪気に暴れるカミナリ娘。\n油断すると、加減知らずの雷撃を見舞われる。\n\n【特殊'
+- `unit_enemy_data.comment` `unit_id=310001`: OLD='【物理】駆走る神と伝承される山の土着神。\n太古より好敵手を求め大地を雄々しく競奔する。\n\n・ユニオン' vs LIVE='【物理】駆走る神と伝承される山の土着神。\n太古より好敵手を求め大地を雄々しく競奔する。\n\n・ユニオン'
+- `unit_enemy_data.comment` `unit_id=300203`: OLD='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n・' vs LIVE='【物理】信仰を失った神殿に遺る、蠍座の魔星獣。\n過去に受けた敬虔な祈りも忘れ、破滅をもたらす。\n\n【'
+- `navi_comment.description` `comment_id=16003`: OLD='クランに加入してみませんか？\nみんなといっしょに冒険した方が、\n楽しいですよ！' vs LIVE='クランに入れるらしいわよ\nせっかくだから入ってみたら？\nけっこう楽しいみたいよ♪'
+- `unit_comments.description` `id=1057003`: OLD='私たちの騎空艇が出来たら\nまずはアストライア大陸を\n一周したいな' vs LIVE='私たちの騎空艇ができたら\nまずはアストライア大陸を\n一周したいな'
+- `enemy_parameter.name_jp` `enemy_id=220005804`: OLD='シャドウサーヴァントC1' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005805`: OLD='シャドウサーヴァントC2' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220005905`: OLD='シャドウサーヴァントC1' vs LIVE='ヒール・レリック'
+- `enemy_parameter.name_jp` `enemy_id=220006004`: OLD='シャドウサーヴァントC2' vs LIVE='ヒール・レリック'
+- ... (170 more in `global_masterdb_import.json`)
+
+## Confirmed Global Quality Exclusions Skipped (145)
+
+- `login_bonus_message_data.message` `id=25` [missing_popup_newlines]: EN='You seem more reliable now than you did back then. ...So, ho'
+- `login_bonus_message_data.message` `id=39` [missing_popup_newlines]: EN='I want to work hard and make up up for it all, though. So it'
+- `login_bonus_message_data.message` `id=69` [missing_popup_newlines]: EN="When I'm with you, time moves so fast it loses all meaning. "
+- `login_bonus_message_data.message` `id=37` [missing_popup_newlines]: EN="But you know what? It's all because said time's been so much"
+- `login_bonus_message_data.message` `id=89` [missing_popup_newlines]: EN='it would be to stay by your side for many years to come. I h'
+- `sd_navi_comment.description` `comment_id=1004001` [missing_popup_newlines]: EN='Tap the left and right of the screen to defeat the incoming '
+- `login_bonus_message_data.message` `id=34` [missing_popup_newlines]: EN="We've been great friends for a pretty long time now! But our"
+- `login_bonus_message_data.message` `id=87` [missing_popup_newlines]: EN="I'm sure I'll be able to say the same next year, and every y"
+- `sd_navi_comment.description` `comment_id=1005001` [missing_popup_newlines]: EN='In this minigame, your task is to link panels using their fi'
+- `login_bonus_message_data.message` `id=18` [missing_popup_newlines]: EN='How was your fortune today? Whatever your result, I hope you'
+- `login_bonus_message_data.message` `id=27` [missing_popup_newlines]: EN="I had so much fun all the times we played together! You'll k"
+- `login_bonus_message_data.message` `id=74` [missing_popup_newlines]: EN="A whole year's passed since we first met, but I'm still as u"
+- `event_navi_comment.description` `comment_id=10038001` [missing_popup_newlines]: EN='Completing missions will earn you nifty rewards! Good luck!'
+- `event_navi_comment.description` `comment_id=10039001` [missing_popup_newlines]: EN='Completing missions will earn you nifty rewards! Good luck!'
+- `event_navi_comment.description` `comment_id=20001101` [missing_popup_newlines]: EN='Completing missions will earn you nifty rewards! Good luck!'
+- `event_navi_comment.description` `comment_id=20002101` [missing_popup_newlines]: EN='Completing missions will earn you nifty rewards! Good luck!'
+- `login_bonus_message_data.message` `id=23` [missing_popup_newlines]: EN='I hope we can spend the next year together, too...'
+- `event_navi_comment.description` `comment_id=10038005` [missing_popup_newlines]: EN="That's it for the event! Those Victory Medals are proof of y"
+- `event_navi_comment.description` `comment_id=10039005` [missing_popup_newlines]: EN='Great work during the event! Your efforts are always appreci'
+- `event_navi_comment.description` `comment_id=20001105` [missing_popup_newlines]: EN="That's it for the event! Those Victory Medals are proof of y"
+- `event_navi_comment.description` `comment_id=20002105` [missing_popup_newlines]: EN="That's it for the event! Those Victory Medals are proof of y"
+- `login_bonus_message_data.message` `id=78` [missing_popup_newlines]: EN='Wow, a whole year since we found each other again. After all'
+- `event_navi_comment.description` `comment_id=10038003` [missing_popup_newlines]: EN="Don't forget to collect your mission rewards!"
+- `event_navi_comment.description` `comment_id=10039003` [missing_popup_newlines]: EN="Don't forget to collect your mission rewards!"
+- `event_navi_comment.description` `comment_id=20001103` [missing_popup_newlines]: EN="Don't forget to collect your mission rewards!"
+- `event_navi_comment.description` `comment_id=20002103` [missing_popup_newlines]: EN="Don't forget to collect your mission rewards!"
+- `event_navi_comment.description` `comment_id=10038007` [missing_popup_newlines]: EN='A kind reminder from the Guild Association! Victory Medals c'
+- `event_navi_comment.description` `comment_id=10039007` [missing_popup_newlines]: EN='Welcome back! You can exchange Victory Medals for rewards he'
+- `event_navi_comment.description` `comment_id=10038004` [missing_popup_newlines]: EN="You've got rewards waiting to be collected!"
+- `event_navi_comment.description` `comment_id=10039004` [missing_popup_newlines]: EN="You've got rewards waiting to be collected!"
+- `event_navi_comment.description` `comment_id=20001104` [missing_popup_newlines]: EN="You've got rewards waiting to be collected!"
+- `event_navi_comment.description` `comment_id=20002104` [missing_popup_newlines]: EN="You've got rewards waiting to be collected!"
+- `login_bonus_message_data.message` `id=118` [missing_popup_newlines]: EN="Did you enjoy this year's fortune slips? I'm praying from th"
+- `sd_navi_comment.description` `comment_id=1002001` [missing_popup_newlines]: EN='Tap the screen in time with the moving heart! Are you ready '
+- `login_bonus_message_data.message` `id=28` [missing_popup_newlines]: EN="You've been falling into my traps for a whole year, huh?"
+- `login_bonus_message_data.message` `id=45` [missing_popup_newlines]: EN='Whoever said that times flies truly hit the nail on the head'
+- `arcade_list.description` `arcade_id=1003` [missing_popup_newlines]: EN='Defeat as many Majimun as you can in this fast-paced action '
+- `login_bonus_message_data.message` `id=29` [missing_popup_newlines]: EN="We've got a good thing going, so it'd be a shame to stop now"
+- `login_bonus_message_data.message` `id=42` [missing_popup_newlines]: EN="I can't believe it's been a year since I took you under my w"
+- `login_bonus_message_data.message` `id=43` [missing_popup_newlines]: EN="that I want to teach you! I won't hold anything back, so try"
+- `login_bonus_message_data.message` `id=81` [missing_popup_newlines]: EN="It'd be really nice if we could... If we could share even mo"
+- `login_bonus_message_data.message` `id=91` [missing_popup_newlines]: EN="I'll stick around for a while longer, so I hope you're grate"
+- `login_bonus_message_data.message` `id=58` [missing_popup_newlines]: EN='A year has gone by since we met. But according to this readi'
+- `login_bonus_message_data.message` `id=79` [missing_popup_newlines]: EN="this year felt like something out of a dream! You won't leav"
+- `daily_mission_data.description` `daily_mission_id=18001001` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- `daily_mission_data.description` `daily_mission_id=18001003` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- `daily_mission_data.description` `daily_mission_id=18001005` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- `daily_mission_data.description` `daily_mission_id=18001007` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- `daily_mission_data.description` `daily_mission_id=18001009` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- `daily_mission_data.description` `daily_mission_id=18001011` [american_time_or_timezone]: EN='Login to the game between 2:00 a.m. and 0:59 p.m. UTC.'
+- ... (95 more in `global_masterdb_import.json`)
+

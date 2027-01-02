@@ -1,0 +1,371 @@
+"""Playable skill-popup inventory, ordered action-occurrence extraction, collisions, and census."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+from collections import Counter, defaultdict, deque
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from mimi.extract.relations import _as_int, collect_playable_evidence
+from mimi.progress import ProgressReporter, get_progress
+
+from .assembly import (
+    assemble_skill_popup,
+    decode_skill_action_text,
+    detect_text_hazards,
+    scan_braced_tokens,
+)
+from .provenance import SkillDbProvenance, validate_skill_derived_db
+
+# Explicit deterministic unit_skill_data slot ordering (never PRAGMA table_info lexicographic order)
+# Each tuple: (column_name, slot_kind, is_evolution, is_revolution)
+CANONICAL_UNIT_SKILL_SLOTS: tuple[tuple[str, str, bool, bool], ...] = (
+    ("union_burst", "ub", False, False),
+    ("union_burst_evolution", "ub", True, False),
+    ("sp_union_burst", "sp", False, False),
+    *((f"main_skill_{i}", "main", False, False) for i in range(1, 11)),
+    ("main_skill_evolution_1", "main", True, False),
+    ("main_skill_evolution_2", "main", True, False),
+    ("main_skill_revolution_1", "main", False, True),
+    ("sp_skill_1", "sp", False, False),
+    ("sp_skill_2", "sp", False, False),
+    ("sp_skill_3", "sp", False, False),
+    ("sp_skill_evolution_1", "sp", True, False),
+    ("sp_skill_revolution_1", "sp", False, True),
+    ("ex_skill_1", "ex", False, False),
+    ("ex_skill_evolution_1", "ex", True, False),
+)
+
+_ACTION_PARAM_COLS: tuple[str, ...] = (
+    "action_type",
+    "class_id",
+    "action_detail_1",
+    "action_detail_2",
+    "action_detail_3",
+    *(f"action_value_{i}" for i in range(1, 8)),
+    "target_assignment",
+    "target_area",
+    "target_range",
+    "target_type",
+    "target_number",
+    "target_count",
+)
+
+
+@dataclass(slots=True)
+class SkillInventoryResult:
+    provenance: SkillDbProvenance
+    popups: list[dict[str, Any]] = field(default_factory=list)
+    collision_groups_by_form: dict[str, dict[str, Any]] = field(default_factory=dict)
+    diagnostics: dict[str, Any] = field(default_factory=dict)
+    census: dict[str, Any] = field(default_factory=dict)
+
+    def to_manifest(self) -> dict[str, Any]:
+        return {
+            **self.provenance.manifest_stamp(),
+            "provenance": self.provenance.to_dict(),
+            "census": self.census,
+            "diagnostics": self.diagnostics,
+            "collision_groups_by_form": self.collision_groups_by_form,
+            "popups": self.popups,
+        }
+
+
+def _canonical_sha256(obj: Any) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _load_optional_unit_en_names(glossary_path: Path | None) -> dict[str, str]:
+    """Best-effort, read-only JP->EN unit name lookup from native v4 docs/glossary/."""
+    if glossary_path is None or not glossary_path.is_dir():
+        return {}
+    if not (glossary_path / "manifest.json").is_file():
+        return {}
+    try:
+        from mimi.glossary.catalog import GlossaryV4Error, domains
+        characters = domains("characters", root=glossary_path)["characters"]
+    except (OSError, ValueError, GlossaryV4Error):
+        return {}
+    out: dict[str, str] = {}
+    for item in characters:
+        if not isinstance(item, dict):
+            continue
+        jp = str(item.get("jp") or "").strip()
+        en = str(item.get("en") or "").strip()
+        if jp and en and jp not in out:
+            out[jp] = en
+    return out
+
+
+def _extract_action_params(sa_row: dict[str, Any]) -> dict[str, Any]:
+    return {col: sa_row.get(col) for col in _ACTION_PARAM_COLS}
+
+
+def _build_collision_index(
+    popups: list[dict[str, Any]],
+    *,
+    form: str,
+) -> dict[str, Any]:
+    """Compute corpus-wide collision groups for either 'initial' or 'retry' lookup form."""
+    sha_key = f"{form}_lookup_sha256"
+    tpl_key = f"{form}_lookup_template"
+    buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for p in popups:
+        if p["assembly_status"] == "EMPTY_NO_VISIBLE_ACTIONS":
+            continue
+        sha = p[sha_key]
+        if not sha:
+            continue
+        buckets[str(sha)].append(p)
+
+    shared_groups: list[dict[str, Any]] = []
+    for sha, members in buckets.items():
+        unique_sids = sorted({int(m["skill_id"]) for m in members})
+        unique_uids = sorted({int(m["unit_id"]) for m in members})
+        slot_kinds = sorted({str(m["slot_kind"]) for m in members})
+        cast_times = sorted(
+            {
+                float(m["skill_cast_time"])
+                for m in members
+                if m["skill_cast_time"] is not None
+            }
+        )
+        layouts = {tuple(m["capture_layout_signature"]) for m in members}
+        action_type_seqs = sorted(
+            {
+                tuple(
+                    int(o["action_params"]["action_type"])
+                    for o in m["occurrences"]
+                    if o["visibility"] == "VISIBLE" and o["action_params"] is not None
+                )
+                for m in members
+            }
+        )
+        param_fingerprints = {
+            _canonical_sha256(
+                {
+                    "skill_cast_time": m["skill_cast_time"],
+                    "skill_area_width": m["skill_area_width"],
+                    "visible_params": [
+                        o["action_params"]
+                        for o in m["occurrences"]
+                        if o["visibility"] == "VISIBLE"
+                    ],
+                }
+            )
+            for m in members
+        }
+        summary = {
+            "lookup_sha256": sha,
+            "group_size": len(members),
+            "is_shared": len(members) > 1,
+            "unique_skill_ids": unique_sids,
+            "unique_unit_ids": unique_uids,
+            "slot_kinds": slot_kinds,
+            "cast_times_distinct": cast_times,
+            "action_types_distinct": [list(seq) for seq in action_type_seqs],
+            "action_params_identical": len(param_fingerprints) <= 1,
+            "capture_layouts_consistent": len(layouts) <= 1,
+        }
+        for m in members:
+            m["collision_summary"][form] = dict(summary)
+        if len(members) > 1:
+            shared_groups.append(
+                {
+                    **summary,
+                    "lookup_template": members[0][tpl_key],
+                    "popup_ids": [m["popup_id"] for m in members],
+                }
+            )
+
+    shared_groups.sort(key=lambda g: (-int(g["group_size"]), str(g["lookup_sha256"])))
+    cast_divergent = sum(1 for g in shared_groups if len(g["cast_times_distinct"]) > 1)
+    param_divergent = sum(1 for g in shared_groups if not g["action_params_identical"])
+    return {
+        "unique_lookup_count": len(buckets),
+        "shared_group_count": len(shared_groups),
+        "cast_time_divergent_groups": cast_divergent,
+        "param_divergent_groups": param_divergent,
+        "shared_groups": shared_groups,
+    }
+
+
+def _scan_full_table_hazards(
+    conn: sqlite3.Connection,
+) -> dict[str, Any]:
+    """Scan all rows (playable + non-playable) of skill_action and skill_data for character hazards."""
+    out: dict[str, Any] = {}
+    queries: tuple[tuple[str, str], ...] = (
+        ("skill_action.description", "SELECT action_id AS rid, description AS txt FROM skill_action"),
+        ("skill_action.level_up_disp", "SELECT action_id AS rid, level_up_disp AS txt FROM skill_action"),
+        ("skill_data.description", "SELECT skill_id AS rid, description AS txt FROM skill_data"),
+    )
+    for label, sql in queries:
+        counts: Counter[str] = Counter()
+        samples: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        nonempty = 0
+        for row in conn.execute(sql):
+            raw = row["txt"]
+            if not isinstance(raw, str) or not raw:
+                continue
+            nonempty += 1
+            if "\\n" in raw:
+                counts["has_literal_backslash_n"] += 1
+            dec = decode_skill_action_text(raw)
+            hazards = detect_text_hazards(dec)
+            nums, _unsup = scan_braced_tokens(dec)
+            if any(t["placeholder_key"] != "0" for t in nums):
+                counts["has_nonzero_placeholder"] += 1
+                if len(samples["has_nonzero_placeholder"]) < 3:
+                    samples["has_nonzero_placeholder"].append({"id": int(row["rid"]), "preview": raw[:80]})
+            for k, hit in hazards.items():
+                if hit:
+                    counts[k] += 1
+                    if k in (
+                        "has_u203b",
+                        "has_ascii_lbracket",
+                        "has_cr",
+                        "has_lf",
+                        "has_u3000",
+                        "has_unsupported_brace",
+                    ) and len(samples[k]) < 3:
+                        samples[k].append({"id": int(row["rid"]), "preview": raw[:80]})
+        out[label] = {
+            "nonempty_rows": nonempty,
+            "hazard_counts": dict(sorted(counts.items())),
+            "samples": dict(sorted(samples.items())),
+        }
+    return out
+
+
+def _build_corpus_census(
+    conn: sqlite3.Connection,
+    *,
+    playable_unit_count: int,
+    slot_usage: Counter[str],
+    rf_rows: list[dict[str, Any]],
+    popups: list[dict[str, Any]],
+    diagnostics: dict[str, Any],
+    collision_groups_by_form: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Build compact playable + full-table corpus census."""
+    unique_playable_skills = {int(p["skill_id"]) for p in popups}
+    direct_count = sum(1 for p in popups if not p["is_rf"])
+    rf_popup_count = sum(1 for p in popups if p["is_rf"])
+    status_counts = Counter(str(p["assembly_status"]) for p in popups)
+    slot_kind_counts = Counter(str(p["slot_kind"]) for p in popups)
+
+    max_slot_dist: Counter[int] = Counter()
+    placeholder_idx_counts: Counter[str] = Counter()
+    playable_hazards: Counter[str] = Counter()
+    cross_action_repeat_skills = 0
+    same_action_repeat_occurrences = 0
+    action_nonempty_desc = 0
+    action_empty_desc = 0
+    action_with_level_up_disp = 0
+    depend_nonzero_slots = 0
+    static_1_5_actions: set[int] = set()
+    static_6_20_actions: set[int] = set()
+    seen_skill_ids_for_action_stats: set[int] = set()
+
+    for p in popups:
+        sid = int(p["skill_id"])
+        hazards = p["lookup_hazards"]
+        for hk, hit in hazards.items():
+            if hit:
+                playable_hazards[hk] += 1
+        if p["retry_excluded"]:
+            playable_hazards["retry_excluded_popups"] += 1
+        if p["has_lf_divergence"]:
+            playable_hazards["lf_divergent_popups"] += 1
+
+        if sid in seen_skill_ids_for_action_stats:
+            continue
+        seen_skill_ids_for_action_stats.add(sid)
+
+        action_slots = [int(o["slot_index"]) for o in p["occurrences"] if int(o["action_id"]) > 0]
+        if action_slots:
+            max_slot_dist[max(action_slots)] += 1
+
+        skill_pkey_occ_counts: Counter[str] = Counter()
+        for occ in p["occurrences"]:
+            if int(occ["depend_action_id"]) > 0:
+                depend_nonzero_slots += 1
+            if occ["level_up_disp_raw"]:
+                action_with_level_up_disp += 1
+            if occ["visibility"] == "VISIBLE":
+                action_nonempty_desc += 1
+                toks = occ["local_tokens"]
+                if not toks:
+                    if int(occ["slot_index"]) <= 5:
+                        static_1_5_actions.add(int(occ["action_id"]))
+                    else:
+                        static_6_20_actions.add(int(occ["action_id"]))
+                else:
+                    local_c = Counter(str(t["placeholder_key"]) for t in toks)
+                    for pk, cnt in local_c.items():
+                        placeholder_idx_counts[pk] += cnt
+                        skill_pkey_occ_counts[pk] += 1
+                    if any(cnt > 1 for cnt in local_c.values()):
+                        same_action_repeat_occurrences += 1
+            elif occ["visibility"] == "HIDDEN_EMPTY_DESC":
+                action_empty_desc += 1
+
+        if any(cnt > 1 for cnt in skill_pkey_occ_counts.values()):
+            cross_action_repeat_skills += 1
+
+    rf_min_lv_dist = Counter(int(r["min_lv"]) for r in rf_rows if r["min_lv"] is not None)
+    rf_max_lv_dist = Counter(int(r["max_lv"]) for r in rf_rows if r["max_lv"] is not None)
+    rf_src_counts = Counter(int(r["skill_id"]) for r in rf_rows)
+    rf_chains = sum(1 for r in rf_rows if int(r["rf_skill_id"]) in rf_src_counts)
+
+    return {
+        "playable": {
+            "playable_unit_count": playable_unit_count,
+            "popup_record_count": len(popups),
+            "direct_popup_count": direct_count,
+            "rf_popup_count": rf_popup_count,
+            "unique_playable_skill_ids": len(unique_playable_skills),
+            "assembly_status_counts": dict(sorted(status_counts.items())),
+            "slot_kind_counts": dict(sorted(slot_kind_counts.items())),
+            "slot_usage_counts": dict(sorted(slot_usage.items())),
+            "max_action_slot_used_dist": {str(k): v for k, v in sorted(max_slot_dist.items())},
+            "skills_using_slots_6_to_20": sum(v for k, v in max_slot_dist.items() if k > 5),
+            "action_nonempty_desc_count": action_nonempty_desc,
+            "action_empty_desc_count": action_empty_desc,
+            "action_with_level_up_disp_count": action_with_level_up_disp,
+            "depend_nonzero_slots": depend_nonzero_slots,
+            "static_action_ids_slots_1_to_5": len(static_1_5_actions),
+            "static_action_ids_new_in_slots_6_to_20": len(static_6_20_actions - static_1_5_actions),
+            "placeholder_index_counts": dict(sorted(placeholder_idx_counts.items())),
+            "same_action_repeat_placeholder_occurrences": same_action_repeat_occurrences,
+            "skills_with_cross_action_repeated_placeholder": cross_action_repeat_skills,
+            "hazard_counts": dict(sorted(playable_hazards.items())),
+            "rf_table_stats": {
+                "total_rows": len(rf_rows),
+                "min_lv_dist": {str(k): v for k, v in sorted(rf_min_lv_dist.items())},
+                "max_lv_dist": {str(k): v for k, v in sorted(rf_max_lv_dist.items())},
+                "multi_interval_base_skills": sum(1 for c in rf_src_counts.values() if c > 1),
+                "chained_rf_rows": rf_chains,
+            },
+            "diagnostics_counts": {k: len(v) for k, v in diagnostics.items()},
+            "collisions": {
+                form: {
+                    "unique_lookup_count": info["unique_lookup_count"],
+                    "shared_group_count": info["shared_group_count"],
+                    "cast_time_divergent_groups": info["cast_time_divergent_groups"],
+                    "param_divergent_groups": info["param_divergent_groups"],
+                }
+                for form, info in collision_groups_by_form.items()
+            },
+        },
+        "full_tables": _scan_full_table_hazards(conn),
+    }
+
+
